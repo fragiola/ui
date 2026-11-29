@@ -26,7 +26,8 @@ import { Toggle } from "#/ui/toggle";
 // drag onto a Grid Layout canvas (or bring in from the keyboard), cards to
 // move, resize and remove, an edit mode that shows the handles and a view
 // mode that hides them, and a reset to the starting dashboard. The grid is
-// twelve columns wide and one on a phone, where the catalog sits above it.
+// twelve columns wide and one on a phone; narrower than 48rem (the block's
+// own width) the catalog sits above it.
 //
 // The layout never holds what a card shows: the block keeps each card's
 // kind by its id. Saving the layout is the app's (`onLayoutChange`).
@@ -85,7 +86,7 @@ export function Builder01({ className }: { className?: string }) {
     return (
         <div
             className={cn(
-                "palette-surface flex h-full min-h-0 w-full flex-col bg-palette-base text-palette-contrast",
+                "palette-surface @container flex h-full min-h-0 w-full flex-col bg-palette-base text-palette-contrast",
                 className,
             )}
         >
@@ -128,7 +129,7 @@ export function Builder01({ className }: { className?: string }) {
                     </Clickable.Button>
                 </div>
             </header>
-            <div className="flex min-h-0 flex-1 flex-col overflow-auto md:flex-row md:overflow-hidden">
+            <div className="flex min-h-0 flex-1 flex-col overflow-auto @3xl:flex-row @3xl:overflow-hidden">
                 {editing && (
                     <WidgetCatalog
                         gridLayoutRef={gridLayoutRef}
@@ -138,7 +139,7 @@ export function Builder01({ className }: { className?: string }) {
                 )}
                 <section
                     aria-labelledby={titleId}
-                    className="flex min-w-0 flex-1 flex-col gap-2 p-2 md:min-h-0 md:overflow-auto"
+                    className="flex min-w-0 flex-1 flex-col gap-2 p-2 @3xl:min-h-0 @3xl:overflow-auto"
                 >
                     {empty && (
                         <p className="px-2 pt-2 text-sm text-palette-accent/85">

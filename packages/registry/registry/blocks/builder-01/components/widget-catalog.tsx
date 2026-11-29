@@ -41,12 +41,12 @@ export function WidgetCatalog({
     return (
         <aside
             aria-labelledby={`${hintId}-title`}
-            className="flex shrink-0 flex-col gap-3 border-b border-palette-line p-4 md:w-56 md:border-e md:border-b-0"
+            className="flex shrink-0 flex-col gap-3 border-b border-palette-line p-4 @3xl:w-56 @3xl:border-e @3xl:border-b-0"
         >
             <h2 id={`${hintId}-title`} className="text-sm font-medium">
                 Widgets
             </h2>
-            <ul className="grid grid-cols-2 gap-2 md:grid-cols-1">
+            <ul className="grid grid-cols-2 gap-2 @3xl:grid-cols-1">
                 {WIDGET_KINDS.map((kind) => {
                     const { title, description, w, h } = WIDGETS[kind];
                     const Icon = ICONS[kind];

@@ -20,8 +20,9 @@ const STATUS_ITEMS = {
 };
 
 // The search (a name or an email) and the role and status filters above
-// the grid, with a reset while any of them is set. One row from `sm`; on a
-// phone the search takes the full width and the selects share the next.
+// the grid, with a reset while any of them is set. One row once the block
+// is 36rem wide; narrower, the search takes the full width and the selects
+// share the next.
 export function UsersFilters({
     filters,
     onChange,
@@ -39,7 +40,7 @@ export function UsersFilters({
             aria-label="Filter users"
             className="flex flex-wrap items-center gap-2"
         >
-            <Field.Row className="w-full sm:w-64">
+            <Field.Row className="w-full @xl:w-64">
                 <SearchField.Root
                     value={filters.query}
                     onValueChange={(query) => set({ query })}
@@ -59,7 +60,7 @@ export function UsersFilters({
             >
                 <Select.Trigger
                     aria-label="Role"
-                    className="w-36 flex-1 sm:flex-none"
+                    className="w-36 flex-1 @xl:flex-none"
                 >
                     <Select.Value />
                 </Select.Trigger>
@@ -78,7 +79,7 @@ export function UsersFilters({
             >
                 <Select.Trigger
                     aria-label="Status"
-                    className="w-36 flex-1 sm:flex-none"
+                    className="w-36 flex-1 @xl:flex-none"
                 >
                     <Select.Value />
                 </Select.Trigger>

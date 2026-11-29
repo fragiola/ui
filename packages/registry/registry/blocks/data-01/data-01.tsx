@@ -37,7 +37,7 @@ export function Data01({ className }: { className?: string }) {
         <Toast.Provider>
             <div
                 className={cn(
-                    "palette-surface flex h-full min-h-0 w-full flex-col gap-4 bg-palette-base p-4 text-palette-contrast sm:p-6",
+                    "palette-surface @container flex h-full min-h-0 w-full flex-col gap-4 bg-palette-base p-4 text-palette-contrast sm:p-6",
                     className,
                 )}
             >
