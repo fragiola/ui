@@ -40,6 +40,44 @@ describe("the registry's blocks", () => {
         );
     });
 
+    // B5: a palette class is a registry item of its own (`palette-blue`), and
+    // an install that misses it renders the class as nothing. Every palette a
+    // block's code writes is a registry dependency of the block, directly or
+    // through what it depends on (a shell that brings `palette-raised`).
+    it("depend on every palette their code writes", async () => {
+        const { items } = JSON.parse(
+            await readFile(path.join(ROOT, "registry.json"), "utf-8"),
+        ) as {
+            items: (BlockItem & { registryDependencies?: string[] })[];
+        };
+        const byName = new Map(items.map((item) => [item.name, item]));
+        const reach = (name: string, seen = new Set<string>()) => {
+            if (seen.has(name)) return seen;
+            seen.add(name);
+            for (const dep of byName.get(name)?.registryDependencies ?? [])
+                reach(dep.replace(/^@fragiola\//, ""), seen);
+            return seen;
+        };
+        const missing: string[] = [];
+        for (const item of items.filter((i) => i.type === "registry:block")) {
+            const reached = reach(item.name);
+            for (const file of item.files ?? []) {
+                const code = (
+                    await readFile(path.join(ROOT, file.path), "utf-8")
+                )
+                    .replace(/\/\*[\s\S]*?\*\//g, "")
+                    .replace(/\/\/.*$/gm, "");
+                for (const [palette] of code.matchAll(
+                    /(?<![\w-])palette-[a-z]+(?:-[a-z]+)*(?![\w-])/g,
+                )) {
+                    if (byName.has(palette) && !reached.has(palette))
+                        missing.push(`${item.name}: ${palette}`);
+                }
+            }
+        }
+        expect([...new Set(missing)]).toEqual([]);
+    });
+
     it("has an item for every block folder", async () => {
         const { items } = JSON.parse(
             await readFile(path.join(ROOT, "registry.json"), "utf-8"),

@@ -3298,6 +3298,7 @@
                 "@fragiola/card",
                 "@fragiola/chart",
                 "@fragiola/data-grid",
+                "@fragiola/palette-blue",
                 "@fragiola/palette-danger",
                 "@fragiola/palette-green",
                 "@fragiola/palette-orange",
