@@ -1,9 +1,15 @@
 import type { ComponentType } from "react";
+import { ApplicationShell01 } from "#/components/blocks/application-shell-01/application-shell-01";
+import { ApplicationShell02 } from "#/components/blocks/application-shell-02/application-shell-02";
+import { ApplicationShell03 } from "#/components/blocks/application-shell-03/application-shell-03";
+import { ApplicationShell04 } from "#/components/blocks/application-shell-04/application-shell-04";
 import { Authentication01 } from "#/components/blocks/authentication-01/authentication-01";
 import { Authentication02 } from "#/components/blocks/authentication-02/authentication-02";
 import { Authentication03 } from "#/components/blocks/authentication-03/authentication-03";
 import { Authentication04 } from "#/components/blocks/authentication-04/authentication-04";
 import { Authentication05 } from "#/components/blocks/authentication-05/authentication-05";
+import { Dashboard01 } from "#/components/blocks/dashboard-01/dashboard-01";
+import { Dashboard02 } from "#/components/blocks/dashboard-02/dashboard-02";
 
 // Every block under each condition a reader's app can set: the default, a
 // palette swap through the block's one prop (`className`, the palette
@@ -21,6 +27,12 @@ const BLOCKS: { name: string; Block: ComponentType<{ className?: string }> }[] =
         { name: "authentication-03", Block: Authentication03 },
         { name: "authentication-04", Block: Authentication04 },
         { name: "authentication-05", Block: Authentication05 },
+        { name: "application-shell-01", Block: ApplicationShell01 },
+        { name: "application-shell-02", Block: ApplicationShell02 },
+        { name: "application-shell-03", Block: ApplicationShell03 },
+        { name: "application-shell-04", Block: ApplicationShell04 },
+        { name: "dashboard-01", Block: Dashboard01 },
+        { name: "dashboard-02", Block: Dashboard02 },
     ];
 
 const FRAMES: {
