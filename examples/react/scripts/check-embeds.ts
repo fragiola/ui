@@ -2047,14 +2047,21 @@ const BLOCK_USES: Record<
                 found.push(`“${name}” does not resize`);
         }
         const messages = frame.getByRole("tabpanel").locator("li button");
+        // The list settles once the tab's panel has switched (Base UI keeps
+        // the leaving panel for a frame or two): counted until it does.
+        const settled = async (count: number) => {
+            for (let i = 0; i < 20 && (await messages.count()) !== count; i++)
+                await page.waitForTimeout(50);
+            return messages.count();
+        };
         await frame
             .getByRole("searchbox", { name: "Search mail" })
             .fill("storage");
-        if ((await messages.count()) !== 1)
+        if ((await settled(1)) !== 1)
             found.push("the search does not narrow the messages");
         await frame.getByRole("button", { name: "Clear search" }).click();
         await frame.getByRole("tab", { name: "Unread" }).click();
-        if ((await messages.count()) !== 3)
+        if ((await settled(3)) !== 3)
             found.push("the Unread tab does not keep the unread messages");
         await messages.first().click();
         const subject = frame.getByRole("heading", {
