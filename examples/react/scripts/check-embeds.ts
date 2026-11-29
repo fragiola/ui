@@ -1529,6 +1529,70 @@ const BLOCK_USES: Record<
             found.push("a row's delete ends in no toast");
         return found;
     },
+    "data-02": async (page, frame) => {
+        const found: string[] = [];
+        const current = () =>
+            frame
+                .locator('[data-slot="breadcrumb-page"]')
+                .textContent()
+                .then((text) => text ?? "");
+        await frame.getByRole("treeitem", { name: "Design" }).click();
+        if ((await current()) !== "Design")
+            found.push("the tree does not move the breadcrumb");
+        await frame
+            .getByRole("navigation", { name: "Folder path" })
+            .getByRole("link", { name: "My drive" })
+            .click();
+        if ((await current()) !== "My drive")
+            found.push("the breadcrumb does not go back up");
+        await frame.getByRole("button", { name: "Photos" }).click();
+        if ((await current()) !== "Photos")
+            found.push("a folder in the list does not open");
+        const grid = frame.getByRole("button", { name: "Grid" });
+        await grid.click();
+        if ((await grid.getAttribute("aria-pressed")) !== "true")
+            found.push("the grid view does not toggle on");
+        const chooser = page.waitForEvent("filechooser");
+        await frame.locator('[data-slot="drop-zone"]').click();
+        await (await chooser).setFiles({
+            name: "Notes.txt",
+            mimeType: "text/plain",
+            buffer: Buffer.from("notes"),
+        });
+        await page.waitForTimeout(800);
+        if (!(await toastTitles(frame)).includes("File uploaded"))
+            found.push("an upload ends in no toast");
+        await frame.getByRole("button", { name: "Notes.txt" }).click();
+        const details = frame.getByRole("region", { name: "Details" });
+        if (!(await details.getByText("Notes.txt").isVisible()))
+            found.push("the details do not show the selected file");
+        const rule = frame.getByRole("separator", {
+            name: "Resize the folders",
+        });
+        const before = await rule.getAttribute("aria-valuenow");
+        await rule.focus();
+        await page.keyboard.press("ArrowRight");
+        if ((await rule.getAttribute("aria-valuenow")) === before)
+            found.push("the splitter does not resize");
+        // On a phone: one pane at a time, with a way back.
+        const phone = await open(page, "data-02", 720, {
+            theme: "light",
+            width: 375,
+        });
+        const focused = () =>
+            phone.evaluate(() => document.activeElement?.textContent ?? "");
+        await phone.getByRole("button", { name: "Folders" }).click();
+        if ((await focused()) !== "Folders")
+            found.push("narrow, the folders view does not take the focus");
+        await phone.getByRole("treeitem", { name: "Finance" }).click();
+        await phone.getByRole("button", { name: "Payroll.xlsx" }).click();
+        if ((await focused()) !== "Details")
+            found.push("narrow, a file does not open its details view");
+        await phone.getByRole("button", { name: "Finance" }).click();
+        if ((await focused()) !== "Finance")
+            found.push("narrow, the details do not lead back to the files");
+        return found;
+    },
 };
 
 for (const example of selected.filter((e) => e.level === "blocks")) {

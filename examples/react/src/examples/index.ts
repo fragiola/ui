@@ -2138,4 +2138,17 @@ export const examples: Example[] = [
         height: 760,
         load: () => import("./data-01.tsx"),
     },
+    {
+        id: "data-02",
+        title: "Data 02: file manager",
+        description:
+            "Folders in a Tree, the folder's files as a list or a grid with a drop zone, a breadcrumb that follows the folder and the selected file's details, in three Splitter panes; on a phone, one pane at a time with a way back.",
+        level: "blocks",
+        order: 16,
+        features: ["Tree", "Splitter", "Breadcrumb", "DropZone", "ToggleGroup"],
+        docs: "/docs/blocks/data",
+        layout: "fill",
+        height: 720,
+        load: () => import("./data-02.tsx"),
+    },
 ];
