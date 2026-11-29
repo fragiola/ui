@@ -56,6 +56,7 @@ type RegistryItem = {
 // with or without src/ — the `~/public/` target scripts/targets.ts allows.
 const EXPECTED_DIRS: Array<{ from: string; to: string; root?: true }> = [
     { from: "registry/atoms/", to: "components/atoms/" },
+    { from: "registry/blocks/", to: "components/blocks/" },
     { from: "registry/families/", to: "components/families/" },
     { from: "registry/ui/", to: "components/ui/" },
     { from: "registry/lib/", to: "lib/" },

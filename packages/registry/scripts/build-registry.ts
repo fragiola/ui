@@ -87,9 +87,10 @@ type FileEntry = z.infer<typeof registryItemFileSchema>;
 // ─── Import rewriting ───────────────────────────────────────────────────────
 // Source uses the app's alias `#/` (maps to registry/). The emitted content
 // must use the consumer's alias `@/` so files resolve in their project.
-// Cover: atoms, families, lib, hooks, ui, styles.
+// Cover: atoms, blocks, families, lib, hooks, ui, styles.
 const ALIAS_REPLACEMENTS: Array<{ from: string; to: string }> = [
     { from: "#/atoms/", to: "@/components/atoms/" },
+    { from: "#/blocks/", to: "@/components/blocks/" },
     { from: "#/families/", to: "@/components/families/" },
     { from: "#/lib/", to: "@/lib/" },
     { from: "#/hooks/", to: "@/hooks/" },
