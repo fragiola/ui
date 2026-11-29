@@ -7,6 +7,13 @@ import {
 } from "../../../packages/registry/bases.ts";
 import { LEVELS } from "../../gallery.ts";
 import { examples } from "../src/examples/index.ts";
+import {
+    blockFiles,
+    blockOf,
+    langOf,
+    type RegistryItem,
+    shownSource,
+} from "./block-files.ts";
 
 // Writes manifest.json next to the built app (contract §5.3): every file an
 // example shows, once, and one entry per example. Runs after `vite build`,
@@ -22,17 +29,22 @@ import { examples } from "../src/examples/index.ts";
 //              counts
 //   packages   every bare import except React itself
 //
+// An example is one file, except a block's: an example that imports a
+// block (`#/components/blocks/<name>/…`) shows the block's files after its
+// own, as installed, their imports in the example's `#/components/…` form
+// (scripts/block-files.ts). Its requirements are still
+// the example file's: the block's item, which pulls the rest.
+//
 // Anything that does not resolve fails the build: a `#/` import no item
-// ships, an unknown level, a docs link that is not base-free.
+// ships, a relative import, an unknown level, a docs link that is not
+// base-free.
 const APP = path.resolve(import.meta.dirname, "..");
 const EXAMPLES_DIR = path.join(APP, "src", "examples");
 const REGISTRY = path.resolve(APP, "../../packages/registry");
 const BASE = baseFromEnv(process.env);
 const OUT = path.resolve(APP, process.env.EMBED_OUT_DIR ?? "dist");
 
-type RegistryJson = {
-    items: Array<{ name: string; files?: Array<{ path: string }> }>;
-};
+type RegistryJson = { items: RegistryItem[] };
 
 const registry = JSON.parse(
     await readFile(path.join(REGISTRY, "registry.json"), "utf-8"),
@@ -69,7 +81,10 @@ function requirements(file: string, source: string) {
     const code = stripComments(source);
     const items = new Set<string>();
     const packages = new Set<string>();
+    const blocks = new Set<string>();
     for (const [, specifier = ""] of code.matchAll(IMPORT)) {
+        const block = blockOf(specifier);
+        if (block) blocks.add(block);
         if (specifier.startsWith("#/")) {
             const shipped = registryFile(specifier);
             const item = shipped && itemByFile.get(shipped);
@@ -99,7 +114,11 @@ function requirements(file: string, source: string) {
     for (const name of names) {
         if (itemNames.has(`palette-${name}`)) items.add(`palette-${name}`);
     }
-    return { registry: [...items].sort(), packages: [...packages].sort() };
+    return {
+        registry: [...items].sort(),
+        packages: [...packages].sort(),
+        blocks: [...blocks],
+    };
 }
 
 const levels = new Set<string>(LEVELS.map((level) => level.id));
@@ -120,7 +139,27 @@ const entries = await Promise.all(
         const file = `${meta.id}.tsx`;
         const content = await readFile(path.join(EXAMPLES_DIR, file), "utf-8");
         files[file] = { lang: "tsx", content };
-        return { ...meta, files: [file], ...requirements(file, content) };
+        const { blocks, ...needs } = requirements(file, content);
+        const shown = [file];
+        for (const block of blocks) {
+            for (const { source, shown: as } of blockFiles(
+                block,
+                registry.items,
+            )) {
+                if (shown.includes(as)) continue;
+                shown.push(as);
+                files[as] = {
+                    lang: langOf(as),
+                    content: shownSource(
+                        await readFile(
+                            resolveBaseFile(REGISTRY, BASE, source),
+                            "utf-8",
+                        ),
+                    ),
+                };
+            }
+        }
+        return { ...meta, files: shown, ...needs };
     }),
 );
 

@@ -25,6 +25,11 @@ import { THEMES } from "../../gallery.ts";
 //   - no console error, no page error, no request outside the base (except
 //     the avatar's deliberately broken image and its remote images)
 //   - the chart draws its three charts (ECharts' SVG renderer)
+//   - every block (level `blocks`) at 375, 768 and 1280px wide: the page
+//     never scrolls sideways, nothing reaches outside the frame (except
+//     inside a box that scrolls sideways), and no box that hides its
+//     overflow has more content than room; then its controls are used
+//     (BLOCK_USES, one driver per block)
 //   - every popup of an overlay example opens at the manifest's `height`
 //     exactly as it does in a very tall frame — same size, same side, same
 //     offset from its trigger, nothing clipped or scrolling. Base UI fits a
@@ -488,6 +493,7 @@ async function palettesSideBySide(
 
 type ManifestExample = {
     id: string;
+    level: string;
     layout: "fill" | "flow";
     height: number;
 };
@@ -1251,6 +1257,253 @@ for (const example of selected) {
     );
 }
 
+// ─── Blocks at three widths ─────────────────────────────────────────────────
+//
+// A block is a whole screen, mounted by an app at any width: a phone, a
+// tablet, a laptop. At each, in a frame of the manifest's height:
+//
+//   - the page never scrolls sideways;
+//   - no element reaches outside the frame on the inline axis, unless a box
+//     that scrolls sideways holds it (a data grid's own scroll);
+//   - no box that hides its overflow (`hidden`, `clip`) has more content than
+//     room — what a squeezed row or a clipped card does. Form controls (their
+//     text scrolls natively) and visually hidden text (1px) are left out.
+const BLOCK_WIDTHS = [375, 768, 1280];
+
+function fitProblems(frame: Frame): Promise<string[]> {
+    return frame.evaluate(() => {
+        const problems: string[] = [];
+        const root = document.documentElement;
+        if (root.scrollWidth > root.clientWidth + 1) {
+            problems.push(
+                `the page scrolls sideways (${root.scrollWidth}px in ${root.clientWidth}px)`,
+            );
+        }
+        const name = (el: Element) => {
+            const slot = el.getAttribute("data-slot");
+            const text = (el.textContent ?? "").trim().slice(0, 30);
+            return `<${el.tagName.toLowerCase()}${slot ? ` data-slot="${slot}"` : ""}>${text ? ` "${text}"` : ""}`;
+        };
+        const scrollsSideways = (el: Element) => {
+            for (
+                let up = el.parentElement;
+                up && up !== document.body;
+                up = up.parentElement
+            ) {
+                // A box that really scrolls sideways: `overflow-y-auto`
+                // alone computes overflow-x to auto too, and exempts nothing.
+                if (
+                    /auto|scroll/.test(getComputedStyle(up).overflowX) &&
+                    up.scrollWidth > up.clientWidth + 1
+                )
+                    return true;
+            }
+            return false;
+        };
+        const width = root.clientWidth;
+        for (const el of document.body.querySelectorAll("*")) {
+            const style = getComputedStyle(el);
+            if (style.display === "none" || style.visibility === "hidden")
+                continue;
+            const r = el.getBoundingClientRect();
+            if (r.width <= 1 || r.height <= 1) continue;
+            if ((r.right > width + 1 || r.left < -1) && !scrollsSideways(el)) {
+                problems.push(
+                    `${name(el)} reaches outside the frame (${Math.round(r.left)}–${Math.round(r.right)}px of ${width}px)`,
+                );
+            }
+            if (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) continue;
+            if (
+                /hidden|clip/.test(style.overflowX) &&
+                el.scrollWidth > el.clientWidth + 1
+            ) {
+                problems.push(
+                    `${name(el)} clips its content sideways (${el.scrollWidth}px in ${el.clientWidth}px)`,
+                );
+            }
+            if (
+                /hidden|clip/.test(style.overflowY) &&
+                el.scrollHeight > el.clientHeight + 1
+            ) {
+                problems.push(
+                    `${name(el)} clips its content (${el.scrollHeight}px in ${el.clientHeight}px)`,
+                );
+            }
+        }
+        return [...new Set(problems)].slice(0, 8);
+    });
+}
+
+// Every control of a block works on its own fixtures (B2): each driver uses
+// the block as a reader would and returns what did not answer.
+const errorsShown = (frame: Frame) =>
+    frame.locator('[data-slot="field-error"]:visible').count();
+const focusedHeading = (frame: Frame) =>
+    frame.evaluate(() =>
+        document.activeElement?.matches("h1")
+            ? (document.activeElement.textContent ?? "")
+            : "",
+    );
+const toastTitles = (frame: Frame) =>
+    frame.locator('[data-slot="toast-title"]').allTextContents();
+
+async function signIn(page: Page, frame: Frame): Promise<string[]> {
+    const found: string[] = [];
+    await frame.getByRole("button", { name: "Sign in", exact: true }).click();
+    if ((await errorsShown(frame)) !== 2)
+        found.push("an empty sign-in shows no error under both fields");
+    if (
+        !(await frame.evaluate(
+            () =>
+                (document.activeElement as HTMLInputElement)?.type === "email",
+        ))
+    )
+        found.push("the focus did not move to the email");
+    await frame.getByLabel("Email").fill("ada@example.com");
+    const password = frame.locator('[data-slot="password-input-input"]');
+    await password.fill("analytical-engine");
+    await frame.getByRole("button", { name: "Show password" }).click();
+    if ((await password.getAttribute("type")) !== "text")
+        found.push("the password is not shown by its toggle");
+    await frame.getByRole("button", { name: "Sign in", exact: true }).click();
+    await page.waitForTimeout(1200);
+    if (!(await toastTitles(frame)).includes("Signed in"))
+        found.push("a valid sign-in ends in no toast");
+    return found;
+}
+
+const BLOCK_USES: Record<
+    string,
+    (page: Page, frame: Frame) => Promise<string[]>
+> = {
+    "authentication-01": signIn,
+    "authentication-02": signIn,
+    "authentication-03": async (page, frame) => {
+        const found: string[] = [];
+        const create = frame.getByRole("button", { name: "Create account" });
+        await create.click();
+        if ((await errorsShown(frame)) !== 3)
+            found.push("an empty sign-up shows no error under each field");
+        const password = frame.locator('[data-slot="password-input-input"]');
+        const met = () => frame.locator("li", { hasText: "(met)" }).count();
+        await password.fill("abcdefgh");
+        if ((await met()) !== 1)
+            found.push("“abcdefgh” does not meet one rule");
+        await password.fill("Abcdefg1!");
+        if ((await met()) !== 4)
+            found.push("“Abcdefg1!” does not meet every rule");
+        await frame.getByLabel("Name").fill("Ada Lovelace");
+        await frame.getByLabel("Email").fill("ada@example.com");
+        await create.click();
+        if (
+            !(await frame
+                .getByText("Accept the terms to create an account.")
+                .isVisible())
+        )
+            found.push("the terms are not asked for");
+        await frame.getByRole("checkbox").click();
+        await create.click();
+        await page.waitForTimeout(1200);
+        if (!(await focusedHeading(frame)).includes("Check your inbox"))
+            found.push(
+                "a valid sign-up does not focus its check-your-inbox view",
+            );
+        return found;
+    },
+    "authentication-04": async (page, frame) => {
+        const found: string[] = [];
+        const resend = frame.getByRole("button", { name: /Resend code/ });
+        const before = await resend.textContent();
+        if (!(await resend.isDisabled()))
+            found.push("resend is enabled before its countdown ends");
+        await frame.getByRole("button", { name: "Verify email" }).click();
+        if ((await errorsShown(frame)) !== 1)
+            found.push("an incomplete code shows no error");
+        await page.waitForTimeout(1100);
+        if ((await resend.textContent()) === before)
+            found.push(`the countdown did not move (${before})`);
+        await frame.locator('[data-slot="otp-field-input"]').first().focus();
+        await page.keyboard.type("123456");
+        await page.waitForTimeout(1200);
+        if (!(await focusedHeading(frame)).includes("Email verified"))
+            found.push("a whole code does not end in the verified view");
+        return found;
+    },
+    "authentication-05": async (page, frame) => {
+        const found: string[] = [];
+        await frame.getByRole("button", { name: "Send reset link" }).click();
+        if ((await errorsShown(frame)) !== 1)
+            found.push("an empty request shows no error");
+        await frame.getByLabel("Email").fill("ada@example.com");
+        await frame.getByRole("button", { name: "Send reset link" }).click();
+        await page.waitForTimeout(1000);
+        if (!(await focusedHeading(frame)).includes("Set a new password"))
+            found.push("the request does not move to the new password");
+        const [password, confirm] = await frame
+            .locator('[data-slot="password-input-input"]')
+            .all();
+        await password?.fill("Lovelace1815");
+        await confirm?.fill("Lovelace1816");
+        const reset = frame.getByRole("button", { name: "Reset password" });
+        await reset.click();
+        if (!(await frame.getByText("The passwords do not match").isVisible()))
+            found.push("a mismatch is not reported");
+        await confirm?.fill("Lovelace1815");
+        await reset.click();
+        await page.waitForTimeout(1000);
+        if (!(await focusedHeading(frame)).includes("Password reset"))
+            found.push("a valid password does not end in the success view");
+        await frame.getByRole("button", { name: "Back to sign in" }).click();
+        if (!(await focusedHeading(frame)).includes("Forgot your password"))
+            found.push("the success view does not lead back");
+        return found;
+    },
+};
+
+for (const example of selected.filter((e) => e.level === "blocks")) {
+    const say = (problem: string) =>
+        problems.push(`${example.id} (widths): ${problem}`);
+    const widest = Math.max(...BLOCK_WIDTHS);
+    const page = await browser.newPage({
+        viewport: { width: widest + 80, height: example.height + 100 },
+    });
+    page.on("pageerror", (error) => say(`page error: ${error.message}`));
+    try {
+        for (const width of BLOCK_WIDTHS) {
+            for (const name of THEMES.map((t) => t.name)) {
+                const frame = await open(page, example.id, example.height, {
+                    theme: name,
+                    width,
+                });
+                for (const p of await fitProblems(frame))
+                    say(`at ${width}px (${name}): ${p}`);
+                if (values.screenshots) {
+                    await page.locator("iframe").screenshot({
+                        path: path.join(
+                            values.screenshots,
+                            `${example.id}-${width}-${name}.png`,
+                        ),
+                    });
+                }
+            }
+        }
+        const use = BLOCK_USES[example.id];
+        if (!use) say("no driver in BLOCK_USES uses its controls (B2)");
+        else {
+            const frame = await open(page, example.id, example.height, {
+                theme: "light",
+            });
+            for (const p of await use(page, frame)) say(`using it: ${p}`);
+        }
+    } catch (error) {
+        say(error instanceof Error ? error.message : String(error));
+    }
+    await page.close();
+    console.log(
+        `${problems.some((p) => p.startsWith(`${example.id} (widths):`)) ? "✗" : "✓"} ${example.id} (widths)`,
+    );
+}
+
 // ─── Overlay promotion (v1.3 §5.4) ──────────────────────────────────────────
 //
 // Each modal trigger, opened and closed in the v1.3 host (HOST_V13), every
@@ -1283,6 +1536,8 @@ const MODALS: Record<string, { width?: number; slot: string }> = {
     // The command palette in a dialog (Epic #166).
     command: { slot: "dialog-trigger" },
     sidebar: { width: 400, slot: "sidebar-trigger" },
+    // A block's dialog: the change-email dialog of the verify block.
+    "authentication-04": { slot: "dialog-trigger" },
 };
 const PAGE = { width: 1200, height: 900 };
 const near = (a: number, b: number, by = 1) => Math.abs(a - b) <= by;
