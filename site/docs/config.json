@@ -561,6 +561,10 @@
                 {
                     "label": "Authentication",
                     "path": "blocks/authentication"
+                },
+                {
+                    "label": "Builders",
+                    "path": "blocks/builder"
                 }
             ]
         }
