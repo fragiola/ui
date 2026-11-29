@@ -3093,6 +3093,82 @@
                     "target": "@components/blocks/authentication-05/data.ts"
                 }
             ]
+        },
+        {
+            "name": "data-01",
+            "type": "registry:block",
+            "title": "Data 01",
+            "description": "Users management on the Data Grid: a search and role and status filters above it, a check box per row with a bulk action bar while rows are selected, a row actions menu that edits a user in a drawer (validated form) or deletes them behind a confirmation, sorting and pages. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/alert-dialog",
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/data-grid",
+                "@fragiola/drawer",
+                "@fragiola/dropdown-menu",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-raised",
+                "@fragiola/palette-surface",
+                "@fragiola/search-field",
+                "@fragiola/select",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toolbar"
+            ],
+            "dependencies": [
+                "@fragiola/data-grid-react@^0.1.0",
+                "lucide-react"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/data-01/data-01.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-01/data-01.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/bulk-actions.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-01/components/bulk-actions.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/delete-dialog.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-01/components/delete-dialog.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/user-actions.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-01/components/user-actions.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/user-drawer.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-01/components/user-drawer.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/users-filters.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-01/components/users-filters.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/users-grid.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-01/components/users-grid.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/data-01/data.ts"
+                }
+            ]
         }
     ]
 }

@@ -1458,6 +1458,77 @@ const BLOCK_USES: Record<
             found.push("the success view does not lead back");
         return found;
     },
+    "data-01": async (page, frame) => {
+        const found: string[] = [];
+        const count = frame.getByText(/people (in the workspace|match)/);
+        const search = frame.getByRole("searchbox", { name: "Search users" });
+        await search.fill("ada");
+        await page.waitForTimeout(200);
+        if (!/match/.test((await count.textContent()) ?? ""))
+            found.push("the search does not narrow the rows");
+        await search.fill("");
+        await frame.getByRole("combobox", { name: "Role" }).click();
+        await frame.getByRole("option", { name: "Viewer" }).click();
+        await page.waitForTimeout(200);
+        const roles = await frame
+            .locator('[data-slot="data-grid-row"]')
+            .allTextContents();
+        if (!roles.length || roles.some((row) => !row.includes("Viewer")))
+            found.push("the role filter does not narrow the rows");
+        await frame.getByRole("button", { name: "Reset" }).click();
+        await frame
+            .locator('[data-slot="data-grid-select-cell"]')
+            .first()
+            .click();
+        const bar = frame.getByRole("toolbar", { name: "Selected users" });
+        if (!(await bar.getByText("1 selected").isVisible()))
+            found.push("selecting a row shows no bulk action bar");
+        await bar.getByRole("button", { name: "Delete" }).click();
+        const confirm = frame.getByRole("alertdialog");
+        if (!(await confirm.isVisible()))
+            found.push("the bulk delete asks for no confirmation");
+        await confirm.getByRole("button", { name: "Cancel" }).click();
+        await page.waitForTimeout(400);
+        await bar.getByRole("button", { name: "Clear selection" }).click();
+        // The grid renders the columns in view: the actions are at its end.
+        const toEnd = () =>
+            frame.locator('[data-slot="data-grid"]').evaluate((grid) => {
+                grid.scrollLeft = grid.scrollWidth;
+            });
+        await toEnd();
+        await frame
+            .getByRole("button", { name: /^Actions for / })
+            .nth(1)
+            .click();
+        await frame.getByRole("menuitem", { name: "Edit" }).click();
+        const drawer = frame.getByRole("dialog", { name: "Edit user" });
+        await drawer.waitFor({ state: "visible", timeout: 3000 });
+        await drawer.getByLabel("Name").fill("");
+        await drawer.getByRole("button", { name: "Save changes" }).click();
+        if ((await errorsShown(frame)) !== 1)
+            found.push("an empty name shows no error in the drawer");
+        await drawer.getByLabel("Name").fill("Grace Brewster Hopper");
+        await drawer.getByRole("button", { name: "Save changes" }).click();
+        await page.waitForTimeout(900);
+        if (!(await toastTitles(frame)).includes("User updated"))
+            found.push("saving the drawer ends in no toast");
+        if (!(await frame.getByText("Grace Brewster Hopper").count()))
+            found.push("the edit is not in the grid");
+        await frame.getByRole("button", { name: "Page 2" }).click();
+        if (!(await frame.getByText(/^Page 2 of/).isVisible()))
+            found.push("the pages do not move");
+        await toEnd();
+        await frame
+            .getByRole("button", { name: /^Actions for / })
+            .first()
+            .click();
+        await frame.getByRole("menuitem", { name: "Delete" }).click();
+        await confirm.getByRole("button", { name: "Delete" }).click();
+        await page.waitForTimeout(900);
+        if (!(await toastTitles(frame)).includes("User deleted"))
+            found.push("a row's delete ends in no toast");
+        return found;
+    },
 };
 
 for (const example of selected.filter((e) => e.level === "blocks")) {
@@ -1538,6 +1609,9 @@ const MODALS: Record<string, { width?: number; slot: string }> = {
     sidebar: { width: 400, slot: "sidebar-trigger" },
     // A block's dialog: the change-email dialog of the verify block.
     "authentication-04": { slot: "dialog-trigger" },
+    // The users block's drawer, from "Add user" (a row's Edit and the delete
+    // confirmations open from code, from a menu or the bulk bar).
+    "data-01": { slot: "drawer-trigger" },
 };
 const PAGE = { width: 1200, height: 900 };
 const near = (a: number, b: number, by = 1) => Math.abs(a - b) <= by;

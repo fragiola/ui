@@ -2119,4 +2119,23 @@ export const examples: Example[] = [
         height: 720,
         load: () => import("./authentication-05.tsx"),
     },
+    {
+        id: "data-01",
+        title: "Data 01: users management",
+        description:
+            "A Data Grid of users with a search and role and status filters, a check box per row and a bulk action bar, a row actions menu that edits in a drawer or deletes behind a confirmation, sorting and pages.",
+        level: "blocks",
+        order: 15,
+        features: [
+            "DataGrid",
+            "rowSelection",
+            "Drawer",
+            "AlertDialog",
+            "DropdownMenu",
+        ],
+        docs: "/docs/blocks/data",
+        layout: "fill",
+        height: 760,
+        load: () => import("./data-01.tsx"),
+    },
 ];
