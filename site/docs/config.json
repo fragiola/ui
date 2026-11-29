@@ -581,6 +581,18 @@
                 {
                     "label": "Communication",
                     "path": "blocks/communication"
+                },
+                {
+                    "label": "Settings",
+                    "path": "blocks/settings"
+                },
+                {
+                    "label": "Onboarding",
+                    "path": "blocks/onboarding"
+                },
+                {
+                    "label": "Scheduling",
+                    "path": "blocks/scheduling"
                 }
             ]
         }

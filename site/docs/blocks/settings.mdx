@@ -1,0 +1,41 @@
+---
+title: "Settings"
+description: "Blocks for an account's settings: the profile, notifications, security and danger zone of an account, and its billing."
+---
+
+Both blocks run on the fixtures in their `data.ts`: the account, its plan and invoices, and the
+stand-ins for your requests (`saveProfile`, `changePassword`, `enableTwoFactor`, `changePlan`,
+`savePaymentMethod`…), which you replace with your own. Every change ends in a toast. Each one
+measures its own width, not the window's, so it adapts to the column it is mounted in.
+
+## Account
+
+A section nav beside the sections it scrolls to, which follows the scroll and moves the focus to
+the section's heading. The profile takes a photo picked with a [File Upload](/docs/fields/file-upload)
+trigger (an image up to 2 MB, previewed at once) and a validated form. The notifications are
+[Switches](/docs/fields/choice) that apply at once. Security changes the password with a
+[Password Input](/docs/fields/password-input) for each field, sets up two-factor authentication
+through an [OTP Field](/docs/fields/otp-field) step, and revokes sessions. The danger zone deletes
+the account behind an [Alert Dialog](/docs/overlays/alert-dialog) that asks for a phrase.
+
+The sections scroll inside the block, which fills the height it is given. Narrower than 48rem the
+nav goes above them and wraps.
+
+<InstallCommand item="settings-01" />
+
+<Example id="settings-01" />
+
+## Billing
+
+The usage against the plan, a [Meter](/docs/display/meter) for each limit, and the card on file,
+edited in a [Dialog](/docs/overlays/dialog) with a validated form. Below them the plans as radio
+cards (a [Radio](/docs/fields/choice) inside each, so the arrows move between them); choosing
+another brings up the switch to it. Last, the invoices in a [Table](/docs/display/table), each one
+downloadable.
+
+The usage and the card stack narrower than 48rem, the plans narrower than 42rem; on a phone the
+table scrolls sideways inside its card.
+
+<InstallCommand item="settings-02" />
+
+<Example id="settings-02" />
