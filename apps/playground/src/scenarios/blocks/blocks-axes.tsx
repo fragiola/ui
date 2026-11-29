@@ -1,0 +1,68 @@
+import type { ComponentType } from "react";
+import { Authentication01 } from "#/components/blocks/authentication-01/authentication-01";
+import { Authentication02 } from "#/components/blocks/authentication-02/authentication-02";
+import { Authentication03 } from "#/components/blocks/authentication-03/authentication-03";
+import { Authentication04 } from "#/components/blocks/authentication-04/authentication-04";
+import { Authentication05 } from "#/components/blocks/authentication-05/authentication-05";
+
+// Every block under each condition a reader's app can set: the default, a
+// palette swap through the block's one prop (`className`, the palette
+// channel: a surface-tier palette replaces the floor), right-to-left, and
+// the density and radius axes at their ends, set on a frame. Dark mode is
+// the toolbar's: a theme is set on <html>, never on a subtree. Each frame is
+// a fixed box that scrolls, as a route would; Tab through one to check the
+// order and the focus ring under each condition.
+//
+// Later categories add their blocks to BLOCKS.
+const BLOCKS: { name: string; Block: ComponentType<{ className?: string }> }[] =
+    [
+        { name: "authentication-01", Block: Authentication01 },
+        { name: "authentication-02", Block: Authentication02 },
+        { name: "authentication-03", Block: Authentication03 },
+        { name: "authentication-04", Block: Authentication04 },
+        { name: "authentication-05", Block: Authentication05 },
+    ];
+
+const FRAMES: {
+    label: string;
+    className?: string;
+    attrs?: Record<string, string>;
+}[] = [
+    { label: "default" },
+    { label: "palette-surface-blue", className: "palette-surface-blue" },
+    { label: "palette-surface-rose", className: "palette-surface-rose" },
+    { label: "dir=rtl", attrs: { dir: "rtl" } },
+    { label: "density compact", attrs: { "data-density": "compact" } },
+    { label: "density spacious", attrs: { "data-density": "spacious" } },
+    { label: "radius flat", attrs: { "data-radius": "flat" } },
+    { label: "radius full", attrs: { "data-radius": "full" } },
+    { label: "text large", attrs: { "data-text": "large" } },
+];
+
+export default function BlocksAxes() {
+    return (
+        <div className="flex w-[80rem] max-w-full flex-col gap-10">
+            {BLOCKS.map(({ name, Block }) => (
+                <section key={name} className="flex flex-col gap-3">
+                    <h2 className="font-mono text-sm">{name}</h2>
+                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                        {FRAMES.map(({ label, className, attrs }) => (
+                            <figure
+                                key={label}
+                                className="flex flex-col gap-1"
+                                {...attrs}
+                            >
+                                <figcaption className="text-xs text-palette-accent/85">
+                                    {label}
+                                </figcaption>
+                                <div className="h-[36rem] overflow-auto rounded-lg border border-palette-line">
+                                    <Block className={className} />
+                                </div>
+                            </figure>
+                        ))}
+                    </div>
+                </section>
+            ))}
+        </div>
+    );
+}
