@@ -17,6 +17,10 @@ import { Dashboard01 } from "#/components/blocks/dashboard-01/dashboard-01";
 import { Dashboard02 } from "#/components/blocks/dashboard-02/dashboard-02";
 import { Data01 } from "#/components/blocks/data-01/data-01";
 import { Data02 } from "#/components/blocks/data-02/data-02";
+import { Onboarding01 } from "#/components/blocks/onboarding-01/onboarding-01";
+import { Scheduling01 } from "#/components/blocks/scheduling-01/scheduling-01";
+import { Settings01 } from "#/components/blocks/settings-01/settings-01";
+import { Settings02 } from "#/components/blocks/settings-02/settings-02";
 
 // Every block under each condition a reader's app can set: the default, a
 // palette swap through the block's one prop (`className`, the palette
@@ -25,8 +29,6 @@ import { Data02 } from "#/components/blocks/data-02/data-02";
 // the toolbar's: a theme is set on <html>, never on a subtree. Each frame is
 // a fixed box that scrolls, as a route would; Tab through one to check the
 // order and the focus ring under each condition.
-//
-// Later categories add their blocks to BLOCKS.
 const BLOCKS: { name: string; Block: ComponentType<{ className?: string }> }[] =
     [
         { name: "authentication-01", Block: Authentication01 },
@@ -47,6 +49,10 @@ const BLOCKS: { name: string; Block: ComponentType<{ className?: string }> }[] =
         { name: "data-02", Block: Data02 },
         { name: "communication-01", Block: Communication01 },
         { name: "communication-02", Block: Communication02 },
+        { name: "settings-01", Block: Settings01 },
+        { name: "settings-02", Block: Settings02 },
+        { name: "onboarding-01", Block: Onboarding01 },
+        { name: "scheduling-01", Block: Scheduling01 },
     ];
 
 const FRAMES: {
