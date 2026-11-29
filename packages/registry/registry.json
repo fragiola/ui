@@ -3833,6 +3833,270 @@
                     "target": "@components/blocks/communication-02/data.ts"
                 }
             ]
+        },
+        {
+            "name": "settings-01",
+            "type": "registry:block",
+            "title": "Settings 01",
+            "description": "Account settings: a section nav beside the sections it scrolls to (profile with an avatar upload and a validated form, notification switches, security with a password change, two-factor authentication through an OTP step and the sessions to revoke, and a danger zone behind a typed confirmation). Every change ends in a toast. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/alert-dialog",
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/file-upload",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/otp-field",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/password-input",
+                "@fragiola/separator",
+                "@fragiola/switch",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/settings-01/settings-01.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-01/settings-01.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/danger-section.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-01/components/danger-section.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/notifications-section.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-01/components/notifications-section.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/password-card.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-01/components/password-card.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/profile-section.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-01/components/profile-section.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/section-nav.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-01/components/section-nav.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/security-section.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-01/components/security-section.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/sessions-card.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-01/components/sessions-card.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/settings-section.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-01/components/settings-section.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/two-factor-card.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-01/components/two-factor-card.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/settings-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "settings-02",
+            "type": "registry:block",
+            "title": "Settings 02",
+            "description": "Billing: the plans as radio cards (a switch confirmed by a toast), the usage against the plan as meters, the card on file with an edit dialog (a validated form) and the invoices in a table, each downloadable. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/dialog",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/meter",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-surface",
+                "@fragiola/radio",
+                "@fragiola/table",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/settings-02/settings-02.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-02/settings-02.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-02/components/invoices-table.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-02/components/invoices-table.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-02/components/payment-method.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-02/components/payment-method.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-02/components/plan-picker.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-02/components/plan-picker.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-02/components/usage-card.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-02/components/usage-card.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/settings-02/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "onboarding-01",
+            "type": "registry:block",
+            "title": "Onboarding 01",
+            "description": "A workspace setup wizard on Steps: the details (a name, the URL it suggests, the team's size), the team to invite (a Tags Input of addresses and their role), the plan, then a done view. A step moves on only when it is valid; Back keeps every value. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/radio",
+                "@fragiola/select",
+                "@fragiola/steps",
+                "@fragiola/tags-input",
+                "@fragiola/text"
+            ],
+            "dependencies": ["lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/onboarding-01/onboarding-01.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/onboarding-01/onboarding-01.tsx"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/components/details-step.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/onboarding-01/components/details-step.tsx"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/components/done-view.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/onboarding-01/components/done-view.tsx"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/components/invite-step.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/onboarding-01/components/invite-step.tsx"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/components/plan-step.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/onboarding-01/components/plan-step.tsx"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/components/step-heading.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/onboarding-01/components/step-heading.tsx"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/onboarding-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "scheduling-01",
+            "type": "registry:block",
+            "title": "Scheduling 01",
+            "description": "Booking a meeting: a calendar of the next 60 days (weekends closed), the chosen date's time slots in the guest's time zone, a validated details form and a confirmation that sums it up. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/calendar",
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/listbox",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/select",
+                "@fragiola/text"
+            ],
+            "dependencies": ["lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/scheduling-01/scheduling-01.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/scheduling-01/scheduling-01.tsx"
+                },
+                {
+                    "path": "registry/blocks/scheduling-01/components/confirmation.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/scheduling-01/components/confirmation.tsx"
+                },
+                {
+                    "path": "registry/blocks/scheduling-01/components/details-form.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/scheduling-01/components/details-form.tsx"
+                },
+                {
+                    "path": "registry/blocks/scheduling-01/components/meeting-summary.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/scheduling-01/components/meeting-summary.tsx"
+                },
+                {
+                    "path": "registry/blocks/scheduling-01/components/slot-picker.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/scheduling-01/components/slot-picker.tsx"
+                },
+                {
+                    "path": "registry/blocks/scheduling-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/scheduling-01/data.ts"
+                }
+            ]
         }
     ]
 }
