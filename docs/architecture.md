@@ -697,6 +697,24 @@ sideways, an element outside the frame or a box that clips its content, and uses
 controls (B2). `scenarios/blocks/blocks-axes.tsx` shows every block under a palette swap, RTL
 and the axes.
 
+**The catalog.** 22 blocks in nine categories, one docs page each, `blocks/overview` linking
+every block and featuring five (`dashboard-01`, `builder-01`, `builder-03`, `authentication-02`,
+`application-shell-01`): Authentication (`authentication-01`…`05`), Application shell
+(`application-shell-01`…`04`), Dashboard (`dashboard-01`, `02`), Builders (`builder-01`…`03`),
+Data (`data-01`, `02`), Communication (`communication-01`, `02`), Settings (`settings-01`, `02`),
+Onboarding (`onboarding-01`) and Scheduling (`scheduling-01`).
+
+**Their own width.** A block is mounted in whatever column the app gives it (a route, a shell's
+inset, a docs frame), so its panes and columns follow its own box, not the window: container
+queries (`@container` on the block, `@md:`…`@4xl:` inside) where it only reflows, and a
+`ResizeObserver` hook in the block's own folder (`use-narrow.ts`, `use-wide.ts`) where panes
+become one view at a time with a way back. The hook is copied per block rather than shared: a
+block ships only its folder and the registry items it depends on, and a hook is not worth an
+item. Only the floor's outer padding and the authentication pages, which are whole screens,
+follow the viewport (`sm:`, `md:`). A drawer opens from a logical side: the inline end, resolved
+from the direction (`data-01`), or the block axis (`up`, `application-shell-03`), never a fixed
+`left` or `right` (the popup guard).
+
 **The rules every block follows** (`tests/blocks.test.ts` holds what a test can):
 
 | # | Rule |
@@ -706,7 +724,7 @@ and the axes.
 | B3 | Responsive at 375, 768 and 1280px, logical inline properties (RTL), every design axis respected; works in light and dark and under a palette swap. A block that cannot fit 375px stacks its panes and says so on its docs page. |
 | B4 | Accessible: landmarks (a named form, an `aside`), labelled fields, headings in order (the block's title is the page's `h1`), keyboard reachable, the focus moved to what changed, WCAG AA text (`text-palette-accent/85` for secondary text). |
 | B5 | `registryDependencies` list every `#/` import (the bases guard) and every palette class; a block may depend on another block (`dashboard-01` → `application-shell-01`); npm dependencies only those the registry already has (`lucide-react`, the pinned ecosystem ranges through their special items). |
-| B6 | One export per block, a component named after the item in PascalCase (`Authentication01`), whose one prop is `className`, the palette channel; English copy; icons from lucide. |
+| B6 | One export per block, a component named after the item in PascalCase (`Authentication01`), whose one prop is `className`, the palette channel (on the block's root; a sidebar shell puts it on its inset, the page's floor, so the sidebar keeps `palette-raised`); English copy; icons from lucide. |
 
 The guard (`scripts/blocks.ts`) refuses a block file that imports a base library or Fragiola
 Primitives, a base's copy of one, a listed one, a relative import, an entry with another export
