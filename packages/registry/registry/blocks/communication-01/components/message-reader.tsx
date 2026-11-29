@@ -20,7 +20,7 @@ const initials = (name: string) =>
 function Sender({ from, sent }: { from: Person; sent: string }) {
     return (
         <div className="flex items-center gap-3">
-            <Avatar.Root>
+            <Avatar.Root aria-hidden="true">
                 <Avatar.Fallback>{initials(from.name)}</Avatar.Fallback>
             </Avatar.Root>
             <div className="flex min-w-0 flex-1 flex-col">

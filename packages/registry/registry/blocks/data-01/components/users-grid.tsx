@@ -82,7 +82,7 @@ export function UsersGrid({
                 sortable: true,
                 renderCell: ({ row }) => (
                     <span className="flex items-center gap-2">
-                        <Avatar.Root className="size-6">
+                        <Avatar.Root aria-hidden="true" className="size-6">
                             <Avatar.Fallback className="text-xs">
                                 {initials(row.name)}
                             </Avatar.Fallback>
