@@ -2,7 +2,7 @@
 
 import type { RowKey } from "@fragiola/data-grid-react";
 import { CircleCheckIcon } from "lucide-react";
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import { Text } from "#/atoms/text";
 import { BulkActions } from "#/blocks/data-01/components/bulk-actions";
 import { DeleteDialog } from "#/blocks/data-01/components/delete-dialog";
@@ -62,6 +62,8 @@ const matches = (user: User, { query, role, status }: Filters) => {
 function UsersManagement() {
     const toasts = Toast.useToastManager<ToastData>();
     const titleId = useId();
+    // Where the focus lands once a deletion removed what opened it.
+    const title = useRef<HTMLHeadingElement>(null);
     const [users, setUsers] = useState(USERS);
     const [filters, setFilters] = useState(NO_FILTERS);
     const [selected, setSelected] = useState<readonly RowKey[]>([]);
@@ -71,12 +73,17 @@ function UsersManagement() {
     // The confirmation: the users it deletes.
     const [deleting, setDeleting] = useState<readonly User[]>([]);
     const [confirmOpen, setConfirmOpen] = useState(false);
+    const [deleted, setDeleted] = useState(false);
 
     const shown = useMemo(
         () => users.filter((user) => matches(user, filters)),
         [users, filters],
     );
-    const selectedUsers = users.filter((user) => selected.includes(user.id));
+    // The owner can be neither suspended nor deleted: the bulk actions
+    // leave them out.
+    const selectedUsers = users.filter(
+        (user) => selected.includes(user.id) && user.role !== "Owner",
+    );
 
     const done = (title: string, description: string) =>
         toasts.add({
@@ -86,11 +93,7 @@ function UsersManagement() {
         });
 
     const suspend = (targets: readonly User[]) => {
-        const ids = new Set(
-            targets
-                .filter((user) => user.role !== "Owner")
-                .map((user) => user.id),
-        );
+        const ids = new Set(targets.map((user) => user.id));
         const reactivate =
             targets.length === 1 && targets[0]?.status === "Suspended";
         setUsers((all) =>
@@ -106,7 +109,7 @@ function UsersManagement() {
         done(
             reactivate ? "User reactivated" : "Access suspended",
             ids.size === 1
-                ? `${targets.find((user) => ids.has(user.id))?.name} was updated.`
+                ? `${targets[0]?.name} was updated.`
                 : `${ids.size} users were updated.`,
         );
     };
@@ -136,12 +139,12 @@ function UsersManagement() {
     }
 
     async function remove() {
-        const ids = deleting
-            .filter((user) => user.role !== "Owner")
-            .map((user) => user.id);
+        const ids = deleting.map((user) => user.id);
         await removeUsers(ids);
         setUsers((all) => all.filter((user) => !ids.includes(user.id)));
         setSelected((keys) => keys.filter((key) => !ids.includes(Number(key))));
+        // What opened the confirmation is gone: the focus goes to the title.
+        setDeleted(true);
         setConfirmOpen(false);
         done(
             ids.length === 1 ? "User deleted" : "Users deleted",
@@ -155,7 +158,14 @@ function UsersManagement() {
         <>
             <header className="flex flex-wrap items-end justify-between gap-4">
                 <div className="flex flex-col gap-1">
-                    <Text.Heading id={titleId}>Users</Text.Heading>
+                    <Text.Heading
+                        id={titleId}
+                        ref={title}
+                        tabIndex={-1}
+                        className="outline-none"
+                    >
+                        Users
+                    </Text.Heading>
                     <p className="text-sm text-palette-accent/85">
                         {shown.length === users.length
                             ? `${users.length} people in the workspace.`
@@ -174,13 +184,22 @@ function UsersManagement() {
                     onSave={save}
                 />
             </header>
-            <UsersFilters filters={filters} onChange={setFilters} />
+            <UsersFilters
+                filters={filters}
+                onChange={(next) => {
+                    // A selection never reaches rows the filters hide.
+                    setFilters(next);
+                    setSelected([]);
+                }}
+            />
             {selected.length > 0 && (
                 <BulkActions
                     count={selected.length}
+                    disabled={selectedUsers.length === 0}
                     onSuspend={() => suspend(selectedUsers)}
                     onDelete={() => {
                         setDeleting(selectedUsers);
+                        setDeleted(false);
                         setConfirmOpen(true);
                     }}
                     onClear={() => setSelected([])}
@@ -197,6 +216,7 @@ function UsersManagement() {
                 }}
                 onDelete={(user) => {
                     setDeleting([user]);
+                    setDeleted(false);
                     setConfirmOpen(true);
                 }}
                 onSuspend={(user) => suspend([user])}
@@ -207,6 +227,7 @@ function UsersManagement() {
                 users={deleting}
                 onOpenChange={setConfirmOpen}
                 onConfirm={remove}
+                finalFocus={deleted ? title : undefined}
             />
         </>
     );

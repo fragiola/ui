@@ -1476,9 +1476,10 @@ const BLOCK_USES: Record<
         if (!roles.length || roles.some((row) => !row.includes("Viewer")))
             found.push("the role filter does not narrow the rows");
         await frame.getByRole("button", { name: "Reset" }).click();
+        // The second row: the first is the owner, whom no bulk action takes.
         await frame
             .locator('[data-slot="data-grid-select-cell"]')
-            .first()
+            .nth(1)
             .click();
         const bar = frame.getByRole("toolbar", { name: "Selected users" });
         if (!(await bar.getByText("1 selected").isVisible()))
@@ -1527,6 +1528,8 @@ const BLOCK_USES: Record<
         await page.waitForTimeout(900);
         if (!(await toastTitles(frame)).includes("User deleted"))
             found.push("a row's delete ends in no toast");
+        if ((await focusedHeading(frame)) !== "Users")
+            found.push("after a delete the focus is not on the title");
         return found;
     },
     "data-02": async (page, frame) => {
@@ -1563,7 +1566,7 @@ const BLOCK_USES: Record<
         if (!(await toastTitles(frame)).includes("File uploaded"))
             found.push("an upload ends in no toast");
         await frame.getByRole("button", { name: "Notes.txt" }).click();
-        const details = frame.getByRole("region", { name: "Details" });
+        const details = frame.getByRole("complementary", { name: "Details" });
         if (!(await details.getByText("Notes.txt").isVisible()))
             found.push("the details do not show the selected file");
         const rule = frame.getByRole("separator", {

@@ -4,16 +4,19 @@ import { PowerIcon, Trash2Icon, XIcon } from "lucide-react";
 import { Toolbar } from "#/ui/toolbar";
 
 // What the selected rows can do together: suspend them, delete them (the
-// confirmation) or clear the selection. Shown only while rows are
+// confirmation) or clear the selection; the owner is left out of both. Shown only while rows are
 // selected; the count is a polite live region, so a screen reader hears
 // the selection grow.
 export function BulkActions({
     count,
+    disabled,
     onSuspend,
     onDelete,
     onClear,
 }: {
     count: number;
+    /** nothing selected can be changed (only the owner) */
+    disabled: boolean;
     onSuspend: () => void;
     onDelete: () => void;
     onClear: () => void;
@@ -30,11 +33,15 @@ export function BulkActions({
                 {count} selected
             </span>
             <Toolbar.Separator />
-            <Toolbar.Button onClick={onSuspend}>
+            <Toolbar.Button disabled={disabled} onClick={onSuspend}>
                 <PowerIcon />
                 Suspend
             </Toolbar.Button>
-            <Toolbar.Button className="palette-danger" onClick={onDelete}>
+            <Toolbar.Button
+                className="palette-danger"
+                disabled={disabled}
+                onClick={onDelete}
+            >
                 <Trash2Icon />
                 Delete
             </Toolbar.Button>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type RefObject, useState } from "react";
 import { Clickable } from "#/atoms/clickable";
 import type { User } from "#/blocks/data-01/data";
 import { AlertDialog } from "#/ui/alert-dialog";
@@ -14,11 +14,14 @@ export function DeleteDialog({
     users,
     onOpenChange,
     onConfirm,
+    finalFocus,
 }: {
     open: boolean;
     users: readonly User[];
     onOpenChange: (open: boolean) => void;
     onConfirm: () => Promise<void>;
+    /** where the focus goes on close, when the opener is gone */
+    finalFocus?: RefObject<HTMLElement | null> | undefined;
 }) {
     const [pending, setPending] = useState(false);
     const one = users.length === 1 ? users[0] : undefined;
@@ -26,7 +29,7 @@ export function DeleteDialog({
         <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
             <AlertDialog.Portal>
                 <AlertDialog.Backdrop />
-                <AlertDialog.Content>
+                <AlertDialog.Content finalFocus={finalFocus}>
                     <AlertDialog.Header>
                         <AlertDialog.Title>
                             {one
@@ -50,8 +53,11 @@ export function DeleteDialog({
                             disabled={pending}
                             onClick={async () => {
                                 setPending(true);
-                                await onConfirm();
-                                setPending(false);
+                                try {
+                                    await onConfirm();
+                                } finally {
+                                    setPending(false);
+                                }
                             }}
                         >
                             {pending ? "Deleting…" : "Delete"}

@@ -91,12 +91,15 @@ export function UserDrawer({
             return;
         }
         setPending(true);
-        await onSave({
-            ...draft,
-            name: draft.name.trim(),
-            email: draft.email.trim().toLowerCase(),
-        });
-        setPending(false);
+        try {
+            await onSave({
+                ...draft,
+                name: draft.name.trim(),
+                email: draft.email.trim().toLowerCase(),
+            });
+        } finally {
+            setPending(false);
+        }
     }
 
     return (
