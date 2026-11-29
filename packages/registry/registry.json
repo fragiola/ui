@@ -3576,6 +3576,263 @@
                     "target": "@components/blocks/builder-03/data.ts"
                 }
             ]
+        },
+        {
+            "name": "data-01",
+            "type": "registry:block",
+            "title": "Data 01",
+            "description": "Users management on the Data Grid: a search and role and status filters above it, a check box per row with a bulk action bar while rows are selected, a row actions menu that edits a user in a drawer (validated form) or deletes them behind a confirmation, sorting and pages. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/alert-dialog",
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/data-grid",
+                "@fragiola/drawer",
+                "@fragiola/dropdown-menu",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-raised",
+                "@fragiola/palette-surface",
+                "@fragiola/search-field",
+                "@fragiola/select",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toolbar"
+            ],
+            "dependencies": [
+                "@fragiola/data-grid-react@^0.1.0",
+                "lucide-react"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/data-01/data-01.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-01/data-01.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/bulk-actions.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-01/components/bulk-actions.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/delete-dialog.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-01/components/delete-dialog.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/user-actions.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-01/components/user-actions.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/user-drawer.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-01/components/user-drawer.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/users-filters.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-01/components/users-filters.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/users-grid.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-01/components/users-grid.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/data-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "data-02",
+            "type": "registry:block",
+            "title": "Data 02",
+            "description": "A file manager: the folders in a Tree, the folder's files as a list or a grid with a drop zone that adds files, the breadcrumb that follows the folder, and the selected file's details, in three resizable Splitter panes; narrower than 720px the panes become one view at a time with a way back. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/breadcrumb",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/drop-zone",
+                "@fragiola/empty",
+                "@fragiola/featured-icon",
+                "@fragiola/foundation",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-surface",
+                "@fragiola/splitter",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toggle",
+                "@fragiola/toggle-group",
+                "@fragiola/tree"
+            ],
+            "dependencies": ["@fragiola/tree-react@^0.1.0", "lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/data-02/data-02.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-02/data-02.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/file-details.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-02/components/file-details.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/file-list.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-02/components/file-list.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/folder-breadcrumb.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-02/components/folder-breadcrumb.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/folder-tree.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-02/components/folder-tree.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/data-02/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/data-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/data-02/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "communication-01",
+            "type": "registry:block",
+            "title": "Communication 01",
+            "description": "An inbox in three resizable Splitter panes: the mailboxes with their unread counts, the mailbox's messages with a search and the All and Unread tabs, and the open message with its replies and a reply composer that sends into the thread; narrower than 860px one pane at a time with a way back. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/empty",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/search-field",
+                "@fragiola/separator",
+                "@fragiola/splitter",
+                "@fragiola/tabs",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/communication-01/communication-01.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-01/communication-01.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/mailbox-nav.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-01/components/mailbox-nav.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/message-list.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-01/components/message-list.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/message-reader.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-01/components/message-reader.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/reply-composer.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-01/components/reply-composer.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/communication-01/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/communication-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "communication-02",
+            "type": "registry:block",
+            "title": "Communication 02",
+            "description": "A chat: the conversations (who is online, the last message, the unread count) beside the open one's thread and a composer where Enter sends and Shift+Enter starts a new line, files attach as removable chips and a typing indicator shows before the answer; narrower than 720px the list and the thread are one view at a time with a way back. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/tag-group",
+                "@fragiola/text"
+            ],
+            "dependencies": ["lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/communication-02/communication-02.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-02/communication-02.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-02/components/composer.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-02/components/composer.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-02/components/conversation-list.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-02/components/conversation-list.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-02/components/message-thread.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-02/components/message-thread.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-02/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/communication-02/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/communication-02/data.ts"
+                }
+            ]
         }
     ]
 }

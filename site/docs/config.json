@@ -573,6 +573,14 @@
                 {
                     "label": "Builders",
                     "path": "blocks/builder"
+                },
+                {
+                    "label": "Data",
+                    "path": "blocks/data"
+                },
+                {
+                    "label": "Communication",
+                    "path": "blocks/communication"
                 }
             ]
         }

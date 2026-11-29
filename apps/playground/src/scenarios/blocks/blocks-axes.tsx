@@ -11,8 +11,12 @@ import { Authentication05 } from "#/components/blocks/authentication-05/authenti
 import { Builder01 } from "#/components/blocks/builder-01/builder-01";
 import { Builder02 } from "#/components/blocks/builder-02/builder-02";
 import { Builder03 } from "#/components/blocks/builder-03/builder-03";
+import { Communication01 } from "#/components/blocks/communication-01/communication-01";
+import { Communication02 } from "#/components/blocks/communication-02/communication-02";
 import { Dashboard01 } from "#/components/blocks/dashboard-01/dashboard-01";
 import { Dashboard02 } from "#/components/blocks/dashboard-02/dashboard-02";
+import { Data01 } from "#/components/blocks/data-01/data-01";
+import { Data02 } from "#/components/blocks/data-02/data-02";
 
 // Every block under each condition a reader's app can set: the default, a
 // palette swap through the block's one prop (`className`, the palette
@@ -39,6 +43,10 @@ const BLOCKS: { name: string; Block: ComponentType<{ className?: string }> }[] =
         { name: "builder-01", Block: Builder01 },
         { name: "builder-02", Block: Builder02 },
         { name: "builder-03", Block: Builder03 },
+        { name: "data-01", Block: Data01 },
+        { name: "data-02", Block: Data02 },
+        { name: "communication-01", Block: Communication01 },
+        { name: "communication-02", Block: Communication02 },
     ];
 
 const FRAMES: {

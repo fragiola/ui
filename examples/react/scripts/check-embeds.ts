@@ -1890,6 +1890,290 @@ const BLOCK_USES: Record<
             found.push("the console toggle does not close the console");
         return found;
     },
+    "data-01": async (page, frame) => {
+        const found: string[] = [];
+        const count = frame.getByText(/people (in the workspace|match)/);
+        const search = frame.getByRole("searchbox", { name: "Search users" });
+        await search.fill("ada");
+        await page.waitForTimeout(200);
+        if (!/match/.test((await count.textContent()) ?? ""))
+            found.push("the search does not narrow the rows");
+        await search.fill("");
+        await frame.getByRole("combobox", { name: "Role" }).click();
+        await frame.getByRole("option", { name: "Viewer" }).click();
+        await page.waitForTimeout(200);
+        const roles = await frame
+            .locator('[data-slot="data-grid-row"]')
+            .allTextContents();
+        if (!roles.length || roles.some((row) => !row.includes("Viewer")))
+            found.push("the role filter does not narrow the rows");
+        await frame.getByRole("button", { name: "Reset" }).click();
+        // The second row: the first is the owner, whom no bulk action takes.
+        await frame
+            .locator('[data-slot="data-grid-select-cell"]')
+            .nth(1)
+            .click();
+        const bar = frame.getByRole("toolbar", { name: "Selected users" });
+        if (!(await bar.getByText("1 selected").isVisible()))
+            found.push("selecting a row shows no bulk action bar");
+        await bar.getByRole("button", { name: "Delete" }).click();
+        const confirm = frame.getByRole("alertdialog");
+        if (!(await confirm.isVisible()))
+            found.push("the bulk delete asks for no confirmation");
+        await confirm.getByRole("button", { name: "Cancel" }).click();
+        await page.waitForTimeout(400);
+        await bar.getByRole("button", { name: "Clear selection" }).click();
+        // The grid renders the columns in view: the actions are at its end.
+        const toEnd = () =>
+            frame.locator('[data-slot="data-grid"]').evaluate((grid) => {
+                grid.scrollLeft = grid.scrollWidth;
+            });
+        await toEnd();
+        await frame
+            .getByRole("button", { name: /^Actions for / })
+            .nth(1)
+            .click();
+        await frame.getByRole("menuitem", { name: "Edit" }).click();
+        const drawer = frame.getByRole("dialog", { name: "Edit user" });
+        await drawer.waitFor({ state: "visible", timeout: 3000 });
+        await drawer.getByLabel("Name").fill("");
+        await drawer.getByRole("button", { name: "Save changes" }).click();
+        if ((await errorsShown(frame)) !== 1)
+            found.push("an empty name shows no error in the drawer");
+        await drawer.getByLabel("Name").fill("Grace Brewster Hopper");
+        await drawer.getByRole("button", { name: "Save changes" }).click();
+        await page.waitForTimeout(900);
+        if (!(await toastTitles(frame)).includes("User updated"))
+            found.push("saving the drawer ends in no toast");
+        if (!(await frame.getByText("Grace Brewster Hopper").count()))
+            found.push("the edit is not in the grid");
+        await frame.getByRole("button", { name: "Page 2" }).click();
+        if (!(await frame.getByText(/^Page 2 of/).isVisible()))
+            found.push("the pages do not move");
+        await toEnd();
+        await frame
+            .getByRole("button", { name: /^Actions for / })
+            .first()
+            .click();
+        await frame.getByRole("menuitem", { name: "Delete" }).click();
+        await confirm.getByRole("button", { name: "Delete" }).click();
+        await page.waitForTimeout(900);
+        if (!(await toastTitles(frame)).includes("User deleted"))
+            found.push("a row's delete ends in no toast");
+        if ((await focusedHeading(frame)) !== "Users")
+            found.push("after a delete the focus is not on the title");
+        return found;
+    },
+    "data-02": async (page, frame) => {
+        const found: string[] = [];
+        const current = () =>
+            frame
+                .locator('[data-slot="breadcrumb-page"]')
+                .textContent()
+                .then((text) => text ?? "");
+        await frame.getByRole("treeitem", { name: "Design" }).click();
+        if ((await current()) !== "Design")
+            found.push("the tree does not move the breadcrumb");
+        await frame
+            .getByRole("navigation", { name: "Folder path" })
+            .getByRole("link", { name: "My drive" })
+            .click();
+        if ((await current()) !== "My drive")
+            found.push("the breadcrumb does not go back up");
+        await frame.getByRole("button", { name: "Photos" }).click();
+        if ((await current()) !== "Photos")
+            found.push("a folder in the list does not open");
+        const grid = frame.getByRole("button", { name: "Grid" });
+        await grid.click();
+        if ((await grid.getAttribute("aria-pressed")) !== "true")
+            found.push("the grid view does not toggle on");
+        const chooser = page.waitForEvent("filechooser");
+        await frame.locator('[data-slot="drop-zone"]').click();
+        await (await chooser).setFiles({
+            name: "Notes.txt",
+            mimeType: "text/plain",
+            buffer: Buffer.from("notes"),
+        });
+        await page.waitForTimeout(800);
+        if (!(await toastTitles(frame)).includes("File uploaded"))
+            found.push("an upload ends in no toast");
+        await frame.getByRole("button", { name: "Notes.txt" }).click();
+        const details = frame.getByRole("complementary", { name: "Details" });
+        if (!(await details.getByText("Notes.txt").isVisible()))
+            found.push("the details do not show the selected file");
+        const rule = frame.getByRole("separator", {
+            name: "Resize the folders",
+        });
+        const before = await rule.getAttribute("aria-valuenow");
+        await rule.focus();
+        await page.keyboard.press("ArrowRight");
+        if ((await rule.getAttribute("aria-valuenow")) === before)
+            found.push("the splitter does not resize");
+        // On a phone: one pane at a time, with a way back.
+        const phone = await open(page, "data-02", 720, {
+            theme: "light",
+            width: 375,
+        });
+        const focused = () =>
+            phone.evaluate(() => document.activeElement?.textContent ?? "");
+        await phone.getByRole("button", { name: "Folders" }).click();
+        if ((await focused()) !== "Folders")
+            found.push("narrow, the folders view does not take the focus");
+        await phone.getByRole("treeitem", { name: "Finance" }).click();
+        await phone.getByRole("button", { name: "Payroll.xlsx" }).click();
+        if ((await focused()) !== "Details")
+            found.push("narrow, a file does not open its details view");
+        await phone.getByRole("button", { name: "Finance" }).click();
+        if ((await focused()) !== "Finance")
+            found.push("narrow, the details do not lead back to the files");
+        return found;
+    },
+    "communication-01": async (page) => {
+        const found: string[] = [];
+        // Wide: the three panes (the docs column is narrower than they need).
+        const frame = await open(page, "communication-01", 760, {
+            theme: "light",
+            width: 1280,
+        });
+        for (const name of [
+            "Resize the mailboxes",
+            "Resize the message list",
+        ]) {
+            const rule = frame.getByRole("separator", { name });
+            const before = await rule.getAttribute("aria-valuenow");
+            await rule.focus();
+            await page.keyboard.press("ArrowRight");
+            if ((await rule.getAttribute("aria-valuenow")) === before)
+                found.push(`“${name}” does not resize`);
+        }
+        const messages = frame.getByRole("tabpanel").locator("li button");
+        await frame
+            .getByRole("searchbox", { name: "Search mail" })
+            .fill("storage");
+        if ((await messages.count()) !== 1)
+            found.push("the search does not narrow the messages");
+        await frame.getByRole("button", { name: "Clear search" }).click();
+        await frame.getByRole("tab", { name: "Unread" }).click();
+        if ((await messages.count()) !== 3)
+            found.push("the Unread tab does not keep the unread messages");
+        await messages.first().click();
+        const subject = frame.getByRole("heading", {
+            name: "Compiler review on Thursday",
+        });
+        if (!(await subject.isVisible()))
+            found.push("selecting a message does not show it");
+        if (!(await frame.getByText("2 unread in your inbox.").isVisible()))
+            found.push("an opened message stays unread");
+        const send = frame.getByRole("button", { name: "Send" });
+        await send.click();
+        if ((await errorsShown(frame)) !== 1)
+            found.push("an empty reply shows no error");
+        await frame.getByLabel("Reply to Grace Hopper").fill("Thursday works.");
+        await send.click();
+        await page.waitForTimeout(900);
+        if (!(await toastTitles(frame)).includes("Reply sent"))
+            found.push("a reply ends in no toast");
+        if (
+            !(await frame
+                .getByRole("list", { name: "Replies" })
+                .getByText("Thursday works.")
+                .isVisible())
+        )
+            found.push("a reply does not land in the thread");
+        // On a phone: one pane at a time, with a way back.
+        const phone = await open(page, "communication-01", 760, {
+            theme: "light",
+            width: 375,
+        });
+        const focused = () =>
+            phone.evaluate(() => document.activeElement?.textContent ?? "");
+        await phone.getByRole("button", { name: /Alan Turing/ }).click();
+        if (!(await focused()).includes("Puzzle for the newsletter"))
+            found.push("narrow, a message does not open its own view");
+        await phone.getByRole("button", { name: "Inbox" }).click();
+        if ((await focused()) !== "Inbox")
+            found.push("narrow, the message does not lead back to the list");
+        await phone.getByRole("button", { name: "Mailboxes" }).click();
+        if ((await focused()) !== "Mailboxes")
+            found.push("narrow, the mailboxes view does not take the focus");
+        await phone.getByRole("button", { name: /^Starred/ }).click();
+        if ((await focused()) !== "Starred")
+            found.push("narrow, a mailbox does not lead back to its list");
+        return found;
+    },
+    "communication-02": async (page) => {
+        const found: string[] = [];
+        const frame = await open(page, "communication-02", 720, {
+            theme: "light",
+            width: 1280,
+        });
+        await frame.getByRole("button", { name: /^Alan Turing/ }).click();
+        if (
+            !(await frame
+                .getByRole("heading", { name: "Alan Turing", level: 2 })
+                .isVisible())
+        )
+            found.push("a conversation does not open");
+        const box = frame.getByRole("textbox", { name: "Message Alan Turing" });
+        await box.click();
+        await page.keyboard.type("Line one");
+        await page.keyboard.press("Shift+Enter");
+        await page.keyboard.type("line two");
+        if (!(await box.inputValue()).includes("\n"))
+            found.push("Shift+Enter does not start a new line");
+        await page.keyboard.press("Enter");
+        const thread = frame.getByRole("list", { name: "Messages" });
+        if (!(await thread.getByText("line two").isVisible()))
+            found.push("Enter does not send the message");
+        if ((await box.inputValue()) !== "")
+            found.push("a sent message stays in the composer");
+        await page.waitForTimeout(1000);
+        if (!(await frame.getByText("Alan Turing is typing…").isVisible()))
+            found.push("no typing indicator before the answer");
+        await page.waitForTimeout(1800);
+        if ((await thread.locator(":scope > li").count()) !== 4)
+            found.push("the answer does not arrive");
+        const attach = async () => {
+            const chooser = page.waitForEvent("filechooser");
+            await frame.getByRole("button", { name: "Attach files" }).click();
+            await (await chooser).setFiles({
+                name: "Notes.txt",
+                mimeType: "text/plain",
+                buffer: Buffer.from("notes"),
+            });
+        };
+        await attach();
+        const remove = frame.getByRole("button", { name: "Remove Notes.txt" });
+        if (!(await remove.isVisible()))
+            found.push("an attached file shows no chip");
+        await remove.click();
+        if (await remove.count()) found.push("a chip is not removed");
+        await attach();
+        await frame.getByRole("button", { name: "Send" }).click();
+        if (
+            !(await thread
+                .getByRole("list", { name: "Attachments" })
+                .getByText("Notes.txt")
+                .isVisible())
+        )
+            found.push("a sent attachment is not in the thread");
+        // On a phone: the list or the thread, with a way back.
+        const phone = await open(page, "communication-02", 720, {
+            theme: "light",
+            width: 375,
+        });
+        const focused = () =>
+            phone.evaluate(() => document.activeElement?.textContent ?? "");
+        await phone.getByRole("button", { name: /^Barbara Liskov/ }).click();
+        if ((await focused()) !== "Barbara Liskov")
+            found.push("narrow, a conversation does not open its own view");
+        await phone
+            .getByRole("button", { name: "Back to conversations" })
+            .click();
+        if ((await focused()) !== "Conversations")
+            found.push("narrow, the thread does not lead back to the list");
+        return found;
+    },
 };
 
 for (const example of selected.filter((e) => e.level === "blocks")) {
@@ -1977,6 +2261,9 @@ const MODALS: Record<string, { width?: number; slot: string }> = {
     "dashboard-01": { width: 400, slot: "sidebar-trigger" },
     // The form builder's JSON dialog.
     "builder-02": { slot: "dialog-trigger" },
+    // The users block's drawer, from "Add user" (a row's Edit and the delete
+    // confirmations open from code, from a menu or the bulk bar).
+    "data-01": { slot: "drawer-trigger" },
 };
 const PAGE = { width: 1200, height: 900 };
 const near = (a: number, b: number, by = 1) => Math.abs(a - b) <= by;
