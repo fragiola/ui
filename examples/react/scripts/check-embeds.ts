@@ -1458,6 +1458,202 @@ const BLOCK_USES: Record<
             found.push("the success view does not lead back");
         return found;
     },
+    "builder-01": async (page, frame) => {
+        const found: string[] = [];
+        const items = frame.locator("[data-grid-layout-part=item]");
+        const status = frame.getByRole("status").first();
+        const start = await items.count();
+        // Brought in from the keyboard: Enter, an arrow, Enter.
+        await frame.getByLabel(/^Note widget/).focus();
+        await page.keyboard.press("Enter");
+        await page.keyboard.press("ArrowRight");
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(300);
+        if ((await items.count()) !== start + 1)
+            found.push("a widget brought in from the keyboard did not land");
+        if (!(await status.textContent())?.includes("dropped"))
+            found.push("the keyboard drop is not announced");
+        // Brought in with the mouse.
+        if (
+            !(await dragGrid(page, frame, {
+                source: "Metric widget: One number and its trend",
+            }))
+        )
+            found.push("a widget dragged onto the canvas did not land");
+        // Resized from the keyboard: grab, Shift + an arrow, drop.
+        await frame.getByLabel("Move Metric 1", { exact: true }).focus();
+        await page.keyboard.press("Space");
+        await page.keyboard.press("Shift+ArrowDown");
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(200);
+        const metric = frame.getByRole("group", { name: "Metric 1" });
+        if (((await metric.boundingBox())?.height ?? 0) < 200)
+            found.push("Shift and an arrow did not resize the card");
+        const count = await items.count();
+        await frame.getByRole("button", { name: "Remove Note 1" }).click();
+        await page.waitForTimeout(200);
+        if ((await items.count()) !== count - 1)
+            found.push("the remove button did not remove its card");
+        const edit = frame.getByRole("button", { name: "Edit layout" });
+        await edit.click();
+        if (
+            (await frame
+                .locator("[data-grid-layout-part=drag-handle]")
+                .count()) +
+                (await frame.getByLabel(/^Metric widget/).count()) !==
+            0
+        )
+            found.push("view mode still shows the handles or the catalog");
+        await edit.click();
+        await frame.getByRole("button", { name: "Reset" }).click();
+        await page.waitForTimeout(300);
+        if ((await items.count()) !== start)
+            found.push("reset did not bring the starting widgets back");
+        return found;
+    },
+    "builder-02": async (page, frame) => {
+        const found: string[] = [];
+        const items = frame.locator("[data-grid-layout-part=item]");
+        const start = await items.count();
+        await frame.getByLabel("Switch field", { exact: true }).click();
+        await page.waitForTimeout(200);
+        if ((await items.count()) !== start + 1)
+            found.push("a click on the palette did not add a field");
+        if (!(await frame.getByText("Switch properties").isVisible()))
+            found.push("a new field is not open in the properties panel");
+        await frame.getByRole("button", { name: "Edit Full name" }).click();
+        await page.waitForTimeout(100);
+        const focused = await frame.evaluate(
+            () => (document.activeElement as HTMLInputElement)?.value,
+        );
+        if (focused !== "Full name")
+            found.push("editing a field does not focus its label");
+        await page.keyboard.press("ControlOrMeta+A");
+        await page.keyboard.type("Your name");
+        if (
+            !(await frame.getByLabel("Move Your name", { exact: true }).count())
+        )
+            found.push("the label typed in the properties is not on its card");
+        // Reordered from the keyboard: grab, down, drop.
+        const before = await frame
+            .getByRole("group", { name: "Your name" })
+            .boundingBox();
+        await frame.getByLabel("Move Your name", { exact: true }).focus();
+        await page.keyboard.press("Space");
+        await page.keyboard.press("ArrowDown");
+        await page.keyboard.press("ArrowDown");
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(200);
+        const after = await frame
+            .getByRole("group", { name: "Your name" })
+            .boundingBox();
+        if (!before || !after || after.y <= before.y)
+            found.push("the keyboard did not move a field down the form");
+        await frame.getByRole("button", { name: "View JSON" }).click();
+        await page.waitForTimeout(400);
+        if (!(await frame.getByRole("dialog").getByText('"your_name"').count()))
+            found.push("the JSON dialog does not show the schema");
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(400);
+        await frame.getByRole("tab", { name: "Preview" }).click();
+        const submit = frame.getByRole("button", { name: "Submit" });
+        await submit.click();
+        if ((await errorsShown(frame)) !== 3)
+            found.push("an empty preview does not report its required fields");
+        await frame.getByLabel("Your name *").fill("Ada Lovelace");
+        await frame.getByLabel("Work email *").fill("ada@example.com");
+        await frame.getByLabel("Ticket *").click();
+        await frame.getByRole("option", { name: "Speaker" }).click();
+        await frame
+            .getByRole("checkbox", { name: "I accept the code of conduct *" })
+            .click();
+        await submit.click();
+        await page.waitForTimeout(1000);
+        if (!(await toastTitles(frame)).includes("Response sent"))
+            found.push("a complete preview ends in no toast");
+        return found;
+    },
+    "builder-03": async (page, frame) => {
+        const found: string[] = [];
+        const toggle = (name: string) =>
+            frame.locator("header").getByRole("button", { name });
+        const editorTabs = frame
+            .getByRole("tablist", { name: "Tabs" })
+            .getByRole("tab");
+        // Opened when it is not (a narrow frame starts with it closed, over
+        // the editor).
+        const show = async (name: string) => {
+            if ((await toggle(name).getAttribute("aria-pressed")) !== "true")
+                await toggle(name).click();
+        };
+        await show("Explorer");
+        await frame.getByRole("treeitem", { name: "store.ts" }).click();
+        await page.waitForTimeout(300);
+        if (
+            (await frame
+                .getByRole("tab", { name: "store.ts", selected: true })
+                .count()) !== 1
+        )
+            found.push("a file opened from the tree is not the active tab");
+        if (!(await frame.getByText("src/store.ts").first().isVisible()))
+            found.push("the active file's path is not shown");
+        await show("Properties");
+        await page.waitForTimeout(200);
+        if (
+            !(await frame
+                .getByRole("region", { name: "File properties" })
+                .getByText("TypeScript", { exact: true })
+                .isVisible())
+        )
+            found.push("the properties panel does not follow the active tab");
+        await toggle("Properties").click();
+        const count = await editorTabs.count();
+        await frame.getByRole("button", { name: "Close orders.tsx" }).click();
+        await page.waitForTimeout(200);
+        if ((await editorTabs.count()) !== count - 1)
+            found.push("a tab's close button did not close it");
+        // Split: a tab dropped on the tabset's end edge.
+        const tab = await frame
+            .getByRole("tab", { name: "README.md" })
+            .boundingBox();
+        const content = await frame
+            .locator("[data-slot=dockable-tabset]")
+            .first()
+            .boundingBox();
+        if (tab && content) {
+            await page.mouse.move(
+                tab.x + tab.width / 2,
+                tab.y + tab.height / 2,
+            );
+            await page.mouse.down();
+            await page.mouse.move(tab.x + 20, tab.y + 30, { steps: 4 });
+            await page.mouse.move(
+                content.x + content.width - 12,
+                content.y + content.height / 2,
+                { steps: 10 },
+            );
+            await page.mouse.up();
+            await page.waitForTimeout(400);
+        }
+        if ((await frame.locator("[data-slot=dockable-tabset]").count()) !== 2)
+            found.push("a tab dropped on the edge did not split the tabset");
+        const consoleToggle = toggle("Console");
+        await consoleToggle.click();
+        await page.waitForTimeout(200);
+        if (
+            !(await frame
+                .getByRole("log", { name: "Console output" })
+                .isVisible())
+        )
+            found.push("the console toggle does not open the console");
+        await consoleToggle.click();
+        await page.waitForTimeout(200);
+        if (
+            await frame.getByRole("log", { name: "Console output" }).isVisible()
+        )
+            found.push("the console toggle does not close the console");
+        return found;
+    },
 };
 
 for (const example of selected.filter((e) => e.level === "blocks")) {
@@ -1538,6 +1734,8 @@ const MODALS: Record<string, { width?: number; slot: string }> = {
     sidebar: { width: 400, slot: "sidebar-trigger" },
     // A block's dialog: the change-email dialog of the verify block.
     "authentication-04": { slot: "dialog-trigger" },
+    // The form builder's JSON dialog.
+    "builder-02": { slot: "dialog-trigger" },
 };
 const PAGE = { width: 1200, height: 900 };
 const near = (a: number, b: number, by = 1) => Math.abs(a - b) <= by;

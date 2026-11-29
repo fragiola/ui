@@ -4,6 +4,9 @@ import { Authentication02 } from "#/components/blocks/authentication-02/authenti
 import { Authentication03 } from "#/components/blocks/authentication-03/authentication-03";
 import { Authentication04 } from "#/components/blocks/authentication-04/authentication-04";
 import { Authentication05 } from "#/components/blocks/authentication-05/authentication-05";
+import { Builder01 } from "#/components/blocks/builder-01/builder-01";
+import { Builder02 } from "#/components/blocks/builder-02/builder-02";
+import { Builder03 } from "#/components/blocks/builder-03/builder-03";
 
 // Every block under each condition a reader's app can set: the default, a
 // palette swap through the block's one prop (`className`, the palette
@@ -21,6 +24,9 @@ const BLOCKS: { name: string; Block: ComponentType<{ className?: string }> }[] =
         { name: "authentication-03", Block: Authentication03 },
         { name: "authentication-04", Block: Authentication04 },
         { name: "authentication-05", Block: Authentication05 },
+        { name: "builder-01", Block: Builder01 },
+        { name: "builder-02", Block: Builder02 },
+        { name: "builder-03", Block: Builder03 },
     ];
 
 const FRAMES: {
