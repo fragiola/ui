@@ -1372,6 +1372,22 @@ async function signIn(page: Page, frame: Frame): Promise<string[]> {
     return found;
 }
 
+// A sidebar shell collapses to icons from its trigger and comes back with
+// Ctrl+B, on the desktop column.
+async function shellCollapses(page: Page, frame: Frame, found: string[]) {
+    const column = frame.locator('[data-slot="sidebar"][data-state]');
+    await frame.locator('[data-slot="sidebar-trigger"]').click();
+    await page.waitForTimeout(300);
+    if ((await column.getAttribute("data-state")) !== "collapsed")
+        found.push("the trigger does not collapse the sidebar");
+    if ((await column.getAttribute("data-collapsible")) !== "icon")
+        found.push("the sidebar does not collapse to icons");
+    await page.keyboard.press("Control+b");
+    await page.waitForTimeout(300);
+    if ((await column.getAttribute("data-state")) !== "expanded")
+        found.push("Ctrl+B does not expand the sidebar");
+}
+
 const BLOCK_USES: Record<
     string,
     (page: Page, frame: Frame) => Promise<string[]>
@@ -1458,6 +1474,226 @@ const BLOCK_USES: Record<
             found.push("the success view does not lead back");
         return found;
     },
+    "application-shell-01": async (page, frame) => {
+        const found: string[] = [];
+        await frame
+            .getByRole("button", { name: "Orders", exact: true })
+            .click();
+        await page.waitForTimeout(200);
+        if (!(await focusedHeading(frame)).includes("Orders"))
+            found.push("choosing a page does not focus its title");
+        if (
+            (await frame
+                .locator('[data-slot="breadcrumb-page"]')
+                .textContent()) !== "Orders"
+        )
+            found.push("the breadcrumb does not follow the page");
+        await shellCollapses(page, frame, found);
+        await frame
+            .getByRole("button", { name: "Ada Lovelace, account menu" })
+            .click();
+        await frame.getByRole("menuitem", { name: "Log out" }).click();
+        await page.waitForTimeout(400);
+        if (!(await toastTitles(frame)).includes("Signed out"))
+            found.push("the user menu's log out ends in no toast");
+        const narrow = await open(page, "application-shell-01", 720, {
+            theme: "light",
+            width: 375,
+        });
+        await narrow.locator('[data-slot="sidebar-trigger"]').click();
+        await page.waitForTimeout(500);
+        await narrow
+            .getByRole("dialog")
+            .getByRole("button", { name: "Customers" })
+            .click();
+        await page.waitForTimeout(500);
+        if ((await narrow.getByRole("dialog").count()) !== 0)
+            found.push("choosing a page in the drawer does not close it");
+        if (
+            (await narrow
+                .locator('[data-slot="breadcrumb-page"]')
+                .textContent()) !== "Customers"
+        )
+            found.push("the drawer's page is not shown");
+        return found;
+    },
+    "application-shell-02": async (page, frame) => {
+        const found: string[] = [];
+        const group = frame.getByRole("button", { name: "Workspace" });
+        await group.click();
+        if (await frame.getByRole("button", { name: "Inbox" }).isVisible())
+            found.push("a folded group still shows its pages");
+        await group.click();
+        const projects = frame.getByRole("button", { name: "Projects" });
+        await projects.click();
+        if ((await projects.getAttribute("aria-expanded")) !== "true")
+            found.push("an item does not open the pages under it");
+        await frame.getByRole("button", { name: "Mobile app" }).click();
+        await page.waitForTimeout(200);
+        if (!(await focusedHeading(frame)).includes("Mobile app"))
+            found.push("choosing a sub-page does not focus its title");
+        await page.keyboard.press("Control+k");
+        await page.waitForTimeout(400);
+        const search = frame.getByRole("dialog");
+        if (!(await search.isVisible()))
+            found.push("Ctrl+K does not open the command search");
+        await page.keyboard.type("Billing");
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(600);
+        if (!(await focusedHeading(frame)).includes("Billing"))
+            found.push("the command search does not go to the page");
+        if (
+            (await frame
+                .getByRole("button", { name: "Settings" })
+                .getAttribute("aria-expanded")) !== "true"
+        )
+            found.push("the command search does not unfold the way to it");
+        await frame.getByRole("button", { name: /switch team/ }).click();
+        await frame.getByRole("menuitemradio", { name: "Globex" }).click();
+        await page.waitForTimeout(300);
+        if (
+            (await frame
+                .getByRole("button", { name: /switch team/ })
+                .count()) !== 1 ||
+            !(
+                (await frame
+                    .getByRole("button", { name: /switch team/ })
+                    .getAttribute("aria-label")) ?? ""
+            ).startsWith("Globex")
+        )
+            found.push("the team switcher does not switch the team");
+        return found;
+    },
+    "application-shell-03": async (page, frame) => {
+        const found: string[] = [];
+        await frame.getByRole("link", { name: "Team", exact: true }).click();
+        await page.waitForTimeout(200);
+        if (!(await focusedHeading(frame)).includes("Team"))
+            found.push("a navigation link does not go to its page");
+        await frame.getByRole("button", { name: "Projects" }).click();
+        await page.waitForTimeout(300);
+        await frame.getByRole("link", { name: "Mobile app" }).click();
+        await page.waitForTimeout(300);
+        if (!(await focusedHeading(frame)).includes("Mobile app"))
+            found.push("a navigation menu's link does not go to its page");
+        const bell = frame.getByRole("button", { name: /^Notifications/ });
+        if (
+            (await bell.getAttribute("aria-label")) !==
+            "Notifications, 2 unread"
+        )
+            found.push("the bell does not say how many are unread");
+        await bell.click();
+        await frame.getByRole("button", { name: "Mark all as read" }).click();
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(300);
+        if ((await bell.getAttribute("aria-label")) !== "Notifications")
+            found.push("marking all as read leaves some unread");
+        const narrow = await open(page, "application-shell-03", 720, {
+            theme: "light",
+            width: 375,
+        });
+        await narrow.getByRole("button", { name: "Open navigation" }).click();
+        await page.waitForTimeout(500);
+        await narrow
+            .getByRole("dialog")
+            .getByRole("button", { name: "Revenue" })
+            .click();
+        await page.waitForTimeout(500);
+        if (!(await focusedHeading(narrow)).includes("Revenue"))
+            found.push("the drawer's navigation does not go to its page");
+        return found;
+    },
+    "application-shell-04": async (page, frame) => {
+        const found: string[] = [];
+        await frame.getByRole("treeitem", { name: "README.md" }).click();
+        await page.waitForTimeout(200);
+        const tab = frame.getByRole("tab", { name: "README.md" });
+        if ((await tab.getAttribute("aria-selected")) !== "true")
+            found.push("choosing a file in the tree does not open its tab");
+        await frame.getByRole("button", { name: "Close README.md" }).click();
+        if ((await frame.getByRole("tab", { name: "README.md" }).count()) !== 0)
+            found.push("closing a tab leaves it open");
+        if (
+            (await frame
+                .getByRole("tab", { name: "app.tsx" })
+                .getAttribute("aria-selected")) !== "true"
+        )
+            found.push("closing the tab in front does not show the one before");
+        const separator = frame.getByRole("separator", {
+            name: "Resize the explorer",
+        });
+        const before = await separator.getAttribute("aria-valuenow");
+        await separator.focus();
+        await page.keyboard.press("ArrowRight");
+        await page.waitForTimeout(200);
+        if ((await separator.getAttribute("aria-valuenow")) === before)
+            found.push("the separator does not resize with the keyboard");
+        const narrow = await open(page, "application-shell-04", 720, {
+            theme: "light",
+            width: 375,
+        });
+        const stacked = narrow.getByRole("separator", {
+            name: "Resize the explorer",
+        });
+        if ((await stacked.getAttribute("aria-orientation")) !== "horizontal")
+            found.push("the panes do not stack on a phone");
+        return found;
+    },
+    "dashboard-01": async (page, frame) => {
+        const found: string[] = [];
+        if (
+            (await frame
+                .getByRole("list", { name: "This month" })
+                .locator('[data-slot="badge"]')
+                .count()) !== 4
+        )
+            found.push("the stat cards show no trend badges");
+        const summary = frame.getByText(/in the last \d+ days/);
+        const before = await summary.textContent();
+        await frame.getByText("90 days", { exact: true }).click();
+        await page.waitForTimeout(300);
+        const after = (await summary.textContent()) ?? "";
+        if (after === before || !after.includes("90 days"))
+            found.push("the range toggle does not change the chart's data");
+        if ((await frame.locator("[_echarts_instance_] svg").count()) < 1)
+            found.push("the chart is not drawn");
+        const total = frame.getByRole("columnheader", { name: /Total/ });
+        await total.click();
+        await page.waitForTimeout(200);
+        if (!(await total.getAttribute("aria-sort")))
+            found.push("the orders grid does not sort");
+        return found;
+    },
+    "dashboard-02": async (page, frame) => {
+        const found: string[] = [];
+        const latency = frame.getByRole("tab", { name: "Latency" });
+        await latency.click();
+        await page.waitForTimeout(300);
+        if ((await latency.getAttribute("aria-selected")) !== "true")
+            found.push("the metric tabs do not switch");
+        if (!(await frame.getByText(/^Milliseconds/).isVisible()))
+            found.push("the latency tab does not show its chart");
+        if ((await frame.locator("[_echarts_instance_] svg").count()) < 1)
+            found.push("the chart is not drawn");
+        await frame.getByRole("button", { name: /Show all/ }).click();
+        if (
+            (await frame
+                .getByRole("listitem")
+                .filter({ hasText: "rotated" })
+                .count()) !== 1
+        )
+            found.push("show all does not show the rest of the feed");
+        if ((await frame.getByRole("meter").count()) !== 4)
+            found.push("the service meters are missing");
+        if ((await frame.getByRole("progressbar").count()) !== 3)
+            found.push("the sprint's progress bars are missing");
+        const filled = await frame
+            .locator('[data-slot="progress-indicator"]')
+            .first()
+            .evaluate((el) => el.getBoundingClientRect().width);
+        if (filled < 1) found.push("the sprint's progress bars are empty");
+        return found;
+    },
 };
 
 for (const example of selected.filter((e) => e.level === "blocks")) {
@@ -1538,6 +1774,11 @@ const MODALS: Record<string, { width?: number; slot: string }> = {
     sidebar: { width: 400, slot: "sidebar-trigger" },
     // A block's dialog: the change-email dialog of the verify block.
     "authentication-04": { slot: "dialog-trigger" },
+    // The shells' drawers on a phone, and the command search.
+    "application-shell-01": { width: 400, slot: "sidebar-trigger" },
+    "application-shell-02": { slot: "dialog-trigger" },
+    "application-shell-03": { width: 400, slot: "drawer-trigger" },
+    "dashboard-01": { width: 400, slot: "sidebar-trigger" },
 };
 const PAGE = { width: 1200, height: 900 };
 const near = (a: number, b: number, by = 1) => Math.abs(a - b) <= by;
