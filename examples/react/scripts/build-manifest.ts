@@ -5,6 +5,7 @@ import {
     baseFromEnv,
     resolveBaseFile,
 } from "../../../packages/registry/bases.ts";
+import { exampleBlock } from "../../blocks.ts";
 import { LEVELS } from "../../gallery.ts";
 import { examples } from "../src/examples/index.ts";
 import {
@@ -35,9 +36,14 @@ import {
 // (scripts/block-files.ts). Its requirements are still
 // the example file's: the block's item, which pulls the rest.
 //
+// Every `level: "blocks"` example is a block of the Blocks page (contract
+// v1.9 §5.3): it carries `block: { category, item }`, the category the
+// prefix of its id, declared in examples/blocks.ts, and the item its id, a
+// registry item.
+//
 // Anything that does not resolve fails the build: a `#/` import no item
 // ships, a relative import, an unknown level, a docs link that is not
-// base-free.
+// base-free, a block of no declared category or of no registry item.
 const APP = path.resolve(import.meta.dirname, "..");
 const EXAMPLES_DIR = path.join(APP, "src", "examples");
 const REGISTRY = path.resolve(APP, "../../packages/registry");
@@ -159,7 +165,16 @@ const entries = await Promise.all(
                 };
             }
         }
-        return { ...meta, files: shown, ...needs };
+        if (meta.level !== "blocks") {
+            return { ...meta, files: shown, ...needs };
+        }
+        const block = exampleBlock(meta.id);
+        if (!itemNames.has(block.item)) {
+            throw new Error(
+                `${meta.id}: a block, but the registry has no item "${block.item}"`,
+            );
+        }
+        return { ...meta, files: shown, ...needs, block };
     }),
 );
 

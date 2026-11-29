@@ -10,6 +10,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { BLOCKS, exampleBlock } from "../../examples/blocks.ts";
 import { LEVELS, THEMES } from "../../examples/gallery.ts";
 import { PROJECT } from "../scripts/project.ts";
 import {
@@ -70,6 +71,10 @@ describe("site/docs", () => {
             examples: examples.map(({ load: _load, ...meta }) => ({
                 ...meta,
                 files: [`${meta.id}.tsx`],
+                // as build-manifest.ts writes it (v1.9 §5.3)
+                ...(meta.level === "blocks"
+                    ? { block: exampleBlock(meta.id) }
+                    : {}),
             })),
         };
         const problems = validate({
@@ -131,7 +136,9 @@ describe("site/docs", () => {
         expect(problems).toEqual([]);
     });
 
-    it("has one example per component page, and uses every example", async () => {
+    // A block is on fragiola.com's Blocks page (v1.9 §2), not in the
+    // gallery: no docs page has to embed it.
+    it("has one example per component page, and uses every gallery example", async () => {
         const pages = await readPages();
         const used = new Set(
             [...pages.values()].flatMap((source) =>
@@ -140,7 +147,61 @@ describe("site/docs", () => {
                 ),
             ),
         );
-        expect([...used].sort()).toEqual(examples.map((e) => e.id).sort());
+        expect([...used].sort()).toEqual(
+            examples
+                .filter((e) => e.level !== "blocks")
+                .map((e) => e.id)
+                .sort(),
+        );
+    });
+
+    // The Blocks page shows every block: each registry:block item has an
+    // example of level blocks, of the same id, whose prefix is a declared
+    // category, and every example of level blocks is such an item.
+    it("gives every block item an example and a category", async () => {
+        const registryJson = JSON.parse(
+            await readFile(
+                path.join(ROOT, "packages/registry/registry.json"),
+                "utf-8",
+            ),
+        ) as { items: Array<{ name: string; type: string }> };
+        const items = registryJson.items
+            .filter((item) => item.type === "registry:block")
+            .map((item) => item.name)
+            .sort();
+        const blockExamples = examples
+            .filter((e) => e.level === "blocks")
+            .map((e) => e.id)
+            .sort();
+        expect(blockExamples).toEqual(items);
+        expect(items).toHaveLength(22);
+        for (const id of items) {
+            expect(exampleBlock(id)).toEqual({
+                category: id.replace(/-\d+$/, ""),
+                item: id,
+            });
+        }
+        expect(BLOCKS.categories.map((c) => c.id)).toEqual([
+            "authentication",
+            "application-shell",
+            "dashboard",
+            "builder",
+            "data",
+            "communication",
+            "settings",
+            "onboarding",
+            "scheduling",
+        ]);
+        expect(BLOCKS.featured).toEqual([
+            "dashboard-01",
+            "builder-01",
+            "builder-03",
+            "authentication-02",
+            "application-shell-01",
+        ]);
+        expect(() => exampleBlock("login-01")).toThrow(
+            '"login" is not a category of examples/blocks.ts',
+        );
     });
 });
 
@@ -181,8 +242,10 @@ function fixture(): ExportInput {
             },
         ],
     };
+    // No Blocks page: the v1.9 cases add one with withBlocks().
+    const { blocks: _blocks, ...project } = PROJECT;
     return {
-        project: { ...PROJECT },
+        project,
         config: {
             sections: [
                 {
@@ -760,6 +823,411 @@ describe("validate (v1.7)", () => {
     });
 });
 
+// ─── v1.9: the Blocks page ──────────────────────────────────────────────────
+// The fixture with a Blocks page: one category, one block (login-01), its
+// item in r/, featured.
+
+function withBlocks(input: ExportInput = fixture()): ExportInput {
+    input.project = {
+        ...input.project,
+        blocks: {
+            title: "Blocks",
+            description: DESCRIPTION,
+            categories: [
+                { id: "login", title: "Login", description: DESCRIPTION },
+            ],
+            featured: ["login-01"],
+        },
+    };
+    input.examples.levels.push({ id: "blocks", title: "Blocks" });
+    const manifest = input.embeds.get("react")?.manifest;
+    if (!manifest || !input.registry) throw new Error("fixture");
+    manifest.files["login-01.tsx"] = { lang: "tsx", content: "" };
+    manifest.examples.push({
+        id: "login-01",
+        title: "Login 01",
+        description: "A sign-in card.",
+        level: "blocks",
+        order: 1,
+        features: [],
+        layout: "fill",
+        height: 720,
+        files: ["login-01.tsx"],
+        registry: ["login-01"],
+        block: { category: "login", item: "login-01" },
+    });
+    input.registry.index.push({ name: "login-01" });
+    input.registry.items.set("login-01", { name: "login-01" });
+    return input;
+}
+
+/** The fixture's block example, to break. */
+function loginBlock(input: ExportInput) {
+    const entry = input.embeds
+        .get("react")
+        ?.manifest?.examples.find((e) => e.id === "login-01");
+    if (!entry) throw new Error("fixture");
+    return entry;
+}
+
+/** The fixture's `blocks`, to break. */
+function declared(input: ExportInput) {
+    const blocks = input.project.blocks;
+    if (!blocks) throw new Error("fixture");
+    return blocks;
+}
+
+const linkingFrom = (href: string) => (i: ExportInput) => {
+    i.pages.set(
+        "atoms/button",
+        `${i.pages.get("atoms/button") ?? ""}\nSee [the block](${href}).\n`,
+    );
+};
+
+describe("validate (v1.9)", () => {
+    it("accepts a Blocks page with its block", () => {
+        expect(validate(withBlocks())).toEqual([]);
+    });
+
+    it.each([
+        "/blocks",
+        "/blocks/",
+        "/blocks#login-01",
+        "/blocks/login",
+        "/blocks/login#login-01",
+    ])("accepts the link %s", (href) => {
+        const input = withBlocks();
+        linkingFrom(href)(input);
+        expect(validate(input)).toEqual([]);
+    });
+
+    it("accepts a docs page that embeds a block, and one that does not", () => {
+        const input = withBlocks();
+        linkingFrom("/docs/atoms/button")(input);
+        expect(validate(input)).toEqual([]);
+        input.pages.set(
+            "atoms/button",
+            `${input.pages.get("atoms/button") ?? ""}\n<Example id="login-01" />\n`,
+        );
+        expect(validate(input)).toEqual([]);
+    });
+
+    const cases: Array<[string, (i: ExportInput) => void, string]> = [
+        [
+            "an unknown category",
+            (i) => {
+                loginBlock(i).block = { category: "signin", item: "login-01" };
+            },
+            'embed/react/manifest.json: "login-01": block category "signin" is not in project.json blocks.categories (§2)',
+        ],
+        [
+            "a featured id that is not a block",
+            (i) => {
+                declared(i).featured = ["login-01", "button"];
+            },
+            'blocks: featured "button" is not a block example (§2)',
+        ],
+        [
+            "a featured id listed twice",
+            (i) => {
+                declared(i).featured = ["login-01", "login-01"];
+            },
+            'blocks: featured: "login-01" is listed twice (§2)',
+        ],
+        [
+            "no featured block",
+            (i) => {
+                declared(i).featured = [];
+            },
+            "blocks: featured must list at least one block example id (§2)",
+        ],
+        [
+            "a missing item",
+            (i) => {
+                i.registry?.items.delete("login-01");
+                if (i.registry) {
+                    i.registry.index = i.registry.index.filter(
+                        (item) => item.name !== "login-01",
+                    );
+                }
+                loginBlock(i).registry = [];
+            },
+            'embed/react/manifest.json: "login-01": block item "login-01" is not in r/: the install command names it (§5.3, §7)',
+        ],
+        [
+            "a namespaced item",
+            (i) => {
+                loginBlock(i).block = {
+                    category: "login",
+                    item: "@fragiola/login-01",
+                };
+            },
+            'embed/react/manifest.json: "login-01": block item "@fragiola/login-01" is written without the namespace (§5.3)',
+        ],
+        [
+            "a block that is not { category, item }",
+            (i) => {
+                loginBlock(i).block = {
+                    category: "login",
+                    item: "login-01",
+                    order: 1,
+                } as never;
+            },
+            'embed/react/manifest.json: "login-01": block {"category":"login","item":"login-01","order":1} is not { "category", "item" } (§5.3)',
+        ],
+        [
+            "a block with no declaration",
+            (i) => {
+                const { blocks: _, ...project } = i.project;
+                i.project = project;
+            },
+            'embed/react/manifest.json: "login-01" is a block, but project.json declares no blocks: a block example needs the Blocks page (§2)',
+        ],
+        [
+            "a declaration with no block",
+            (i) => {
+                const { block: _, ...entry } = loginBlock(i);
+                const manifest = i.embeds.get("react")?.manifest;
+                if (manifest) {
+                    manifest.examples = manifest.examples.map((e) =>
+                        e.id === "login-01" ? entry : e,
+                    );
+                }
+            },
+            "blocks: no manifest example is a block: the Blocks page needs at least one (an example's block, §2, §5.3)",
+        ],
+        [
+            "a category with no block",
+            (i) => {
+                declared(i).categories.push({
+                    id: "dashboard",
+                    title: "Dashboard",
+                    description: DESCRIPTION,
+                });
+            },
+            'blocks: category "dashboard" has no block: every category has at least one (§2)',
+        ],
+        [
+            "no category",
+            (i) => {
+                declared(i).categories = [];
+            },
+            "blocks: categories must list at least one category (§2)",
+        ],
+        [
+            "a category listed twice",
+            (i) => {
+                declared(i).categories.push({
+                    id: "login",
+                    title: "Login",
+                    description: DESCRIPTION,
+                });
+            },
+            'blocks: category "login" is listed twice (§2)',
+        ],
+        [
+            'a category named "featured"',
+            (i) => {
+                declared(i).categories.push({
+                    id: "featured",
+                    title: "Featured",
+                    description: DESCRIPTION,
+                });
+            },
+            'blocks: category "featured" is not an id: lowercase letters, digits and dashes, and not "featured" (§2)',
+        ],
+        [
+            "a category id that is not kebab-case",
+            (i) => {
+                declared(i).categories.push({
+                    id: "Sign_in",
+                    title: "Sign in",
+                    description: DESCRIPTION,
+                });
+            },
+            'blocks: category "Sign_in" is not an id: lowercase letters, digits and dashes, and not "featured" (§2)',
+        ],
+        [
+            "a category with a field of its own",
+            (i) => {
+                declared(i).categories.push({
+                    id: "data",
+                    title: "Data",
+                    description: DESCRIPTION,
+                    icon: "table",
+                } as never);
+            },
+            'blocks: category "data": "icon" is not a field: id, title and description (§2)',
+        ],
+        [
+            "a category with a short description",
+            (i) => {
+                const [category] = declared(i).categories;
+                if (category) category.description = "Too short.";
+            },
+            'blocks: category "login": description is 10 characters: 50–160 (§2)',
+        ],
+        [
+            "a title over 60 characters",
+            (i) => {
+                declared(i).title = "x".repeat(61);
+            },
+            "blocks: title is 61 characters: at most 60 (§2)",
+        ],
+        [
+            "a short description",
+            (i) => {
+                declared(i).description = "Too short.";
+            },
+            "blocks: description is 10 characters: 50–160 (§2)",
+        ],
+        [
+            "a field of its own",
+            (i) => {
+                (declared(i) as Record<string, unknown>).icon = "blocks";
+            },
+            'blocks: "icon" is not a field: title, description, categories and featured (§2)',
+        ],
+        [
+            "a block in one framework but not in another",
+            (i) => {
+                i.project = { ...i.project, frameworks: ["react", "vue"] };
+                const react = i.embeds.get("react");
+                if (!react?.manifest) throw new Error("fixture");
+                const { block: _, ...entry } = loginBlock(i);
+                i.embeds.set("vue", {
+                    html: new Map([["index.html", EMBED_HTML]]),
+                    manifest: {
+                        files: react.manifest.files,
+                        examples: [
+                            ...react.manifest.examples.filter(
+                                (e) => e.id !== "login-01",
+                            ),
+                            entry,
+                        ],
+                    },
+                });
+            },
+            `embed/vue/manifest.json: "login-01": a block in the project's other frameworks, but not here: a block is the same in every framework (§5.3)`,
+        ],
+        [
+            "another block in another framework",
+            (i) => {
+                i.project = { ...i.project, frameworks: ["react", "vue"] };
+                const react = i.embeds.get("react");
+                if (!react?.manifest) throw new Error("fixture");
+                i.embeds.set("vue", {
+                    html: new Map([["index.html", EMBED_HTML]]),
+                    manifest: {
+                        files: react.manifest.files,
+                        examples: react.manifest.examples.map((e) =>
+                            e.id === "login-01"
+                                ? {
+                                      ...e,
+                                      block: {
+                                          category: "login",
+                                          item: "button",
+                                      },
+                                  }
+                                : e,
+                        ),
+                    },
+                });
+            },
+            `embed/vue/manifest.json: "login-01" declares another block than in the project's other frameworks: a block is the same in every framework (§5.3)`,
+        ],
+        [
+            "a link to a block in the gallery",
+            linkingFrom("/examples/login-01"),
+            '/examples/login-01 — "login-01" is a block, on the Blocks page and not in the gallery: link /blocks/login#login-01 (§2, v1.9)',
+        ],
+        [
+            "a link to an undeclared category",
+            linkingFrom("/blocks/dashboard"),
+            '/blocks/dashboard: no block category "dashboard" in project.json blocks.categories (§2)',
+        ],
+        [
+            "an anchor that is not a block of that page",
+            linkingFrom("/blocks/login#button"),
+            '/blocks/login#button: no block "button" on that page',
+        ],
+        [
+            "an anchor that is not featured",
+            (i) => {
+                const [category] = declared(i).categories;
+                if (category) {
+                    declared(i).categories.push({
+                        ...category,
+                        id: "signup",
+                    });
+                }
+                const manifest = i.embeds.get("react")?.manifest;
+                if (!manifest || !i.registry) throw new Error("fixture");
+                manifest.files["signup-01.tsx"] = { lang: "tsx", content: "" };
+                manifest.examples.push({
+                    ...loginBlock(i),
+                    id: "signup-01",
+                    files: ["signup-01.tsx"],
+                    registry: [],
+                    block: { category: "signup", item: "login-01" },
+                });
+                linkingFrom("/blocks#signup-01")(i);
+            },
+            '/blocks#signup-01: no block "signup-01" on that page',
+        ],
+        [
+            "a link below a category",
+            linkingFrom("/blocks/login/x"),
+            "not a page, an anchor or an example (§3.3)",
+        ],
+    ];
+
+    it.each(cases)("rejects %s", (_, breakIt, expected) => {
+        const input = withBlocks();
+        breakIt(input);
+        expect(validate(input)).toContainEqual(
+            expect.stringContaining(expected),
+        );
+    });
+
+    it("rejects a /blocks link when no Blocks page is declared", () => {
+        const input = fixture();
+        linkingFrom("/blocks")(input);
+        expect(validate(input)).toContainEqual(
+            expect.stringContaining(
+                "/blocks: the project declares no Blocks page (project.json blocks, §2, v1.9)",
+            ),
+        );
+    });
+
+    it("counts the gallery without the blocks: /examples and {examples} need a gallery example", () => {
+        const input = withBlocks();
+        const manifest = input.embeds.get("react")?.manifest;
+        if (!manifest) throw new Error("fixture");
+        manifest.examples = manifest.examples.filter(
+            (e) => e.id === "login-01",
+        );
+        delete manifest.files["button.tsx"];
+        input.pages.set(
+            "atoms/button",
+            `---\ntitle: "Button"\ndescription: "${DESCRIPTION}"\n---\n\nThe [gallery](/examples).\n`,
+        );
+        landing(
+            '<Hero title="UI" actions={[{ label: "Browse {examples} examples", href: "/blocks" }]} />',
+        )(input);
+        expect(validate(input)).toEqual([
+            'docs/index.mdx:7: <Hero> action "Browse {examples} examples" counts examples, and there are none',
+            "docs/atoms/button.mdx:6: /examples — there are no examples",
+        ]);
+    });
+
+    it("is what site:export declares: nine categories, five featured", () => {
+        expect(PROJECT.blocks).toEqual(BLOCKS);
+        expect(PROJECT.blocks?.categories).toHaveLength(9);
+        expect(PROJECT.blocks?.featured).toHaveLength(5);
+    });
+});
+
 describe("validate (v1.2)", () => {
     // withPage(): the frontmatter is lines 1–4, the body starts on line 6.
     const page =
@@ -1218,6 +1686,41 @@ describe("validateBases (v1.8, §2, §5.6, §7)", () => {
         await rm(path.join(dir, "embed/react/base/index.html"));
         expect(await validateBases(dir)).toContain(
             "embed/react/base/index.html: is missing (§5.6)",
+        );
+    });
+
+    // v1.9 (§5.6): every base declares the same blocks, their items in its r/
+    it("fails on another block on a base, and a block item missing from a base's registry", async () => {
+        const { dir, write } = await exportWithBases();
+        const manifest = (block: object | undefined) =>
+            JSON.stringify({
+                examples: [{ id: "dialog" }, { id: "login-01", block }],
+            });
+        const items = (names: string[]) =>
+            JSON.stringify({ items: names.map((name) => ({ name })) });
+        await write("r/index.json", items(["cn", "dialog", "login-01"]));
+        await write("r/base/index.json", items(["cn", "dialog", "login-01"]));
+        const block = { category: "login", item: "login-01" };
+        await write("embed/react/manifest.json", manifest(block));
+        await write("embed/react/base/manifest.json", manifest(block));
+        expect(await validateBases(dir)).toEqual([]);
+
+        await write(
+            "embed/react/base/manifest.json",
+            manifest({ category: "signin", item: "login-01" }),
+        );
+        expect(await validateBases(dir)).toEqual([
+            'embed/react/base/manifest.json: example "login-01": the base "base" declares another block than the default base\'s ({"category":"signin","item":"login-01"}, not {"category":"login","item":"login-01"}): every base declares the same blocks (§5.6)',
+        ]);
+        await write("embed/react/base/manifest.json", manifest(undefined));
+        expect(await validateBases(dir)).toEqual([
+            'embed/react/base/manifest.json: example "login-01": the base "base" declares another block than the default base\'s (null, not {"category":"login","item":"login-01"}): every base declares the same blocks (§5.6)',
+        ]);
+
+        await write("embed/react/base/manifest.json", manifest(block));
+        await write("r/base/index.json", items(["cn", "dialog"]));
+        expect(await validateBases(dir)).toContain(
+            'r/base/index.json: example "login-01": block item "login-01" is not in r/base/: the install command names it (§5.3, §7)',
         );
     });
 });

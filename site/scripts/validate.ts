@@ -12,12 +12,13 @@ import { unified } from "unified";
 import { visit } from "unist-util-visit";
 import { LineCounter, parseDocument, parse as parseYaml } from "yaml";
 
-// Checks a site export against the contract (v1.8, ../www/CONTRACT.md) — the
+// Checks a site export against the contract (v1.9, ../www/CONTRACT.md) — the
 // same things `www` checks on every build (§8), so a violation fails here,
 // in this repo, instead of in the site's deploy:
 //
 //   project.json     contract version, frameworks, registry namespace ⇔ r/,
-//                    repository, description length, keywords
+//                    repository, description length, keywords, the Create
+//                    page, the Blocks page (v1.9)
 //   docs/            config.json ⇔ files (and collapsible sections),
 //                    frontmatter (and its lengths, the landing's title),
 //                    vocabulary, props and nesting, code fences, links
@@ -26,24 +27,27 @@ import { LineCounter, parseDocument, parse as parseYaml } from "yaml";
 //                    heading level, one `<Hero>`, image alt text)
 //   examples.json    levels, themes
 //   embed/<fw>/      index.html, noindex on every HTML file, manifest.json:
-//                    ids, levels, files, docs links, registry items
+//                    ids, levels, files, docs links, registry items, blocks
 //   r/               index ⇔ files, namespaced dependencies, duplicates
 //
 // `validateExport(dir)` reads an export from disk; `validate(input)` takes
 // it in memory, which is what the tests use. Both return the problems found,
 // one line each; empty means the export is valid.
 //
-// v1.1 to v1.8 keep `"contract": 1` (CONTRACT.md, the changelog), so CONTRACT
-// stays 1 while the rules are v1.8's: CONTRACT_REVISION. v1.4 and v1.5 add
+// v1.1 to v1.9 keep `"contract": 1` (CONTRACT.md, the changelog), so CONTRACT
+// stays 1 while the rules are v1.9's: CONTRACT_REVISION. v1.4 and v1.5 add
 // optional fields this project does not use (sidebar icons, adapters); v1.6
 // adds the Create page (`create` in project.json, embed/<fw>/create.html,
 // the `/create` link), which it does; v1.7 reserves the `/ai` link (the
-// site's AI agents docs), which the landing's Hero uses.
+// site's AI agents docs), which the landing's Hero uses; v1.8 adds the
+// bases (validateBases); v1.9 the Blocks page (`blocks` in project.json, a
+// manifest example's `block`, the `/blocks` links), the same rules as www's
+// checkBlocksPage, checkExampleBlock and checkBlocks.
 // v1.3 adds runtime messages only (overlay promotion, §5.4) — nothing in an
 // export to check; `check:embeds` drives them in a real browser.
 
 export const CONTRACT = 1;
-export const CONTRACT_REVISION = "1.8";
+export const CONTRACT_REVISION = "1.9";
 
 /** v1.2: the lengths of titles, descriptions and keywords (§2, §3.2). */
 export const LIMITS = {
@@ -70,7 +74,17 @@ export type ProjectJson = {
     create?: { title: string; description: string; framework: string };
     /** v1.8: the primitive libraries the components are offered on (§2). */
     bases?: { name: string; title: string; default?: boolean }[];
+    /** v1.9: a Blocks page served at /<slug>/blocks/ (§2). */
+    blocks?: {
+        title: string;
+        description: string;
+        categories: { id: string; title: string; description: string }[];
+        featured: string[];
+    };
 };
+
+/** v1.9: a manifest example that is a block of the Blocks page (§5.3). */
+export type ManifestBlock = { category: string; item: string };
 
 type ConfigPage =
     | { label: string; path: string }
@@ -112,6 +126,8 @@ export type ManifestEntry = {
     files: string[];
     registry?: string[];
     packages?: string[];
+    /** v1.9: a block of the Blocks page, not a gallery entry (§5.3). */
+    block?: ManifestBlock;
 };
 
 export type Manifest = {
@@ -649,6 +665,18 @@ export function validate(input: ExportInput): string[] {
         exampleIds.set(framework, ids);
         for (const id of ids) allExampleIds.add(id);
     }
+    // v1.9: the block examples, by id, as the first framework declares them
+    // (a block is the same in every framework, checked with the manifests).
+    const blocks = new Map<string, ManifestBlock>();
+    for (const framework of project.frameworks ?? []) {
+        for (const entry of embeds.get(framework)?.manifest?.examples ?? []) {
+            if (isBlock(entry.block) && !blocks.has(entry.id)) {
+                blocks.set(entry.id, entry.block);
+            }
+        }
+    }
+    /** v1.9 (§4): the gallery is empty when every example is a block. */
+    const galleryIsEmpty = [...allExampleIds].every((id) => blocks.has(id));
 
     /** A base-free link (§3.3): what is wrong with it, or null. */
     function linkProblem(url: string, from: string | null): string | null {
@@ -666,8 +694,11 @@ export function validate(input: ExportInput): string[] {
         if (pathname === "/")
             return anchor ? "the landing has no anchors" : null;
         if (pathname === "/examples") {
-            return allExampleIds.size > 0 ? null : "there are no examples";
+            return galleryIsEmpty ? "there are no examples" : null;
         }
+        // v1.9: the Blocks page, Featured or one category, base-free.
+        const blocksPage = pathname.match(/^\/blocks(?:\/([^/]+))?\/?$/);
+        if (blocksPage) return blocksLinkProblem(blocksPage[1], anchor);
         // v1.7: the site's AI agents docs, reserved and base-free, the same
         // for every project; an anchor is a heading www owns, unchecked.
         if (pathname === "/ai") return null;
@@ -681,9 +712,12 @@ export function validate(input: ExportInput): string[] {
         }
         const example = pathname.match(/^\/examples\/([^/]+)$/);
         if (example) {
-            return allExampleIds.has(example[1] ?? "")
-                ? null
-                : `no example "${example[1]}"`;
+            const id = example[1] ?? "";
+            if (!allExampleIds.has(id)) return `no example "${id}"`;
+            const block = blocks.get(id);
+            return block
+                ? `"${id}" is a block, on the Blocks page and not in the gallery: link /blocks/${block.category}#${id} (§2, v1.9)`
+                : null;
         }
         const doc = pathname.match(/^\/docs\/(.+)$/);
         if (doc) {
@@ -697,6 +731,37 @@ export function validate(input: ExportInput): string[] {
             return null;
         }
         return "not a page, an anchor or an example (§3.3)";
+    }
+
+    /** A `/blocks` or `/blocks/<category>` link (v1.9, §3.3). */
+    function blocksLinkProblem(
+        category: string | undefined,
+        anchor: string | undefined,
+    ): string | null {
+        const declared = project.blocks;
+        const written = category ? `/blocks/${category}` : "/blocks";
+        if (!declared) {
+            return `${written}: the project declares no Blocks page (project.json blocks, §2, v1.9)`;
+        }
+        const categories = Array.isArray(declared.categories)
+            ? declared.categories
+            : [];
+        if (
+            category !== undefined &&
+            !categories.some((entry) => entry?.id === category)
+        ) {
+            return `${written}: no block category "${category}" in project.json blocks.categories (§2)`;
+        }
+        if (anchor === undefined) return null;
+        const on =
+            category === undefined
+                ? Array.isArray(declared.featured) &&
+                  declared.featured.includes(anchor) &&
+                  blocks.has(anchor)
+                : blocks.get(anchor)?.category === category;
+        return on
+            ? null
+            : `${written}#${anchor}: no block "${anchor}" on that page`;
     }
 
     // docs/config.json
@@ -1149,7 +1214,7 @@ export function validate(input: ExportInput): string[] {
                             problems.push(
                                 `${where}: <Hero> action "${label}" — the only token is {examples}`,
                             );
-                        } else if (allExampleIds.size === 0) {
+                        } else if (galleryIsEmpty) {
                             problems.push(
                                 `${where}: <Hero> action "${label}" counts examples, and there are none`,
                             );
@@ -1204,6 +1269,14 @@ export function validate(input: ExportInput): string[] {
                 );
             }
         }
+    }
+
+    // v1.9 (§2): the Blocks page — its shape, then what it names.
+    if (project.blocks !== undefined) {
+        problems.push(
+            ...blocksPageProblems(project.blocks, projectAt),
+            ...blocksProblems(project.blocks, blocks, projectAt),
+        );
     }
 
     // embed/<fw>/ and manifests
@@ -1268,6 +1341,51 @@ export function validate(input: ExportInput): string[] {
                     );
                 }
             }
+            // v1.9 (§5.3): a block, the same in every framework, its item in r/
+            const first = blocks.get(entry.id);
+            if (entry.block === undefined) {
+                if (first) {
+                    problems.push(
+                        `${label}: a block in the project's other frameworks, but not here: a block is the same in every framework (§5.3)`,
+                    );
+                }
+                continue;
+            }
+            if (!isBlock(entry.block)) {
+                problems.push(
+                    `${label}: block ${JSON.stringify(entry.block)} is not { "category", "item" } (§5.3)`,
+                );
+                continue;
+            }
+            const { category, item } = entry.block;
+            if (!project.blocks) {
+                problems.push(
+                    `${label} is a block, but project.json declares no blocks: a block example needs the Blocks page (§2)`,
+                );
+            } else if (
+                Array.isArray(project.blocks.categories) &&
+                !project.blocks.categories.some(
+                    (declared) => declared?.id === category,
+                )
+            ) {
+                problems.push(
+                    `${label}: block category "${category}" is not in project.json blocks.categories (§2)`,
+                );
+            }
+            if (item.includes("/") || item.startsWith("@")) {
+                problems.push(
+                    `${label}: block item "${item}" is written without the namespace (§5.3)`,
+                );
+            } else if (!itemNames.has(item)) {
+                problems.push(
+                    `${label}: block item "${item}" is not in r/: the install command names it (§5.3, §7)`,
+                );
+            }
+            if (first && (first.category !== category || first.item !== item)) {
+                problems.push(
+                    `${label} declares another block than in the project's other frameworks: a block is the same in every framework (§5.3)`,
+                );
+            }
         }
         for (const file of Object.keys(files)) {
             if (!used.has(file))
@@ -1307,6 +1425,169 @@ export function validate(input: ExportInput): string[] {
     }
 
     return problems;
+}
+
+// ─── v1.9: the Blocks page ──────────────────────────────────────────────────
+
+const isObject = (value: unknown): value is Record<string, unknown> =>
+    typeof value === "object" && value !== null && !Array.isArray(value);
+
+/** A manifest example's `block` (§5.3): exactly `{ category, item }`. */
+function isBlock(value: unknown): value is ManifestBlock {
+    return (
+        isObject(value) &&
+        typeof value.category === "string" &&
+        typeof value.item === "string" &&
+        Object.keys(value).every((key) => key === "category" || key === "item")
+    );
+}
+
+/** A category's id: a path segment of /<slug>/blocks/, never Featured's. */
+const CATEGORY_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** A title of at most 60 characters and a description of 50–160 (§2). */
+function headerProblems(value: Record<string, unknown>): string[] {
+    const found: string[] = [];
+    const { title, description } = value;
+    if (typeof title !== "string" || !title) found.push("title is required");
+    else if (length(title) > LIMITS.title) {
+        found.push(
+            `title is ${length(title)} characters: at most ${LIMITS.title}`,
+        );
+    }
+    if (typeof description !== "string" || !description) {
+        found.push("description is required");
+    } else {
+        const wrong = descriptionLength(description);
+        if (wrong) found.push(wrong);
+    }
+    return found;
+}
+
+/**
+ * `blocks` (§2): `{ title, description, categories, featured }`, 1 or more
+ * categories `{ id, title, description }` with unique ids (not `featured`),
+ * 1 or more unique `featured` ids. What they name is blocksProblems'.
+ */
+function blocksPageProblems(
+    blocks: unknown,
+    projectAt: (key: string) => string,
+): string[] {
+    const where = projectAt("blocks");
+    const found: string[] = [];
+    const fail = (message: string) =>
+        found.push(`${where}: blocks: ${message} (§2)`);
+    if (!isObject(blocks)) {
+        fail(
+            `${JSON.stringify(blocks)} is not { "title", "description", "categories", "featured" }`,
+        );
+        return found;
+    }
+    const fields = ["title", "description", "categories", "featured"];
+    for (const key of Object.keys(blocks)) {
+        if (!fields.includes(key)) {
+            fail(
+                `"${key}" is not a field: title, description, categories and featured`,
+            );
+        }
+    }
+    for (const message of headerProblems(blocks)) fail(message);
+    const { categories, featured } = blocks;
+    if (!Array.isArray(categories) || categories.length === 0) {
+        fail("categories must list at least one category");
+    } else {
+        const seen = new Set<string>();
+        for (const category of categories as unknown[]) {
+            if (!isObject(category)) {
+                fail(
+                    `the category ${JSON.stringify(category)} is not { "id", "title", "description" }`,
+                );
+                continue;
+            }
+            const { id } = category;
+            const name =
+                typeof id === "string" ? `"${id}"` : JSON.stringify(id);
+            for (const key of Object.keys(category)) {
+                if (!["id", "title", "description"].includes(key)) {
+                    fail(
+                        `category ${name}: "${key}" is not a field: id, title and description`,
+                    );
+                }
+            }
+            if (
+                typeof id !== "string" ||
+                !CATEGORY_ID.test(id) ||
+                id === "featured"
+            ) {
+                fail(
+                    `category ${name} is not an id: lowercase letters, digits and dashes, and not "featured"`,
+                );
+            } else if (seen.has(id)) {
+                fail(`category "${id}" is listed twice`);
+            } else {
+                seen.add(id);
+            }
+            for (const message of headerProblems(category)) {
+                fail(`category ${name}: ${message}`);
+            }
+        }
+    }
+    if (
+        !Array.isArray(featured) ||
+        featured.length === 0 ||
+        featured.some((id) => typeof id !== "string" || !id)
+    ) {
+        fail("featured must list at least one block example id");
+    } else {
+        const seen = new Set<string>();
+        for (const id of featured as string[]) {
+            if (seen.has(id)) fail(`featured: "${id}" is listed twice`);
+            seen.add(id);
+        }
+    }
+    return found;
+}
+
+/**
+ * The Blocks page against the manifests (§2): at least one block example,
+ * a block in every category, `featured` naming block examples.
+ */
+function blocksProblems(
+    declared: unknown,
+    blocks: Map<string, ManifestBlock>,
+    projectAt: (key: string) => string,
+): string[] {
+    if (!isObject(declared)) return [];
+    const where = projectAt("blocks");
+    if (blocks.size === 0) {
+        return [
+            `${where}: blocks: no manifest example is a block: the Blocks page needs at least one (an example's block, §2, §5.3)`,
+        ];
+    }
+    const found: string[] = [];
+    if (Array.isArray(declared.categories)) {
+        for (const category of declared.categories as unknown[]) {
+            if (!isObject(category) || typeof category.id !== "string") {
+                continue;
+            }
+            const { id } = category;
+            if (![...blocks.values()].some((b) => b.category === id)) {
+                found.push(
+                    `${where}: blocks: category "${id}" has no block: every category has at least one (§2)`,
+                );
+            }
+        }
+    }
+    if (Array.isArray(declared.featured)) {
+        for (const id of declared.featured as unknown[]) {
+            if (typeof id === "string" && !blocks.has(id)) {
+                found.push(
+                    `${where}: blocks: featured "${id}" is not a block example (§2)`,
+                );
+            }
+        }
+    }
+    return found;
 }
 
 // ─── From disk ──────────────────────────────────────────────────────────────
@@ -1475,6 +1756,19 @@ export async function validateBases(dir: string): Promise<string[]> {
     };
     const items = await names("r/index.json", "items");
     const examples = await names("embed/react/manifest.json", "examples");
+    // v1.9: every base declares the same blocks (§5.6), their items in every
+    // base's registry (§5.3, §7)
+    const blocksOf = async (file: string) => {
+        const full = path.join(dir, file);
+        if (!existsSync(full)) return undefined;
+        const manifest = JSON.parse(await readFile(full, "utf-8")) as {
+            examples?: { id: string; block?: ManifestBlock }[];
+        };
+        return new Map(
+            (manifest.examples ?? []).map((entry) => [entry.id, entry.block]),
+        );
+    };
+    const blocks = await blocksOf("embed/react/manifest.json");
     const same = (a: Set<unknown> | undefined, b: Set<unknown> | undefined) =>
         !a || !b || (a.size === b.size && [...a].every((name) => b.has(name)));
     for (const base of bases.filter((entry) => !entry.default)) {
@@ -1490,6 +1784,26 @@ export async function validateBases(dir: string): Promise<string[]> {
             problems.push(
                 `${app}/manifest.json: the base "${base.name}" has other examples than embed/react/ (§5.6)`,
             );
+        }
+        const baseBlocks = await blocksOf(`${app}/manifest.json`);
+        for (const [id, own] of baseBlocks ?? []) {
+            if (!blocks?.has(id)) continue;
+            const theirs = blocks.get(id);
+            if (
+                own?.category !== theirs?.category ||
+                own?.item !== theirs?.item
+            ) {
+                problems.push(
+                    `${app}/manifest.json: example "${id}": the base "${base.name}" declares another block than the default base's (${JSON.stringify(own ?? null)}, not ${JSON.stringify(theirs ?? null)}): every base declares the same blocks (§5.6)`,
+                );
+            }
+        }
+        for (const [id, block] of blocks ?? []) {
+            if (block && baseItems && !baseItems.has(block.item)) {
+                problems.push(
+                    `r/${base.name}/index.json: example "${id}": block item "${block.item}" is not in r/${base.name}/: the install command names it (§5.3, §7)`,
+                );
+            }
         }
         const index = path.join(dir, app, "index.html");
         if (existsSync(index)) {

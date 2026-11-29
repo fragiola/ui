@@ -14,10 +14,11 @@ import {
 } from "./validate.ts";
 
 // `pnpm site:export --base /<slug> --out <dir>` — the site export, contract
-// v1.8 (../www/CONTRACT.md). fragiola.com is built elsewhere; this repo only
+// v1.9 (../www/CONTRACT.md). fragiola.com is built elsewhere; this repo only
 // provides:
 //
-//   <out>/project.json      who this project is
+//   <out>/project.json      who this project is, its Create page, its bases
+//                           and its Blocks page (v1.9, examples/blocks.ts)
 //   <out>/docs/             the pages and the sidebar, from site/docs
 //   <out>/examples.json     the gallery's levels and themes (examples/gallery.ts)
 //   <out>/embed/react/      the examples app and the Create page (create.html),
