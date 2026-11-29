@@ -1666,6 +1666,79 @@ const BLOCK_USES: Record<
             found.push("narrow, a mailbox does not lead back to its list");
         return found;
     },
+    "communication-02": async (page) => {
+        const found: string[] = [];
+        const frame = await open(page, "communication-02", 720, {
+            theme: "light",
+            width: 1280,
+        });
+        await frame.getByRole("button", { name: /^Alan Turing/ }).click();
+        if (
+            !(await frame
+                .getByRole("heading", { name: "Alan Turing", level: 2 })
+                .isVisible())
+        )
+            found.push("a conversation does not open");
+        const box = frame.getByRole("textbox", { name: "Message Alan Turing" });
+        await box.click();
+        await page.keyboard.type("Line one");
+        await page.keyboard.press("Shift+Enter");
+        await page.keyboard.type("line two");
+        if (!(await box.inputValue()).includes("\n"))
+            found.push("Shift+Enter does not start a new line");
+        await page.keyboard.press("Enter");
+        const thread = frame.getByRole("list", { name: "Messages" });
+        if (!(await thread.getByText("line two").isVisible()))
+            found.push("Enter does not send the message");
+        if ((await box.inputValue()) !== "")
+            found.push("a sent message stays in the composer");
+        await page.waitForTimeout(1000);
+        if (!(await frame.getByText("Alan Turing is typing…").isVisible()))
+            found.push("no typing indicator before the answer");
+        await page.waitForTimeout(1800);
+        if ((await thread.locator(":scope > li").count()) !== 4)
+            found.push("the answer does not arrive");
+        const attach = async () => {
+            const chooser = page.waitForEvent("filechooser");
+            await frame.getByRole("button", { name: "Attach files" }).click();
+            await (await chooser).setFiles({
+                name: "Notes.txt",
+                mimeType: "text/plain",
+                buffer: Buffer.from("notes"),
+            });
+        };
+        await attach();
+        const remove = frame.getByRole("button", { name: "Remove Notes.txt" });
+        if (!(await remove.isVisible()))
+            found.push("an attached file shows no chip");
+        await remove.click();
+        if (await remove.count()) found.push("a chip is not removed");
+        await attach();
+        await frame.getByRole("button", { name: "Send" }).click();
+        if (
+            !(await thread
+                .getByRole("list", { name: "Attachments" })
+                .getByText("Notes.txt")
+                .isVisible())
+        )
+            found.push("a sent attachment is not in the thread");
+        // On a phone: the list or the thread, with a way back.
+        const phone = await open(page, "communication-02", 720, {
+            theme: "light",
+            width: 375,
+        });
+        const focused = () =>
+            phone.evaluate(() => document.activeElement?.textContent ?? "");
+        await phone.getByRole("button", { name: /^Barbara Liskov/ }).click();
+        if ((await focused()) !== "Barbara Liskov")
+            found.push("narrow, a conversation does not open its own view");
+        await phone
+            .getByRole("button", { name: "Back to conversations" })
+            .click();
+        if ((await focused()) !== "Conversations")
+            found.push("narrow, the thread does not lead back to the list");
+        return found;
+    },
 };
 
 for (const example of selected.filter((e) => e.level === "blocks")) {

@@ -2164,4 +2164,17 @@ export const examples: Example[] = [
         height: 760,
         load: () => import("./communication-01.tsx"),
     },
+    {
+        id: "communication-02",
+        title: "Communication 02: chat",
+        description:
+            "The conversations beside a thread and a composer: Enter sends, Shift+Enter starts a new line, files attach as removable chips, and a typing indicator shows before the answer; on a phone, the list and the thread one at a time.",
+        level: "blocks",
+        order: 18,
+        features: ["TagGroup", "Textarea", "Avatar", "Badge", "live region"],
+        docs: "/docs/blocks/communication",
+        layout: "fill",
+        height: 720,
+        load: () => import("./communication-02.tsx"),
+    },
 ];
