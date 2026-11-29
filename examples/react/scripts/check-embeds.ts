@@ -2174,6 +2174,266 @@ const BLOCK_USES: Record<
             found.push("narrow, the thread does not lead back to the list");
         return found;
     },
+    "settings-01": async (page, frame) => {
+        const found: string[] = [];
+        const focused = () =>
+            frame.evaluate(() => document.activeElement?.textContent ?? "");
+        const nav = frame.getByRole("navigation", {
+            name: "Settings sections",
+        });
+        // The nav scrolls to a section and follows the scroll.
+        await nav.getByRole("button", { name: "Security" }).click();
+        await page.waitForTimeout(300);
+        if ((await focused()) !== "Security")
+            found.push("the nav does not move the focus to its section");
+        if (
+            (await nav
+                .getByRole("button", { name: "Security" })
+                .getAttribute("aria-current")) !== "true"
+        )
+            found.push("the nav does not mark the section current");
+        await nav.getByRole("button", { name: "Profile" }).click();
+        await page.waitForTimeout(300);
+        // Profile: a photo previewed, a required name, a save.
+        const chooser = page.waitForEvent("filechooser");
+        await frame.getByRole("button", { name: "Upload photo" }).click();
+        await (await chooser).setFiles({
+            name: "photo.png",
+            mimeType: "image/png",
+            buffer: Buffer.from(
+                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+                "base64",
+            ),
+        });
+        await page.waitForTimeout(400);
+        if (!(await frame.getByAltText("Your new photo").isVisible()))
+            found.push("an uploaded photo is not previewed");
+        const name = frame.getByLabel("Name", { exact: true });
+        await name.fill("");
+        const save = frame.getByRole("button", { name: "Save profile" });
+        await save.click();
+        if ((await errorsShown(frame)) !== 1)
+            found.push("an empty name shows no error");
+        await name.fill("Ada King");
+        await save.click();
+        await page.waitForTimeout(800);
+        if (!(await toastTitles(frame)).includes("Profile saved"))
+            found.push("a valid profile ends in no toast");
+        // Notifications: a switch toggles.
+        const digest = frame.getByRole("switch", { name: "Weekly digest" });
+        await digest.click();
+        if ((await digest.getAttribute("aria-checked")) !== "true")
+            found.push("a notification switch does not toggle");
+        // Security: the password is checked, then changed.
+        const update = frame.getByRole("button", { name: "Update password" });
+        await update.click();
+        if ((await errorsShown(frame)) !== 2)
+            found.push("an empty password change shows no errors");
+        const [current, next, confirm] = await frame
+            .locator('[data-slot="password-input-input"]')
+            .all();
+        await current?.fill("analytical-engine");
+        await next?.fill("Lovelace1815");
+        await confirm?.fill("Lovelace1816");
+        await update.click();
+        if (!(await frame.getByText("The passwords do not match.").isVisible()))
+            found.push("a mismatched confirmation is not reported");
+        await confirm?.fill("Lovelace1815");
+        await update.click();
+        await page.waitForTimeout(800);
+        if (!(await toastTitles(frame)).includes("Password changed"))
+            found.push("a valid password change ends in no toast");
+        // Two-factor: Enable shows the OTP step; a whole code turns it on.
+        await frame.getByRole("button", { name: "Enable" }).click();
+        await page.waitForTimeout(200);
+        const slots = frame.locator('[data-slot="otp-field-input"]');
+        if (!(await slots.first().isVisible()))
+            found.push("enabling two-factor shows no OTP step");
+        await page.keyboard.type("123456");
+        await page.waitForTimeout(900);
+        if (!(await frame.getByRole("button", { name: "Disable" }).isVisible()))
+            found.push("a whole code does not turn two-factor on");
+        // Sessions: one revoked.
+        await frame.getByRole("button", { name: "Revoke iPhone" }).click();
+        await page.waitForTimeout(600);
+        if (await frame.getByRole("button", { name: "Revoke iPhone" }).count())
+            found.push("a revoked session stays listed");
+        // Danger zone: Delete waits for the phrase.
+        await frame
+            .getByRole("button", { name: "Delete account", exact: true })
+            .first()
+            .click();
+        const dialog = frame.getByRole("alertdialog");
+        await dialog.waitFor({ state: "visible" });
+        const remove = dialog.getByRole("button", { name: "Delete account" });
+        if (!(await remove.isDisabled()))
+            found.push("deleting is enabled before the phrase is typed");
+        await dialog.getByLabel("Confirmation").fill("delete my account");
+        await remove.click();
+        await page.waitForTimeout(1000);
+        if (
+            !(await toastTitles(frame)).includes(
+                "Account scheduled for deletion",
+            )
+        )
+            found.push("a confirmed deletion ends in no toast");
+        return found;
+    },
+    "settings-02": async (page, frame) => {
+        const found: string[] = [];
+        // Plans: another card chosen, then switched to.
+        await frame.getByRole("radio", { name: /^Business/ }).click();
+        const change = frame.getByRole("button", {
+            name: "Switch to Business",
+        });
+        if (!(await change.isVisible()))
+            found.push("choosing another plan offers no switch");
+        await change.click();
+        await page.waitForTimeout(800);
+        if (!(await toastTitles(frame)).includes("Plan changed"))
+            found.push("a plan switch ends in no toast");
+        if (
+            !(await frame.getByText("You are on the Business plan").isVisible())
+        )
+            found.push("the switched plan is not the current one");
+        if ((await frame.getByRole("meter").count()) !== 3)
+            found.push("the usage is not three meters");
+        // Payment method: the dialog's form is checked, then saved.
+        await frame.getByRole("button", { name: "Edit" }).click();
+        const dialog = frame.getByRole("dialog", {
+            name: "Edit payment method",
+        });
+        await dialog.waitFor({ state: "visible" });
+        const save = dialog.getByRole("button", { name: "Save card" });
+        await save.click();
+        if ((await errorsShown(frame)) !== 3)
+            found.push("an empty card shows no error under its fields");
+        await dialog.getByLabel("Card number").fill("4111 1111 1111 1111");
+        await dialog.getByLabel("Expiry").fill("09/29");
+        await dialog.getByLabel("CVC").fill("123");
+        await save.click();
+        await page.waitForTimeout(800);
+        if (!(await frame.getByText("Visa ending in 1111").isVisible()))
+            found.push("a saved card does not replace the one shown");
+        // Invoices: one downloaded.
+        await frame.getByRole("button", { name: "Download INV-2048" }).click();
+        await page.waitForTimeout(600);
+        if (!(await toastTitles(frame)).includes("Invoice downloaded"))
+            found.push("a download ends in no toast");
+        return found;
+    },
+    "onboarding-01": async (page, frame) => {
+        const found: string[] = [];
+        const focused = () =>
+            frame.evaluate(() => document.activeElement?.textContent ?? "");
+        const next = frame.getByRole("button", { name: "Continue" });
+        await next.click();
+        if ((await errorsShown(frame)) !== 3)
+            found.push("an empty first step shows no error under each field");
+        const steps = frame.locator('[data-slot="steps-trigger"]');
+        if (!(await steps.nth(1).isDisabled()))
+            found.push("a step ahead opens before this one is valid");
+        await frame.getByLabel("Workspace name").fill("Acme Labs");
+        if (
+            (await frame.getByLabel("Workspace URL").inputValue()) !==
+            "acme-labs"
+        )
+            found.push("the name does not suggest the URL");
+        await frame.getByRole("combobox", { name: "Team size" }).click();
+        await frame.getByRole("option", { name: "2–10" }).click();
+        await next.click();
+        await page.waitForTimeout(200);
+        if ((await focused()) !== "Invite your team")
+            found.push("a valid step does not move on to the next");
+        // Invitations: tags, and a refused address.
+        const people = frame.locator('[data-slot="tags-input-input"]');
+        await people.fill("ada@example.com");
+        await page.keyboard.press("Enter");
+        await people.fill("not-an-email");
+        await page.keyboard.press("Enter");
+        if ((await frame.locator('[data-slot="tags-input-tag"]').count()) !== 1)
+            found.push("an address is not added as a tag");
+        if (
+            !(await frame
+                .getByText("not-an-email is not an email address.")
+                .isVisible())
+        )
+            found.push("a wrong address is not refused with its reason");
+        // Back keeps the values.
+        await frame.getByRole("button", { name: "Back" }).first().click();
+        await page.waitForTimeout(200);
+        if (
+            (await frame.getByLabel("Workspace name").inputValue()) !==
+            "Acme Labs"
+        )
+            found.push("Back does not keep the values");
+        await next.click();
+        await page.waitForTimeout(200);
+        if ((await frame.locator('[data-slot="tags-input-tag"]').count()) !== 1)
+            found.push("the invitations are lost going back and forth");
+        await frame.getByRole("button", { name: "Continue" }).click();
+        await page.waitForTimeout(200);
+        const create = frame.getByRole("button", { name: "Create workspace" });
+        await create.click();
+        if (
+            !(await frame.getByText("Choose a plan to start with.").isVisible())
+        )
+            found.push("creating with no plan is not refused");
+        await frame.getByRole("radio", { name: /^Pro/ }).click();
+        await create.click();
+        await page.waitForTimeout(1200);
+        if ((await focused()) !== "Acme Labs is ready")
+            found.push("creating does not end in the done view");
+        return found;
+    },
+    "scheduling-01": async (page, frame) => {
+        const found: string[] = [];
+        const focused = () =>
+            frame.evaluate(() => document.activeElement?.textContent ?? "");
+        const nextButton = frame.getByRole("button", {
+            name: "Next",
+            exact: true,
+        });
+        if (!(await nextButton.isDisabled()))
+            found.push("Next is enabled before a slot is chosen");
+        // A date: the first open one, this month or the next.
+        const open = frame.locator(
+            '[data-slot="calendar-item"]:not([data-disabled])',
+        );
+        if ((await open.count()) === 0)
+            await frame.locator('[data-slot="calendar-next-button"]').click();
+        await open.first().click();
+        const options = frame.locator(
+            '[data-slot="listbox-item"]:not([aria-disabled="true"])',
+        );
+        if ((await options.count()) === 0)
+            found.push("picking a date lists no slot");
+        const first = (await options.first().textContent()) ?? "";
+        // The time zone rewrites the times.
+        await frame.getByRole("combobox", { name: "Time zone" }).click();
+        await frame.getByRole("option", { name: "Tokyo" }).click();
+        await page.waitForTimeout(200);
+        if ((await options.first().textContent()) === first)
+            found.push("another time zone does not change the times");
+        await options.first().click();
+        await nextButton.click();
+        await page.waitForTimeout(200);
+        if ((await focused()) !== "Your details")
+            found.push("Next does not open the details");
+        const confirm = frame.getByRole("button", { name: "Confirm booking" });
+        await confirm.click();
+        if ((await errorsShown(frame)) !== 2)
+            found.push("empty details show no error under each field");
+        await frame.getByLabel("Name").fill("Ada Lovelace");
+        await frame.getByLabel("Email").fill("ada@example.com");
+        await confirm.click();
+        await page.waitForTimeout(1200);
+        if (!(await focused()).startsWith("You are booked"))
+            found.push("a booking does not end in its confirmation");
+        if (!(await frame.getByText("(Tokyo)").isVisible()))
+            found.push("the confirmation does not sum up the time zone");
+        return found;
+    },
 };
 
 for (const example of selected.filter((e) => e.level === "blocks")) {
@@ -2264,6 +2524,9 @@ const MODALS: Record<string, { width?: number; slot: string }> = {
     // The users block's drawer, from "Add user" (a row's Edit and the delete
     // confirmations open from code, from a menu or the bulk bar).
     "data-01": { slot: "drawer-trigger" },
+    // The account's deletion confirmation, and the billing's card dialog.
+    "settings-01": { slot: "alert-dialog-trigger" },
+    "settings-02": { slot: "dialog-trigger" },
 };
 const PAGE = { width: 1200, height: 900 };
 const near = (a: number, b: number, by = 1) => Math.abs(a - b) <= by;
