@@ -300,6 +300,44 @@ describe("validate", () => {
         expect(validate(fixture())).toEqual([]);
     });
 
+    // A block's example shows its own file, then the block's as installed
+    // (§5.3 allows several files, entry first; examples/react's
+    // scripts/block-files.ts).
+    it("accepts a block example that shows several files", () => {
+        const input = fixture();
+        const manifest = input.embeds.get("react")?.manifest;
+        const entry = manifest?.examples[0];
+        if (!manifest || !entry) throw new Error("fixture");
+        const block = "components/blocks/login-01/login-01.tsx";
+        manifest.files[block] = { lang: "tsx", content: "" };
+        manifest.files["components/blocks/login-01/data.ts"] = {
+            lang: "ts",
+            content: "",
+        };
+        entry.files = [
+            "button.tsx",
+            block,
+            "components/blocks/login-01/data.ts",
+        ];
+        expect(validate(input)).toEqual([]);
+    });
+
+    it("rejects a block file the example lists but the manifest lacks, and one no example shows", () => {
+        const input = fixture();
+        const manifest = input.embeds.get("react")?.manifest;
+        const entry = manifest?.examples[0];
+        if (!manifest || !entry) throw new Error("fixture");
+        manifest.files["components/blocks/login-01/data.ts"] = {
+            lang: "ts",
+            content: "",
+        };
+        entry.files = ["button.tsx", "components/blocks/login-01/login-01.tsx"];
+        expect(validate(input)).toEqual([
+            'embed/react/manifest.json: "button": file "components/blocks/login-01/login-01.tsx" is not in files',
+            'embed/react/manifest.json: file "components/blocks/login-01/data.ts" is shown by no example',
+        ]);
+    });
+
     const cases: Array<[string, (i: ExportInput) => void, RegExp]> = [
         [
             "a contract mismatch",

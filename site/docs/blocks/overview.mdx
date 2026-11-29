@@ -1,0 +1,106 @@
+---
+title: "Blocks"
+description: "Ready-made screens built from Fragiola UI components, grouped by scenario: install one with a command, mount it in a route and own the copy."
+---
+
+A **block** is a whole screen built from the registry's components: a sign-in page, an app
+shell, a dashboard. It works out of the box on local state (validation, steps, selection,
+dialogs), so you can try every control before you wire it to your app. One command writes its
+files into your project, and from then on they are yours to edit.
+
+```bash
+npx shadcn@latest add @fragiola/authentication-01
+```
+
+Blocks are grouped by **scenario**, not by surface: the screens a sign-in flow needs (sign in,
+sign up, verify, reset) live together, and so do those of a dashboard or a settings area.
+
+## Categories
+
+<Cards>
+  <Card title="Authentication" href="/docs/blocks/authentication" description="Sign in, split sign in, sign up, verify an email with a code, and reset a password." />
+</Cards>
+
+The catalog grows category by category:
+
+| category | scenario |
+|---|---|
+| [Authentication](/docs/blocks/authentication) | sign in, sign up, verify an email, reset a password |
+| Application shell | a sidebar or a top navigation around the app's pages |
+| Dashboard | stat cards, charts and tables in an application shell |
+| Builders | a dashboard, a form or a workspace the user assembles |
+| Data | managing records and files |
+| Communication | an inbox and a chat |
+| Settings | an account and its billing |
+| Onboarding | a setup wizard |
+| Scheduling | booking a time |
+
+## Featured
+
+- [Split sign in](/docs/blocks/authentication#split-sign-in) (`authentication-02`): the form
+  beside a tinted cover panel, one column on a phone.
+
+## What you get
+
+`npx shadcn@latest add @fragiola/<block>` installs, like any item, the registry components the
+block is made of, then the block itself under `components/blocks/<block>/`:
+
+- `<block>.tsx`, the entry: one component named after the item (`Authentication01`);
+- `components/`, the pieces it is split into (a form, a dialog, a step);
+- `data.ts`, its fixtures and the stand-ins for your requests (`signIn`, `verifyCode`), which you
+  replace with your own.
+
+A block imports only the registry's components, so it is the same files on every
+[base](/docs/getting-started/installation#bases). It has no router and no network: links point at
+anchors and requests resolve after a short delay, so your app decides where they go.
+
+Its one prop is `className`, the palette channel: a surface-tier palette
+(`className="palette-surface-blue"`) replaces its floor, and every part follows. Dark mode, RTL
+and the design axes reach it as they reach every component.
+
+## Mount it
+
+A block fills the height it is given and scrolls with the page when that is less than its
+content, so give its container the viewport's height.
+
+A block that shows toasts brings its own `Toast.Provider` and stack, so it works on its own. In an
+app that already has a toaster, remove the block's and let its `Toast.useToastManager()` reach
+yours.
+
+<Tabs items={["Next.js", "Vite"]}>
+<Tab value="Next.js">
+
+```tsx title="app/sign-in/page.tsx"
+import { Authentication01 } from "@/components/blocks/authentication-01/authentication-01";
+
+export default function SignInPage() {
+    return (
+        <div className="h-svh">
+            <Authentication01 />
+        </div>
+    );
+}
+```
+
+The block's files are client components (`"use client"`), so the page itself can stay a server
+component.
+
+</Tab>
+<Tab value="Vite">
+
+```tsx title="src/pages/sign-in.tsx"
+import { Authentication01 } from "@/components/blocks/authentication-01/authentication-01";
+
+export function SignInPage() {
+    return (
+        <div className="h-svh">
+            <Authentication01 />
+        </div>
+    );
+}
+```
+
+Render it from your router's route for the page, or from `App` while you try it.
+
+</Tab>
+</Tabs>
