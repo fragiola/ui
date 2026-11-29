@@ -1593,6 +1593,79 @@ const BLOCK_USES: Record<
             found.push("narrow, the details do not lead back to the files");
         return found;
     },
+    "communication-01": async (page) => {
+        const found: string[] = [];
+        // Wide: the three panes (the docs column is narrower than they need).
+        const frame = await open(page, "communication-01", 760, {
+            theme: "light",
+            width: 1280,
+        });
+        for (const name of [
+            "Resize the mailboxes",
+            "Resize the message list",
+        ]) {
+            const rule = frame.getByRole("separator", { name });
+            const before = await rule.getAttribute("aria-valuenow");
+            await rule.focus();
+            await page.keyboard.press("ArrowRight");
+            if ((await rule.getAttribute("aria-valuenow")) === before)
+                found.push(`“${name}” does not resize`);
+        }
+        const messages = frame.getByRole("tabpanel").locator("li button");
+        await frame
+            .getByRole("searchbox", { name: "Search mail" })
+            .fill("storage");
+        if ((await messages.count()) !== 1)
+            found.push("the search does not narrow the messages");
+        await frame.getByRole("button", { name: "Clear search" }).click();
+        await frame.getByRole("tab", { name: "Unread" }).click();
+        if ((await messages.count()) !== 3)
+            found.push("the Unread tab does not keep the unread messages");
+        await messages.first().click();
+        const subject = frame.getByRole("heading", {
+            name: "Compiler review on Thursday",
+        });
+        if (!(await subject.isVisible()))
+            found.push("selecting a message does not show it");
+        if (!(await frame.getByText("2 unread in your inbox.").isVisible()))
+            found.push("an opened message stays unread");
+        const send = frame.getByRole("button", { name: "Send" });
+        await send.click();
+        if ((await errorsShown(frame)) !== 1)
+            found.push("an empty reply shows no error");
+        await frame.getByLabel("Reply to Grace Hopper").fill("Thursday works.");
+        await send.click();
+        await page.waitForTimeout(900);
+        if (!(await toastTitles(frame)).includes("Reply sent"))
+            found.push("a reply ends in no toast");
+        if (
+            !(await frame
+                .getByRole("list", { name: "Replies" })
+                .getByText("Thursday works.")
+                .isVisible())
+        )
+            found.push("a reply does not land in the thread");
+        // On a phone: one pane at a time, with a way back.
+        const phone = await open(page, "communication-01", 760, {
+            theme: "light",
+            width: 375,
+        });
+        const focused = () =>
+            phone.evaluate(() => document.activeElement?.textContent ?? "");
+        await phone.getByRole("button", { name: /Alan Turing/ }).click();
+        if (!(await focused()).includes("Puzzle for the newsletter"))
+            found.push("narrow, a message does not open its own view");
+        await phone.getByRole("button", { name: "Inbox" }).click();
+        if ((await focused()) !== "Inbox")
+            found.push("narrow, the message does not lead back to the list");
+        await phone.getByRole("button", { name: "Mailboxes" }).click();
+        if ((await focused()) !== "Mailboxes")
+            found.push("narrow, the mailboxes view does not take the focus");
+        await phone.getByRole("button", { name: /^Starred/ }).click();
+        if ((await focused()) !== "Starred")
+            found.push("narrow, a mailbox does not lead back to its list");
+        return found;
+    },
 };
 
 for (const example of selected.filter((e) => e.level === "blocks")) {

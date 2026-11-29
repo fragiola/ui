@@ -3231,6 +3231,70 @@
                     "target": "@components/blocks/data-02/data.ts"
                 }
             ]
+        },
+        {
+            "name": "communication-01",
+            "type": "registry:block",
+            "title": "Communication 01",
+            "description": "An inbox in three resizable Splitter panes: the mailboxes with their unread counts, the mailbox's messages with a search and the All and Unread tabs, and the open message with its replies and a reply composer that sends into the thread; narrower than 860px one pane at a time with a way back. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/empty",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/search-field",
+                "@fragiola/separator",
+                "@fragiola/splitter",
+                "@fragiola/tabs",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/communication-01/communication-01.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-01/communication-01.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/mailbox-nav.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-01/components/mailbox-nav.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/message-list.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-01/components/message-list.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/message-reader.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-01/components/message-reader.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/reply-composer.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-01/components/reply-composer.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/communication-01/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/communication-01/data.ts"
+                }
+            ]
         }
     ]
 }

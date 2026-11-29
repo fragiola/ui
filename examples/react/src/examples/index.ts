@@ -2151,4 +2151,17 @@ export const examples: Example[] = [
         height: 720,
         load: () => import("./data-02.tsx"),
     },
+    {
+        id: "communication-01",
+        title: "Communication 01: inbox",
+        description:
+            "Three Splitter panes: the mailboxes with their unread counts, the messages with a search and the All and Unread tabs, and the open message with its replies and a reply composer; on a phone, one pane at a time with a way back.",
+        level: "blocks",
+        order: 17,
+        features: ["Splitter", "SearchField", "Tabs", "Textarea", "Toast"],
+        docs: "/docs/blocks/communication",
+        layout: "fill",
+        height: 760,
+        load: () => import("./communication-01.tsx"),
+    },
 ];
