@@ -561,6 +561,14 @@
                 {
                     "label": "Authentication",
                     "path": "blocks/authentication"
+                },
+                {
+                    "label": "Application shell",
+                    "path": "blocks/application-shell"
+                },
+                {
+                    "label": "Dashboard",
+                    "path": "blocks/dashboard"
                 }
             ]
         }

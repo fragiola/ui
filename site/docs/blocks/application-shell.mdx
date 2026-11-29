@@ -1,0 +1,60 @@
+---
+title: "Application shell"
+description: "The frame an app lives in: a sidebar that collapses to icons, an inset sidebar with command search, a top navigation, and a file explorer."
+---
+
+A shell is the frame around an app's pages: its navigation, where you are, and who is signed in.
+Each block here keeps the current page in its own state and moves the focus to the page's title
+when it changes; there is no router, so map each page id to a route of your own. The pages are
+placeholders for yours.
+
+## Sidebar
+
+A sidebar that collapses to icons from its trigger, the rail on its edge or Ctrl/⌘+B (collapsed,
+each item shows its label in a tooltip), a header with the breadcrumb of the current page, and the
+user menu at the foot of the column. Narrower than 42rem, the column becomes a drawer behind the
+same trigger. `AppShell` (in `components/app-shell.tsx`) takes the page to draw as a function of
+the current one, so a block can live inside it: [Dashboard 01](/docs/blocks/dashboard#analytics)
+does.
+
+<InstallCommand item="application-shell-01" />
+
+<Example id="application-shell-01" />
+
+## Inset sidebar
+
+The page is a card on the sidebar's raised floor. At the top of the column, a team switcher; below
+it, groups that fold from their label and items that open the pages under them. The header holds a
+command search, on its button or ⌘K / Ctrl+K anywhere on the page, which goes to any page (and
+unfolds the way to it) or switches the team.
+
+<InstallCommand item="application-shell-02" />
+
+<Example id="application-shell-02" />
+
+## Top navigation
+
+A header with a navigation menu (links, and menus of the pages under them), a notifications popover
+that marks each one read as you open it, or all at once, and the avatar's menu. Narrower than
+42rem, the navigation moves into a drawer from the top edge behind a menu button.
+
+<InstallCommand item="application-shell-03" />
+
+<Example id="application-shell-03" />
+
+## Explorer
+
+A project's files in a [Tree](/docs/special/tree), in a [Splitter](/docs/special/splitter) pane
+beside the open files in tabs. Choosing a file opens it in a tab, or brings its tab to the front;
+the separator resizes the panes by pointer, or with the arrows once focused. Narrower than 40rem
+the panes stack, the tree above the tabs, and the separator resizes them vertically.
+
+<InstallCommand item="application-shell-04" />
+
+<Example id="application-shell-04" />
+
+## Bases
+
+The blocks are the same files on both bases. The explorer installs the Tree and the Splitter, which
+bring their packages (`@fragiola/tree-react`, `@fragiola/splitter-react`) at the ranges their items
+pin.
