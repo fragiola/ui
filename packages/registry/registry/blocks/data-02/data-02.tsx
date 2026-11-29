@@ -77,17 +77,19 @@ function FileManager({ className }: { className?: string }) {
         folders: useRef<HTMLHeadingElement>(null),
         details: useRef<HTMLHeadingElement>(null),
     };
-    const moved = useRef(false);
+    // A heading to focus after the next render: a new narrow view, or a
+    // pane whose focused control just went away (a folder opened from the
+    // list or the breadcrumb, a deleted file).
+    const [focusing, setFocusing] = useState<{ pane: Pane } | null>(null);
+    const focus = (target: Pane) => setFocusing({ pane: target });
     const go = (next: Pane) => {
-        moved.current = narrow;
         setPane(next);
+        if (narrow) focus(next);
     };
     // biome-ignore lint/correctness/useExhaustiveDependencies: the headings are refs
     useEffect(() => {
-        if (!moved.current) return;
-        moved.current = false;
-        headings[pane].current?.focus();
-    }, [pane]);
+        if (focusing) headings[focusing.pane].current?.focus();
+    }, [focusing]);
 
     const shown = files[folder] ?? [];
     const selected = shown.find((file) => file.id === selectedId) ?? null;
@@ -99,7 +101,7 @@ function FileManager({ className }: { className?: string }) {
             data: { icon: <CircleCheckIcon />, palette: "palette-green" },
         });
 
-    const openFolder = (next: string) => {
+    const openFolder = (next: string, refocus = false) => {
         setFolder(next);
         setSelectedId(null);
         // Its parents open in the tree, so the selected folder is in view.
@@ -109,6 +111,7 @@ function FileManager({ className }: { className?: string }) {
             ...parents.filter((id) => !current.includes(id)),
         ]);
         go("files");
+        if (refocus) focus("files");
     };
 
     const selectFile = (file: FileEntry) => {
@@ -135,12 +138,14 @@ function FileManager({ className }: { className?: string }) {
             [folder]: (all[folder] ?? []).filter((one) => one.id !== file.id),
         }));
         setSelectedId(null);
-        if (narrow) go("files");
+        go("files");
+        focus("files");
         done("File deleted", `${file.name} was removed.`);
     };
 
     const folders = (
         <PaneSection
+            as="nav"
             label="Folders"
             heading={headings.folders}
             back={
@@ -214,7 +219,7 @@ function FileManager({ className }: { className?: string }) {
                 files={shown}
                 view={view}
                 selected={selectedId}
-                onOpenFolder={openFolder}
+                onOpenFolder={(id) => openFolder(id, true)}
                 onSelectFile={selectFile}
             />
         </section>
@@ -222,6 +227,7 @@ function FileManager({ className }: { className?: string }) {
 
     const details = (
         <PaneSection
+            as="aside"
             label="Details"
             heading={headings.details}
             back={
@@ -253,7 +259,10 @@ function FileManager({ className }: { className?: string }) {
         >
             <header className="flex flex-col gap-1">
                 <Text.Heading>Files</Text.Heading>
-                <FolderBreadcrumb folder={folder} onFolderChange={openFolder} />
+                <FolderBreadcrumb
+                    folder={folder}
+                    onFolderChange={(id) => openFolder(id, true)}
+                />
             </header>
             {narrow ? (
                 <div className="min-h-0 flex-1 overflow-y-auto">
@@ -267,7 +276,6 @@ function FileManager({ className }: { className?: string }) {
                 <div className="flex min-h-0 flex-1 overflow-hidden rounded-lg border border-palette-line">
                     <Splitter.Group className="h-full w-full">
                         <Splitter.Panel
-                            id="folders"
                             defaultSize="14rem"
                             minSize="10rem"
                             collapsible
@@ -279,7 +287,7 @@ function FileManager({ className }: { className?: string }) {
                         <Splitter.Separator aria-label="Resize the folders">
                             <Splitter.Grip />
                         </Splitter.Separator>
-                        <Splitter.Panel id="files" minSize="30%">
+                        <Splitter.Panel minSize="30%">
                             <div className="h-full overflow-y-auto p-3">
                                 {contents}
                             </div>
@@ -288,7 +296,6 @@ function FileManager({ className }: { className?: string }) {
                             <Splitter.Grip />
                         </Splitter.Separator>
                         <Splitter.Panel
-                            id="details"
                             defaultSize="15rem"
                             minSize="12rem"
                             collapsible
@@ -307,11 +314,14 @@ function FileManager({ className }: { className?: string }) {
 // A pane: its heading (named, focusable for the narrow view's moves) and,
 // narrow, the way back above it.
 function PaneSection({
+    as: Landmark = "section",
     label,
     heading,
     back,
     children,
 }: {
+    /** its landmark: the folders are a `nav`, the details an `aside` */
+    as?: "section" | "nav" | "aside";
     label: string;
     heading: RefObject<HTMLHeadingElement | null>;
     back?: ReactNode;
@@ -319,7 +329,7 @@ function PaneSection({
 }) {
     const id = useId();
     return (
-        <section aria-labelledby={id} className="flex flex-col gap-3">
+        <Landmark aria-labelledby={id} className="flex flex-col gap-3">
             {back}
             <Text.Heading
                 as="h2"
@@ -331,7 +341,7 @@ function PaneSection({
                 {label}
             </Text.Heading>
             {children}
-        </section>
+        </Landmark>
     );
 }
 

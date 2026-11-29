@@ -219,7 +219,6 @@ function Inbox({ className }: { className?: string }) {
                 <div className="flex min-h-0 flex-1 overflow-hidden rounded-lg border border-palette-line">
                     <Splitter.Group className="h-full w-full">
                         <Splitter.Panel
-                            id="mailboxes"
                             defaultSize="12rem"
                             minSize="9rem"
                             collapsible
@@ -231,11 +230,7 @@ function Inbox({ className }: { className?: string }) {
                         <Splitter.Separator aria-label="Resize the mailboxes">
                             <Splitter.Grip />
                         </Splitter.Separator>
-                        <Splitter.Panel
-                            id="messages"
-                            defaultSize="21rem"
-                            minSize="15rem"
-                        >
+                        <Splitter.Panel defaultSize="21rem" minSize="15rem">
                             <div className="h-full overflow-y-auto p-3">
                                 {list}
                             </div>
@@ -243,7 +238,7 @@ function Inbox({ className }: { className?: string }) {
                         <Splitter.Separator aria-label="Resize the message list">
                             <Splitter.Grip />
                         </Splitter.Separator>
-                        <Splitter.Panel id="message" minSize="16rem">
+                        <Splitter.Panel minSize="16rem">
                             <div className="h-full overflow-y-auto p-4">
                                 {reader}
                             </div>

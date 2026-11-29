@@ -1,7 +1,7 @@
 "use client";
 
 import { MailOpenIcon } from "lucide-react";
-import type { ReactNode, RefObject } from "react";
+import { type ReactNode, type RefObject, useId } from "react";
 import { Text } from "#/atoms/text";
 import { formatWhen } from "#/blocks/communication-01/components/message-list";
 import { ReplyComposer } from "#/blocks/communication-01/components/reply-composer";
@@ -50,6 +50,7 @@ export function MessageReader({
     back?: ReactNode;
     onReply: (message: Message, body: string) => Promise<void>;
 }) {
+    const subjectId = useId();
     if (!message) {
         return (
             <Empty.Root className="h-full">
@@ -66,14 +67,11 @@ export function MessageReader({
         );
     }
     return (
-        <article
-            aria-labelledby={`${message.id}-subject`}
-            className="flex flex-col gap-4"
-        >
+        <article aria-labelledby={subjectId} className="flex flex-col gap-4">
             {back}
             <Text.Heading
                 as="h2"
-                id={`${message.id}-subject`}
+                id={subjectId}
                 ref={heading}
                 tabIndex={-1}
                 className="text-lg outline-none"
@@ -82,8 +80,10 @@ export function MessageReader({
             </Text.Heading>
             <Sender from={message.from} sent={message.sent} />
             <div className="flex flex-col gap-3 text-sm">
-                {message.body.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
+                {message.body.map((paragraph, index) => (
+                    // the paragraphs never move: their place keys them
+                    // biome-ignore lint/suspicious/noArrayIndexKey: see above
+                    <p key={index}>{paragraph}</p>
                 ))}
             </div>
             {message.replies.length > 0 && (

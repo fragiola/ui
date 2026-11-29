@@ -30,9 +30,15 @@ export function ReplyComposer({
             return;
         }
         setPending(true);
-        await onSend(text);
-        setPending(false);
-        setBody("");
+        try {
+            await onSend(text);
+            // What was typed meanwhile stays; the sent text goes.
+            setBody((current) => (current.trim() === text ? "" : current));
+        } finally {
+            setPending(false);
+            // Send was disabled while sending: the focus goes back to the text.
+            form.querySelector("textarea")?.focus();
+        }
     }
 
     return (

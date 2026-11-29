@@ -32,6 +32,7 @@ import { Avatar } from "#/ui/avatar";
 export function Communication02({ className }: { className?: string }) {
     const [root, narrow] = useNarrow<HTMLDivElement>(720);
     const listTitle = useId();
+    const threadTitle = useId();
     const [conversations, setConversations] = useState(CONVERSATIONS);
     const [openId, setOpenId] = useState<string>(CONVERSATIONS[0]?.id ?? "");
     const [typing, setTyping] = useState<string | null>(null);
@@ -48,12 +49,14 @@ export function Communication02({ className }: { className?: string }) {
     }, [reading]);
     // The other people's pending answers, cancelled if the block goes away.
     const pending = useRef<(() => void)[]>([]);
-    useEffect(
-        () => () => {
+    const mounted = useRef(true);
+    useEffect(() => {
+        mounted.current = true;
+        return () => {
+            mounted.current = false;
             for (const cancel of pending.current) cancel();
-        },
-        [],
-    );
+        };
+    }, []);
 
     const open = conversations.find((one) => one.id === openId);
     const unread = conversations.reduce((sum, one) => sum + one.unread, 0);
@@ -77,8 +80,11 @@ export function Communication02({ className }: { className?: string }) {
     }, []);
 
     // The open conversation when an answer lands (it may have changed).
+    // Whether it is on screen then (narrow, the list may be shown instead).
     const openIdRef = useRef(openId);
     openIdRef.current = openId;
+    const showingRef = useRef(true);
+    showingRef.current = !narrow || reading;
 
     async function send(text: string, attachments: Attachment[]) {
         if (!open) return;
@@ -98,6 +104,7 @@ export function Communication02({ className }: { className?: string }) {
             ],
         }));
         await sendMessage(id, text, attachments);
+        if (!mounted.current) return;
         pending.current.push(
             awaitReply(
                 open,
@@ -106,7 +113,10 @@ export function Communication02({ className }: { className?: string }) {
                     setTyping((current) => (current === id ? null : current));
                     update(id, (one) => ({
                         ...one,
-                        unread: id === openIdRef.current ? 0 : one.unread + 1,
+                        unread:
+                            id === openIdRef.current && showingRef.current
+                                ? 0
+                                : one.unread + 1,
                         messages: [
                             ...one.messages,
                             {
@@ -144,7 +154,7 @@ export function Communication02({ className }: { className?: string }) {
 
     const thread = open && (
         <section
-            aria-labelledby={`${open.id}-title`}
+            aria-labelledby={threadTitle}
             className="flex h-full min-h-0 flex-col"
         >
             <header className="flex items-center gap-3 border-b border-palette-line p-3">
@@ -168,7 +178,7 @@ export function Communication02({ className }: { className?: string }) {
                 <div className="flex flex-col">
                     <Text.Heading
                         as="h2"
-                        id={`${open.id}-title`}
+                        id={threadTitle}
                         ref={threadHeading}
                         tabIndex={-1}
                         className="text-base outline-none"
