@@ -2293,6 +2293,12 @@ const BLOCK_USES: Record<
         if (!(await toastTitles(frame)).includes("Plan changed"))
             found.push("a plan switch ends in no toast");
         if (
+            !(await frame.evaluate(
+                () => document.activeElement?.getAttribute("role") === "radio",
+            ))
+        )
+            found.push("the focus does not go back to the chosen plan");
+        if (
             !(await frame.getByText("You are on the Business plan").isVisible())
         )
             found.push("the switched plan is not the current one");

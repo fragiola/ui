@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckIcon, CircleCheckIcon } from "lucide-react";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Badge } from "#/atoms/badge";
 import { Clickable } from "#/atoms/clickable";
 import { changePlan, money, PLANS } from "#/blocks/settings-02/data";
@@ -33,6 +33,17 @@ export function PlanPicker({
     const id = useId();
     const [chosen, setChosen] = useState(current);
     const [pending, setPending] = useState(false);
+    // The switch's buttons leave with the decision: the focus goes back to
+    // the plan that is now chosen.
+    const plans = useRef<HTMLDivElement>(null);
+    const focusChosen = () =>
+        requestAnimationFrame(() =>
+            plans.current
+                ?.querySelector<HTMLElement>(
+                    '[role="radio"][aria-checked="true"]',
+                )
+                ?.focus(),
+        );
     const next = PLANS.find((plan) => plan.id === chosen);
 
     async function confirm() {
@@ -41,6 +52,7 @@ export function PlanPicker({
         await changePlan(next.id);
         setPending(false);
         onChange(next.id);
+        focusChosen();
         toasts.add({
             title: "Plan changed",
             description: `You are now on ${next.name}, ${money(next.price)} a month.`,
@@ -58,7 +70,7 @@ export function PlanPicker({
                     Change it at any time; the difference is prorated.
                 </Card.Description>
             </Card.Header>
-            <Card.Content>
+            <Card.Content ref={plans}>
                 <RadioGroup
                     aria-labelledby={`${id}-title`}
                     value={chosen}
@@ -118,7 +130,10 @@ export function PlanPicker({
                     <Clickable.Button
                         variant="outline"
                         disabled={pending}
-                        onClick={() => setChosen(current)}
+                        onClick={() => {
+                            setChosen(current);
+                            focusChosen();
+                        }}
                     >
                         Keep current plan
                     </Clickable.Button>
