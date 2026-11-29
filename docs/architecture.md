@@ -673,8 +673,19 @@ A **block** is a whole screen made of registry items — a sign-in page, an app 
 dashboard — the way shadcn/ui ships `login-01` or `sidebar-07`. Fragiola groups them by
 **scenario** rather than by surface: the screens of one flow live together (sign in, sign up,
 verify, reset → Authentication), and the catalog reaches further into an app (shells,
-dashboards, builders, data, communication, settings, onboarding, scheduling). The docs have one
-page per category under **Blocks**, and the gallery one `blocks` level.
+dashboards, builders, data, communication, settings, onboarding, scheduling).
+
+**Where readers see them.** On fragiola.com's **Blocks page** (`/ui/blocks/`, its Featured
+five, and `/ui/blocks/<category>/`, a chip per category; www contract v1.9), each block in a live
+preview at the width the reader picks, with its code as a file tree and its install command. The
+export declares that page: `examples/blocks.ts` (pure data, beside `gallery.ts`) holds its title,
+description, the nine categories in the chips' order and the featured blocks, which `site:export`
+writes to `project.json` `blocks`, and the manifest gives every `level: "blocks"` example its
+`block: { category, item }`: the category is the prefix of the block's id, checked against the
+declaration, the item the id itself (`build-manifest.ts`). Blocks are not in the gallery and no
+docs page has to embed them: the docs keep one page, `blocks/overview` (what a block is, what an
+install writes, mounting it on Next and Vite, saving a builder's layout), which links `/blocks`
+and every `/blocks/<category>#<block>`. `examples.json` keeps one `blocks` level.
 
 **Where it lives and lands.** `registry/blocks/<name>/`: the entry `<name>.tsx`, its pieces in
 `components/*.tsx`, its fixtures and request stand-ins in `data.ts`. The item is a
@@ -697,12 +708,12 @@ sideways, an element outside the frame or a box that clips its content, and uses
 controls (B2). `scenarios/blocks/blocks-axes.tsx` shows every block under a palette swap, RTL
 and the axes.
 
-**The catalog.** 22 blocks in nine categories, one docs page each, `blocks/overview` linking
-every block and featuring five (`dashboard-01`, `builder-01`, `builder-03`, `authentication-02`,
-`application-shell-01`): Authentication (`authentication-01`…`05`), Application shell
-(`application-shell-01`…`04`), Dashboard (`dashboard-01`, `02`), Builders (`builder-01`…`03`),
-Data (`data-01`, `02`), Communication (`communication-01`, `02`), Settings (`settings-01`, `02`),
-Onboarding (`onboarding-01`) and Scheduling (`scheduling-01`).
+**The catalog.** 22 blocks in nine categories, one Blocks page chip each, featuring five
+(`dashboard-01`, `builder-01`, `builder-03`, `authentication-02`, `application-shell-01`):
+Authentication (`authentication-01`…`05`), Application shell (`application-shell-01`…`04`),
+Dashboard (`dashboard-01`, `02`), Builders (`builder-01`…`03`), Data (`data-01`, `02`),
+Communication (`communication-01`, `02`), Settings (`settings-01`, `02`), Onboarding
+(`onboarding-01`) and Scheduling (`scheduling-01`).
 
 **Their own width.** A block is mounted in whatever column the app gives it (a route, a shell's
 inset, a docs frame), so its panes and columns follow its own box, not the window: container
@@ -721,7 +732,7 @@ from the direction (`data-01`), or the block axis (`up`, `application-shell-03`)
 |---|---|
 | B1 | Composition only: registry components, families' members and layout utilities (flex, grid, gap, sizing). No new family, token, role or palette, no `!important`, nothing only `families/foundation.ts` may spell (`tests/foundation.test.ts`). A block that needs a missing family member adds the member, with its rule, to the family. |
 | B2 | Functional with local state only: every control works (validation, toggles, steps, drag, selection) on in-file fixtures (`data.ts`); no network, no persistence, no router (links point at anchors, requests are stand-ins in `data.ts`). A submit ends in a visible state: a toast or a view of its own. |
-| B3 | Responsive at 375, 768 and 1280px, logical inline properties (RTL), every design axis respected; works in light and dark and under a palette swap. A block that cannot fit 375px stacks its panes and says so on its docs page. |
+| B3 | Responsive at 375, 768 and 1280px, logical inline properties (RTL), every design axis respected; works in light and dark and under a palette swap. A block that cannot fit 375px stacks its panes and says so in its example's description. |
 | B4 | Accessible: landmarks (a named form, an `aside`), labelled fields, headings in order (the block's title is the page's `h1`), keyboard reachable, the focus moved to what changed, WCAG AA text (`text-palette-accent/85` for secondary text). |
 | B5 | `registryDependencies` list every `#/` import (the bases guard) and every palette class; a block may depend on another block (`dashboard-01` → `application-shell-01`); npm dependencies only those the registry already has (`lucide-react`, the pinned ecosystem ranges through their special items). |
 | B6 | One export per block, a component named after the item in PascalCase (`Authentication01`), whose one prop is `className`, the palette channel (on the block's root; a sidebar shell puts it on its inset, the page's floor, so the sidebar keeps `palette-raised`); English copy; icons from lucide. |
