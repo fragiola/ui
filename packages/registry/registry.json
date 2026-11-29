@@ -3391,6 +3391,191 @@
                     "target": "@components/blocks/dashboard-02/data.ts"
                 }
             ]
+        },
+        {
+            "name": "builder-01",
+            "type": "registry:block",
+            "title": "Builder 01",
+            "description": "A dashboard builder: a catalog of widgets to drag onto a Grid Layout canvas (or bring in from the keyboard), cards to move, resize and remove, an edit mode that shows the handles and a view mode that hides them, and a reset. One column on a phone. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/badge",
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/grid-layout",
+                "@fragiola/kbd",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-surface",
+                "@fragiola/toggle"
+            ],
+            "dependencies": [
+                "@fragiola/grid-layout-react@^0.1.0",
+                "lucide-react"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/builder-01/builder-01.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-01/builder-01.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-01/components/announcer.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-01/components/announcer.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-01/components/widget-body.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-01/components/widget-body.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-01/components/widget-catalog.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-01/components/widget-catalog.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/builder-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "builder-02",
+            "type": "registry:block",
+            "title": "Builder 02",
+            "description": "A form builder: a palette of fields to add to a one-column Grid Layout canvas and reorder by drag or keyboard, a properties panel beside it in a Splitter to edit the label, required and options, a preview tab with the working form, and the schema as JSON in a dialog. Stacked on a phone. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/date-picker",
+                "@fragiola/dialog",
+                "@fragiola/empty",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/grid-layout",
+                "@fragiola/input",
+                "@fragiola/kbd",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/radio",
+                "@fragiola/select",
+                "@fragiola/splitter",
+                "@fragiola/switch",
+                "@fragiola/tabs",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toggle"
+            ],
+            "dependencies": [
+                "@fragiola/grid-layout-react@^0.1.0",
+                "lucide-react"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/builder-02/builder-02.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-02/builder-02.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/field-palette.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-02/components/field-palette.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/field-properties.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-02/components/field-properties.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/form-canvas.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-02/components/form-canvas.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/form-preview.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-02/components/form-preview.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/schema-dialog.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-02/components/schema-dialog.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/use-wide.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/builder-02/components/use-wide.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/builder-02/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "builder-03",
+            "type": "registry:block",
+            "title": "Builder 03",
+            "description": "A workspace on Dockable: a Tree explorer that opens files as editor tabs, tabs to move, split and close, a properties panel that follows the active tab and a console border to toggle. Borders closed and over the editor on a phone. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/dockable",
+                "@fragiola/empty",
+                "@fragiola/foundation",
+                "@fragiola/palette-surface",
+                "@fragiola/toggle",
+                "@fragiola/tree"
+            ],
+            "dependencies": [
+                "@fragiola/dockable-react@^0.3.0",
+                "@fragiola/tree-react@^0.1.0",
+                "lucide-react"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/builder-03/builder-03.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-03/builder-03.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/console-output.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-03/components/console-output.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/explorer.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-03/components/explorer.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/file-editor.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-03/components/file-editor.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/properties-panel.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-03/components/properties-panel.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/use-wide.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/builder-03/components/use-wide.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-03/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/builder-03/data.ts"
+                }
+            ]
         }
     ]
 }

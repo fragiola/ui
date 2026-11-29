@@ -1,0 +1,97 @@
+---
+title: "Builders"
+description: "Blocks where the user assembles the screen: a dashboard on Grid Layout, a form on Grid Layout and Splitter, and a workspace on Dockable and Tree."
+---
+
+These blocks are where the [special components](/docs/special/overview) are the point. Every drag
+has a keyboard way (the two Grid Layout blocks say each step in a live region; the workspace's
+tabs move with Dockable's own keys and the toolbar), and each block lays itself out for its
+own width: on a phone it is one column you can use, never a page that scrolls sideways. The model
+APIs (`useGridLayoutRef`, `createModel`, the tree's features) are imported from their packages,
+which the special items install at their pinned ranges.
+
+## Dashboard builder
+
+A catalog of widgets to drag onto a Grid Layout canvas, or to bring in from the keyboard (focus
+one, `Enter`, the arrows, `Enter`). Cards move by their handle, resize from
+their corner (or `Shift` and the arrows on a grabbed card) and close with their remove
+button. **Edit layout** shows the catalog and the handles; turned off, the dashboard is locked
+and they are hidden. **Reset** brings back the starting widgets. The grid is twelve columns wide
+and one on a phone, where the catalog sits above it.
+
+<InstallCommand item="builder-01" />
+
+<Example id="builder-01" />
+
+## Form builder
+
+A palette of fields (short and long text, email, dropdown, radio buttons, checkbox, switch,
+date) to click onto the end of the form or drag into place, on a one-column Grid Layout canvas
+whose vertical compaction makes reordering a matter of dropping a card above another, by pointer
+or with `Space`, the arrows and `Enter` on its handle. A field's edit button
+opens it in the properties panel beside the canvas, in a Splitter, for its label, placeholder,
+whether it is required and its options. **Preview** renders the working form, with each kind's
+registry control and the required fields checked on submit; **View JSON** shows the schema. Below
+900px the palette, the canvas and the properties stack in one column.
+
+<InstallCommand item="builder-02" />
+
+<Example id="builder-02" />
+
+## Workspace
+
+A Dockable layout: the project's files in a Tree explorer that opens each file as an editor tab
+(or brings it to the front), editor tabs to move, split by dropping one on a tabset's edge and
+close, a properties panel that follows the active tab, and a console. The toolbar's toggles open
+and close the three borders, as their tabs do. Below 900px the borders open over the editor and
+start closed, so the editor keeps the width.
+
+<InstallCommand item="builder-03" />
+
+<Example id="builder-03" />
+
+## Saving a layout
+
+None of the blocks saves anything: where a layout lives (local storage, your API, a user's
+settings) is your app's policy. Each one hands you the layout to store and takes it back.
+
+```tsx title="Dashboard builder: keep the layouts and the widgets' kinds"
+// In your copy of builder-01.tsx: what a card shows is kept by id (kinds),
+// so store it beside the layouts.
+const saved = read("dashboard"); // { layouts, kinds } or null
+const [kinds, setKinds] = useState(saved?.kinds ?? START_KINDS);
+
+<GridLayout.Root
+    defaultLayouts={saved?.layouts ?? START_LAYOUTS}
+    onLayoutChange={(_layout, layouts) => write("dashboard", { layouts, kinds })}
+    // …
+/>
+```
+
+```tsx title="Workspace: keep the docking layout"
+// In your copy of builder-03.tsx. createModel throws on a stale or invalid
+// document: fall back to the starting one.
+const [model] = useState(() => {
+    try {
+        return createModel<DockTypes>(read("workspace") ?? WORKSPACE);
+    } catch {
+        return createModel<DockTypes>(WORKSPACE);
+    }
+});
+useEffect(
+    () => model.subscribe(() => write("workspace", model.get("layout-json"))),
+    [model],
+);
+```
+
+`read` and `write` are your app's (local storage behind a `typeof window` check, an API, a user's
+settings). The workspace's width effect still opens or closes the explorer and the properties
+when it mounts; drop it from your copy if the saved state should win.
+
+The form builder's schema is `schemaOf(fields)` in its `data.ts`: store it as the dashboard
+stores its layouts, and keep each widget's or field's own data beside it by id.
+
+## Bases
+
+The blocks are the same files on both bases. The special components are the same packages on
+every base; the fields of the form builder's preview are each base's, as everywhere else.

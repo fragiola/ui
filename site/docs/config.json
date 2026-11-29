@@ -569,6 +569,10 @@
                 {
                     "label": "Dashboard",
                     "path": "blocks/dashboard"
+                },
+                {
+                    "label": "Builders",
+                    "path": "blocks/builder"
                 }
             ]
         }
