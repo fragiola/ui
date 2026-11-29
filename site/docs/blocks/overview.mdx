@@ -12,49 +12,55 @@ files into your project, and from then on they are yours to edit.
 npx shadcn@latest add @fragiola/authentication-01
 ```
 
-Blocks are grouped by **scenario**, not by surface: the screens a sign-in flow needs (sign in,
-sign up, verify, reset) live together, and so do those of a dashboard or a settings area.
+Every block is on the [Blocks page](/blocks): a live preview at the width you pick (full, tablet,
+phone, or dragged), its code as a file tree, its install command, and the theme and base switches.
+This page is about what a block is once it is in your app.
 
 ## Categories
 
+Blocks are grouped by **scenario**, not by surface: the screens a sign-in flow needs (sign in,
+sign up, verify, reset) live together, and so do those of a dashboard or a settings area.
+
 <Cards>
-  <Card title="Authentication" href="/docs/blocks/authentication" description="Sign in, split sign in, sign up, verify an email with a code, and reset a password." />
-  <Card title="Application shell" href="/docs/blocks/application-shell" description="A sidebar that collapses to icons, an inset sidebar with command search, a top navigation, and an explorer." />
-  <Card title="Dashboard" href="/docs/blocks/dashboard" description="Analytics inside an application shell, and an operations overview." />
-  <Card title="Builders" href="/docs/blocks/builder" description="A dashboard builder on Grid Layout, a form builder on Grid Layout and Splitter, and a workspace on Dockable and Tree." />
-  <Card title="Data" href="/docs/blocks/data" description="Users management on a Data Grid, and a file manager on a Tree and a Splitter." />
-  <Card title="Communication" href="/docs/blocks/communication" description="An inbox in three resizable panes, and a chat with attachments." />
-  <Card title="Settings" href="/docs/blocks/settings" description="An account's profile, notifications, security and danger zone, and its billing." />
-  <Card title="Onboarding" href="/docs/blocks/onboarding" description="A workspace setup wizard on Steps, with an invitation step and a plan." />
-  <Card title="Scheduling" href="/docs/blocks/scheduling" description="A booking calendar with time slots in the guest's time zone." />
+  <Card title="Authentication" href="/blocks/authentication" description="Sign in, split sign in, sign up, verify an email with a code, and reset a password." />
+  <Card title="Application shell" href="/blocks/application-shell" description="A sidebar that collapses to icons, an inset sidebar with command search, a top navigation, and an explorer." />
+  <Card title="Dashboard" href="/blocks/dashboard" description="Analytics inside an application shell, and an operations overview." />
+  <Card title="Builders" href="/blocks/builder" description="A dashboard builder on Grid Layout, a form builder on Grid Layout and Splitter, and a workspace on Dockable and Tree." />
+  <Card title="Data" href="/blocks/data" description="Users management on a Data Grid, and a file manager on a Tree and a Splitter." />
+  <Card title="Communication" href="/blocks/communication" description="An inbox in three resizable panes, and a chat with attachments." />
+  <Card title="Settings" href="/blocks/settings" description="An account's profile, notifications, security and danger zone, and its billing." />
+  <Card title="Onboarding" href="/blocks/onboarding" description="A workspace setup wizard on Steps, with an invitation step and a plan." />
+  <Card title="Scheduling" href="/blocks/scheduling" description="A booking calendar with time slots in the guest's time zone." />
 </Cards>
 
 Nine categories, 22 blocks:
 
 | category | blocks | scenario |
 |---|---|---|
-| [Authentication](/docs/blocks/authentication) | [authentication-01](/docs/blocks/authentication#sign-in), [authentication-02](/docs/blocks/authentication#split-sign-in), [authentication-03](/docs/blocks/authentication#sign-up), [authentication-04](/docs/blocks/authentication#verify-email), [authentication-05](/docs/blocks/authentication#reset-password) | sign in, sign up, verify an email, reset a password |
-| [Application shell](/docs/blocks/application-shell) | [application-shell-01](/docs/blocks/application-shell#sidebar), [application-shell-02](/docs/blocks/application-shell#inset-sidebar), [application-shell-03](/docs/blocks/application-shell#top-navigation), [application-shell-04](/docs/blocks/application-shell#explorer) | a sidebar or a top navigation around the app's pages |
-| [Dashboard](/docs/blocks/dashboard) | [dashboard-01](/docs/blocks/dashboard#analytics), [dashboard-02](/docs/blocks/dashboard#operations) | stat cards, charts and tables in an application shell |
-| [Builders](/docs/blocks/builder) | [builder-01](/docs/blocks/builder#dashboard-builder), [builder-02](/docs/blocks/builder#form-builder), [builder-03](/docs/blocks/builder#workspace) | a dashboard, a form or a workspace the user assembles |
-| [Data](/docs/blocks/data) | [data-01](/docs/blocks/data#users-management), [data-02](/docs/blocks/data#file-manager) | managing records and files |
-| [Communication](/docs/blocks/communication) | [communication-01](/docs/blocks/communication#inbox), [communication-02](/docs/blocks/communication#chat) | an inbox and a chat |
-| [Settings](/docs/blocks/settings) | [settings-01](/docs/blocks/settings#account), [settings-02](/docs/blocks/settings#billing) | an account and its billing |
-| [Onboarding](/docs/blocks/onboarding) | [onboarding-01](/docs/blocks/onboarding#workspace-setup) | a setup wizard |
-| [Scheduling](/docs/blocks/scheduling) | [scheduling-01](/docs/blocks/scheduling#booking) | booking a time |
+| [Authentication](/blocks/authentication) | [authentication-01](/blocks/authentication#authentication-01), [authentication-02](/blocks/authentication#authentication-02), [authentication-03](/blocks/authentication#authentication-03), [authentication-04](/blocks/authentication#authentication-04), [authentication-05](/blocks/authentication#authentication-05) | sign in, sign up, verify an email, reset a password |
+| [Application shell](/blocks/application-shell) | [application-shell-01](/blocks/application-shell#application-shell-01), [application-shell-02](/blocks/application-shell#application-shell-02), [application-shell-03](/blocks/application-shell#application-shell-03), [application-shell-04](/blocks/application-shell#application-shell-04) | a sidebar or a top navigation around the app's pages |
+| [Dashboard](/blocks/dashboard) | [dashboard-01](/blocks/dashboard#dashboard-01), [dashboard-02](/blocks/dashboard#dashboard-02) | stat cards, charts and tables in an application shell |
+| [Builders](/blocks/builder) | [builder-01](/blocks/builder#builder-01), [builder-02](/blocks/builder#builder-02), [builder-03](/blocks/builder#builder-03) | a dashboard, a form or a workspace the user assembles |
+| [Data](/blocks/data) | [data-01](/blocks/data#data-01), [data-02](/blocks/data#data-02) | managing records and files |
+| [Communication](/blocks/communication) | [communication-01](/blocks/communication#communication-01), [communication-02](/blocks/communication#communication-02) | an inbox and a chat |
+| [Settings](/blocks/settings) | [settings-01](/blocks/settings#settings-01), [settings-02](/blocks/settings#settings-02) | an account and its billing |
+| [Onboarding](/blocks/onboarding) | [onboarding-01](/blocks/onboarding#onboarding-01) | a setup wizard |
+| [Scheduling](/blocks/scheduling) | [scheduling-01](/blocks/scheduling#scheduling-01) | booking a time |
 
 ## Featured
 
-- [Analytics](/docs/blocks/dashboard#analytics) (`dashboard-01`): stat cards, an area chart with a
-  range toggle and a Data Grid of orders, inside the sidebar shell.
-- [Split sign in](/docs/blocks/authentication#split-sign-in) (`authentication-02`): the form
-  beside a tinted cover panel, one column on a phone.
-- [Sidebar](/docs/blocks/application-shell#sidebar) (`application-shell-01`): a sidebar that
-  collapses to icons, a breadcrumb header and the user menu, a drawer on a phone.
-- [Dashboard builder](/docs/blocks/builder#dashboard-builder) (`builder-01`): widgets dragged
-  onto a Grid Layout canvas, resized and removed, with an edit and a view mode.
-- [Workspace](/docs/blocks/builder#workspace) (`builder-03`): a Dockable layout with a Tree
-  explorer, editor tabs, a properties panel and a console.
+The [Blocks page](/blocks) opens on five of them:
+
+- [Analytics](/blocks#dashboard-01) (`dashboard-01`): stat cards, an area chart with a range
+  toggle and a Data Grid of orders, inside the sidebar shell.
+- [Dashboard builder](/blocks#builder-01) (`builder-01`): widgets dragged onto a Grid Layout
+  canvas, resized and removed, with an edit and a view mode.
+- [Workspace](/blocks#builder-03) (`builder-03`): a Dockable layout with a Tree explorer, editor
+  tabs, a properties panel and a console.
+- [Split sign in](/blocks#authentication-02) (`authentication-02`): the form beside a tinted
+  cover panel, one column on a phone.
+- [Sidebar](/blocks#application-shell-01) (`application-shell-01`): a sidebar that collapses to
+  icons, a breadcrumb header and the user menu, a drawer on a phone.
 
 ## What you get
 
@@ -67,12 +73,16 @@ block is made of, then the block itself under `components/blocks/<block>/`:
   replace with your own.
 
 A block imports only the registry's components, so it is the same files on every
-[base](/docs/getting-started/installation#bases). It has no router and no network: links point at
-anchors and requests resolve after a short delay, so your app decides where they go.
+[base](/docs/getting-started/installation#bases); the components under it are each base's, as
+everywhere else. A block on a special component (the explorer, the builders, the file manager)
+brings its package (`@fragiola/tree-react`, `@fragiola/dockable-react`…) at the range its item
+pins. It has no router and no network: links point at anchors and requests resolve after a short
+delay, so your app decides where they go.
 
 Its one prop is `className`, the palette channel: a surface-tier palette
 (`className="palette-surface-blue"`) replaces its floor, and every part follows. Dark mode, RTL
-and the design axes reach it as they reach every component.
+and the design axes reach it as they reach every component. Each block lays itself out for its
+own width, not the window's, so it adapts to the column it is mounted in.
 
 ## Mount it
 
@@ -120,3 +130,50 @@ Render it from your router's route for the page, or from `App` while you try it.
 
 </Tab>
 </Tabs>
+
+A shell keeps the current page in its own state: map each page id to a route of your own.
+`AppShell` (in `application-shell-01`'s `components/app-shell.tsx`) takes the page to draw as a
+function of the current one, so a block can live inside it, as
+[dashboard-01](/blocks/dashboard#dashboard-01) does.
+
+## Saving a builder's layout
+
+None of the [builders](/blocks/builder) saves anything: where a layout lives (local storage, your
+API, a user's settings) is your app's policy. Each one hands you the layout to store and takes it
+back.
+
+```tsx title="Dashboard builder: keep the layouts and the widgets' kinds"
+// In your copy of builder-01.tsx: what a card shows is kept by id (kinds),
+// so store it beside the layouts.
+const saved = read("dashboard"); // { layouts, kinds } or null
+const [kinds, setKinds] = useState(saved?.kinds ?? START_KINDS);
+
+<GridLayout.Root
+    defaultLayouts={saved?.layouts ?? START_LAYOUTS}
+    onLayoutChange={(_layout, layouts) => write("dashboard", { layouts, kinds })}
+    // …
+/>
+```
+
+```tsx title="Workspace: keep the docking layout"
+// In your copy of builder-03.tsx. createModel throws on a stale or invalid
+// document: fall back to the starting one.
+const [model] = useState(() => {
+    try {
+        return createModel<DockTypes>(read("workspace") ?? WORKSPACE);
+    } catch {
+        return createModel<DockTypes>(WORKSPACE);
+    }
+});
+useEffect(
+    () => model.subscribe(() => write("workspace", model.get("layout-json"))),
+    [model],
+);
+```
+
+`read` and `write` are your app's (local storage behind a `typeof window` check, an API, a user's
+settings). The workspace's width effect still opens or closes the explorer and the properties
+when it mounts; drop it from your copy if the saved state should win.
+
+The form builder's schema is `schemaOf(fields)` in its `data.ts`: store it as the dashboard
+stores its layouts, and keep each widget's or field's own data beside it by id.

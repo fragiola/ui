@@ -86,11 +86,11 @@ the others at `r/<base>/`. Do not "fix" these:
   the component's docs page. A type or a missing part is adapted in the wrapper.
 - `registry.json` never lists a base's package: the build adds it per base.
 - `FRAGIOLA_BASE=<base>` selects the base for `pnpm dev`, the examples build,
-  `check:embeds` (which hosts the app where a v1.8 host does:
+  `check:embeds` (which hosts the app where a v1.8+ host does:
   `/ui/embed/react/` for the default base, `/ui/embed/react/<base>/` for
   another) and `check:create`. The playground also switches it from its
   toolbar. `pnpm typecheck` checks every base.
-- **The export declares the bases** (fragiola/www `CONTRACT.md` v1.8 §2,
+- **The export declares the bases** (fragiola/www `CONTRACT.md` v1.8+ §2,
   §5.6, §7): `project.json` `bases` comes from `bases.ts`; `site:export` builds
   the examples app once per base (`embed/react/`, `embed/react/<base>/`) and
   the registry once per base (`r/`, `r/<base>/`), and `validateBases` checks
@@ -122,7 +122,8 @@ two things, which are not interchangeable:
 
 - **Examples** live in `examples/react/src/examples` and are listed in its
   `index.ts`. They are public: the docs embed them (fragiola/www `CONTRACT.md`
-  §5), `site:export` ships them, and readers copy them verbatim.
+  §5; a block's is on the Blocks page instead), `site:export` ships them, and
+  readers copy them verbatim.
 - **Scenarios** live in `apps/playground/src/scenarios/<level>/<id>.tsx`. They
   are dev-only (edge cases, full variant matrices, animation comparisons) and
   never shipped. A file is all it takes: `<level>` is a level of
@@ -164,9 +165,14 @@ items installed to `components/blocks/<name>/` (architecture §5, "Blocks",
 rules B1–B6). Each has one example of level `blocks`,
 `examples/react/src/examples/<name>.tsx`, that only mounts it: the manifest
 shows the block's files after it, and `check:embeds` renders it at 375, 768
-and 1280px and uses its controls. A new block joins
-`scenarios/blocks/blocks-axes.tsx` and its category's page under
-`site/docs/blocks/`.
+and 1280px and uses its controls. Readers see blocks on fragiola.com's Blocks
+page (`/ui/blocks/`, contract v1.9), not in the gallery: `examples/blocks.ts`
+declares its categories (in chip order) and featured blocks, `site:export`
+writes it to `project.json` `blocks`, and the manifest gives each block
+example `block: { category, item }` from its id (`<category>-<nn>`). The docs
+keep one page, `site/docs/blocks/overview.mdx`, linking `/blocks` and each
+`/blocks/<category>`. A new block joins `scenarios/blocks/blocks-axes.tsx`
+and the overview's table; a new category is declared in `examples/blocks.ts`.
 
 **Two examples are fragiola.com's home page.** `component-showcase` is the
 landing's showcase (`site/docs/index.mdx`, right after the Hero), and www's
@@ -205,6 +211,6 @@ gives them room. `check:embeds` checks both.
 | `pnpm build` | `pnpm -r build` (production build) |
 | `pnpm registry:build` | build the registry JSON files of every base (`packages/registry/dist/r`, `dist/r/<base>`) |
 | `pnpm registry:smoke` | install every registry item of every base with the real shadcn CLI |
-| `pnpm site:export --base /ui --out <dir>` | the export fragiola.com builds from, every base included, validated against its contract (v1.8, fragiola/www `CONTRACT.md`) |
+| `pnpm site:export --base /ui --out <dir>` | the export fragiola.com builds from, every base included, validated against its contract (v1.9, fragiola/www `CONTRACT.md`) |
 | `pnpm site:dev --base /ui --port <n>` | the examples app of every base with hot reload, for fragiola.com's dev server (a proxy on `<n>`, one Vite server per base on the next ports) |
 | `pnpm --filter examples-react check:embeds` | every example in a real iframe, as a v1.2 host shows it, and every modal example promoted by a v1.3 host (needs `playwright install chromium` locally; CI runs it in Playwright's image, see `.github/workflows/ci.yml`) |
