@@ -158,6 +158,16 @@ When a scenario becomes something readers should see, it becomes an example,
 with its entry in `examples/react/src/examples/index.ts`. A scenario is never
 linked from the docs.
 
+**Blocks** are whole screens made of registry items (a sign-in page, an app
+shell), in `packages/registry/registry/blocks/<name>/` as `registry:block`
+items installed to `components/blocks/<name>/` (architecture §5, "Blocks",
+rules B1–B6). Each has one example of level `blocks`,
+`examples/react/src/examples/<name>.tsx`, that only mounts it: the manifest
+shows the block's files after it, and `check:embeds` renders it at 375, 768
+and 1280px and uses its controls. A new block joins
+`scenarios/blocks/blocks-axes.tsx` and its category's page under
+`site/docs/blocks/`.
+
 **Two examples are fragiola.com's home page.** `component-showcase` is the
 landing's showcase (`site/docs/index.mdx`, right after the Hero), and www's
 home slide for Fragiola UI is derived from it: real components in Create's

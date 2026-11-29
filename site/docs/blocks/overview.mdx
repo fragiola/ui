@@ -1,0 +1,122 @@
+---
+title: "Blocks"
+description: "Ready-made screens built from Fragiola UI components, grouped by scenario: install one with a command, mount it in a route and own the copy."
+---
+
+A **block** is a whole screen built from the registry's components: a sign-in page, an app
+shell, a dashboard. It works out of the box on local state (validation, steps, selection,
+dialogs), so you can try every control before you wire it to your app. One command writes its
+files into your project, and from then on they are yours to edit.
+
+```bash
+npx shadcn@latest add @fragiola/authentication-01
+```
+
+Blocks are grouped by **scenario**, not by surface: the screens a sign-in flow needs (sign in,
+sign up, verify, reset) live together, and so do those of a dashboard or a settings area.
+
+## Categories
+
+<Cards>
+  <Card title="Authentication" href="/docs/blocks/authentication" description="Sign in, split sign in, sign up, verify an email with a code, and reset a password." />
+  <Card title="Application shell" href="/docs/blocks/application-shell" description="A sidebar that collapses to icons, an inset sidebar with command search, a top navigation, and an explorer." />
+  <Card title="Dashboard" href="/docs/blocks/dashboard" description="Analytics inside an application shell, and an operations overview." />
+  <Card title="Builders" href="/docs/blocks/builder" description="A dashboard builder on Grid Layout, a form builder on Grid Layout and Splitter, and a workspace on Dockable and Tree." />
+  <Card title="Data" href="/docs/blocks/data" description="Users management on a Data Grid, and a file manager on a Tree and a Splitter." />
+  <Card title="Communication" href="/docs/blocks/communication" description="An inbox in three resizable panes, and a chat with attachments." />
+  <Card title="Settings" href="/docs/blocks/settings" description="An account's profile, notifications, security and danger zone, and its billing." />
+  <Card title="Onboarding" href="/docs/blocks/onboarding" description="A workspace setup wizard on Steps, with an invitation step and a plan." />
+  <Card title="Scheduling" href="/docs/blocks/scheduling" description="A booking calendar with time slots in the guest's time zone." />
+</Cards>
+
+Nine categories, 22 blocks:
+
+| category | blocks | scenario |
+|---|---|---|
+| [Authentication](/docs/blocks/authentication) | [authentication-01](/docs/blocks/authentication#sign-in), [authentication-02](/docs/blocks/authentication#split-sign-in), [authentication-03](/docs/blocks/authentication#sign-up), [authentication-04](/docs/blocks/authentication#verify-email), [authentication-05](/docs/blocks/authentication#reset-password) | sign in, sign up, verify an email, reset a password |
+| [Application shell](/docs/blocks/application-shell) | [application-shell-01](/docs/blocks/application-shell#sidebar), [application-shell-02](/docs/blocks/application-shell#inset-sidebar), [application-shell-03](/docs/blocks/application-shell#top-navigation), [application-shell-04](/docs/blocks/application-shell#explorer) | a sidebar or a top navigation around the app's pages |
+| [Dashboard](/docs/blocks/dashboard) | [dashboard-01](/docs/blocks/dashboard#analytics), [dashboard-02](/docs/blocks/dashboard#operations) | stat cards, charts and tables in an application shell |
+| [Builders](/docs/blocks/builder) | [builder-01](/docs/blocks/builder#dashboard-builder), [builder-02](/docs/blocks/builder#form-builder), [builder-03](/docs/blocks/builder#workspace) | a dashboard, a form or a workspace the user assembles |
+| [Data](/docs/blocks/data) | [data-01](/docs/blocks/data#users-management), [data-02](/docs/blocks/data#file-manager) | managing records and files |
+| [Communication](/docs/blocks/communication) | [communication-01](/docs/blocks/communication#inbox), [communication-02](/docs/blocks/communication#chat) | an inbox and a chat |
+| [Settings](/docs/blocks/settings) | [settings-01](/docs/blocks/settings#account), [settings-02](/docs/blocks/settings#billing) | an account and its billing |
+| [Onboarding](/docs/blocks/onboarding) | [onboarding-01](/docs/blocks/onboarding#workspace-setup) | a setup wizard |
+| [Scheduling](/docs/blocks/scheduling) | [scheduling-01](/docs/blocks/scheduling#booking) | booking a time |
+
+## Featured
+
+- [Analytics](/docs/blocks/dashboard#analytics) (`dashboard-01`): stat cards, an area chart with a
+  range toggle and a Data Grid of orders, inside the sidebar shell.
+- [Split sign in](/docs/blocks/authentication#split-sign-in) (`authentication-02`): the form
+  beside a tinted cover panel, one column on a phone.
+- [Sidebar](/docs/blocks/application-shell#sidebar) (`application-shell-01`): a sidebar that
+  collapses to icons, a breadcrumb header and the user menu, a drawer on a phone.
+- [Dashboard builder](/docs/blocks/builder#dashboard-builder) (`builder-01`): widgets dragged
+  onto a Grid Layout canvas, resized and removed, with an edit and a view mode.
+- [Workspace](/docs/blocks/builder#workspace) (`builder-03`): a Dockable layout with a Tree
+  explorer, editor tabs, a properties panel and a console.
+
+## What you get
+
+`npx shadcn@latest add @fragiola/<block>` installs, like any item, the registry components the
+block is made of, then the block itself under `components/blocks/<block>/`:
+
+- `<block>.tsx`, the entry: one component named after the item (`Authentication01`);
+- `components/`, the pieces it is split into (a form, a dialog, a step);
+- `data.ts`, its fixtures and the stand-ins for your requests (`signIn`, `verifyCode`), which you
+  replace with your own.
+
+A block imports only the registry's components, so it is the same files on every
+[base](/docs/getting-started/installation#bases). It has no router and no network: links point at
+anchors and requests resolve after a short delay, so your app decides where they go.
+
+Its one prop is `className`, the palette channel: a surface-tier palette
+(`className="palette-surface-blue"`) replaces its floor, and every part follows. Dark mode, RTL
+and the design axes reach it as they reach every component.
+
+## Mount it
+
+A block fills the height it is given and scrolls with the page when that is less than its
+content, so give its container the viewport's height.
+
+A block that shows toasts brings its own `Toast.Provider` and stack, so it works on its own. In an
+app that already has a toaster, remove the block's and let its `Toast.useToastManager()` reach
+yours.
+
+<Tabs items={["Next.js", "Vite"]}>
+<Tab value="Next.js">
+
+```tsx title="app/sign-in/page.tsx"
+import { Authentication01 } from "@/components/blocks/authentication-01/authentication-01";
+
+export default function SignInPage() {
+    return (
+        <div className="h-svh">
+            <Authentication01 />
+        </div>
+    );
+}
+```
+
+The block's files are client components (`"use client"`), so the page itself can stay a server
+component.
+
+</Tab>
+<Tab value="Vite">
+
+```tsx title="src/pages/sign-in.tsx"
+import { Authentication01 } from "@/components/blocks/authentication-01/authentication-01";
+
+export function SignInPage() {
+    return (
+        <div className="h-svh">
+            <Authentication01 />
+        </div>
+    );
+}
+```
+
+Render it from your router's route for the page, or from `App` while you try it.
+
+</Tab>
+</Tabs>

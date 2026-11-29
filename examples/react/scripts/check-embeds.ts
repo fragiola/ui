@@ -25,6 +25,11 @@ import { THEMES } from "../../gallery.ts";
 //   - no console error, no page error, no request outside the base (except
 //     the avatar's deliberately broken image and its remote images)
 //   - the chart draws its three charts (ECharts' SVG renderer)
+//   - every block (level `blocks`) at 375, 768 and 1280px wide: the page
+//     never scrolls sideways, nothing reaches outside the frame (except
+//     inside a box that scrolls sideways), and no box that hides its
+//     overflow has more content than room; then its controls are used
+//     (BLOCK_USES, one driver per block)
 //   - every popup of an overlay example opens at the manifest's `height`
 //     exactly as it does in a very tall frame — same size, same side, same
 //     offset from its trigger, nothing clipped or scrolling. Base UI fits a
@@ -488,6 +493,7 @@ async function palettesSideBySide(
 
 type ManifestExample = {
     id: string;
+    level: string;
     layout: "fill" | "flow";
     height: number;
 };
@@ -1251,6 +1257,1242 @@ for (const example of selected) {
     );
 }
 
+// ─── Blocks at three widths ─────────────────────────────────────────────────
+//
+// A block is a whole screen, mounted by an app at any width: a phone, a
+// tablet, a laptop. At each, in a frame of the manifest's height:
+//
+//   - the page never scrolls sideways;
+//   - no element reaches outside the frame on the inline axis, unless a box
+//     that scrolls sideways holds it (a data grid's own scroll);
+//   - no box that hides its overflow (`hidden`, `clip`) has more content than
+//     room — what a squeezed row or a clipped card does. Form controls (their
+//     text scrolls natively) and visually hidden text (1px) are left out.
+const BLOCK_WIDTHS = [375, 768, 1280];
+
+function fitProblems(frame: Frame): Promise<string[]> {
+    return frame.evaluate(() => {
+        const problems: string[] = [];
+        const root = document.documentElement;
+        if (root.scrollWidth > root.clientWidth + 1) {
+            problems.push(
+                `the page scrolls sideways (${root.scrollWidth}px in ${root.clientWidth}px)`,
+            );
+        }
+        const name = (el: Element) => {
+            const slot = el.getAttribute("data-slot");
+            const text = (el.textContent ?? "").trim().slice(0, 30);
+            return `<${el.tagName.toLowerCase()}${slot ? ` data-slot="${slot}"` : ""}>${text ? ` "${text}"` : ""}`;
+        };
+        const scrollsSideways = (el: Element) => {
+            for (
+                let up = el.parentElement;
+                up && up !== document.body;
+                up = up.parentElement
+            ) {
+                // A box that really scrolls sideways: `overflow-y-auto`
+                // alone computes overflow-x to auto too, and exempts nothing.
+                if (
+                    /auto|scroll/.test(getComputedStyle(up).overflowX) &&
+                    up.scrollWidth > up.clientWidth + 1
+                )
+                    return true;
+            }
+            return false;
+        };
+        const width = root.clientWidth;
+        for (const el of document.body.querySelectorAll("*")) {
+            const style = getComputedStyle(el);
+            if (style.display === "none" || style.visibility === "hidden")
+                continue;
+            const r = el.getBoundingClientRect();
+            if (r.width <= 1 || r.height <= 1) continue;
+            if ((r.right > width + 1 || r.left < -1) && !scrollsSideways(el)) {
+                problems.push(
+                    `${name(el)} reaches outside the frame (${Math.round(r.left)}–${Math.round(r.right)}px of ${width}px)`,
+                );
+            }
+            if (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) continue;
+            if (
+                /hidden|clip/.test(style.overflowX) &&
+                el.scrollWidth > el.clientWidth + 1
+            ) {
+                problems.push(
+                    `${name(el)} clips its content sideways (${el.scrollWidth}px in ${el.clientWidth}px)`,
+                );
+            }
+            if (
+                /hidden|clip/.test(style.overflowY) &&
+                el.scrollHeight > el.clientHeight + 1
+            ) {
+                problems.push(
+                    `${name(el)} clips its content (${el.scrollHeight}px in ${el.clientHeight}px)`,
+                );
+            }
+        }
+        return [...new Set(problems)].slice(0, 8);
+    });
+}
+
+// Every control of a block works on its own fixtures (B2): each driver uses
+// the block as a reader would and returns what did not answer.
+const errorsShown = (frame: Frame) =>
+    frame.locator('[data-slot="field-error"]:visible').count();
+const focusedHeading = (frame: Frame) =>
+    frame.evaluate(() =>
+        document.activeElement?.matches("h1")
+            ? (document.activeElement.textContent ?? "")
+            : "",
+    );
+const toastTitles = (frame: Frame) =>
+    frame.locator('[data-slot="toast-title"]').allTextContents();
+
+async function signIn(page: Page, frame: Frame): Promise<string[]> {
+    const found: string[] = [];
+    await frame.getByRole("button", { name: "Sign in", exact: true }).click();
+    if ((await errorsShown(frame)) !== 2)
+        found.push("an empty sign-in shows no error under both fields");
+    if (
+        !(await frame.evaluate(
+            () =>
+                (document.activeElement as HTMLInputElement)?.type === "email",
+        ))
+    )
+        found.push("the focus did not move to the email");
+    await frame.getByLabel("Email").fill("ada@example.com");
+    const password = frame.locator('[data-slot="password-input-input"]');
+    await password.fill("analytical-engine");
+    await frame.getByRole("button", { name: "Show password" }).click();
+    if ((await password.getAttribute("type")) !== "text")
+        found.push("the password is not shown by its toggle");
+    await frame.getByRole("button", { name: "Sign in", exact: true }).click();
+    await page.waitForTimeout(1200);
+    if (!(await toastTitles(frame)).includes("Signed in"))
+        found.push("a valid sign-in ends in no toast");
+    return found;
+}
+
+// A sidebar shell collapses to icons from its trigger and comes back with
+// Ctrl+B, on the desktop column.
+async function shellCollapses(page: Page, frame: Frame, found: string[]) {
+    const column = frame.locator('[data-slot="sidebar"][data-state]');
+    await frame.locator('[data-slot="sidebar-trigger"]').click();
+    await page.waitForTimeout(300);
+    if ((await column.getAttribute("data-state")) !== "collapsed")
+        found.push("the trigger does not collapse the sidebar");
+    if ((await column.getAttribute("data-collapsible")) !== "icon")
+        found.push("the sidebar does not collapse to icons");
+    await page.keyboard.press("Control+b");
+    await page.waitForTimeout(300);
+    if ((await column.getAttribute("data-state")) !== "expanded")
+        found.push("Ctrl+B does not expand the sidebar");
+}
+
+const BLOCK_USES: Record<
+    string,
+    (page: Page, frame: Frame) => Promise<string[]>
+> = {
+    "authentication-01": signIn,
+    "authentication-02": signIn,
+    "authentication-03": async (page, frame) => {
+        const found: string[] = [];
+        const create = frame.getByRole("button", { name: "Create account" });
+        await create.click();
+        if ((await errorsShown(frame)) !== 3)
+            found.push("an empty sign-up shows no error under each field");
+        const password = frame.locator('[data-slot="password-input-input"]');
+        const met = () => frame.locator("li", { hasText: "(met)" }).count();
+        await password.fill("abcdefgh");
+        if ((await met()) !== 1)
+            found.push("“abcdefgh” does not meet one rule");
+        await password.fill("Abcdefg1!");
+        if ((await met()) !== 4)
+            found.push("“Abcdefg1!” does not meet every rule");
+        await frame.getByLabel("Name").fill("Ada Lovelace");
+        await frame.getByLabel("Email").fill("ada@example.com");
+        await create.click();
+        if (
+            !(await frame
+                .getByText("Accept the terms to create an account.")
+                .isVisible())
+        )
+            found.push("the terms are not asked for");
+        await frame.getByRole("checkbox").click();
+        await create.click();
+        await page.waitForTimeout(1200);
+        if (!(await focusedHeading(frame)).includes("Check your inbox"))
+            found.push(
+                "a valid sign-up does not focus its check-your-inbox view",
+            );
+        return found;
+    },
+    "authentication-04": async (page, frame) => {
+        const found: string[] = [];
+        const resend = frame.getByRole("button", { name: /Resend code/ });
+        const before = await resend.textContent();
+        if (!(await resend.isDisabled()))
+            found.push("resend is enabled before its countdown ends");
+        await frame.getByRole("button", { name: "Verify email" }).click();
+        if ((await errorsShown(frame)) !== 1)
+            found.push("an incomplete code shows no error");
+        await page.waitForTimeout(1100);
+        if ((await resend.textContent()) === before)
+            found.push(`the countdown did not move (${before})`);
+        await frame.locator('[data-slot="otp-field-input"]').first().focus();
+        await page.keyboard.type("123456");
+        await page.waitForTimeout(1200);
+        if (!(await focusedHeading(frame)).includes("Email verified"))
+            found.push("a whole code does not end in the verified view");
+        return found;
+    },
+    "authentication-05": async (page, frame) => {
+        const found: string[] = [];
+        await frame.getByRole("button", { name: "Send reset link" }).click();
+        if ((await errorsShown(frame)) !== 1)
+            found.push("an empty request shows no error");
+        await frame.getByLabel("Email").fill("ada@example.com");
+        await frame.getByRole("button", { name: "Send reset link" }).click();
+        await page.waitForTimeout(1000);
+        if (!(await focusedHeading(frame)).includes("Set a new password"))
+            found.push("the request does not move to the new password");
+        const [password, confirm] = await frame
+            .locator('[data-slot="password-input-input"]')
+            .all();
+        await password?.fill("Lovelace1815");
+        await confirm?.fill("Lovelace1816");
+        const reset = frame.getByRole("button", { name: "Reset password" });
+        await reset.click();
+        if (!(await frame.getByText("The passwords do not match").isVisible()))
+            found.push("a mismatch is not reported");
+        await confirm?.fill("Lovelace1815");
+        await reset.click();
+        await page.waitForTimeout(1000);
+        if (!(await focusedHeading(frame)).includes("Password reset"))
+            found.push("a valid password does not end in the success view");
+        await frame.getByRole("button", { name: "Back to sign in" }).click();
+        if (!(await focusedHeading(frame)).includes("Forgot your password"))
+            found.push("the success view does not lead back");
+        return found;
+    },
+    "application-shell-01": async (page, frame) => {
+        const found: string[] = [];
+        await frame
+            .getByRole("button", { name: "Orders", exact: true })
+            .click();
+        await page.waitForTimeout(200);
+        if (!(await focusedHeading(frame)).includes("Orders"))
+            found.push("choosing a page does not focus its title");
+        if (
+            (await frame
+                .locator('[data-slot="breadcrumb-page"]')
+                .textContent()) !== "Orders"
+        )
+            found.push("the breadcrumb does not follow the page");
+        await shellCollapses(page, frame, found);
+        await frame
+            .getByRole("button", { name: "Ada Lovelace, account menu" })
+            .click();
+        await frame.getByRole("menuitem", { name: "Log out" }).click();
+        await page.waitForTimeout(400);
+        if (!(await toastTitles(frame)).includes("Signed out"))
+            found.push("the user menu's log out ends in no toast");
+        const narrow = await open(page, "application-shell-01", 720, {
+            theme: "light",
+            width: 375,
+        });
+        await narrow.locator('[data-slot="sidebar-trigger"]').click();
+        await page.waitForTimeout(500);
+        await narrow
+            .getByRole("dialog")
+            .getByRole("button", { name: "Customers" })
+            .click();
+        await page.waitForTimeout(500);
+        if ((await narrow.getByRole("dialog").count()) !== 0)
+            found.push("choosing a page in the drawer does not close it");
+        if (
+            (await narrow
+                .locator('[data-slot="breadcrumb-page"]')
+                .textContent()) !== "Customers"
+        )
+            found.push("the drawer's page is not shown");
+        return found;
+    },
+    "application-shell-02": async (page, frame) => {
+        const found: string[] = [];
+        const group = frame.getByRole("button", { name: "Workspace" });
+        await group.click();
+        if (await frame.getByRole("button", { name: "Inbox" }).isVisible())
+            found.push("a folded group still shows its pages");
+        await group.click();
+        const projects = frame.getByRole("button", { name: "Projects" });
+        await projects.click();
+        if ((await projects.getAttribute("aria-expanded")) !== "true")
+            found.push("an item does not open the pages under it");
+        await frame.getByRole("button", { name: "Mobile app" }).click();
+        await page.waitForTimeout(200);
+        if (!(await focusedHeading(frame)).includes("Mobile app"))
+            found.push("choosing a sub-page does not focus its title");
+        await page.keyboard.press("Control+k");
+        await page.waitForTimeout(400);
+        const search = frame.getByRole("dialog");
+        if (!(await search.isVisible()))
+            found.push("Ctrl+K does not open the command search");
+        await page.keyboard.type("Billing");
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(600);
+        if (!(await focusedHeading(frame)).includes("Billing"))
+            found.push("the command search does not go to the page");
+        if (
+            (await frame
+                .getByRole("button", { name: "Settings" })
+                .getAttribute("aria-expanded")) !== "true"
+        )
+            found.push("the command search does not unfold the way to it");
+        await frame.getByRole("button", { name: /switch team/ }).click();
+        await frame.getByRole("menuitemradio", { name: "Globex" }).click();
+        await page.waitForTimeout(300);
+        if (
+            (await frame
+                .getByRole("button", { name: /switch team/ })
+                .count()) !== 1 ||
+            !(
+                (await frame
+                    .getByRole("button", { name: /switch team/ })
+                    .getAttribute("aria-label")) ?? ""
+            ).startsWith("Globex")
+        )
+            found.push("the team switcher does not switch the team");
+        return found;
+    },
+    "application-shell-03": async (page, frame) => {
+        const found: string[] = [];
+        await frame.getByRole("link", { name: "Team", exact: true }).click();
+        await page.waitForTimeout(200);
+        if (!(await focusedHeading(frame)).includes("Team"))
+            found.push("a navigation link does not go to its page");
+        await frame.getByRole("button", { name: "Projects" }).click();
+        await page.waitForTimeout(300);
+        await frame.getByRole("link", { name: "Mobile app" }).click();
+        await page.waitForTimeout(300);
+        if (!(await focusedHeading(frame)).includes("Mobile app"))
+            found.push("a navigation menu's link does not go to its page");
+        const bell = frame.getByRole("button", { name: /^Notifications/ });
+        if (
+            (await bell.getAttribute("aria-label")) !==
+            "Notifications, 2 unread"
+        )
+            found.push("the bell does not say how many are unread");
+        await bell.click();
+        await frame.getByRole("button", { name: "Mark all as read" }).click();
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(300);
+        if ((await bell.getAttribute("aria-label")) !== "Notifications")
+            found.push("marking all as read leaves some unread");
+        const narrow = await open(page, "application-shell-03", 720, {
+            theme: "light",
+            width: 375,
+        });
+        await narrow.getByRole("button", { name: "Open navigation" }).click();
+        await page.waitForTimeout(500);
+        await narrow
+            .getByRole("dialog")
+            .getByRole("button", { name: "Revenue" })
+            .click();
+        await page.waitForTimeout(500);
+        if (!(await focusedHeading(narrow)).includes("Revenue"))
+            found.push("the drawer's navigation does not go to its page");
+        return found;
+    },
+    "application-shell-04": async (page, frame) => {
+        const found: string[] = [];
+        await frame.getByRole("treeitem", { name: "README.md" }).click();
+        await page.waitForTimeout(200);
+        const tab = frame.getByRole("tab", { name: "README.md" });
+        if ((await tab.getAttribute("aria-selected")) !== "true")
+            found.push("choosing a file in the tree does not open its tab");
+        await frame.getByRole("button", { name: "Close README.md" }).click();
+        if ((await frame.getByRole("tab", { name: "README.md" }).count()) !== 0)
+            found.push("closing a tab leaves it open");
+        if (
+            (await frame
+                .getByRole("tab", { name: "app.tsx" })
+                .getAttribute("aria-selected")) !== "true"
+        )
+            found.push("closing the tab in front does not show the one before");
+        const separator = frame.getByRole("separator", {
+            name: "Resize the explorer",
+        });
+        const before = await separator.getAttribute("aria-valuenow");
+        await separator.focus();
+        await page.keyboard.press("ArrowRight");
+        await page.waitForTimeout(200);
+        if ((await separator.getAttribute("aria-valuenow")) === before)
+            found.push("the separator does not resize with the keyboard");
+        const narrow = await open(page, "application-shell-04", 720, {
+            theme: "light",
+            width: 375,
+        });
+        const stacked = narrow.getByRole("separator", {
+            name: "Resize the explorer",
+        });
+        if ((await stacked.getAttribute("aria-orientation")) !== "horizontal")
+            found.push("the panes do not stack on a phone");
+        return found;
+    },
+    "dashboard-01": async (page, frame) => {
+        const found: string[] = [];
+        if (
+            (await frame
+                .getByRole("list", { name: "This month" })
+                .locator('[data-slot="badge"]')
+                .count()) !== 4
+        )
+            found.push("the stat cards show no trend badges");
+        const summary = frame.getByText(/in the last \d+ days/);
+        const before = await summary.textContent();
+        await frame.getByText("90 days", { exact: true }).click();
+        await page.waitForTimeout(300);
+        const after = (await summary.textContent()) ?? "";
+        if (after === before || !after.includes("90 days"))
+            found.push("the range toggle does not change the chart's data");
+        if ((await frame.locator("[_echarts_instance_] svg").count()) < 1)
+            found.push("the chart is not drawn");
+        const total = frame.getByRole("columnheader", { name: /Total/ });
+        await total.click();
+        await page.waitForTimeout(200);
+        if (!(await total.getAttribute("aria-sort")))
+            found.push("the orders grid does not sort");
+        return found;
+    },
+    "dashboard-02": async (page, frame) => {
+        const found: string[] = [];
+        const latency = frame.getByRole("tab", { name: "Latency" });
+        await latency.click();
+        await page.waitForTimeout(300);
+        if ((await latency.getAttribute("aria-selected")) !== "true")
+            found.push("the metric tabs do not switch");
+        if (!(await frame.getByText(/^Milliseconds/).isVisible()))
+            found.push("the latency tab does not show its chart");
+        if ((await frame.locator("[_echarts_instance_] svg").count()) < 1)
+            found.push("the chart is not drawn");
+        await frame.getByRole("button", { name: /Show all/ }).click();
+        if (
+            (await frame
+                .getByRole("listitem")
+                .filter({ hasText: "rotated" })
+                .count()) !== 1
+        )
+            found.push("show all does not show the rest of the feed");
+        if ((await frame.getByRole("meter").count()) !== 4)
+            found.push("the service meters are missing");
+        if ((await frame.getByRole("progressbar").count()) !== 3)
+            found.push("the sprint's progress bars are missing");
+        const filled = await frame
+            .locator('[data-slot="progress-indicator"]')
+            .first()
+            .evaluate((el) => el.getBoundingClientRect().width);
+        if (filled < 1) found.push("the sprint's progress bars are empty");
+        return found;
+    },
+    "builder-01": async (page, frame) => {
+        const found: string[] = [];
+        const items = frame.locator("[data-grid-layout-part=item]");
+        const status = frame.getByRole("status").first();
+        const start = await items.count();
+        // Brought in from the keyboard: Enter, an arrow, Enter.
+        await frame.getByLabel(/^Note widget/).focus();
+        await page.keyboard.press("Enter");
+        await page.keyboard.press("ArrowRight");
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(300);
+        if ((await items.count()) !== start + 1)
+            found.push("a widget brought in from the keyboard did not land");
+        if (!(await status.textContent())?.includes("dropped"))
+            found.push("the keyboard drop is not announced");
+        // Brought in with the mouse.
+        if (
+            !(await dragGrid(page, frame, {
+                source: "Metric widget: One number and its trend",
+            }))
+        )
+            found.push("a widget dragged onto the canvas did not land");
+        // Resized from the keyboard: grab, Shift + an arrow, drop.
+        await frame.getByLabel("Move Metric 1", { exact: true }).focus();
+        await page.keyboard.press("Space");
+        await page.keyboard.press("Shift+ArrowDown");
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(200);
+        const metric = frame.getByRole("group", { name: "Metric 1" });
+        if (((await metric.boundingBox())?.height ?? 0) < 200)
+            found.push("Shift and an arrow did not resize the card");
+        const count = await items.count();
+        await frame.getByRole("button", { name: "Remove Note 1" }).click();
+        await page.waitForTimeout(200);
+        if ((await items.count()) !== count - 1)
+            found.push("the remove button did not remove its card");
+        const edit = frame.getByRole("button", { name: "Edit layout" });
+        await edit.click();
+        if (
+            (await frame
+                .locator("[data-grid-layout-part=drag-handle]")
+                .count()) +
+                (await frame.getByLabel(/^Metric widget/).count()) !==
+            0
+        )
+            found.push("view mode still shows the handles or the catalog");
+        await edit.click();
+        await frame.getByRole("button", { name: "Reset" }).click();
+        await page.waitForTimeout(300);
+        if ((await items.count()) !== start)
+            found.push("reset did not bring the starting widgets back");
+        return found;
+    },
+    "builder-02": async (page, frame) => {
+        const found: string[] = [];
+        const items = frame.locator("[data-grid-layout-part=item]");
+        const start = await items.count();
+        await frame.getByLabel("Switch field", { exact: true }).click();
+        await page.waitForTimeout(200);
+        if ((await items.count()) !== start + 1)
+            found.push("a click on the palette did not add a field");
+        if (!(await frame.getByText("Switch properties").isVisible()))
+            found.push("a new field is not open in the properties panel");
+        await frame.getByRole("button", { name: "Edit Full name" }).click();
+        await page.waitForTimeout(100);
+        const focused = await frame.evaluate(
+            () => (document.activeElement as HTMLInputElement)?.value,
+        );
+        if (focused !== "Full name")
+            found.push("editing a field does not focus its label");
+        await page.keyboard.press("ControlOrMeta+A");
+        await page.keyboard.type("Your name");
+        if (
+            !(await frame.getByLabel("Move Your name", { exact: true }).count())
+        )
+            found.push("the label typed in the properties is not on its card");
+        // Reordered from the keyboard: grab, down, drop.
+        const before = await frame
+            .getByRole("group", { name: "Your name" })
+            .boundingBox();
+        await frame.getByLabel("Move Your name", { exact: true }).focus();
+        await page.keyboard.press("Space");
+        await page.keyboard.press("ArrowDown");
+        await page.keyboard.press("ArrowDown");
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(200);
+        const after = await frame
+            .getByRole("group", { name: "Your name" })
+            .boundingBox();
+        if (!before || !after || after.y <= before.y)
+            found.push("the keyboard did not move a field down the form");
+        await frame.getByRole("button", { name: "View JSON" }).click();
+        await page.waitForTimeout(400);
+        if (!(await frame.getByRole("dialog").getByText('"your_name"').count()))
+            found.push("the JSON dialog does not show the schema");
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(400);
+        await frame.getByRole("tab", { name: "Preview" }).click();
+        const submit = frame.getByRole("button", { name: "Submit" });
+        await submit.click();
+        if ((await errorsShown(frame)) !== 3)
+            found.push("an empty preview does not report its required fields");
+        await frame.getByLabel("Your name *").fill("Ada Lovelace");
+        await frame.getByLabel("Work email *").fill("ada@example.com");
+        await frame.getByLabel("Ticket *").click();
+        await frame.getByRole("option", { name: "Speaker" }).click();
+        await frame
+            .getByRole("checkbox", { name: "I accept the code of conduct *" })
+            .click();
+        await submit.click();
+        await page.waitForTimeout(1000);
+        if (!(await toastTitles(frame)).includes("Response sent"))
+            found.push("a complete preview ends in no toast");
+        return found;
+    },
+    "builder-03": async (page, frame) => {
+        const found: string[] = [];
+        const toggle = (name: string) =>
+            frame.locator("header").getByRole("button", { name });
+        const editorTabs = frame
+            .getByRole("tablist", { name: "Tabs" })
+            .getByRole("tab");
+        // Opened when it is not (a narrow frame starts with it closed, over
+        // the editor).
+        const show = async (name: string) => {
+            if ((await toggle(name).getAttribute("aria-pressed")) !== "true")
+                await toggle(name).click();
+        };
+        await show("Explorer");
+        await frame.getByRole("treeitem", { name: "store.ts" }).click();
+        await page.waitForTimeout(300);
+        if (
+            (await frame
+                .getByRole("tab", { name: "store.ts", selected: true })
+                .count()) !== 1
+        )
+            found.push("a file opened from the tree is not the active tab");
+        if (!(await frame.getByText("src/store.ts").first().isVisible()))
+            found.push("the active file's path is not shown");
+        await show("Properties");
+        await page.waitForTimeout(200);
+        if (
+            !(await frame
+                .getByRole("region", { name: "File properties" })
+                .getByText("TypeScript", { exact: true })
+                .isVisible())
+        )
+            found.push("the properties panel does not follow the active tab");
+        await toggle("Properties").click();
+        const count = await editorTabs.count();
+        await frame.getByRole("button", { name: "Close orders.tsx" }).click();
+        await page.waitForTimeout(200);
+        if ((await editorTabs.count()) !== count - 1)
+            found.push("a tab's close button did not close it");
+        // Split: a tab dropped on the tabset's end edge.
+        const tab = await frame
+            .getByRole("tab", { name: "README.md" })
+            .boundingBox();
+        const content = await frame
+            .locator("[data-slot=dockable-tabset]")
+            .first()
+            .boundingBox();
+        if (tab && content) {
+            await page.mouse.move(
+                tab.x + tab.width / 2,
+                tab.y + tab.height / 2,
+            );
+            await page.mouse.down();
+            await page.mouse.move(tab.x + 20, tab.y + 30, { steps: 4 });
+            await page.mouse.move(
+                content.x + content.width - 12,
+                content.y + content.height / 2,
+                { steps: 10 },
+            );
+            await page.mouse.up();
+            await page.waitForTimeout(400);
+        }
+        if ((await frame.locator("[data-slot=dockable-tabset]").count()) !== 2)
+            found.push("a tab dropped on the edge did not split the tabset");
+        const consoleToggle = toggle("Console");
+        await consoleToggle.click();
+        await page.waitForTimeout(200);
+        if (
+            !(await frame
+                .getByRole("log", { name: "Console output" })
+                .isVisible())
+        )
+            found.push("the console toggle does not open the console");
+        await consoleToggle.click();
+        await page.waitForTimeout(200);
+        if (
+            await frame.getByRole("log", { name: "Console output" }).isVisible()
+        )
+            found.push("the console toggle does not close the console");
+        return found;
+    },
+    "data-01": async (page, frame) => {
+        const found: string[] = [];
+        const count = frame.getByText(/people (in the workspace|match)/);
+        const search = frame.getByRole("searchbox", { name: "Search users" });
+        await search.fill("ada");
+        await page.waitForTimeout(200);
+        if (!/match/.test((await count.textContent()) ?? ""))
+            found.push("the search does not narrow the rows");
+        await search.fill("");
+        await frame.getByRole("combobox", { name: "Role" }).click();
+        await frame.getByRole("option", { name: "Viewer" }).click();
+        await page.waitForTimeout(200);
+        const roles = await frame
+            .locator('[data-slot="data-grid-row"]')
+            .allTextContents();
+        if (!roles.length || roles.some((row) => !row.includes("Viewer")))
+            found.push("the role filter does not narrow the rows");
+        await frame.getByRole("button", { name: "Reset" }).click();
+        // The second row: the first is the owner, whom no bulk action takes.
+        await frame
+            .locator('[data-slot="data-grid-select-cell"]')
+            .nth(1)
+            .click();
+        const bar = frame.getByRole("toolbar", { name: "Selected users" });
+        if (!(await bar.getByText("1 selected").isVisible()))
+            found.push("selecting a row shows no bulk action bar");
+        await bar.getByRole("button", { name: "Delete" }).click();
+        const confirm = frame.getByRole("alertdialog");
+        if (!(await confirm.isVisible()))
+            found.push("the bulk delete asks for no confirmation");
+        await confirm.getByRole("button", { name: "Cancel" }).click();
+        await page.waitForTimeout(400);
+        await bar.getByRole("button", { name: "Clear selection" }).click();
+        // The grid renders the columns in view: the actions are at its end.
+        const toEnd = () =>
+            frame.locator('[data-slot="data-grid"]').evaluate((grid) => {
+                grid.scrollLeft = grid.scrollWidth;
+            });
+        await toEnd();
+        await frame
+            .getByRole("button", { name: /^Actions for / })
+            .nth(1)
+            .click();
+        await frame.getByRole("menuitem", { name: "Edit" }).click();
+        const drawer = frame.getByRole("dialog", { name: "Edit user" });
+        await drawer.waitFor({ state: "visible", timeout: 3000 });
+        await drawer.getByLabel("Name").fill("");
+        await drawer.getByRole("button", { name: "Save changes" }).click();
+        if ((await errorsShown(frame)) !== 1)
+            found.push("an empty name shows no error in the drawer");
+        await drawer.getByLabel("Name").fill("Grace Brewster Hopper");
+        await drawer.getByRole("button", { name: "Save changes" }).click();
+        await page.waitForTimeout(900);
+        if (!(await toastTitles(frame)).includes("User updated"))
+            found.push("saving the drawer ends in no toast");
+        if (!(await frame.getByText("Grace Brewster Hopper").count()))
+            found.push("the edit is not in the grid");
+        await frame.getByRole("button", { name: "Page 2" }).click();
+        if (!(await frame.getByText(/^Page 2 of/).isVisible()))
+            found.push("the pages do not move");
+        await toEnd();
+        await frame
+            .getByRole("button", { name: /^Actions for / })
+            .first()
+            .click();
+        await frame.getByRole("menuitem", { name: "Delete" }).click();
+        await confirm.getByRole("button", { name: "Delete" }).click();
+        await page.waitForTimeout(900);
+        if (!(await toastTitles(frame)).includes("User deleted"))
+            found.push("a row's delete ends in no toast");
+        if ((await focusedHeading(frame)) !== "Users")
+            found.push("after a delete the focus is not on the title");
+        return found;
+    },
+    "data-02": async (page, frame) => {
+        const found: string[] = [];
+        const current = () =>
+            frame
+                .locator('[data-slot="breadcrumb-page"]')
+                .textContent()
+                .then((text) => text ?? "");
+        await frame.getByRole("treeitem", { name: "Design" }).click();
+        if ((await current()) !== "Design")
+            found.push("the tree does not move the breadcrumb");
+        await frame
+            .getByRole("navigation", { name: "Folder path" })
+            .getByRole("link", { name: "My drive" })
+            .click();
+        if ((await current()) !== "My drive")
+            found.push("the breadcrumb does not go back up");
+        await frame.getByRole("button", { name: "Photos" }).click();
+        if ((await current()) !== "Photos")
+            found.push("a folder in the list does not open");
+        const grid = frame.getByRole("button", { name: "Grid" });
+        await grid.click();
+        if ((await grid.getAttribute("aria-pressed")) !== "true")
+            found.push("the grid view does not toggle on");
+        const chooser = page.waitForEvent("filechooser");
+        await frame.locator('[data-slot="drop-zone"]').click();
+        await (await chooser).setFiles({
+            name: "Notes.txt",
+            mimeType: "text/plain",
+            buffer: Buffer.from("notes"),
+        });
+        await page.waitForTimeout(800);
+        if (!(await toastTitles(frame)).includes("File uploaded"))
+            found.push("an upload ends in no toast");
+        await frame.getByRole("button", { name: "Notes.txt" }).click();
+        const details = frame.getByRole("complementary", { name: "Details" });
+        if (!(await details.getByText("Notes.txt").isVisible()))
+            found.push("the details do not show the selected file");
+        const rule = frame.getByRole("separator", {
+            name: "Resize the folders",
+        });
+        const before = await rule.getAttribute("aria-valuenow");
+        await rule.focus();
+        await page.keyboard.press("ArrowRight");
+        if ((await rule.getAttribute("aria-valuenow")) === before)
+            found.push("the splitter does not resize");
+        // On a phone: one pane at a time, with a way back.
+        const phone = await open(page, "data-02", 720, {
+            theme: "light",
+            width: 375,
+        });
+        const focused = () =>
+            phone.evaluate(() => document.activeElement?.textContent ?? "");
+        await phone.getByRole("button", { name: "Folders" }).click();
+        if ((await focused()) !== "Folders")
+            found.push("narrow, the folders view does not take the focus");
+        await phone.getByRole("treeitem", { name: "Finance" }).click();
+        await phone.getByRole("button", { name: "Payroll.xlsx" }).click();
+        if ((await focused()) !== "Details")
+            found.push("narrow, a file does not open its details view");
+        await phone.getByRole("button", { name: "Finance" }).click();
+        if ((await focused()) !== "Finance")
+            found.push("narrow, the details do not lead back to the files");
+        return found;
+    },
+    "communication-01": async (page) => {
+        const found: string[] = [];
+        // Wide: the three panes (the docs column is narrower than they need).
+        const frame = await open(page, "communication-01", 760, {
+            theme: "light",
+            width: 1280,
+        });
+        for (const name of [
+            "Resize the mailboxes",
+            "Resize the message list",
+        ]) {
+            const rule = frame.getByRole("separator", { name });
+            const before = await rule.getAttribute("aria-valuenow");
+            await rule.focus();
+            await page.keyboard.press("ArrowRight");
+            if ((await rule.getAttribute("aria-valuenow")) === before)
+                found.push(`“${name}” does not resize`);
+        }
+        const messages = frame.getByRole("tabpanel").locator("li button");
+        // The list settles once the tab's panel has switched (Base UI keeps
+        // the leaving panel for a frame or two): counted until it does.
+        const settled = async (count: number) => {
+            for (let i = 0; i < 20 && (await messages.count()) !== count; i++)
+                await page.waitForTimeout(50);
+            return messages.count();
+        };
+        await frame
+            .getByRole("searchbox", { name: "Search mail" })
+            .fill("storage");
+        if ((await settled(1)) !== 1)
+            found.push("the search does not narrow the messages");
+        await frame.getByRole("button", { name: "Clear search" }).click();
+        await frame.getByRole("tab", { name: "Unread" }).click();
+        if ((await settled(3)) !== 3)
+            found.push("the Unread tab does not keep the unread messages");
+        await messages.first().click();
+        const subject = frame.getByRole("heading", {
+            name: "Compiler review on Thursday",
+        });
+        if (!(await subject.isVisible()))
+            found.push("selecting a message does not show it");
+        if (!(await frame.getByText("2 unread in your inbox.").isVisible()))
+            found.push("an opened message stays unread");
+        const send = frame.getByRole("button", { name: "Send" });
+        await send.click();
+        if ((await errorsShown(frame)) !== 1)
+            found.push("an empty reply shows no error");
+        await frame.getByLabel("Reply to Grace Hopper").fill("Thursday works.");
+        await send.click();
+        await page.waitForTimeout(900);
+        if (!(await toastTitles(frame)).includes("Reply sent"))
+            found.push("a reply ends in no toast");
+        if (
+            !(await frame
+                .getByRole("list", { name: "Replies" })
+                .getByText("Thursday works.")
+                .isVisible())
+        )
+            found.push("a reply does not land in the thread");
+        // On a phone: one pane at a time, with a way back.
+        const phone = await open(page, "communication-01", 760, {
+            theme: "light",
+            width: 375,
+        });
+        const focused = () =>
+            phone.evaluate(() => document.activeElement?.textContent ?? "");
+        await phone.getByRole("button", { name: /Alan Turing/ }).click();
+        if (!(await focused()).includes("Puzzle for the newsletter"))
+            found.push("narrow, a message does not open its own view");
+        await phone.getByRole("button", { name: "Inbox" }).click();
+        if ((await focused()) !== "Inbox")
+            found.push("narrow, the message does not lead back to the list");
+        await phone.getByRole("button", { name: "Mailboxes" }).click();
+        if ((await focused()) !== "Mailboxes")
+            found.push("narrow, the mailboxes view does not take the focus");
+        await phone.getByRole("button", { name: /^Starred/ }).click();
+        if ((await focused()) !== "Starred")
+            found.push("narrow, a mailbox does not lead back to its list");
+        return found;
+    },
+    "communication-02": async (page) => {
+        const found: string[] = [];
+        const frame = await open(page, "communication-02", 720, {
+            theme: "light",
+            width: 1280,
+        });
+        await frame.getByRole("button", { name: /^Alan Turing/ }).click();
+        if (
+            !(await frame
+                .getByRole("heading", { name: "Alan Turing", level: 2 })
+                .isVisible())
+        )
+            found.push("a conversation does not open");
+        const box = frame.getByRole("textbox", { name: "Message Alan Turing" });
+        await box.click();
+        await page.keyboard.type("Line one");
+        await page.keyboard.press("Shift+Enter");
+        await page.keyboard.type("line two");
+        if (!(await box.inputValue()).includes("\n"))
+            found.push("Shift+Enter does not start a new line");
+        await page.keyboard.press("Enter");
+        const thread = frame.getByRole("list", { name: "Messages" });
+        if (!(await thread.getByText("line two").isVisible()))
+            found.push("Enter does not send the message");
+        if ((await box.inputValue()) !== "")
+            found.push("a sent message stays in the composer");
+        await page.waitForTimeout(1000);
+        if (!(await frame.getByText("Alan Turing is typing…").isVisible()))
+            found.push("no typing indicator before the answer");
+        await page.waitForTimeout(1800);
+        if ((await thread.locator(":scope > li").count()) !== 4)
+            found.push("the answer does not arrive");
+        const attach = async () => {
+            const chooser = page.waitForEvent("filechooser");
+            await frame.getByRole("button", { name: "Attach files" }).click();
+            await (await chooser).setFiles({
+                name: "Notes.txt",
+                mimeType: "text/plain",
+                buffer: Buffer.from("notes"),
+            });
+        };
+        await attach();
+        const remove = frame.getByRole("button", { name: "Remove Notes.txt" });
+        if (!(await remove.isVisible()))
+            found.push("an attached file shows no chip");
+        await remove.click();
+        if (await remove.count()) found.push("a chip is not removed");
+        await attach();
+        await frame.getByRole("button", { name: "Send" }).click();
+        if (
+            !(await thread
+                .getByRole("list", { name: "Attachments" })
+                .getByText("Notes.txt")
+                .isVisible())
+        )
+            found.push("a sent attachment is not in the thread");
+        // On a phone: the list or the thread, with a way back.
+        const phone = await open(page, "communication-02", 720, {
+            theme: "light",
+            width: 375,
+        });
+        const focused = () =>
+            phone.evaluate(() => document.activeElement?.textContent ?? "");
+        await phone.getByRole("button", { name: /^Barbara Liskov/ }).click();
+        if ((await focused()) !== "Barbara Liskov")
+            found.push("narrow, a conversation does not open its own view");
+        await phone
+            .getByRole("button", { name: "Back to conversations" })
+            .click();
+        if ((await focused()) !== "Conversations")
+            found.push("narrow, the thread does not lead back to the list");
+        return found;
+    },
+    "settings-01": async (page, frame) => {
+        const found: string[] = [];
+        const focused = () =>
+            frame.evaluate(() => document.activeElement?.textContent ?? "");
+        const nav = frame.getByRole("navigation", {
+            name: "Settings sections",
+        });
+        // The nav scrolls to a section and follows the scroll.
+        await nav.getByRole("button", { name: "Security" }).click();
+        await page.waitForTimeout(300);
+        if ((await focused()) !== "Security")
+            found.push("the nav does not move the focus to its section");
+        if (
+            (await nav
+                .getByRole("button", { name: "Security" })
+                .getAttribute("aria-current")) !== "true"
+        )
+            found.push("the nav does not mark the section current");
+        await nav.getByRole("button", { name: "Profile" }).click();
+        await page.waitForTimeout(300);
+        // Profile: a photo previewed, a required name, a save.
+        const chooser = page.waitForEvent("filechooser");
+        await frame.getByRole("button", { name: "Upload photo" }).click();
+        await (await chooser).setFiles({
+            name: "photo.png",
+            mimeType: "image/png",
+            buffer: Buffer.from(
+                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+                "base64",
+            ),
+        });
+        await page.waitForTimeout(400);
+        if (!(await frame.getByAltText("Your new photo").isVisible()))
+            found.push("an uploaded photo is not previewed");
+        const name = frame.getByLabel("Name", { exact: true });
+        await name.fill("");
+        const save = frame.getByRole("button", { name: "Save profile" });
+        await save.click();
+        if ((await errorsShown(frame)) !== 1)
+            found.push("an empty name shows no error");
+        await name.fill("Ada King");
+        await save.click();
+        await page.waitForTimeout(800);
+        if (!(await toastTitles(frame)).includes("Profile saved"))
+            found.push("a valid profile ends in no toast");
+        // Notifications: a switch toggles.
+        const digest = frame.getByRole("switch", { name: "Weekly digest" });
+        await digest.click();
+        if ((await digest.getAttribute("aria-checked")) !== "true")
+            found.push("a notification switch does not toggle");
+        // Security: the password is checked, then changed.
+        const update = frame.getByRole("button", { name: "Update password" });
+        await update.click();
+        if ((await errorsShown(frame)) !== 2)
+            found.push("an empty password change shows no errors");
+        const [current, next, confirm] = await frame
+            .locator('[data-slot="password-input-input"]')
+            .all();
+        await current?.fill("analytical-engine");
+        await next?.fill("Lovelace1815");
+        await confirm?.fill("Lovelace1816");
+        await update.click();
+        if (!(await frame.getByText("The passwords do not match.").isVisible()))
+            found.push("a mismatched confirmation is not reported");
+        await confirm?.fill("Lovelace1815");
+        await update.click();
+        await page.waitForTimeout(800);
+        if (!(await toastTitles(frame)).includes("Password changed"))
+            found.push("a valid password change ends in no toast");
+        // Two-factor: Enable shows the OTP step; a whole code turns it on.
+        await frame.getByRole("button", { name: "Enable" }).click();
+        await page.waitForTimeout(200);
+        const slots = frame.locator('[data-slot="otp-field-input"]');
+        if (!(await slots.first().isVisible()))
+            found.push("enabling two-factor shows no OTP step");
+        await page.keyboard.type("123456");
+        await page.waitForTimeout(900);
+        if (!(await frame.getByRole("button", { name: "Disable" }).isVisible()))
+            found.push("a whole code does not turn two-factor on");
+        // Sessions: one revoked.
+        await frame.getByRole("button", { name: "Revoke iPhone" }).click();
+        await page.waitForTimeout(600);
+        if (await frame.getByRole("button", { name: "Revoke iPhone" }).count())
+            found.push("a revoked session stays listed");
+        // Danger zone: Delete waits for the phrase.
+        await frame
+            .getByRole("button", { name: "Delete account", exact: true })
+            .first()
+            .click();
+        const dialog = frame.getByRole("alertdialog");
+        await dialog.waitFor({ state: "visible" });
+        const remove = dialog.getByRole("button", { name: "Delete account" });
+        if (!(await remove.isDisabled()))
+            found.push("deleting is enabled before the phrase is typed");
+        await dialog.getByLabel("Confirmation").fill("delete my account");
+        await remove.click();
+        await page.waitForTimeout(1000);
+        if (
+            !(await toastTitles(frame)).includes(
+                "Account scheduled for deletion",
+            )
+        )
+            found.push("a confirmed deletion ends in no toast");
+        return found;
+    },
+    "settings-02": async (page, frame) => {
+        const found: string[] = [];
+        // Plans: another card chosen, then switched to.
+        await frame.getByRole("radio", { name: /^Business/ }).click();
+        const change = frame.getByRole("button", {
+            name: "Switch to Business",
+        });
+        if (!(await change.isVisible()))
+            found.push("choosing another plan offers no switch");
+        await change.click();
+        await page.waitForTimeout(800);
+        if (!(await toastTitles(frame)).includes("Plan changed"))
+            found.push("a plan switch ends in no toast");
+        if (
+            !(await frame.evaluate(
+                () => document.activeElement?.getAttribute("role") === "radio",
+            ))
+        )
+            found.push("the focus does not go back to the chosen plan");
+        if (
+            !(await frame.getByText("You are on the Business plan").isVisible())
+        )
+            found.push("the switched plan is not the current one");
+        if ((await frame.getByRole("meter").count()) !== 3)
+            found.push("the usage is not three meters");
+        // Payment method: the dialog's form is checked, then saved.
+        await frame.getByRole("button", { name: "Edit" }).click();
+        const dialog = frame.getByRole("dialog", {
+            name: "Edit payment method",
+        });
+        await dialog.waitFor({ state: "visible" });
+        const save = dialog.getByRole("button", { name: "Save card" });
+        await save.click();
+        if ((await errorsShown(frame)) !== 3)
+            found.push("an empty card shows no error under its fields");
+        await dialog.getByLabel("Card number").fill("4111 1111 1111 1111");
+        await dialog.getByLabel("Expiry").fill("09/29");
+        await dialog.getByLabel("CVC").fill("123");
+        await save.click();
+        await page.waitForTimeout(800);
+        if (!(await frame.getByText("Visa ending in 1111").isVisible()))
+            found.push("a saved card does not replace the one shown");
+        // Invoices: one downloaded.
+        await frame.getByRole("button", { name: "Download INV-2048" }).click();
+        await page.waitForTimeout(600);
+        if (!(await toastTitles(frame)).includes("Invoice downloaded"))
+            found.push("a download ends in no toast");
+        return found;
+    },
+    "onboarding-01": async (page, frame) => {
+        const found: string[] = [];
+        const focused = () =>
+            frame.evaluate(() => document.activeElement?.textContent ?? "");
+        const next = frame.getByRole("button", { name: "Continue" });
+        await next.click();
+        if ((await errorsShown(frame)) !== 3)
+            found.push("an empty first step shows no error under each field");
+        const steps = frame.locator('[data-slot="steps-trigger"]');
+        if (!(await steps.nth(1).isDisabled()))
+            found.push("a step ahead opens before this one is valid");
+        await frame.getByLabel("Workspace name").fill("Acme Labs");
+        if (
+            (await frame.getByLabel("Workspace URL").inputValue()) !==
+            "acme-labs"
+        )
+            found.push("the name does not suggest the URL");
+        await frame.getByRole("combobox", { name: "Team size" }).click();
+        await frame.getByRole("option", { name: "2–10" }).click();
+        await next.click();
+        await page.waitForTimeout(200);
+        if ((await focused()) !== "Invite your team")
+            found.push("a valid step does not move on to the next");
+        // Invitations: tags, and a refused address.
+        const people = frame.locator('[data-slot="tags-input-input"]');
+        await people.fill("ada@example.com");
+        await page.keyboard.press("Enter");
+        await people.fill("not-an-email");
+        await page.keyboard.press("Enter");
+        if ((await frame.locator('[data-slot="tags-input-tag"]').count()) !== 1)
+            found.push("an address is not added as a tag");
+        if (
+            !(await frame
+                .getByText("not-an-email is not an email address.")
+                .isVisible())
+        )
+            found.push("a wrong address is not refused with its reason");
+        // Back keeps the values.
+        await frame.getByRole("button", { name: "Back" }).first().click();
+        await page.waitForTimeout(200);
+        if (
+            (await frame.getByLabel("Workspace name").inputValue()) !==
+            "Acme Labs"
+        )
+            found.push("Back does not keep the values");
+        await next.click();
+        await page.waitForTimeout(200);
+        if ((await frame.locator('[data-slot="tags-input-tag"]').count()) !== 1)
+            found.push("the invitations are lost going back and forth");
+        await frame.getByRole("button", { name: "Continue" }).click();
+        await page.waitForTimeout(200);
+        const create = frame.getByRole("button", { name: "Create workspace" });
+        await create.click();
+        if (
+            !(await frame.getByText("Choose a plan to start with.").isVisible())
+        )
+            found.push("creating with no plan is not refused");
+        await frame.getByRole("radio", { name: /^Pro/ }).click();
+        await create.click();
+        await page.waitForTimeout(1200);
+        if ((await focused()) !== "Acme Labs is ready")
+            found.push("creating does not end in the done view");
+        return found;
+    },
+    "scheduling-01": async (page, frame) => {
+        const found: string[] = [];
+        const focused = () =>
+            frame.evaluate(() => document.activeElement?.textContent ?? "");
+        const nextButton = frame.getByRole("button", {
+            name: "Next",
+            exact: true,
+        });
+        if (!(await nextButton.isDisabled()))
+            found.push("Next is enabled before a slot is chosen");
+        // A date: the first open one, this month or the next.
+        const open = frame.locator(
+            '[data-slot="calendar-item"]:not([data-disabled])',
+        );
+        if ((await open.count()) === 0)
+            await frame.locator('[data-slot="calendar-next-button"]').click();
+        await open.first().click();
+        const options = frame.locator(
+            '[data-slot="listbox-item"]:not([aria-disabled="true"])',
+        );
+        if ((await options.count()) === 0)
+            found.push("picking a date lists no slot");
+        const first = (await options.first().textContent()) ?? "";
+        // The time zone rewrites the times.
+        await frame.getByRole("combobox", { name: "Time zone" }).click();
+        await frame.getByRole("option", { name: "Tokyo" }).click();
+        await page.waitForTimeout(200);
+        if ((await options.first().textContent()) === first)
+            found.push("another time zone does not change the times");
+        await options.first().click();
+        await nextButton.click();
+        await page.waitForTimeout(200);
+        if ((await focused()) !== "Your details")
+            found.push("Next does not open the details");
+        const confirm = frame.getByRole("button", { name: "Confirm booking" });
+        await confirm.click();
+        if ((await errorsShown(frame)) !== 2)
+            found.push("empty details show no error under each field");
+        await frame.getByLabel("Name").fill("Ada Lovelace");
+        await frame.getByLabel("Email").fill("ada@example.com");
+        await confirm.click();
+        await page.waitForTimeout(1200);
+        if (!(await focused()).startsWith("You are booked"))
+            found.push("a booking does not end in its confirmation");
+        if (!(await frame.getByText("(Tokyo)").isVisible()))
+            found.push("the confirmation does not sum up the time zone");
+        return found;
+    },
+};
+
+for (const example of selected.filter((e) => e.level === "blocks")) {
+    const say = (problem: string) =>
+        problems.push(`${example.id} (widths): ${problem}`);
+    const widest = Math.max(...BLOCK_WIDTHS);
+    const page = await browser.newPage({
+        viewport: { width: widest + 80, height: example.height + 100 },
+    });
+    page.on("pageerror", (error) => say(`page error: ${error.message}`));
+    try {
+        for (const width of BLOCK_WIDTHS) {
+            for (const name of THEMES.map((t) => t.name)) {
+                const frame = await open(page, example.id, example.height, {
+                    theme: name,
+                    width,
+                });
+                for (const p of await fitProblems(frame))
+                    say(`at ${width}px (${name}): ${p}`);
+                if (values.screenshots) {
+                    await page.locator("iframe").screenshot({
+                        path: path.join(
+                            values.screenshots,
+                            `${example.id}-${width}-${name}.png`,
+                        ),
+                    });
+                }
+            }
+        }
+        const use = BLOCK_USES[example.id];
+        if (!use) say("no driver in BLOCK_USES uses its controls (B2)");
+        else {
+            const frame = await open(page, example.id, example.height, {
+                theme: "light",
+            });
+            for (const p of await use(page, frame)) say(`using it: ${p}`);
+        }
+    } catch (error) {
+        say(error instanceof Error ? error.message : String(error));
+    }
+    await page.close();
+    console.log(
+        `${problems.some((p) => p.startsWith(`${example.id} (widths):`)) ? "✗" : "✓"} ${example.id} (widths)`,
+    );
+}
+
 // ─── Overlay promotion (v1.3 §5.4) ──────────────────────────────────────────
 //
 // Each modal trigger, opened and closed in the v1.3 host (HOST_V13), every
@@ -1283,6 +2525,21 @@ const MODALS: Record<string, { width?: number; slot: string }> = {
     // The command palette in a dialog (Epic #166).
     command: { slot: "dialog-trigger" },
     sidebar: { width: 400, slot: "sidebar-trigger" },
+    // A block's dialog: the change-email dialog of the verify block.
+    "authentication-04": { slot: "dialog-trigger" },
+    // The shells' drawers on a phone, and the command search.
+    "application-shell-01": { width: 400, slot: "sidebar-trigger" },
+    "application-shell-02": { slot: "dialog-trigger" },
+    "application-shell-03": { width: 400, slot: "drawer-trigger" },
+    "dashboard-01": { width: 400, slot: "sidebar-trigger" },
+    // The form builder's JSON dialog.
+    "builder-02": { slot: "dialog-trigger" },
+    // The users block's drawer, from "Add user" (a row's Edit and the delete
+    // confirmations open from code, from a menu or the bulk bar).
+    "data-01": { slot: "drawer-trigger" },
+    // The account's deletion confirmation, and the billing's card dialog.
+    "settings-01": { slot: "alert-dialog-trigger" },
+    "settings-02": { slot: "dialog-trigger" },
 };
 const PAGE = { width: 1200, height: 900 };
 const near = (a: number, b: number, by = 1) => Math.abs(a - b) <= by;

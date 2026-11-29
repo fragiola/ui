@@ -6,7 +6,8 @@
 // Levels are the component categories of the docs sidebar, in the same
 // order. The registry's own groups (atoms / families / ui) do not partition
 // the examples: no example shows a family on its own, and ui would hold
-// 23 of the 28.
+// 23 of the 28. Blocks are one level: their categories (Authentication, …)
+// are docs pages, not levels.
 //
 // Themes: this project has no example themes of its own, only the two
 // schemes every palette declares, so it declares one `light` and one `dark`
@@ -35,6 +36,7 @@ export const LEVELS = [
     { id: "navigation", title: "Navigation" },
     { id: "display", title: "Display" },
     { id: "special", title: "Special" },
+    { id: "blocks", title: "Blocks" },
 ] as const satisfies readonly Level[];
 
 export type LevelId = (typeof LEVELS)[number]["id"];

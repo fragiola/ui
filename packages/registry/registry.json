@@ -2830,6 +2830,1274 @@
                     "target": "@ui/data-grid.tsx"
                 }
             ]
+        },
+        {
+            "name": "authentication-01",
+            "type": "registry:block",
+            "title": "Authentication 01",
+            "description": "A sign-in card: email, password with its visibility toggle and the forgot link, remember me, and single sign-on or a passkey as the other ways in. Validates on submit with a message under each field and ends in a toast. A block: a composition of registry items, installed to components/blocks/authentication-01/, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/card",
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/link",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/password-input",
+                "@fragiola/separator",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/authentication-01/authentication-01.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/authentication-01/authentication-01.tsx"
+                },
+                {
+                    "path": "registry/blocks/authentication-01/components/provider-buttons.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/authentication-01/components/provider-buttons.tsx"
+                },
+                {
+                    "path": "registry/blocks/authentication-01/components/sign-in-form.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/authentication-01/components/sign-in-form.tsx"
+                },
+                {
+                    "path": "registry/blocks/authentication-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/authentication-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "authentication-02",
+            "type": "registry:block",
+            "title": "Authentication 02",
+            "description": "A split sign-in: the form beside a cover panel tinted with palette-blue, one column on a phone (the cover hidden). Email, password, remember me, the forgot link and the other ways in; validates on submit and ends in a toast. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/link",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/password-input",
+                "@fragiola/separator",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/authentication-02/authentication-02.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/authentication-02/authentication-02.tsx"
+                },
+                {
+                    "path": "registry/blocks/authentication-02/components/cover-panel.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/authentication-02/components/cover-panel.tsx"
+                },
+                {
+                    "path": "registry/blocks/authentication-02/components/provider-buttons.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/authentication-02/components/provider-buttons.tsx"
+                },
+                {
+                    "path": "registry/blocks/authentication-02/components/sign-in-form.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/authentication-02/components/sign-in-form.tsx"
+                },
+                {
+                    "path": "registry/blocks/authentication-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/authentication-02/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "authentication-03",
+            "type": "registry:block",
+            "title": "Authentication 03",
+            "description": "A sign-up card: name, email, a password with a live checklist of its rules, the terms to accept and the other ways in. Every rule must pass; submitting ends in a check-your-inbox view. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/card",
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/link",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/password-input",
+                "@fragiola/separator",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/authentication-03/authentication-03.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/authentication-03/authentication-03.tsx"
+                },
+                {
+                    "path": "registry/blocks/authentication-03/components/check-inbox.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/authentication-03/components/check-inbox.tsx"
+                },
+                {
+                    "path": "registry/blocks/authentication-03/components/password-rules.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/authentication-03/components/password-rules.tsx"
+                },
+                {
+                    "path": "registry/blocks/authentication-03/components/provider-buttons.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/authentication-03/components/provider-buttons.tsx"
+                },
+                {
+                    "path": "registry/blocks/authentication-03/components/sign-up-form.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/authentication-03/components/sign-up-form.tsx"
+                },
+                {
+                    "path": "registry/blocks/authentication-03/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/authentication-03/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "authentication-04",
+            "type": "registry:block",
+            "title": "Authentication 04",
+            "description": "Verify an email: a six-digit OTP field that submits when whole, a resend button with its countdown, and a dialog to change the address. Ends in a verified view. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/dialog",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/otp-field",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/authentication-04/authentication-04.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/authentication-04/authentication-04.tsx"
+                },
+                {
+                    "path": "registry/blocks/authentication-04/components/change-email-dialog.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/authentication-04/components/change-email-dialog.tsx"
+                },
+                {
+                    "path": "registry/blocks/authentication-04/components/resend-button.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/authentication-04/components/resend-button.tsx"
+                },
+                {
+                    "path": "registry/blocks/authentication-04/components/verified.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/authentication-04/components/verified.tsx"
+                },
+                {
+                    "path": "registry/blocks/authentication-04/components/verify-form.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/authentication-04/components/verify-form.tsx"
+                },
+                {
+                    "path": "registry/blocks/authentication-04/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/authentication-04/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "authentication-05",
+            "type": "registry:block",
+            "title": "Authentication 05",
+            "description": "Reset a password in one block with three states: request a link by email, set a new password (rules and confirmation), then a success view back to sign in; the focus follows each step's heading. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/alert",
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/link",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/password-input"
+            ],
+            "dependencies": ["lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/authentication-05/authentication-05.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/authentication-05/authentication-05.tsx"
+                },
+                {
+                    "path": "registry/blocks/authentication-05/components/done-step.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/authentication-05/components/done-step.tsx"
+                },
+                {
+                    "path": "registry/blocks/authentication-05/components/new-password-step.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/authentication-05/components/new-password-step.tsx"
+                },
+                {
+                    "path": "registry/blocks/authentication-05/components/request-step.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/authentication-05/components/request-step.tsx"
+                },
+                {
+                    "path": "registry/blocks/authentication-05/components/step-title.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/authentication-05/components/step-title.tsx"
+                },
+                {
+                    "path": "registry/blocks/authentication-05/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/authentication-05/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "application-shell-01",
+            "type": "registry:block",
+            "title": "Application Shell 01",
+            "description": "A sidebar that collapses to icons (its trigger, the rail or Ctrl/⌘+B), a header with the breadcrumb of the current page and the user menu at the foot of the column; a drawer in its place on a narrow page. Choosing a page updates the breadcrumb and moves the focus to its title. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/breadcrumb",
+                "@fragiola/cn",
+                "@fragiola/dropdown-menu",
+                "@fragiola/foundation",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/separator",
+                "@fragiola/sidebar",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/application-shell-01/application-shell-01.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/application-shell-01/application-shell-01.tsx"
+                },
+                {
+                    "path": "registry/blocks/application-shell-01/components/app-shell.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/application-shell-01/components/app-shell.tsx"
+                },
+                {
+                    "path": "registry/blocks/application-shell-01/components/app-sidebar.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/application-shell-01/components/app-sidebar.tsx"
+                },
+                {
+                    "path": "registry/blocks/application-shell-01/components/page-placeholder.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/application-shell-01/components/page-placeholder.tsx"
+                },
+                {
+                    "path": "registry/blocks/application-shell-01/components/user-menu.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/application-shell-01/components/user-menu.tsx"
+                },
+                {
+                    "path": "registry/blocks/application-shell-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/application-shell-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "application-shell-02",
+            "type": "registry:block",
+            "title": "Application Shell 02",
+            "description": "An inset sidebar: a team switcher at the top, groups that fold and items that open the pages under them, and in the header a command search on ⌘K or Ctrl+K that goes to any page or team. A drawer on a narrow page. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/breadcrumb",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/command",
+                "@fragiola/dialog",
+                "@fragiola/dropdown-menu",
+                "@fragiola/foundation",
+                "@fragiola/kbd",
+                "@fragiola/palette-neutral",
+                "@fragiola/separator",
+                "@fragiola/sidebar",
+                "@fragiola/text"
+            ],
+            "dependencies": ["lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/application-shell-02/application-shell-02.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/application-shell-02/application-shell-02.tsx"
+                },
+                {
+                    "path": "registry/blocks/application-shell-02/components/command-search.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/application-shell-02/components/command-search.tsx"
+                },
+                {
+                    "path": "registry/blocks/application-shell-02/components/nav-groups.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/application-shell-02/components/nav-groups.tsx"
+                },
+                {
+                    "path": "registry/blocks/application-shell-02/components/team-switcher.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/application-shell-02/components/team-switcher.tsx"
+                },
+                {
+                    "path": "registry/blocks/application-shell-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/application-shell-02/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "application-shell-03",
+            "type": "registry:block",
+            "title": "Application Shell 03",
+            "description": "A top navigation: the header holds a navigation menu (links, and menus of the pages under them), a notifications popover that marks them read and the avatar's menu; under 42rem the navigation moves into a drawer. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/drawer",
+                "@fragiola/dropdown-menu",
+                "@fragiola/foundation",
+                "@fragiola/navigation-menu",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/popover",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/application-shell-03/application-shell-03.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/application-shell-03/application-shell-03.tsx"
+                },
+                {
+                    "path": "registry/blocks/application-shell-03/components/account-menu.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/application-shell-03/components/account-menu.tsx"
+                },
+                {
+                    "path": "registry/blocks/application-shell-03/components/mobile-nav.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/application-shell-03/components/mobile-nav.tsx"
+                },
+                {
+                    "path": "registry/blocks/application-shell-03/components/notifications.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/application-shell-03/components/notifications.tsx"
+                },
+                {
+                    "path": "registry/blocks/application-shell-03/components/top-nav.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/application-shell-03/components/top-nav.tsx"
+                },
+                {
+                    "path": "registry/blocks/application-shell-03/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/application-shell-03/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "application-shell-04",
+            "type": "registry:block",
+            "title": "Application Shell 04",
+            "description": "An explorer: the project's files in a Tree, in a resizable Splitter pane beside the open files in tabs. Choosing a file opens it in a tab; the separator resizes by pointer and keyboard; under 40rem the panes stack. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/palette-surface",
+                "@fragiola/splitter",
+                "@fragiola/tabs",
+                "@fragiola/tree"
+            ],
+            "dependencies": ["@fragiola/tree-react@^0.1.0", "lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/application-shell-04/application-shell-04.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/application-shell-04/application-shell-04.tsx"
+                },
+                {
+                    "path": "registry/blocks/application-shell-04/components/editor-tabs.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/application-shell-04/components/editor-tabs.tsx"
+                },
+                {
+                    "path": "registry/blocks/application-shell-04/components/file-tree.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/application-shell-04/components/file-tree.tsx"
+                },
+                {
+                    "path": "registry/blocks/application-shell-04/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/application-shell-04/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "dashboard-01",
+            "type": "registry:block",
+            "title": "Dashboard 01",
+            "description": "Analytics in Application Shell 01: stat cards with trend badges, daily visitors as an area chart with a 7, 30 or 90-day toggle, and the recent orders in a Data Grid that sorts. Stacks on a phone, the grid scrolling inside itself. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/application-shell-01",
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/chart",
+                "@fragiola/data-grid",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-orange",
+                "@fragiola/segmented-control"
+            ],
+            "dependencies": [
+                "@fragiola/data-grid-react@^0.1.0",
+                "echarts",
+                "lucide-react"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/dashboard-01/dashboard-01.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/dashboard-01/dashboard-01.tsx"
+                },
+                {
+                    "path": "registry/blocks/dashboard-01/components/recent-orders.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/dashboard-01/components/recent-orders.tsx"
+                },
+                {
+                    "path": "registry/blocks/dashboard-01/components/stat-cards.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/dashboard-01/components/stat-cards.tsx"
+                },
+                {
+                    "path": "registry/blocks/dashboard-01/components/visitors-chart.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/dashboard-01/components/visitors-chart.tsx"
+                },
+                {
+                    "path": "registry/blocks/dashboard-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/dashboard-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "dashboard-02",
+            "type": "registry:block",
+            "title": "Dashboard 02",
+            "description": "Operations at a glance: the services' load as meters, the sprint's goals as progress bars, tabs over the week's throughput, latency and error charts, the activity feed and the team in a table. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/chart",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/meter",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-surface",
+                "@fragiola/progress",
+                "@fragiola/table",
+                "@fragiola/tabs",
+                "@fragiola/text"
+            ],
+            "dependencies": ["echarts"],
+            "files": [
+                {
+                    "path": "registry/blocks/dashboard-02/dashboard-02.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/dashboard-02/dashboard-02.tsx"
+                },
+                {
+                    "path": "registry/blocks/dashboard-02/components/activity-feed.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/dashboard-02/components/activity-feed.tsx"
+                },
+                {
+                    "path": "registry/blocks/dashboard-02/components/metric-tabs.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/dashboard-02/components/metric-tabs.tsx"
+                },
+                {
+                    "path": "registry/blocks/dashboard-02/components/service-load.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/dashboard-02/components/service-load.tsx"
+                },
+                {
+                    "path": "registry/blocks/dashboard-02/components/team-table.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/dashboard-02/components/team-table.tsx"
+                },
+                {
+                    "path": "registry/blocks/dashboard-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/dashboard-02/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "builder-01",
+            "type": "registry:block",
+            "title": "Builder 01",
+            "description": "A dashboard builder: a catalog of widgets to drag onto a Grid Layout canvas (or bring in from the keyboard), cards to move, resize and remove, an edit mode that shows the handles and a view mode that hides them, and a reset. One column on a phone. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/badge",
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/grid-layout",
+                "@fragiola/kbd",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-surface",
+                "@fragiola/toggle"
+            ],
+            "dependencies": [
+                "@fragiola/grid-layout-react@^0.1.0",
+                "lucide-react"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/builder-01/builder-01.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-01/builder-01.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-01/components/announcer.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-01/components/announcer.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-01/components/widget-body.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-01/components/widget-body.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-01/components/widget-catalog.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-01/components/widget-catalog.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/builder-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "builder-02",
+            "type": "registry:block",
+            "title": "Builder 02",
+            "description": "A form builder: a palette of fields to add to a one-column Grid Layout canvas and reorder by drag or keyboard, a properties panel beside it in a Splitter to edit the label, required and options, a preview tab with the working form, and the schema as JSON in a dialog. Stacked on a phone. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/date-picker",
+                "@fragiola/dialog",
+                "@fragiola/empty",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/grid-layout",
+                "@fragiola/input",
+                "@fragiola/kbd",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/radio",
+                "@fragiola/select",
+                "@fragiola/splitter",
+                "@fragiola/switch",
+                "@fragiola/tabs",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toggle"
+            ],
+            "dependencies": [
+                "@fragiola/grid-layout-react@^0.1.0",
+                "lucide-react"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/builder-02/builder-02.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-02/builder-02.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/field-palette.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-02/components/field-palette.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/field-properties.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-02/components/field-properties.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/form-canvas.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-02/components/form-canvas.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/form-preview.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-02/components/form-preview.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/schema-dialog.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-02/components/schema-dialog.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/use-wide.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/builder-02/components/use-wide.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/builder-02/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "builder-03",
+            "type": "registry:block",
+            "title": "Builder 03",
+            "description": "A workspace on Dockable: a Tree explorer that opens files as editor tabs, tabs to move, split and close, a properties panel that follows the active tab and a console border to toggle. Borders closed and over the editor on a phone. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/dockable",
+                "@fragiola/empty",
+                "@fragiola/foundation",
+                "@fragiola/palette-surface",
+                "@fragiola/toggle",
+                "@fragiola/tree"
+            ],
+            "dependencies": [
+                "@fragiola/dockable-react@^0.3.0",
+                "@fragiola/tree-react@^0.1.0",
+                "lucide-react"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/builder-03/builder-03.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-03/builder-03.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/console-output.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-03/components/console-output.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/explorer.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-03/components/explorer.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/file-editor.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-03/components/file-editor.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/properties-panel.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-03/components/properties-panel.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/use-wide.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/builder-03/components/use-wide.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-03/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/builder-03/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "data-01",
+            "type": "registry:block",
+            "title": "Data 01",
+            "description": "Users management on the Data Grid: a search and role and status filters above it, a check box per row with a bulk action bar while rows are selected, a row actions menu that edits a user in a drawer (validated form) or deletes them behind a confirmation, sorting and pages. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/alert-dialog",
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/data-grid",
+                "@fragiola/drawer",
+                "@fragiola/dropdown-menu",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-raised",
+                "@fragiola/palette-surface",
+                "@fragiola/search-field",
+                "@fragiola/select",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toolbar"
+            ],
+            "dependencies": [
+                "@fragiola/data-grid-react@^0.1.0",
+                "lucide-react"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/data-01/data-01.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-01/data-01.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/bulk-actions.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-01/components/bulk-actions.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/delete-dialog.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-01/components/delete-dialog.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/user-actions.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-01/components/user-actions.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/user-drawer.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-01/components/user-drawer.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/users-filters.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-01/components/users-filters.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/users-grid.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-01/components/users-grid.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/data-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "data-02",
+            "type": "registry:block",
+            "title": "Data 02",
+            "description": "A file manager: the folders in a Tree, the folder's files as a list or a grid with a drop zone that adds files, the breadcrumb that follows the folder, and the selected file's details, in three resizable Splitter panes; narrower than 720px the panes become one view at a time with a way back. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/breadcrumb",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/drop-zone",
+                "@fragiola/empty",
+                "@fragiola/featured-icon",
+                "@fragiola/foundation",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-surface",
+                "@fragiola/splitter",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toggle",
+                "@fragiola/toggle-group",
+                "@fragiola/tree"
+            ],
+            "dependencies": ["@fragiola/tree-react@^0.1.0", "lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/data-02/data-02.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-02/data-02.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/file-details.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-02/components/file-details.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/file-list.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-02/components/file-list.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/folder-breadcrumb.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-02/components/folder-breadcrumb.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/folder-tree.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-02/components/folder-tree.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/data-02/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/data-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/data-02/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "communication-01",
+            "type": "registry:block",
+            "title": "Communication 01",
+            "description": "An inbox in three resizable Splitter panes: the mailboxes with their unread counts, the mailbox's messages with a search and the All and Unread tabs, and the open message with its replies and a reply composer that sends into the thread; narrower than 860px one pane at a time with a way back. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/empty",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/search-field",
+                "@fragiola/separator",
+                "@fragiola/splitter",
+                "@fragiola/tabs",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/communication-01/communication-01.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-01/communication-01.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/mailbox-nav.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-01/components/mailbox-nav.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/message-list.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-01/components/message-list.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/message-reader.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-01/components/message-reader.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/reply-composer.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-01/components/reply-composer.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/communication-01/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/communication-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "communication-02",
+            "type": "registry:block",
+            "title": "Communication 02",
+            "description": "A chat: the conversations (who is online, the last message, the unread count) beside the open one's thread and a composer where Enter sends and Shift+Enter starts a new line, files attach as removable chips and a typing indicator shows before the answer; narrower than 720px the list and the thread are one view at a time with a way back. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/tag-group",
+                "@fragiola/text"
+            ],
+            "dependencies": ["lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/communication-02/communication-02.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-02/communication-02.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-02/components/composer.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-02/components/composer.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-02/components/conversation-list.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-02/components/conversation-list.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-02/components/message-thread.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/communication-02/components/message-thread.tsx"
+                },
+                {
+                    "path": "registry/blocks/communication-02/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/communication-02/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/communication-02/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "settings-01",
+            "type": "registry:block",
+            "title": "Settings 01",
+            "description": "Account settings: a section nav beside the sections it scrolls to (profile with an avatar upload and a validated form, notification switches, security with a password change, two-factor authentication through an OTP step and the sessions to revoke, and a danger zone behind a typed confirmation). Every change ends in a toast. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/alert-dialog",
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/file-upload",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/otp-field",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/password-input",
+                "@fragiola/separator",
+                "@fragiola/switch",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/settings-01/settings-01.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-01/settings-01.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/danger-section.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-01/components/danger-section.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/notifications-section.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-01/components/notifications-section.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/password-card.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-01/components/password-card.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/profile-section.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-01/components/profile-section.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/section-nav.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-01/components/section-nav.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/security-section.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-01/components/security-section.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/sessions-card.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-01/components/sessions-card.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/settings-section.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-01/components/settings-section.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/two-factor-card.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-01/components/two-factor-card.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/settings-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "settings-02",
+            "type": "registry:block",
+            "title": "Settings 02",
+            "description": "Billing: the plans as radio cards (a switch confirmed by a toast), the usage against the plan as meters, the card on file with an edit dialog (a validated form) and the invoices in a table, each downloadable. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/dialog",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/meter",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-surface",
+                "@fragiola/radio",
+                "@fragiola/table",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/settings-02/settings-02.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-02/settings-02.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-02/components/invoices-table.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-02/components/invoices-table.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-02/components/payment-method.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-02/components/payment-method.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-02/components/plan-picker.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-02/components/plan-picker.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-02/components/usage-card.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/settings-02/components/usage-card.tsx"
+                },
+                {
+                    "path": "registry/blocks/settings-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/settings-02/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "onboarding-01",
+            "type": "registry:block",
+            "title": "Onboarding 01",
+            "description": "A workspace setup wizard on Steps: the details (a name, the URL it suggests, the team's size), the team to invite (a Tags Input of addresses and their role), the plan, then a done view. A step moves on only when it is valid; Back keeps every value. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/radio",
+                "@fragiola/select",
+                "@fragiola/steps",
+                "@fragiola/tags-input",
+                "@fragiola/text"
+            ],
+            "dependencies": ["lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/onboarding-01/onboarding-01.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/onboarding-01/onboarding-01.tsx"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/components/details-step.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/onboarding-01/components/details-step.tsx"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/components/done-view.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/onboarding-01/components/done-view.tsx"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/components/invite-step.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/onboarding-01/components/invite-step.tsx"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/components/plan-step.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/onboarding-01/components/plan-step.tsx"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/components/step-heading.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/onboarding-01/components/step-heading.tsx"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/onboarding-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "scheduling-01",
+            "type": "registry:block",
+            "title": "Scheduling 01",
+            "description": "Booking a meeting: a calendar of the next 60 days (weekends closed), the chosen date's time slots in the guest's time zone, a validated details form and a confirmation that sums it up. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/calendar",
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/listbox",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/select",
+                "@fragiola/text"
+            ],
+            "dependencies": ["lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/scheduling-01/scheduling-01.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/scheduling-01/scheduling-01.tsx"
+                },
+                {
+                    "path": "registry/blocks/scheduling-01/components/confirmation.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/scheduling-01/components/confirmation.tsx"
+                },
+                {
+                    "path": "registry/blocks/scheduling-01/components/details-form.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/scheduling-01/components/details-form.tsx"
+                },
+                {
+                    "path": "registry/blocks/scheduling-01/components/meeting-summary.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/scheduling-01/components/meeting-summary.tsx"
+                },
+                {
+                    "path": "registry/blocks/scheduling-01/components/slot-picker.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/scheduling-01/components/slot-picker.tsx"
+                },
+                {
+                    "path": "registry/blocks/scheduling-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/scheduling-01/data.ts"
+                }
+            ]
         }
     ]
 }

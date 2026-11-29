@@ -667,6 +667,69 @@ pinned version, and the smoke asserts that the CLI asks for exactly those ranges
 | S7 | A docs page `special/<name>.mdx` with `<InstallCommand item="<name>" />`, a row in `special/overview.mdx`, public examples, and dev scenarios in `scenarios/special/` covering light/dark, a palette swap, density, `dir="rtl"` and the design axes. |
 | S8 | A package younger than pnpm's minimum release age is excluded by exact version in `pnpm-workspace.yaml`, with the reason. The smoke declares the package in its scaffolds, because it runs offline. |
 
+### Blocks
+
+A **block** is a whole screen made of registry items — a sign-in page, an app shell, a
+dashboard — the way shadcn/ui ships `login-01` or `sidebar-07`. Fragiola groups them by
+**scenario** rather than by surface: the screens of one flow live together (sign in, sign up,
+verify, reset → Authentication), and the catalog reaches further into an app (shells,
+dashboards, builders, data, communication, settings, onboarding, scheduling). The docs have one
+page per category under **Blocks**, and the gallery one `blocks` level.
+
+**Where it lives and lands.** `registry/blocks/<name>/`: the entry `<name>.tsx`, its pieces in
+`components/*.tsx`, its fixtures and request stand-ins in `data.ts`. The item is a
+`registry:block` named `<category>-<nn>`; its `.tsx` files are `registry:component`, `data.ts`
+`registry:lib`, each targeting `@components/blocks/<name>/<same path>`, so it installs to
+`components/blocks/<name>/`. A block's files import one another through `#/blocks/<name>/…`,
+which the build rewrites to `@/components/blocks/…` like every other alias. There is no
+`app/…/page.tsx` target: the reader mounts the component in a route of their own, on Next or
+Vite, so one item serves both.
+
+**Shared, never per base.** A block imports only the registry's own components through `#/`,
+which hand it the base, so it is the same file on every base, never under `registry/bases/`
+and never primitives-backed.
+
+**Shown whole.** A block's example (`examples/react/src/examples/<name>.tsx`) mounts it and
+nothing else; the manifest shows the example and then every file of the block (and of the blocks
+it depends on) under its installed path, entry first (contract §5.3 allows several files).
+`check:embeds` renders every block at 375, 768 and 1280px and fails on a page that scrolls
+sideways, an element outside the frame or a box that clips its content, and uses each block's
+controls (B2). `scenarios/blocks/blocks-axes.tsx` shows every block under a palette swap, RTL
+and the axes.
+
+**The catalog.** 22 blocks in nine categories, one docs page each, `blocks/overview` linking
+every block and featuring five (`dashboard-01`, `builder-01`, `builder-03`, `authentication-02`,
+`application-shell-01`): Authentication (`authentication-01`…`05`), Application shell
+(`application-shell-01`…`04`), Dashboard (`dashboard-01`, `02`), Builders (`builder-01`…`03`),
+Data (`data-01`, `02`), Communication (`communication-01`, `02`), Settings (`settings-01`, `02`),
+Onboarding (`onboarding-01`) and Scheduling (`scheduling-01`).
+
+**Their own width.** A block is mounted in whatever column the app gives it (a route, a shell's
+inset, a docs frame), so its panes and columns follow its own box, not the window: container
+queries (`@container` on the block, `@md:`…`@4xl:` inside) where it only reflows, and a
+`ResizeObserver` hook in the block's own folder (`use-narrow.ts`, `use-wide.ts`) where panes
+become one view at a time with a way back. The hook is copied per block rather than shared: a
+block ships only its folder and the registry items it depends on, and a hook is not worth an
+item. Only the floor's outer padding and the authentication pages, which are whole screens,
+follow the viewport (`sm:`, `md:`). A drawer opens from a logical side: the inline end, resolved
+from the direction (`data-01`), or the block axis (`up`, `application-shell-03`), never a fixed
+`left` or `right` (the popup guard).
+
+**The rules every block follows** (`tests/blocks.test.ts` holds what a test can):
+
+| # | Rule |
+|---|---|
+| B1 | Composition only: registry components, families' members and layout utilities (flex, grid, gap, sizing). No new family, token, role or palette, no `!important`, nothing only `families/foundation.ts` may spell (`tests/foundation.test.ts`). A block that needs a missing family member adds the member, with its rule, to the family. |
+| B2 | Functional with local state only: every control works (validation, toggles, steps, drag, selection) on in-file fixtures (`data.ts`); no network, no persistence, no router (links point at anchors, requests are stand-ins in `data.ts`). A submit ends in a visible state: a toast or a view of its own. |
+| B3 | Responsive at 375, 768 and 1280px, logical inline properties (RTL), every design axis respected; works in light and dark and under a palette swap. A block that cannot fit 375px stacks its panes and says so on its docs page. |
+| B4 | Accessible: landmarks (a named form, an `aside`), labelled fields, headings in order (the block's title is the page's `h1`), keyboard reachable, the focus moved to what changed, WCAG AA text (`text-palette-accent/85` for secondary text). |
+| B5 | `registryDependencies` list every `#/` import (the bases guard) and every palette class; a block may depend on another block (`dashboard-01` → `application-shell-01`); npm dependencies only those the registry already has (`lucide-react`, the pinned ecosystem ranges through their special items). |
+| B6 | One export per block, a component named after the item in PascalCase (`Authentication01`), whose one prop is `className`, the palette channel (on the block's root; a sidebar shell puts it on its inset, the page's floor, so the sidebar keeps `palette-raised`); English copy; icons from lucide. |
+
+The guard (`scripts/blocks.ts`) refuses a block file that imports a base library or Fragiola
+Primitives, a base's copy of one, a listed one, a relative import, an entry with another export
+or name, and an item whose type, file types, folder or targets differ from the above.
+
 ---
 
 ## 6. What is not settled

@@ -9,6 +9,7 @@ describe("registry file targets", () => {
         for (const target of [
             "@ui/dockable.tsx",
             "@components/families/dock.ts",
+            "@components/blocks/authentication-01/authentication-01.tsx",
             "@lib/cn.ts",
             "styles/global.css",
             undefined,

@@ -1,0 +1,23 @@
+---
+title: "Scheduling"
+description: "A block for booking a time: a calendar, the date's slots in the guest's time zone, a details form and a confirmation."
+---
+
+The block runs on the fixtures in its `data.ts`: the meeting, the time zones and the stand-ins for
+your requests (`slotsOn`, `bookMeeting`), which you replace with your own.
+
+## Booking
+
+The meeting (who with, how long, where) beside a [Calendar](/docs/dates/calendar) of the next 60
+days, weekends closed. Picking a date lists its slots in a [Listbox](/docs/fields/listbox), a taken
+one disabled; the time zone [Select](/docs/fields/select) rewrites the times (and says when one
+falls on another day there), never the slot chosen. Next asks for the guest's details in a
+validated form, and the booking ends in a confirmation that sums it up. Each stage puts the focus
+on its heading; Back keeps what was typed.
+
+The block measures its own width: narrower than 56rem the meeting goes above the calendar, and
+narrower than 42rem the slots go below it.
+
+<InstallCommand item="scheduling-01" />
+
+<Example id="scheduling-01" />
