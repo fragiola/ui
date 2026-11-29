@@ -561,6 +561,14 @@
                 {
                     "label": "Authentication",
                     "path": "blocks/authentication"
+                },
+                {
+                    "label": "Data",
+                    "path": "blocks/data"
+                },
+                {
+                    "label": "Communication",
+                    "path": "blocks/communication"
                 }
             ]
         }
