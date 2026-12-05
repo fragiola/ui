@@ -1,0 +1,172 @@
+---
+title: "DnD"
+description: "Headless drag and drop: drag sources, drop targets, sortable and swappable lists, a drag handle and an overlay, styled by the drag family."
+---
+
+<InstallCommand item="dnd" />
+
+<Example id="dnd" />
+
+## What it installs
+
+[DnD](https://fragiola.com/dnd) is a headless drag and drop library: draggables and drop targets, sortable lists (within and across groups), swappable items, a drag handle and an overlay, by mouse, touch, pen and the keyboard, in right to left too, with no provider and no look of its own. Its wrappers render no element: each adds its behaviour to the one element it wraps. The item adds `@fragiola/dnd-react@^0.1.2` to your dependencies (the range this layer is written for; the package is `0.x`, and a minor may break) and writes the styled layer over it:
+
+- `components/ui/dnd.tsx`: one export, `Dnd`, with the package's parts under the same names, each wearing its member of the `drag` family, plus a `List` and an `Item` and `Dnd.Template.Simple`;
+- `components/families/drag.ts`: the family.
+
+It also installs the `raised` palette for the rows and the overlay and the `danger` palette for a refused drop.
+
+Each part imports the package's part from its own entry (`@fragiola/dnd-react/draggable`, `/droppable`, `/sortable`, `/swappable`). The helpers that apply a move to your state, the strategies, auto-scroll, the hooks and the types (`arrayMove`, `moveBetween`, `swapItems`, `swapBetween`, `horizontalList`, `grid`, `autoScroll`, `useDragMonitor`, `useSortable`, `createDragSpace`…) are the package's: import them from those entries. Groups, collision, sensors and the full API are in [DnD's documentation](https://fragiola.com/dnd).
+
+## Template.Simple
+
+`Dnd.Template.Simple` renders a whole sortable list: a list marked as its group's container, then each item as a row with a drag handle at its start and your content. Drop a row in a new place and `onReorder` gives you the list in its new order.
+
+```tsx
+const [tasks, setTasks] = useState(initialTasks);
+
+<Dnd.Template.Simple
+    items={tasks}
+    itemKey={(task) => task.id}
+    itemLabel={(task) => task.title}
+    onReorder={setTasks}
+    aria-label="Tasks"
+>
+    {(task) => <TaskRow task={task} />}
+</Dnd.Template.Simple>
+```
+
+It takes seven props of its own: `items` (the list, in its order), `onReorder` (the list in its new order, after a drop that moved an item), `children` (what an item shows after its handle; its label unless given), `itemKey` (an item's id; the item itself when it is a string or a number, its `id` otherwise), `itemLabel` (an item's name, its accessible name and its handle's "Move …"; its key unless given), `handle` (`false` drags a row from anywhere on it) and `className`, which goes to the list. Everything else is forwarded to `Dnd.SortableGroup`: `group` (a name of its own unless given), `strategy`, `scope`, `space`, `disabled`… and the items get the same group, strategy, scope, space and `disabled`. It sorts within its one list: for items moving between lists, compose the parts (the board below). Lay a list out in a row with `className="flex-row"` and `strategy={horizontalList}`.
+
+## Composing the parts
+
+Template.Simple is one arrangement. Each of these is written from the parts.
+
+Files dragged into folders: each file a `Draggable` row, each folder a `Droppable`. Every folder that takes the file shows the drop outline at half strength while you drag, the one under it in full; Images takes only images (`accepts`), so a document over it turns it danger and nothing drops. What happens is announced in the app's words, from `useDragMonitor`.
+
+<Example id="dnd-drop-zones" />
+
+```tsx
+<Dnd.Droppable id="images" accepts={["image"]} onDrop={(event) => move(event.operation.source.id, "images")}>
+    <section aria-label="Images">…</section>
+</Dnd.Droppable>
+
+<Dnd.Draggable id={file.id} type={file.kind} keyboard={{ mode: "targets" }}>
+    <Dnd.Item aria-label={file.name}>
+        <FileText aria-hidden="true" />
+        {file.name}
+    </Dnd.Item>
+</Dnd.Draggable>
+```
+
+Tiles that trade places: each a `Swappable`. The tile under the dragged one glides into its place, outlined, and the two swap on the drop.
+
+<Example id="dnd-swappable" />
+
+```tsx
+<Dnd.Swappable
+    id={metric.id}
+    index={index}
+    group="metrics"
+    onSwap={({ source, target, canceled }) => !canceled && target && setMetrics((now) => swapItems(now, source.index, target.index))}
+>
+    <Dnd.Item aria-label={metric.label}>…</Dnd.Item>
+</Dnd.Swappable>
+```
+
+A board with a drag handle and an overlay: two lists that take each other's cards, inside columns that scroll and so clip. The cards keep `translate={false}`: the dragged card stays in its list as a dimmed placeholder, and a `DragOverlay` shows a lifted copy above every column.
+
+<Example id="dnd-board" />
+
+```tsx
+<Dnd.SortableGroup group="todo" accepts={["todo", "done"]}>
+    <Dnd.List className="max-h-56 overflow-auto">
+        {board.todo.map((title, index) => (
+            <Dnd.Sortable
+                key={title}
+                id={title}
+                index={index}
+                group="todo"
+                accepts={["todo", "done"]}
+                translate={false}
+                onSortEnd={(event) => setBoard((now) => moveBetween(now, event))}
+            >
+                <Dnd.Item aria-label={title}>
+                    <Dnd.DragHandle aria-label={`Move ${title}`} />
+                    {title}
+                </Dnd.Item>
+            </Dnd.Sortable>
+        ))}
+    </Dnd.List>
+</Dnd.SortableGroup>
+
+<Dnd.DragOverlay>{(operation) => String(operation.source.id)}</Dnd.DragOverlay>
+```
+
+| Part | Source |
+|---|---|
+| `Draggable`, `Droppable`, `Sortable`, `SortableGroup`, `Swappable` | the package's part + its `drag` member, on the element it wraps |
+| `DragHandle` | the package's part + the `handle` member; with no child and no `render`, a grip button named "Move" |
+| `DragOverlay` | the package's part + the `overlay` member: a lifted card on the overlay tier around your content |
+| `List` | a `div` + the `list` member: a column of items |
+| `Item` | a `div` + the `item` member: a row on the `raised` palette, closer to its edge when it starts with a drag handle |
+| `Template.Simple` | `SortableGroup`, `List`, `Sortable`, `Item` and `DragHandle` |
+
+The wrappers render no element of their own: the member's classes land on the element they wrap, merged with its own, so the look travels with that element and you can wrap any element that forwards its `ref` and props (a registry `Badge`, a card of yours). Every part forwards `render`, `ref`, its handlers, its options and the rest of its props (`DragHandle` and `DragOverlay` only their own: the package's pass nothing else on), and takes a `className` given as a string or as a function of the part's state. They set no `data-slot`, so the element keeps its own; the package's `data-dnd-part` names the part. The core moves a dragged element, and a sort's or a swap's neighbours, with the CSS `translate` property, and places the overlay with inline styles that always win: the family sets none of them.
+
+A drag handle is a grip button unless you give it a child, and is named "Move" unless you name it: say what it moves. A child you give is the handle instead, and names itself: the package's `DragHandle` passes no other prop on to it. Without a drag handle, an element drags from anywhere on it (the grab cursor follows), and it is the tab stop itself.
+
+## State styling
+
+The wrappers emit their state as `data-dnd-*` attributes and the family reads them with Tailwind's data variants: no React state in the styles, except for a refused drop.
+
+| state | attribute | look |
+|---|---|---|
+| a source at rest | | the grab cursor, unless a drag handle inside it is where it drags from; no text selection |
+| held (pointer or keyboard) | `data-dnd-dragging` | it lifts above its neighbours: the overlay shadow, a slight `scale`, the grabbing cursor; its focus ring (or its handle's) waits for the drop |
+| held, shown by an overlay | `data-dnd-dragging`, `translate={false}` | it stays as its own placeholder: dimmed, no lift, gliding from slot to slot in a sort |
+| a sort in progress | `data-dnd-sorting` on the items and the list | the neighbours glide aside; the drop itself never animates |
+| the item a swap would take | `data-dnd-swap-target` | it glides into the source's place, in the drop outline |
+| a drag it would accept | `data-dnd-active` on a drop target | the drop outline, dashed, at half strength |
+| an accepted source over it | `data-dnd-over` | the full dashed `ring` outline over a light `ring` fill |
+| a refused source over it | `data-dnd-refused` | the same outline in the `danger` palette, even under a palette class of yours |
+| a list with no item | `SortableGroup`'s element, empty | a dashed `line` drop area, `ring` while a sort it takes part in runs |
+| disabled | `data-dnd-disabled` | dimmed; a source loses its grab cursor |
+| the handle | `data-dnd-handle`, `data-dnd-dragging` | secondary at rest, `soft` while hovered or while its source is held |
+
+A palette is a plain class, so a variant cannot switch it: `Droppable` adds the `danger` palette from its state (`state.refused`), after your `className`. Put a drop target's palette class on `Droppable`'s `className`, not on its child's: `cn` lets the danger palette replace it then, while two palette classes on one element are decided by the stylesheet's order.
+
+A draggable glides home when its drag is cancelled, and the durations come from the motion axis.
+
+## Palette
+
+The rows (`Item`) are on the `raised` palette, like a Grid Layout card, so they stand above the page in both themes; a palette class on an `Item` replaces it. The wrappers and the list declare none: a palette class on the list (`Template.Simple`'s `className`) or on a drop target tints the drop outlines and the focus rings there.
+
+```tsx
+<Dnd.Droppable id="done" className="palette-surface-blue">…</Dnd.Droppable>
+```
+
+The overlay is portalled into the document's `body`, out of your palette's scope and your design axes' subtree: it brings the `raised` palette with it, and follows the axes set on `<html>`.
+
+## Density and RTL
+
+Density reaches the rows' height, padding and gaps, the drag handle and the empty list's drop area; the radius, typography, elevation and motion axes reach the corners, the text and icons, the shadows and every transition. The keyboard's step (`keyboard={{ step }}`) and the activation distance are the package's options, in pixels: they do not follow the density.
+
+Nothing to configure for right to left: a row's handle sits at its start (the right), the pointer drags where it goes, and the keyboard's targets follow the reading order.
+
+## Accessibility
+
+The package writes no text and sets no roles, so every word is yours:
+
+- **Names**: name each draggable, sortable and swappable element and each drop target (`aria-label`, or its text), as the template does with an item's label.
+- **The drag handle** is its source's tab stop: name it by what it moves ("Move Report").
+- **Instructions**: point `describedBy` at an element that says how to drag, in your words.
+- **Announcements**: listen with `useDragMonitor` and say each step in a live region, as the drop zones example does.
+
+## Keyboard
+
+A source is a tab stop (its drag handle, when it has one). Space or Enter grabs it or drops it, the arrows move it (a sortable item slot by slot and on into the next accepting list, a swappable item from target to target, a draggable by a step or, with `keyboard={{ mode: "targets" }}`, from drop target to drop target), Escape cancels, and Tab cancels and moves on. The bindings are the package's: see [DnD's documentation](https://fragiola.com/dnd).
+
+## Parts
+
+`Template.Simple`, `Draggable`, `Droppable`, `Sortable`, `SortableGroup`, `Swappable`, `DragHandle`, `DragOverlay`, `List`, `Item`.

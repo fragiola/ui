@@ -17,6 +17,9 @@ importers:
       '@fragiola/data-grid-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/dnd-react':
+        specifier: ^0.1.2
+        version: 0.1.2(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/dockable-react':
         specifier: ^0.3.0
         version: 0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -78,6 +81,9 @@ importers:
       '@fragiola/data-grid-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/dnd-react':
+        specifier: ^0.1.2
+        version: 0.1.2(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/dockable-react':
         specifier: ^0.3.0
         version: 0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -148,6 +154,9 @@ importers:
       '@fragiola/data-grid-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/dnd-react':
+        specifier: ^0.1.2
+        version: 0.1.2(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/dockable-react':
         specifier: ^0.3.0
         version: 0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -670,6 +679,15 @@ packages:
 
   '@fragiola/data-grid@0.1.0':
     resolution: {integrity: sha512-SrH4Fdz0m/SE1BKAz9WIP3LJ847Wah9wXMlm6Siz3Bjlu+QEqT10UWqZ98guiKmQFv1IoKOOvOhrKsWD1POFkw==}
+
+  '@fragiola/dnd-react@0.1.2':
+    resolution: {integrity: sha512-q1GPp+i2vp7eNrOWdlTiZG3CMPRcbe/nJyBE2//QUX3NC7BXsrzRNV2cXIcd2pNdt6bZq5nQOT9LlptYGCU+0A==}
+    peerDependencies:
+      react: ^19.0.0
+      react-dom: ^19.0.0
+
+  '@fragiola/dnd@0.1.2':
+    resolution: {integrity: sha512-hRNS4IKldUxR3EDujb2TzUyMjt2sIcB7YU9YANkFF/SbZ6fxmTw0TxBEdGN759/Ndjzu6nvEDCDMWjDNE3cH4A==}
 
   '@fragiola/dockable-react@0.3.0':
     resolution: {integrity: sha512-T9HJ/85VCa0F3eQqYxNiZjsNAPQJ+zumF3XjU9hv8P2TnXKtDdVx08VDoqZxk1LK0z747IQuSoAbQ+jb5R7N5g==}
@@ -3409,6 +3427,14 @@ snapshots:
       react-dom: 19.2.8(react@19.2.8)
 
   '@fragiola/data-grid@0.1.0': {}
+
+  '@fragiola/dnd-react@0.1.2(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+    dependencies:
+      '@fragiola/dnd': 0.1.2
+      react: 19.2.8
+      react-dom: 19.2.8(react@19.2.8)
+
+  '@fragiola/dnd@0.1.2': {}
 
   '@fragiola/dockable-react@0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:

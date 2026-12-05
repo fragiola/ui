@@ -547,6 +547,10 @@
                 {
                     "label": "Data Grid",
                     "path": "special/data-grid"
+                },
+                {
+                    "label": "DnD",
+                    "path": "special/dnd"
                 }
             ]
         },
