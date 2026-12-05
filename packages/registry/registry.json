@@ -2832,6 +2832,42 @@
             ]
         },
         {
+            "name": "dnd",
+            "type": "registry:ui",
+            "title": "DnD",
+            "description": "Headless drag and drop — drag sources, drop targets, sortable and swappable lists, a drag handle and an overlay; pointer, touch and the keyboard; RTL; no provider — from @fragiola/dnd-react, styled by the drag family. A special component: the package's parts under the same names (Draggable, Droppable, Sortable, SortableGroup, Swappable, DragHandle, DragOverlay), each imported from its own entry and wearing its drag member on the element it wraps, plus a List and an Item for a page that has none of its own. A held source lifts (a deep shadow, a slight scale) with the grabbing cursor; a sort's neighbours glide aside; a drop target shows the dashed ring outline over a ring fill, half strength while a drag it accepts runs, danger when it refuses; an empty list keeps a dashed drop area; the handle is a grip button; the overlay is a card on the overlay tier. No tokens of its own. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-raised",
+                "@fragiola/palette-danger",
+                "@fragiola/icon-size",
+                "@fragiola/foundation"
+            ],
+            "dependencies": [
+                "@fragiola/dnd-react@^0.1.2",
+                "lucide-react",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/drag.ts",
+                    "type": "registry:lib",
+                    "target": "@components/families/drag.ts"
+                },
+                {
+                    "path": "registry/ui/dnd/parts.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/dnd/parts.tsx"
+                },
+                {
+                    "path": "registry/ui/dnd.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/dnd.tsx"
+                }
+            ]
+        },
+        {
             "name": "authentication-01",
             "type": "registry:block",
             "title": "Authentication 01",

@@ -328,7 +328,6 @@ describe("drag family", () => {
                 .match(/export const Dnd = \{([\s\S]*?)\};/)?.[1]
                 ?.match(/\w+/g),
         ).toEqual([
-            "Template",
             "Draggable",
             "Droppable",
             "Sortable",
