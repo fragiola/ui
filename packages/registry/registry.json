@@ -3195,6 +3195,16 @@
                     "target": "@ui/event-calendar/features/event-sources.tsx"
                 },
                 {
+                    "path": "registry/ui/event-calendar/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "@ui/event-calendar/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/templates/simple.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/event-calendar/templates/simple.tsx"
+                },
+                {
                     "path": "registry/ui/event-calendar.tsx",
                     "type": "registry:ui",
                     "target": "@ui/event-calendar.tsx"

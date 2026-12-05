@@ -56,6 +56,7 @@ import {
     WeekNumber,
     Weeks,
 } from "./event-calendar/parts";
+import { Template } from "./event-calendar/templates";
 
 // Event Calendar — an accessible event calendar (month, week, day, n-day
 // and list views; selecting a range, moving and resizing events by pointer
@@ -104,6 +105,7 @@ import {
 // it looks the way it does.
 
 export const EventCalendar = {
+    Template,
     Root,
     Previous,
     Next,
