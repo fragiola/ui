@@ -15,6 +15,7 @@
         "@fragiola/dnd-react": "^0.1.2",
         "@fragiola/dockable-react": "^0.3.0",
         "@fragiola/grid-layout-react": "^0.1.0",
+        "@fragiola/pivot-table-react": "^0.1.0",
         "@fragiola/primitives-react": "0.3.0",
         "@fragiola/query-builder-react": "^0.1.0",
         "@fragiola/splitter-react": "^0.1.0",

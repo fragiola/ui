@@ -26,6 +26,9 @@ importers:
       '@fragiola/grid-layout-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/pivot-table-react':
+        specifier: ^0.1.0
+        version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/primitives-react':
         specifier: 0.3.0
         version: 0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -91,6 +94,9 @@ importers:
         specifier: ^0.3.0
         version: 0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/grid-layout-react':
+        specifier: ^0.1.0
+        version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/pivot-table-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/query-builder-react':
@@ -167,6 +173,9 @@ importers:
         specifier: ^0.3.0
         version: 0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/grid-layout-react':
+        specifier: ^0.1.0
+        version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/pivot-table-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/primitives-react':
@@ -715,6 +724,15 @@ packages:
 
   '@fragiola/grid-layout@0.1.0':
     resolution: {integrity: sha512-PlRdmfZg/LKTQNA8eI9L9UbQqOZ8yevV2RDrVURt0LGS+JhMO05F5tzBCoMRwozZJPIUwT9POE6kqPgMDPqelQ==}
+
+  '@fragiola/pivot-table-react@0.1.0':
+    resolution: {integrity: sha512-JP3Q/u949ewAqYG1P9I8zmw0u01+w/OGlocbK3Bok1VAhSOajC5P0NH5V3O+Kpwnwosbm+K5NQa7Jdr9Fhd4xg==}
+    peerDependencies:
+      react: ^19.0.0
+      react-dom: ^19.0.0
+
+  '@fragiola/pivot-table@0.1.0':
+    resolution: {integrity: sha512-3+PDXh55UTlZgg68GfaPt67JB685Hz1M8RpEY6g1aoI08vf8f6947G3sgmlNq3NNvl3Dr4xzSz7xU9tgZFVEEQ==}
 
   '@fragiola/primitives-react@0.3.0':
     resolution: {integrity: sha512-87VlAnpbuLEPs7b0wRwjYvOHWK3MaK262c8IkolF/NZCQWSBdi9dIvuLIWgXqMNIqMkUCKuJz3+RbfPaVsXamQ==}
@@ -3469,6 +3487,14 @@ snapshots:
       react-dom: 19.2.8(react@19.2.8)
 
   '@fragiola/grid-layout@0.1.0': {}
+
+  '@fragiola/pivot-table-react@0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+    dependencies:
+      '@fragiola/pivot-table': 0.1.0
+      react: 19.2.8
+      react-dom: 19.2.8(react@19.2.8)
+
+  '@fragiola/pivot-table@0.1.0': {}
 
   '@fragiola/primitives-react@0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
