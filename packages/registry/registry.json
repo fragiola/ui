@@ -2560,7 +2560,7 @@
             "name": "dockable",
             "type": "registry:ui",
             "title": "Dockable",
-            "description": "A docking layout — tabs, splitters, drag and drop, borders and popout windows — from @fragiola/dockable-react, styled by the dock family. The first special component: the package's primitives under the same names, each wearing its dock member, plus what the package leaves to the app (a tab's close button, maximize, the overflow menu on DropdownMenu, the popout trigger on Clickable), each shown only while the model allows its command. Painted from one palette on the root (palette-surface by default); no tokens of its own. Ships the popout host page at public/popout.html. Dockable.Template.Simple renders the whole layout from a model and a tab's content. The model API is imported from the package.",
+            "description": "A docking layout — tabs, splitters, drag and drop, borders and popout windows — from @fragiola/dockable-react, styled by the dock family. The first special component: the package's primitives under the same names, each wearing its dock member, plus what the package leaves to the app (a tab's close button, maximize, the overflow menu on DropdownMenu, the popout trigger on Clickable, a tab's rename field on Field and Input), each shown only while the model allows its command. Painted from one palette on the root (palette-surface by default); no tokens of its own. Ships the popout host page at public/popout.html. Dockable.Template.Simple renders the whole layout from a model and a tab's content. The model API is imported from the package.",
             "registryDependencies": [
                 "@fragiola/theme",
                 "@fragiola/cn",
@@ -2568,11 +2568,13 @@
                 "@fragiola/clickable",
                 "@fragiola/icon-size",
                 "@fragiola/dropdown-menu",
+                "@fragiola/field",
+                "@fragiola/input",
                 "@fragiola/foundation",
                 "@fragiola/handle"
             ],
             "dependencies": [
-                "@fragiola/dockable-react@^0.3.0",
+                "@fragiola/dockable-react@^0.4.0",
                 "lucide-react",
                 "tailwind-variants"
             ],
@@ -3993,7 +3995,7 @@
                 "@fragiola/tree"
             ],
             "dependencies": [
-                "@fragiola/dockable-react@^0.3.0",
+                "@fragiola/dockable-react@^0.4.0",
                 "@fragiola/tree-react@^0.1.0",
                 "lucide-react"
             ],

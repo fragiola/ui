@@ -38,10 +38,12 @@ import {
 } from "lucide-react";
 import * as React from "react";
 import { Clickable } from "#/atoms/clickable";
+import { Input } from "#/atoms/fields";
 import { iconSize } from "#/atoms/icon";
 import { dock } from "#/families/dock";
 import { cn } from "#/lib/cn";
 import { DropdownMenu } from "#/ui/dropdown-menu";
+import { Field } from "#/ui/field";
 
 // Dockable's parts, styled. Behaviour, accessibility, measurement and drag
 // and drop come from @fragiola/dockable-react; appearance comes from the
@@ -50,8 +52,8 @@ import { DropdownMenu } from "#/ui/dropdown-menu";
 // untouched, and the generic registry type (`Dockable.Row<Types>`) is kept.
 //
 // The pieces the package leaves to the app — a tab's close button, the
-// tabset's maximize button, the overflow menu — are parts here too, built on
-// Clickable and DropdownMenu. Each asks the model before it renders
+// tabset's maximize button, the overflow menu, a tab's rename field — are
+// parts here too, built on Clickable, DropdownMenu, Field and Input. Each asks the model before it renders
 // (`model.can`) and acts through a command (`model.run`), so a middleware
 // veto or a pinned tab hides the button instead of leaving one that does
 // nothing. They read the model with `useModelState`, which re-renders them
@@ -87,9 +89,12 @@ const RootPaletteContext = React.createContext<string | undefined>(undefined);
 // to the page ("popout.html"), which a nested route would resolve to a 404.
 // Under a base path, pass `popoutURL` (Vite: `${import.meta.env.BASE_URL}
 // popout.html`).
+// Every row's splitter — the root row, nested rows, a popout's rows — is the
+// styled one, from the root's single `renderSplitter`; a row's own still wins.
 function Root<T extends DockableTypes = AnyTypes>({
     className,
     popoutURL = "/popout.html",
+    renderSplitter = (splitter) => <Splitter {...splitter} />,
     children,
     ...props
 }: RootProps<T>) {
@@ -105,6 +110,7 @@ function Root<T extends DockableTypes = AnyTypes>({
             data-slot="dockable"
             className={withClass(dock.root(), className)}
             popoutURL={popoutURL}
+            renderSplitter={renderSplitter}
             {...props}
         >
             <RootPaletteContext.Provider value={palette}>
@@ -115,17 +121,15 @@ function Root<T extends DockableTypes = AnyTypes>({
 }
 
 // A row lays its children out by weight; the root row carries the gutter.
-// Its splitters default to the styled one, with a name.
+// Its splitters are the root's (see Root).
 function Row<T extends DockableTypes = AnyTypes>({
     className,
-    renderSplitter = (splitter) => <Splitter {...splitter} />,
     ...props
 }: RowProps<T>) {
     return (
         <DockablePrimitive.Row
             data-slot="dockable-row"
             className={withClass(dock.row(), className)}
-            renderSplitter={renderSplitter}
             {...props}
         />
     );
@@ -433,6 +437,108 @@ function MaximizeTrigger<T extends DockableTypes = AnyTypes>({
     );
 }
 
+type TabRenameProps<T extends DockableTypes = AnyTypes> = Omit<
+    React.ComponentProps<typeof Input>,
+    "defaultValue" | "value" | "className" | "ref"
+> & {
+    /** The tab it renames. */
+    node: TabOf<T>;
+    /** Called when the editor closes: committed, cancelled or left. */
+    onDone: () => void;
+    className?: string;
+};
+
+// A tab's rename field, the UI Dockable leaves to the app: the registry's
+// Input in a Field frame (rule 3: the frame is Field.Row, the control carries
+// no body), as Tree's Rename. Render it inside the Tab in place of its label
+// while the tab renames — the tab's `onRenameRequest` (F2) or a double click
+// opens it, after `model.can("tab.rename")`. It opens with the label, focused
+// and selected; Enter runs `tab.rename` and Escape cancels, both giving focus
+// back to the tab; leaving it commits. A name the model refuses, or an empty
+// one, marks the field invalid (`data-invalid` on Field.Root turns it danger)
+// and keeps it open. Dockable 0.4 keeps an editor's keys and pointer inside a
+// tab button: they are not tab keys there. Named "Rename <label>" unless
+// given an `aria-label`.
+function TabRename<T extends DockableTypes = AnyTypes>({
+    node,
+    onDone,
+    className,
+    onChange,
+    onKeyDown,
+    onBlur,
+    ...props
+}: TabRenameProps<T>) {
+    const { model } = useDockable<T>();
+    const [value, setValue] = React.useState(node.label);
+    const [invalid, setInvalid] = React.useState(false);
+    // Enter and Escape move focus to the tab, which blurs the field: the
+    // blur must not commit a second time.
+    const settled = React.useRef(false);
+    const input = React.useRef<HTMLInputElement>(null);
+    React.useEffect(() => {
+        input.current?.focus();
+        input.current?.select();
+    }, []);
+    const close = (refocus: boolean) => {
+        settled.current = true;
+        const tab = input.current?.closest<HTMLElement>("[role=tab]");
+        onDone();
+        if (refocus) tab?.focus();
+    };
+    // true when the name was taken (or unchanged)
+    const commit = () => {
+        const label = value.trim();
+        if (label === node.label) return true;
+        const payload = { tabId: node.id, label };
+        if (label === "" || !model.can("tab.rename", payload)) {
+            setInvalid(true);
+            return false;
+        }
+        model.run("tab.rename", payload);
+        return true;
+    };
+    return (
+        <Field.Root
+            data-slot="dockable-tab-rename"
+            invalid={invalid}
+            className={dock.tabRename()}
+        >
+            <Field.Row className={dock.tabRenameFrame()}>
+                <Input
+                    ref={input}
+                    aria-label={`Rename ${node.label}`}
+                    {...props}
+                    value={value}
+                    className={cn(dock.tabRenameInput(), className)}
+                    onChange={(event) => {
+                        setValue(event.target.value);
+                        setInvalid(false);
+                        onChange?.(event);
+                    }}
+                    onKeyDown={(event) => {
+                        onKeyDown?.(event);
+                        if (event.defaultPrevented) return;
+                        if (event.key === "Enter") {
+                            event.preventDefault();
+                            if (commit()) close(true);
+                        } else if (event.key === "Escape") {
+                            event.preventDefault();
+                            close(true);
+                        }
+                    }}
+                    onBlur={(event) => {
+                        onBlur?.(event);
+                        if (settled.current) return;
+                        // a refused name is dropped when the field is left
+                        commit();
+                        close(false);
+                    }}
+                />
+            </Field.Row>
+        </Field.Root>
+    );
+}
+
 // Pops the selected tab out into a window and, in a window, docks it back.
 // The primitive renders nothing when neither is possible; here it renders a
 // Clickable whose name and icon follow its mode.
@@ -580,6 +686,7 @@ export {
     TabList,
     TabOverflowMenu,
     TabOverflowTrigger,
+    TabRename,
     TabSet,
     TabSetActions,
     TabSetContent,

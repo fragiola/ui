@@ -114,6 +114,19 @@ describe("dock family", () => {
         expect(z(dock.dropIndicator)).toBeLessThan(z(dock.borderContent));
     });
 
+    it("marks the active tabset from the tab's own state, no ancestor selector", () => {
+        // Dockable 0.4: `data-tabset-active` on the tab itself.
+        expect(classes(dock.tabMarker)).toContain(
+            "group-data-tabset-active/tab:group-data-selected/tab:block",
+        );
+        for (const [name, member] of Object.entries(dock)) {
+            expect(
+                classes(member).filter((c) => c.startsWith("in-data-active")),
+                name,
+            ).toEqual([]);
+        }
+    });
+
     it("gives a tab the values of ui/tabs.tsx's tab, lit by data-selected", async () => {
         // The ring and the lit state are the foundation's on both sides
         // (`focusInset`, and `selected` / `current` — one fill under each

@@ -1,5 +1,5 @@
 // Family `dock` — the docking layout (root, row, tabset, header, tab list, scrolling tab list, tab,
-// tab label, tab marker, tab action, actions, panel, splitter, drop and edge
+// tab label, tab marker, tab rename field, tab action, actions, panel, splitter, drop and edge
 // indicators, border strip, border content, popout root).
 // Consumer: ui/dockable (the styled layer over @fragiola/dockable-react).
 //
@@ -50,9 +50,12 @@
 // be the same skeleton twice.
 //
 // The active tabset is marked by `tabMarker`, a ring bar under its selected
-// tab: `in-data-active:` reads the TabSet's `data-active`,
-// `group-data-selected/tab:` the tab's own state. It sits on the header's
-// line (`-bottom-0.5`, the tab list's `py-0.5`), at any density.
+// tab, read from the tab's own state through its named group: Dockable 0.4
+// puts `data-tabset-active` on a tab (and its panel) while its tabset is its
+// layout's active one, so "the selected tab of the active tabset" is
+// `[data-tabset-active][data-selected]` — no ancestor selector reaching for
+// the TabSet's `data-active`. It sits on the header's line (`-bottom-0.5`,
+// the tab list's `py-0.5`), at any density.
 //
 // ─── HEIGHTS AND EDGE DOCKING ───────────────────────────────────────────────
 // The header's floor is a fixed `2.25rem` (the default control height), not
@@ -177,9 +180,22 @@ const tabMarker = tv({
     base: `
         pointer-events-none absolute inset-x-2 -bottom-0.5 hidden h-0.5
         rounded-full bg-palette-ring
-        in-data-active:group-data-selected/tab:block
+        group-data-tabset-active/tab:group-data-selected/tab:block
     `,
 });
+
+// A tab's rename field (TabRename): the registry's Field.Root (its
+// `data-invalid` turns the field danger), in the label's place, as wide as a
+// long label. The values of Tree's rename field.
+const tabRename = tv({ base: "w-36 min-w-0" });
+
+// Its frame: Field.Row (the box: border, fill, radius, focus ring — rule 3),
+// two spacing steps shorter than the tab so it sits inside it.
+const tabRenameFrame = tv({ base: "h-6" });
+
+// Its control: the registry's Input, with a tab's padding instead of a
+// standalone field's.
+const tabRenameInput = tv({ base: "px-1.5 py-0" });
 
 // A button inside a tab (close). The tab is already soft when selected, so
 // the button's hover steps to the line, the next step up the same palette.
@@ -316,6 +332,9 @@ export const dock = {
     tab,
     tabLabel,
     tabMarker,
+    tabRename,
+    tabRenameFrame,
+    tabRenameInput,
     tabAction,
     actions,
     panel,

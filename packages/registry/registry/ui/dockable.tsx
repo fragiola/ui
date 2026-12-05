@@ -23,6 +23,7 @@ import {
     TabList,
     TabOverflowMenu,
     TabOverflowTrigger,
+    TabRename,
     TabSet,
     TabSetActions,
     TabSetContent,
@@ -38,7 +39,7 @@ import { Template } from "./dockable/templates";
 // One export, `Dockable`: the package's primitives under the same names,
 // each wearing its `dock` member, plus the pieces a tabset header needs that
 // the package leaves to the app (TabSetHeader, TabLabel, TabClose,
-// TabSetActions, MaximizeTrigger, TabOverflowMenu). The model is the
+// TabSetActions, MaximizeTrigger, TabOverflowMenu, TabRename). The model is the
 // package's:
 //
 //   import { createModel } from "@fragiola/dockable-react";
@@ -61,6 +62,7 @@ export const Dockable = {
     Tab,
     TabLabel,
     TabClose,
+    TabRename,
     TabOverflowTrigger,
     TabOverflowMenu,
     TabSetActions,

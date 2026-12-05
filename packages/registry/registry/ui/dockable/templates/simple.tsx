@@ -43,7 +43,7 @@ import {
 // indicator, a close button on every tabset tab that may close, the overflow
 // menu, maximize, the borders the model declares (tool panels: their tabs
 // open and close the panel, with no close button), and popout windows with
-// their trigger — each shown only while the model allows it. It is assembled from
+// their trigger, on a tabset's header and on a border's strip — each shown only while the model allows it. It is assembled from
 // the `Dockable.*` parts and nothing else: a layout that outgrows it copies
 // this file and edits the parts. Other templates are examples to copy, never
 // registry code.
@@ -141,7 +141,9 @@ function SimpleTabSet<T extends DockableTypes>({
     );
 }
 
-// A border's strip, with its tabs; its panel area is Borders' default.
+// A border's strip, with its tabs and the button that pops its open tab out
+// (Dockable 0.4: the trigger acts on a border's selected tab, and renders
+// nothing while none is open); its panel area is Borders' default.
 function SimpleBorder<T extends DockableTypes>({
     node,
 }: {
@@ -157,6 +159,7 @@ function SimpleBorder<T extends DockableTypes>({
                 )}
             </TabList>
             <TabOverflowMenu<T> node={node} />
+            <PopoutTrigger<T> />
         </Border>
     );
 }
