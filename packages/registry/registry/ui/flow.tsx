@@ -7,6 +7,8 @@ import {
     ZoomIn,
     ZoomOut,
 } from "./flow/controls";
+import { MiniMap, MiniMapMask, MiniMapNode } from "./flow/features/minimap";
+import { NodeResizer, ResizeHandle } from "./flow/features/resize";
 import { Group, GroupLabel, Panel } from "./flow/layout";
 import {
     Background,
@@ -38,7 +40,9 @@ import {
 // Viewport, Background, Nodes, Node, Handle, Edges, Edge, EdgePath,
 // EdgeLabel, ConnectionLine, Controls, ZoomIn, ZoomOut, FitView,
 // ToggleInteractive, NodeToolbar, EdgeToolbar, SelectionBox, NodesSelection,
-// ReconnectAnchor), each wearing its `graph` member, plus the pieces the package leaves to
+// ReconnectAnchor) and its feature entries' (MiniMap, MiniMapNode,
+// MiniMapMask from `/minimap`; NodeResizer, ResizeHandle from `/resize`),
+// each wearing its `graph` member, plus the pieces the package leaves to
 // the app: an edge's EdgeHit, a sub-flow's Group and GroupLabel, a Panel
 // over the canvas. The controls are the registry's Button Group of icon
 // Clickables. The model, the features and the hooks are the package's:
@@ -78,6 +82,11 @@ export const Flow = {
     EdgeToolbar,
     SelectionBox,
     NodesSelection,
+    MiniMap,
+    MiniMapNode,
+    MiniMapMask,
+    NodeResizer,
+    ResizeHandle,
     Group,
     GroupLabel,
     Panel,

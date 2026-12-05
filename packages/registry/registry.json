@@ -3096,6 +3096,16 @@
                     "target": "@ui/flow/layout.tsx"
                 },
                 {
+                    "path": "registry/ui/flow/features/minimap.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/flow/features/minimap.tsx"
+                },
+                {
+                    "path": "registry/ui/flow/features/resize.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/flow/features/resize.tsx"
+                },
+                {
                     "path": "registry/ui/flow.tsx",
                     "type": "registry:ui",
                     "target": "@ui/flow.tsx"

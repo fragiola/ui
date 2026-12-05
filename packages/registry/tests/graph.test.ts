@@ -248,6 +248,18 @@ describe("graph family", () => {
         }
     });
 
+    it("marks a resize corner with the handle family's mark (S4)", () => {
+        expect(graph.resizeMark).toBe(handle.edgeMark);
+        expect(graph.resizeMark).toBe(tile.resizeMark);
+        // `group/handle`, which the mark reads.
+        expect(classes(graph.resizeHandle)).toContain("group/handle");
+        const cursors = classes(graph.resizeHandle).filter((c) =>
+            c.includes("cursor-"),
+        );
+        expect(cursors).toContain("data-[position=left]:cursor-ew-resize");
+        expect(cursors).toContain("data-[position=top]:cursor-ns-resize");
+    });
+
     it("places the panels over the canvas on logical sides (RTL)", () => {
         for (const name of ["controls", "panel", "minimap"] as const) {
             const inline = classes(graph[name]).filter((c) =>
@@ -296,6 +308,38 @@ describe("the flow layer", () => {
                 ?.match(/\w+/g) ?? [];
         for (const part of Object.keys(FlowPrimitive)) {
             expect(members, part).toContain(part);
+        }
+    });
+
+    it("styles the feature entries' parts from their own entries (tree-shaking)", async () => {
+        const minimap = await readFile(
+            path.join(LAYER, "features/minimap.tsx"),
+            "utf-8",
+        );
+        const resize = await readFile(
+            path.join(LAYER, "features/resize.tsx"),
+            "utf-8",
+        );
+        const parts = Object.keys(minimapEntry).filter((name) =>
+            /^[A-Z][a-z]/.test(name),
+        );
+        expect(parts.sort()).toEqual(["MiniMap", "MiniMapMask", "MiniMapNode"]);
+        for (const part of parts) {
+            expect(minimap).toContain(`<${part}Primitive`);
+        }
+        const resizeParts = Object.keys(resizeEntry).filter((name) =>
+            /^[A-Z][a-z]/.test(name),
+        );
+        expect(resizeParts.sort()).toEqual(["NodeResizer", "ResizeHandle"]);
+        for (const part of resizeParts) {
+            expect(resize).toContain(`<${part}Primitive`);
+        }
+        // Each piece imports its own entry, and the core parts no feature.
+        expect(minimap).not.toMatch(/@fragiola\/flow-react\/(?!minimap")/);
+        expect(resize).not.toMatch(/@fragiola\/flow-react\/(?!resize")/);
+        for (const file of ["parts.tsx", "controls.tsx", "layout.tsx"]) {
+            const source = await readFile(path.join(LAYER, file), "utf-8");
+            expect(source, file).not.toMatch(/@fragiola\/flow-react\//);
         }
     });
 
