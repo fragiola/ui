@@ -891,6 +891,202 @@ const EVENT_CALENDAR_USES: Record<
     },
 };
 
+// The Gantt examples, used in the frame: a bar moved by the pointer (the
+// template), a task selected (project plan), a bar held and moved by the
+// keyboard while the drag preview shows (drag), a link drawn between two
+// bars (linking), a zoom step (zoom), the striped non-working days and a
+// successor pushed (working time), the critical path (critical path), the
+// ghosts (baselines), a row moved by the keyboard (reorder), the window of
+// a large plan (large). Each returns what went wrong.
+const GANTT_USES: Record<
+    string,
+    (page: Page, frame: Frame) => Promise<string[]>
+> = {
+    gantt: async (page, frame) => {
+        const found: string[] = [];
+        if ((await frame.locator("[data-slot=gantt-bar]").count()) < 5)
+            found.push("the template drew too few bars");
+        if ((await frame.locator("[data-slot=gantt-link]").count()) < 2)
+            found.push("the template drew no links");
+        const bar = frame.locator("[data-slot=gantt-bar][data-task-id=brief]");
+        const before = await bar.boundingBox();
+        if (!before) return [...found, "the brief's bar is not drawn"];
+        const x = before.x + before.width / 2;
+        const y = before.y + before.height / 2;
+        await page.mouse.move(x, y);
+        await page.mouse.down();
+        await page.mouse.move(x + 10, y, { steps: 4 });
+        await page.mouse.move(x + 90, y, { steps: 10 });
+        if (
+            (await frame.locator("[data-slot=gantt-drag-preview]").count()) !==
+            1
+        )
+            found.push("a drag showed no preview");
+        await page.mouse.up();
+        await frame.waitForTimeout(250);
+        const after = await bar.boundingBox();
+        if (!after || Math.abs(after.x - before.x) < 20)
+            found.push("a dragged bar did not move");
+        return found;
+    },
+    "gantt-project-plan": async (_page, frame) => {
+        const found: string[] = [];
+        if (
+            (await frame
+                .locator("[role=columnheader][data-slot=gantt-list-header]")
+                .count()) !== 3
+        )
+            found.push("the list does not head its three columns");
+        const cell = frame
+            .locator("[data-slot=gantt-row]")
+            .filter({ hasText: "Wireframes" })
+            .locator("[data-slot=gantt-cell]")
+            .first();
+        await cell.click();
+        await frame.waitForTimeout(150);
+        if (
+            (await frame
+                .locator("[data-slot=gantt-row][data-selected]")
+                .filter({ hasText: "Wireframes" })
+                .count()) !== 1
+        )
+            found.push("a press did not select the task");
+        return found;
+    },
+    "gantt-drag": async (page, frame) => {
+        const found: string[] = [];
+        // The arrows walk from the task's name into its timeline cell.
+        await frame
+            .locator("[data-slot=gantt-cell]")
+            .filter({ hasText: "Polish" })
+            .click();
+        await page.keyboard.press("ArrowRight");
+        await page.keyboard.press("Space");
+        await frame.waitForTimeout(100);
+        if (
+            (await frame
+                .locator("[data-slot=gantt-bar][data-grabbed]")
+                .count()) !== 1
+        )
+            found.push("Space did not hold the bar");
+        if (
+            (await frame.locator("[data-slot=gantt-drag-preview]").count()) !==
+            1
+        )
+            found.push("a held bar showed no preview");
+        await page.keyboard.press("ArrowRight");
+        await page.keyboard.press("Enter");
+        await frame.waitForTimeout(150);
+        const said = (await frame.getByRole("status").textContent()) ?? "";
+        if (!/Polish/.test(said))
+            found.push(`the keyboard drag was not announced ("${said}")`);
+        return found;
+    },
+    "gantt-linking": async (page, frame) => {
+        const found: string[] = [];
+        const links = frame.locator("[data-slot=gantt-link]");
+        const before = await links.count();
+        const from = frame.locator(
+            "[data-slot=gantt-bar][data-task-id=images] [data-slot=gantt-link-handle][data-end=finish]",
+        );
+        const to = frame.locator(
+            "[data-slot=gantt-bar][data-task-id=proof] [data-slot=gantt-link-handle][data-end=start]",
+        );
+        await frame
+            .locator("[data-slot=gantt-bar][data-task-id=images]")
+            .hover();
+        if (!(await dragTo(page, from, to)))
+            return [...found, "the link handles are not drawn"];
+        if ((await links.count()) !== before + 1)
+            found.push("a link drawn between two bars was not added");
+        return found;
+    },
+    "gantt-zoom": async (_page, frame) => {
+        const found: string[] = [];
+        const units = async () =>
+            (
+                await frame
+                    .locator("[data-slot=gantt-scale-row]")
+                    .evaluateAll((rows) =>
+                        rows.map((row) => row.getAttribute("data-unit")),
+                    )
+            ).join(",");
+        const was = await units();
+        // The roadmap opens at months over weeks: Zoom out reaches years
+        // over months, then turns off at the coarsest level.
+        const zoomOut = frame.getByRole("button", { name: "Zoom out" });
+        for (let i = 0; i < 24 && (await units()) === was; i++) {
+            await zoomOut.click();
+            await frame.waitForTimeout(60);
+        }
+        if ((await units()) === was) found.push("Zoom out changed no level");
+        for (let i = 0; i < 24 && !(await zoomOut.isDisabled()); i++) {
+            await zoomOut.click();
+            await frame.waitForTimeout(60);
+        }
+        if (!(await zoomOut.isDisabled()))
+            found.push("Zoom out never turned off at the coarsest level");
+        return found;
+    },
+    "gantt-working-time": async (_page, frame) => {
+        const found: string[] = [];
+        if (
+            (await frame
+                .locator("[data-slot=gantt-scale-cell][data-non-working]")
+                .count()) < 4
+        )
+            found.push("no non-working day is marked");
+        return found;
+    },
+    "gantt-critical-path": async (_page, frame) => {
+        const found: string[] = [];
+        if (
+            (await frame
+                .locator("[data-slot=gantt-bar][data-critical]")
+                .count()) < 3
+        )
+            found.push("the critical path is not drawn");
+        return found;
+    },
+    "gantt-baselines": async (_page, frame) => {
+        const found: string[] = [];
+        if ((await frame.locator("[data-slot=gantt-baseline]").count()) !== 4)
+            found.push("not every task shows its baseline");
+        return found;
+    },
+    "gantt-reorder": async (page, frame) => {
+        const found: string[] = [];
+        const names = async () =>
+            (
+                await frame
+                    .locator("[data-slot=gantt-task-name]")
+                    .allTextContents()
+            ).join("|");
+        const was = await names();
+        await frame
+            .locator("[data-slot=gantt-cell]")
+            .filter({ hasText: "Sign-in page" })
+            .click();
+        await page.keyboard.press("Alt+ArrowDown");
+        await frame.waitForTimeout(150);
+        if ((await names()) === was)
+            found.push("Alt+Down did not move the row");
+        return found;
+    },
+    "gantt-large": async (_page, frame) => {
+        const found: string[] = [];
+        const rows = await frame.locator("[data-slot=gantt-row]").count();
+        if (rows === 0 || rows > 80)
+            found.push(`${rows} rows rendered, not the window's`);
+        const count = await frame
+            .locator("[data-slot=gantt]")
+            .getAttribute("aria-rowcount");
+        if (Number(count) < 5000)
+            found.push(`the treegrid counts ${count} rows`);
+        return found;
+    },
+};
+
 // The Flow examples, used in the frame: a zoom from the controls (the
 // template), a connection the rules refuse and one they accept (node
 // editor), a group dragged with its child (sub-flows), the lock (minimap),
@@ -1928,6 +2124,11 @@ for (const example of selected) {
         // toolbar, the keyboard.
         const flowUse = FLOW_USES[example.id];
         if (flowUse) for (const p of await flowUse(page, frame)) say(p);
+
+        // Gantt in the frame: a drag, a selection, a link, a zoom, the
+        // features' marks, a reorder, the window.
+        const ganttUse = GANTT_USES[example.id];
+        if (ganttUse) for (const p of await ganttUse(page, frame)) say(p);
 
         // Event Calendar in the frame: the views, +N more, a selection, a
         // move, a server, a drop from outside, a zone.
