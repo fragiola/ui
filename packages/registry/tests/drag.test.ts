@@ -53,6 +53,22 @@ describe("drag family", () => {
         }
     });
 
+    it("leaves the wrapped element its own data-slot", async () => {
+        // A wrapper renders no element: a data-slot it passed on would
+        // replace the element's own (a Button's, an Item's), which other
+        // code reads. Only the elements a part renders itself carry one.
+        const parts = await readFile(
+            path.join(REGISTRY, "ui/dnd/parts.tsx"),
+            "utf-8",
+        );
+        expect(parts.match(/data-slot="[\w-]+"/g)).toEqual([
+            'data-slot="dnd-drag-handle"',
+            'data-slot="dnd-drag-overlay"',
+            'data-slot="dnd-list"',
+            'data-slot="dnd-item"',
+        ]);
+    });
+
     it("adds the refused member from Droppable's state, last", async () => {
         const parts = await readFile(
             path.join(REGISTRY, "ui/dnd/parts.tsx"),
@@ -166,6 +182,29 @@ describe("drag family", () => {
                 "data-dnd-dragging:cursor-grabbing",
             ]);
         }
+    });
+
+    it("turns a source an overlay shows into its own placeholder", async () => {
+        // cn lets the placeholder's values win over the lift.
+        const { cn } = await import("../registry/lib/cn");
+        for (const name of SOURCES) {
+            const merged = cn(drag[name](), drag.placeholder())
+                .split(/\s+/)
+                .filter((c) => c.startsWith("data-dnd-dragging:"));
+            for (const lift of ["shadow-lg", "scale-102", "z-10"]) {
+                expect(merged, `${name} ${lift}`).not.toContain(
+                    `data-dnd-dragging:${lift}`,
+                );
+            }
+            expect(merged).toContain("data-dnd-dragging:opacity-50");
+        }
+        const parts = await readFile(
+            path.join(REGISTRY, "ui/dnd/parts.tsx"),
+            "utf-8",
+        );
+        expect(
+            parts.match(/sourceClass\(drag\.\w+\(\), props\.translate\)/g),
+        ).toHaveLength(3);
     });
 
     it("draws the drag handle with Grid Layout's handle values (S4)", () => {

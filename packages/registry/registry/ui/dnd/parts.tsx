@@ -41,9 +41,12 @@ import { cn } from "#/lib/cn";
 //
 // The package's wrappers render no element of their own: each adds its
 // behaviour to the one element it wraps, so the classes land on that element
-// — the look travels with it, merged with its own className. Two parts add
-// an element only when the app gives none: DragHandle draws a grip button,
-// and DragOverlay its box (the package's `div`).
+// — the look travels with it, merged with its own className. For the same
+// reason they set no `data-slot`: the element keeps its own (a registry
+// Button's, an Item's), which other code reads, and the package's
+// `data-dnd-part` names the part. Two parts add an element only when the
+// app gives none: DragHandle draws a grip button, and DragOverlay its box
+// (the package's `div`).
 //
 // Two pieces the package leaves to the app are parts here too: a List and an
 // Item, plain elements wearing their member — what Template.Simple sorts.
@@ -69,13 +72,21 @@ function withClass<State>(
     return cn(base, className);
 }
 
+// A source's member, then `placeholder` when an overlay shows it instead
+// (`translate={false}`): it stays in place, dimmed, with no lift.
+function sourceClass(member: string, translate: boolean | undefined) {
+    return translate === false ? cn(member, drag.placeholder()) : member;
+}
+
 // Makes its one child draggable, by pointer and keyboard (Space or Enter,
 // the arrows, Escape). Name the child (`aria-label`, or its text).
 function Draggable({ className, ...props }: DraggableProps) {
     return (
         <DraggablePrimitive
-            data-slot="dnd-draggable"
-            className={withClass(drag.draggable(), className)}
+            className={withClass(
+                sourceClass(drag.draggable(), props.translate),
+                className,
+            )}
             {...props}
         />
     );
@@ -88,7 +99,6 @@ function Draggable({ className, ...props }: DraggableProps) {
 function Droppable({ className, ...props }: DroppableProps) {
     return (
         <DroppablePrimitive
-            data-slot="dnd-droppable"
             className={(state: DroppableState) =>
                 cn(
                     drag.droppable(),
@@ -109,8 +119,10 @@ function Droppable({ className, ...props }: DroppableProps) {
 function Sortable({ className, ...props }: SortableProps) {
     return (
         <SortablePrimitive
-            data-slot="dnd-sortable"
-            className={withClass(drag.sortable(), className)}
+            className={withClass(
+                sourceClass(drag.sortable(), props.translate),
+                className,
+            )}
             {...props}
         />
     );
@@ -120,7 +132,6 @@ function Sortable({ className, ...props }: SortableProps) {
 function SortableGroup({ className, ...props }: SortableGroupProps) {
     return (
         <SortableGroupPrimitive
-            data-slot="dnd-sortable-group"
             className={withClass(drag.sortableGroup(), className)}
             {...props}
         />
@@ -132,8 +143,10 @@ function SortableGroup({ className, ...props }: SortableGroupProps) {
 function Swappable({ className, ...props }: SwappableProps) {
     return (
         <SwappablePrimitive
-            data-slot="dnd-swappable"
-            className={withClass(drag.swappable(), className)}
+            className={withClass(
+                sourceClass(drag.swappable(), props.translate),
+                className,
+            )}
             {...props}
         />
     );
