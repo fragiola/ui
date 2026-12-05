@@ -285,6 +285,157 @@ const GRID_USES: Record<string, (frame: Frame) => Promise<boolean>> = {
     },
 };
 
+// Drags from one element to another with the mouse, in small steps so the
+// package's activation distance and collision run as for a hand.
+async function dragTo(
+    page: Page,
+    from: Locator,
+    to: Locator,
+    options: { hold?: (page: Page) => Promise<void> } = {},
+): Promise<boolean> {
+    const a = await from.boundingBox();
+    const b = await to.boundingBox();
+    if (!a || !b) return false;
+    const x = a.x + a.width / 2;
+    const y = a.y + a.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 6, y + 6, { steps: 4 });
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, {
+        steps: 12,
+    });
+    await options.hold?.(page);
+    await page.mouse.up();
+    await page.waitForTimeout(250);
+    return true;
+}
+
+// The DnD examples, used in the frame: a row sorted by its grip with the
+// mouse and from the keyboard (the template); a file dropped in a folder
+// that takes it, refused by one that does not (the drop zones); two tiles
+// swapped (the swappable); a card moved into the other list while the
+// overlay shows its copy (the board). Each returns what went wrong.
+const DND_USES: Record<
+    string,
+    (page: Page, frame: Frame) => Promise<string[]>
+> = {
+    dnd: async (page, frame) => {
+        const found: string[] = [];
+        const rows = frame.locator("[data-slot=dnd-item]");
+        const names = async () =>
+            rows.evaluateAll((all) =>
+                all.map((row) => row.getAttribute("aria-label")),
+            );
+        const start = await names();
+        await dragTo(
+            page,
+            frame.getByRole("button", {
+                name: "Move Write the launch brief",
+            }),
+            rows.nth(2),
+        );
+        const dragged = await names();
+        if (dragged[0] === start[0])
+            found.push("the first row dragged by its grip did not move");
+        // From the keyboard: grab the first grip, down once, drop.
+        const first = dragged[0];
+        await frame.getByRole("button", { name: `Move ${first}` }).focus();
+        await page.keyboard.press("Space");
+        await page.waitForTimeout(50);
+        await page.keyboard.press("ArrowDown");
+        await page.waitForTimeout(50);
+        await page.keyboard.press("Space");
+        await page.waitForTimeout(250);
+        if ((await names())[1] !== first)
+            found.push("Space, ArrowDown and Space did not move a row down");
+        return found;
+    },
+    "dnd-drop-zones": async (page, frame) => {
+        const found: string[] = [];
+        const folder = (name: string) =>
+            frame.getByRole("region", { name, exact: true });
+        const file = (name: string) =>
+            frame.locator(`[data-slot=dnd-item][aria-label="${name}"]`);
+        // A document held over Images: refused, in danger, and not dropped.
+        let refused = false;
+        await dragTo(page, file("brief.pdf"), folder("Images"), {
+            hold: async () => {
+                await page.waitForTimeout(100);
+                refused = await folder("Images").evaluate(
+                    (el) =>
+                        el.hasAttribute("data-dnd-refused") &&
+                        el.classList.contains("palette-danger"),
+                );
+            },
+        });
+        if (!refused) found.push("Images does not refuse a document in danger");
+        if ((await folder("Images").locator(file("brief.pdf")).count()) !== 0)
+            found.push("a refused document dropped in Images");
+        // An image into Images, and a document into the Archive.
+        let over = false;
+        await dragTo(page, file("cover.png"), folder("Images"), {
+            hold: async () => {
+                await page.waitForTimeout(100);
+                over = await folder("Images").evaluate((el) =>
+                    el.hasAttribute("data-dnd-over"),
+                );
+            },
+        });
+        if (!over) found.push("Images does not show the drop outline");
+        if ((await folder("Images").locator(file("cover.png")).count()) !== 1)
+            found.push("an image did not drop in Images");
+        await dragTo(page, file("notes.md"), folder("Archive"));
+        if ((await folder("Archive").locator(file("notes.md")).count()) !== 1)
+            found.push("a document did not drop in the Archive");
+        if (!(await frame.getByRole("status").textContent())?.includes("moved"))
+            found.push("the drop is not announced");
+        return found;
+    },
+    "dnd-swappable": async (page, frame) => {
+        const found: string[] = [];
+        const tiles = frame.locator("[data-slot=dnd-item]");
+        const names = async () =>
+            tiles.evaluateAll((all) =>
+                all.map((tile) => tile.getAttribute("aria-label")),
+            );
+        await dragTo(page, tiles.nth(0), tiles.nth(2));
+        const after = await names();
+        if (after[0] !== "Visitors" || after[2] !== "Revenue")
+            found.push(`the first and third tiles did not swap: ${after}`);
+        return found;
+    },
+    "dnd-board": async (page, frame) => {
+        const found: string[] = [];
+        const list = (name: string) =>
+            frame.getByRole("region", { name, exact: true });
+        let overlay = false;
+        await dragTo(
+            page,
+            frame.getByRole("button", { name: "Move Plan the sprint" }),
+            list("Done").locator("[data-slot=dnd-item]").first(),
+            {
+                hold: async () => {
+                    await page.waitForTimeout(100);
+                    overlay =
+                        (await frame
+                            .locator("body > [data-slot=dnd-drag-overlay]")
+                            .count()) === 1;
+                },
+            },
+        );
+        if (!overlay) found.push("no overlay follows the pointer");
+        if (
+            (await list("Done")
+                .locator('[aria-label="Plan the sprint"]')
+                .count()) !== 1
+        )
+            found.push("a card dragged into Done did not land there");
+        if ((await frame.locator("[data-slot=dnd-drag-overlay]").count()) !== 0)
+            found.push("the overlay stays after the drop");
+        return found;
+    },
+};
+
 // The examples a landing shows as its showcase (contract §3.5): at the
 // width of a landing's content their content stays within a showcase's
 // height, with nothing wider than the frame — fragiola.com's home page
@@ -1163,6 +1314,10 @@ for (const example of selected) {
             );
             if (overflow) say(`at ${showcase.width}px: wider than the frame`);
         }
+
+        // DnD in the frame: a sort, a drop, a refusal, a swap, an overlay.
+        const dndUse = DND_USES[example.id];
+        if (dndUse) for (const p of await dndUse(page, frame)) say(p);
 
         // Data Grid in the frame: a sort and a page, or a filter, answer.
         const gridUse = GRID_USES[example.id];
