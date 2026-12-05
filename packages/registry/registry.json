@@ -2622,7 +2622,7 @@
                 "@fragiola/handle"
             ],
             "dependencies": [
-                "@fragiola/splitter-react@^0.1.0",
+                "@fragiola/splitter-react@^0.2.0",
                 "tailwind-variants"
             ],
             "files": [
@@ -2670,7 +2670,7 @@
                 "@fragiola/foundation"
             ],
             "dependencies": [
-                "@fragiola/tree-react@^0.1.0",
+                "@fragiola/tree-react@^0.1.1",
                 "lucide-react",
                 "tailwind-variants"
             ],
@@ -3722,7 +3722,7 @@
                 "@fragiola/tabs",
                 "@fragiola/tree"
             ],
-            "dependencies": ["@fragiola/tree-react@^0.1.0", "lucide-react"],
+            "dependencies": ["@fragiola/tree-react@^0.1.1", "lucide-react"],
             "files": [
                 {
                     "path": "registry/blocks/application-shell-04/application-shell-04.tsx",
@@ -3996,7 +3996,7 @@
             ],
             "dependencies": [
                 "@fragiola/dockable-react@^0.4.0",
-                "@fragiola/tree-react@^0.1.0",
+                "@fragiola/tree-react@^0.1.1",
                 "lucide-react"
             ],
             "files": [
@@ -4136,7 +4136,7 @@
                 "@fragiola/toggle-group",
                 "@fragiola/tree"
             ],
-            "dependencies": ["@fragiola/tree-react@^0.1.0", "lucide-react"],
+            "dependencies": ["@fragiola/tree-react@^0.1.1", "lucide-react"],
             "files": [
                 {
                     "path": "registry/blocks/data-02/data-02.tsx",
