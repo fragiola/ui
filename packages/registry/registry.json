@@ -3165,6 +3165,36 @@
                     "target": "@ui/event-calendar/layout.tsx"
                 },
                 {
+                    "path": "registry/ui/event-calendar/features/selection.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/event-calendar/features/selection.tsx"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/drag-and-drop.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/event-calendar/features/drag-and-drop.tsx"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/resize.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/event-calendar/features/resize.tsx"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/now-indicator.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/event-calendar/features/now-indicator.tsx"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/constraints.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/event-calendar/features/constraints.tsx"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/event-sources.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/event-calendar/features/event-sources.tsx"
+                },
+                {
                     "path": "registry/ui/event-calendar.tsx",
                     "type": "registry:ui",
                     "target": "@ui/event-calendar.tsx"

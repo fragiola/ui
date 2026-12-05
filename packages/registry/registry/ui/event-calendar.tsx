@@ -9,6 +9,12 @@ import {
     ViewButton,
     ViewSwitch,
 } from "./event-calendar/controls";
+import { BusinessHours } from "./event-calendar/features/constraints";
+import { DragPreview } from "./event-calendar/features/drag-and-drop";
+import { Loading } from "./event-calendar/features/event-sources";
+import { NowIndicator } from "./event-calendar/features/now-indicator";
+import { ResizeHandle } from "./event-calendar/features/resize";
+import { Selection } from "./event-calendar/features/selection";
 import {
     AllDayLabel,
     Body,
@@ -130,6 +136,11 @@ export const EventCalendar = {
     ListDays,
     ListDay,
     ListEvent,
+    Selection,
+    DragPreview,
+    ResizeHandle,
+    NowIndicator,
+    BusinessHours,
     Toolbar,
     Title,
     ViewSwitch,
@@ -142,4 +153,5 @@ export const EventCalendar = {
     ListHeading,
     Empty,
     MorePopover,
+    Loading,
 };
