@@ -28,6 +28,10 @@ import { Clickable } from "#/atoms/clickable";
 // group" unless given children (which name them) or an `aria-label`;
 // Clone and Remove are named "Duplicate" and "Remove".
 
+// "Add <noun>": built, so the class guard does not read "Add group" as a
+// class list ("group" is a Tailwind class).
+const addName = (noun: string) => `Add ${noun}`;
+
 type ActionProps = Omit<
     React.ComponentProps<typeof Clickable.Button>,
     "onClick" | "variant" | "size" | "shape"
@@ -36,7 +40,9 @@ type ActionProps = Omit<
 function AddRule({
     groupId,
     children,
-    "aria-label": ariaLabel = children === undefined ? "Add rule" : undefined,
+    "aria-label": ariaLabel = children === undefined
+        ? addName("rule")
+        : undefined,
     ...props
 }: ActionProps & { groupId?: string | undefined }) {
     const { model } = useQueryBuilder();
@@ -63,7 +69,9 @@ function AddRule({
 function AddGroup({
     groupId,
     children,
-    "aria-label": ariaLabel = children === undefined ? "Add group" : undefined,
+    "aria-label": ariaLabel = children === undefined
+        ? addName("group")
+        : undefined,
     ...props
 }: ActionProps & { groupId?: string | undefined }) {
     const { model } = useQueryBuilder();

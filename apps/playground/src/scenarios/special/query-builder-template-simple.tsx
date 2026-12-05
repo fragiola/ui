@@ -1,4 +1,8 @@
-import type { FieldConfig, QueryDocument } from "@fragiola/query-builder-react";
+import type {
+    FieldConfig,
+    QueryDocument,
+    QueryDocumentJson,
+} from "@fragiola/query-builder-react";
 import { useState } from "react";
 import { QueryBuilder } from "#/components/ui/query-builder";
 
