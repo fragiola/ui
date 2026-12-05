@@ -2881,7 +2881,7 @@
             "name": "query-builder",
             "type": "registry:ui",
             "title": "Query Builder",
-            "description": "A headless, accessible query builder — nested groups of rules joined by AND/OR with NOT, one tab stop and the arrows between the nodes, drag and drop, validation as data, SQL, MongoDB, JsonLogic and CEL exports — from @fragiola/query-builder-react, styled by the query family. A special component: the package's parts under the same names (Root, Group, Rules, Rule, Combinator, Not, Handle, Empty) and its drag and drop entry's DropIndicator, each wearing its query member, plus a group's Header and the Actions; then the controls the package leaves to the app, composed from the registry and wired by its part hooks: FieldSelect, OperatorSelect and ValueSourceSelect (Select), CombinatorControl (SegmentedControl), Value (Input, Tags Input, Select, Combobox or Switch, by the editor the rule calls for) and AddRule, AddGroup, Clone and Remove (Clickable). It reads as a form: a group is a bordered block whose children step in one tree level, a rule a row of controls, an invalid rule red strokes and red text by palette inheritance, the handle a grip button, a drop the ring line or outline. No tokens of its own. The model API is imported from the package.",
+            "description": "A headless, accessible query builder — nested groups of rules joined by AND/OR with NOT, one tab stop and the arrows between the nodes, drag and drop, validation as data, SQL, MongoDB, JsonLogic and CEL exports — from @fragiola/query-builder-react, styled by the query family. A special component: the package's parts under the same names (Root, Group, Rules, Rule, Combinator, Not, Handle, Empty) and its drag and drop entry's DropIndicator, each wearing its query member, plus a group's Header and the Actions; then the controls the package leaves to the app, composed from the registry and wired by its part hooks: FieldSelect, OperatorSelect and ValueSourceSelect (Select), CombinatorControl (SegmentedControl), Value (Input, Tags Input, Select, Combobox or Switch, by the editor the rule calls for) and AddRule, AddGroup, Clone and Remove (Clickable). It reads as a form: a group is a bordered block whose children step in one tree level, a rule a row of controls, an invalid rule red strokes and red text by palette inheritance, the handle a grip button, a drop the ring line or outline. No tokens of its own. QueryBuilder.Template.Simple renders a whole builder from its fields. The model API is imported from the package.",
             "registryDependencies": [
                 "@fragiola/theme",
                 "@fragiola/cn",
@@ -2960,6 +2960,16 @@
                     "path": "registry/ui/query-builder/values/value.tsx",
                     "type": "registry:ui",
                     "target": "@ui/query-builder/values/value.tsx"
+                },
+                {
+                    "path": "registry/ui/query-builder/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "@ui/query-builder/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/templates/simple.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/query-builder/templates/simple.tsx"
                 },
                 {
                     "path": "registry/ui/query-builder.tsx",

@@ -292,6 +292,7 @@ describe("query family", () => {
                 .match(/export const QueryBuilder = \{([\s\S]*?)\};/)?.[1]
                 ?.match(/\w+/g),
         ).toEqual([
+            "Template",
             "Root",
             "Group",
             "Header",
@@ -313,5 +314,31 @@ describe("query family", () => {
             "Clone",
             "Remove",
         ]);
+    });
+
+    it("leaves Template.Simple with no style of its own", async () => {
+        // The template rules: nothing beyond the parts — no tv(), no class,
+        // no family member. The one className goes to the Root.
+        const source = await readFile(
+            path.join(LAYER, "templates/simple.tsx"),
+            "utf-8",
+        );
+        const code = source.replace(/^\s*\/\/.*$/gm, "");
+        expect(code).not.toMatch(/\btv\(/);
+        expect(code).not.toMatch(/className="/);
+        expect(code).not.toMatch(/#\/families\//);
+        expect(code.match(/className=\{/g)).toEqual(["className={"]);
+        expect(code).toMatch(
+            /<Root<T, F> model=\{model\} className=\{className\}/,
+        );
+        // Its own props stay under the ceiling of 7, flat: the rest is the
+        // Root's, forwarded.
+        const own =
+            code.match(/"className"> & \{([\s\S]*?)\n\} & \{/)?.[1] ?? "";
+        const props = own.match(/^\s+[\w"-]+\??:/gm) ?? [];
+        expect(props.length).toBe(4);
+        expect(code).not.toMatch(/\w+Props\??:/);
+        // A drop indicator from the features, never from a prop.
+        expect(code).toMatch(/feature\.name === "dragAndDrop"/);
     });
 });

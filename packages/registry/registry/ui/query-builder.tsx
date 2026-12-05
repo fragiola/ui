@@ -25,6 +25,7 @@ import {
     Rule,
     Rules,
 } from "./query-builder/parts";
+import { Template } from "./query-builder/templates";
 import { Value } from "./query-builder/values/value";
 
 // QueryBuilder — a headless, accessible query builder (nested groups of
@@ -49,10 +50,14 @@ import { Value } from "./query-builder/values/value";
 //   import { dragAndDrop } from "@fragiola/query-builder-react/drag-and-drop";
 //   import { formatSql } from "@fragiola/query-builder-react/format/sql";
 //
+// QueryBuilder.Template.Simple renders a whole builder from its fields;
+// the parts are there for the builder that outgrows it.
+//
 // See the parts for what each one adds, and families/query.ts for why it
 // looks the way it does.
 
 export const QueryBuilder = {
+    Template,
     Root,
     Group,
     Header,
