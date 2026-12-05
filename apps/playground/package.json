@@ -10,6 +10,7 @@
         "test": "vitest run"
     },
     "dependencies": {
+        "@fragiola/calendar-react": "^0.1.0",
         "@fragiola/data-grid-react": "^0.1.0",
         "@fragiola/dnd-react": "^0.1.2",
         "@fragiola/dockable-react": "^0.3.0",
