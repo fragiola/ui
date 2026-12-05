@@ -1078,6 +1078,7 @@ export const examples: Example[] = [
             "MaximizeTrigger",
             "PopoutTrigger",
             "overlay border",
+            "border popout",
         ],
         docs: "/docs/special/dockable",
         layout: "fill",
@@ -1088,7 +1089,7 @@ export const examples: Example[] = [
         id: "dockable-custom-template",
         title: "Dockable: your own template",
         description:
-            "An editor's workbench written once from the same parts — tab icons, a border of tool panels, no maximize — and used as a one-liner, as Template.Simple is.",
+            "An editor's workbench written once from the same parts — tab icons, a border of tool panels, F2 to rename a file, no maximize — and used as a one-liner, as Template.Simple is.",
         level: "special",
         order: 2,
         features: [
@@ -1097,6 +1098,7 @@ export const examples: Example[] = [
             "Dockable.TabSet",
             "Dockable.TabClose",
             "Dockable.TabOverflowMenu",
+            "Dockable.TabRename",
             "template",
         ],
         docs: "/docs/special/dockable",
