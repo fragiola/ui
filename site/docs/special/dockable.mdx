@@ -9,7 +9,7 @@ description: "A docking layout with tabs, splitters, drag and drop, borders and 
 
 ## What it installs
 
-[Dockable](https://fragiola.com/dockable) is a headless docking layout: a JSON model of rows, tabsets and tabs, and React primitives that render it with no look of their own. The item adds `@fragiola/dockable-react@^0.3.0` to your dependencies (the range this layer is written for; the package is `0.x`, and a minor may break) and writes the styled layer over it:
+[Dockable](https://fragiola.com/dockable) is a headless docking layout: a JSON model of rows, tabsets and tabs, and React primitives that render it with no look of their own. The item adds `@fragiola/dockable-react@^0.4.0` to your dependencies (the range this layer is written for; the package is `0.x`, and a minor may break) and writes the styled layer over it:
 
 - `components/ui/dockable.tsx`: one export, `Dockable`, with the package's primitives under the same names (`Dockable.Root`, `Dockable.TabSet`, `Dockable.Tab`…), each wearing its member of the `dock` family, plus `Dockable.Template.Simple`;
 - `components/families/dock.ts`: the family;
@@ -52,13 +52,13 @@ Every change is a named command (`model.run("tab.close", { tabId })`), and every
 </Dockable.Template.Simple>
 ```
 
-It assembles the rows and tabsets, the splitters, every tab's panel, the drop indicator, the borders the model declares and the popout windows. Each tabset's header has its tabs, with a close button on every tab that may close, the overflow menu, a popout button and maximize. Each button renders only while the model allows its command, so a pinned tab, a tab with `closable: false` or a vetoed command shows no button instead of one that does nothing.
+It assembles the rows and tabsets, the splitters, every tab's panel, the drop indicator, the borders the model declares and the popout windows. Each tabset's header has its tabs, with a close button on every tab that may close, the overflow menu, a popout button and maximize; each border's strip has its tabs, the overflow menu and a popout button for its open tab. Each button renders only while the model allows its command, so a pinned tab, a tab with `closable: false` or a vetoed command shows no button instead of one that does nothing.
 
 It takes three props: `model`, the function child (a tab's content, where `tab.data` narrows on `tab.component`) and `className`, which goes to the root. Everything else is forwarded to `Dockable.Root`: `popoutURL`, `keyMap`, `realtimeResize`, `supportsPopout`, `onExternalDrag`… The root needs a size: give it one through `className` or its container.
 
 ## Your own template
 
-Template.Simple is one layout. When yours differs, write it once from the same parts and use it as a one-liner, as Template.Simple is used. This one is an editor's workbench with an icon on every tab, a start border of tool panels, and no maximize or popout:
+Template.Simple is one layout. When yours differs, write it once from the same parts and use it as a one-liner, as Template.Simple is used. This one is an editor's workbench with an icon on every tab, a start border of tool panels, files renamed in place (press F2 on a file's tab, or double-click it), and no maximize or popout:
 
 <Example id="dockable-custom-template" />
 
@@ -69,12 +69,13 @@ A template is only parts: no class of its own, so a palette, a density and a dir
 | Part | Source |
 |---|---|
 | `Root`, `TabSet`, `TabList`, `Tab`, `Panel`, `Splitter`, `DropIndicator`, `EdgeIndicator`, `Border`, `BorderContent`, `Popout` | the package's primitive + its `dock` member |
-| `Row`, `Borders` | the package's primitive; they default their splitters and border panels to the styled ones |
+| `Row`, `Borders` | the package's primitive; every row's splitter is the styled one, from `Root`'s single `renderSplitter`, and `Borders` defaults its border panels to the styled ones |
 | `TabSetHeader`, `TabSetActions`, `TabLabel` | a `div` or `span` + its `dock` member |
 | `TabClose`, `MaximizeTrigger`, `PopoutTrigger`, `TabOverflowTrigger` | `Clickable.Button` (icon or ghost fill) |
 | `TabOverflowMenu` | `DropdownMenu` with `TabOverflowTrigger` as its trigger |
+| `TabRename` | `Field.Root` + `Field.Row` + `Input`, as Tree's `Rename` |
 
-The package's primitives emit their state as `data-*` attributes (`data-selected`, `data-active`, `data-dragging`, `data-drop-kind`…) and the family reads them with Tailwind's data variants: no React state in the styles. Dockable's own example themes size the layout with about 25 `--dk-*` tokens; none comes here. Sizes come from Tailwind's scale, the radius from the radius tokens, and the header is `h-control`.
+The package's primitives emit their state as `data-*` attributes (`data-selected`, `data-tabset-active`, `data-dragging`, `data-drop-kind`…) and the family reads them with Tailwind's data variants: no React state in the styles. The marker under the active tabset's selected tab reads the tab's own `data-tabset-active` and `data-selected`, with no ancestor selector. Dockable's own example themes size the layout with about 25 `--dk-*` tokens; none comes here. Sizes come from Tailwind's scale, the radius from the radius tokens, and the header is `h-control`.
 
 ## Palette
 
@@ -102,7 +103,7 @@ The popout button moves the selected tab into a native browser window, and in th
 <Dockable.Template.Simple model={model} popoutURL={`${import.meta.env.BASE_URL}popout.html`}>
 ```
 
-Allow it per tab (`poppable: true`) or for every tab (`defaults: { tab: { poppable: true } }`). Template.Simple turns on `popoutMirrorRoot`, which copies the `<html>` and `<body>` attributes into each window and keeps them in sync: the theme (`data-theme`) follows into open windows. A window's floor repeats the root's palette class.
+A border's strip has the same button: it pops the border's open tab out, and renders nothing while the border is closed. Docked back, the tab joins the main layout's tabsets. Allow it per tab (`poppable: true`) or for every tab (`defaults: { tab: { poppable: true } }`). Template.Simple turns on `popoutMirrorRoot`, which copies the `<html>` and `<body>` attributes into each window and keeps them in sync: the theme (`data-theme`) follows into open windows. A window's floor repeats the root's palette class.
 
 <Callout type="info">
 Inside a popout window a tabset's strip keeps every tab and scrolls instead of hiding them behind the overflow menu. The menu is a `DropdownMenu`, whose popup opens in the main window's document. Pass `overflow` to `Dockable.TabList` to choose either way.
@@ -110,10 +111,35 @@ Inside a popout window a tabset's strip keeps every tab and scrolls instead of h
 
 ## Keyboard
 
-Tabs follow the APG tabs pattern with manual activation: the arrow keys move between tabs (mirrored in RTL), Enter or Space selects, and Enter on the selected tab moves focus into its panel. Ctrl+Delete closes the focused tab; the close button stays out of the tab order. A focused splitter resizes with the arrow keys. Escape closes an open overlay border. The bindings are the package's `keyMap`, merged through the root's `keyMap` prop.
+Tabs follow the APG tabs pattern with manual activation: the arrow keys move between tabs (mirrored in RTL), Enter or Space selects, and Enter on the selected tab moves focus into its panel. Ctrl+Delete closes the focused tab; the close button stays out of the tab order. A focused splitter resizes with the arrow keys. Escape closes an open overlay border. F2 on a tab asks to rename it (below). The bindings are the package's `keyMap`, merged through the root's `keyMap` prop.
+
+## Renaming a tab
+
+Dockable leaves the rename UI to the app: F2 on a tab calls the tab's `onRenameRequest` when the model allows renaming it (tabset tabs with `renamable` not `false`). `Dockable.TabRename` is the editor, the registry's `Input` in a `Field` frame. Render it in the tab in place of its label while the tab renames:
+
+```tsx
+function FileTab({ tab }: { tab: TabOf<Types> }) {
+    const { model } = useDockable<Types>();
+    const [renaming, setRenaming] = useState(false);
+    const rename = () => {
+        if (model.can("tab.rename", { tabId: tab.id, label: tab.label })) setRenaming(true);
+    };
+    return (
+        <Dockable.Tab node={tab} onRenameRequest={rename} onDoubleClick={rename}>
+            {renaming ? (
+                <Dockable.TabRename node={tab} onDone={() => setRenaming(false)} />
+            ) : (
+                <Dockable.TabLabel>{tab.label}</Dockable.TabLabel>
+            )}
+        </Dockable.Tab>
+    );
+}
+```
+
+It opens with the label, focused and selected. Enter runs `tab.rename` and Escape cancels, both giving focus back to the tab; leaving the field keeps the name. An empty name, or one the model refuses, marks the field invalid and keeps it open. Keys and presses inside it are its own: they neither move between tabs nor drag the tab.
 
 ## Parts
 
-`Template.Simple`, `Root`, `Row`, `Splitter`, `TabSet`, `TabSetHeader`, `TabList`, `Tab`, `TabLabel`, `TabClose`, `TabOverflowTrigger`, `TabOverflowMenu`, `TabSetActions`, `MaximizeTrigger`, `PopoutTrigger`, `TabSetContent`, `Panels`, `Panel`, `DropIndicator`, `EdgeIndicator`, `Borders`, `Border`, `BorderContent`, `Popout`, `DragGroup`, `DragSource`, `DropZone`.
+`Template.Simple`, `Root`, `Row`, `Splitter`, `TabSet`, `TabSetHeader`, `TabList`, `Tab`, `TabLabel`, `TabClose`, `TabRename`, `TabOverflowTrigger`, `TabOverflowMenu`, `TabSetActions`, `MaximizeTrigger`, `PopoutTrigger`, `TabSetContent`, `Panels`, `Panel`, `DropIndicator`, `EdgeIndicator`, `Borders`, `Border`, `BorderContent`, `Popout`, `DragGroup`, `DragSource`, `DropZone`.
 
 Every part forwards `render`, `ref`, its handlers and the rest of its props to the primitive, and keeps a `className` given as a string or as a function of the part's state.

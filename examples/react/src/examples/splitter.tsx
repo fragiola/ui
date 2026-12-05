@@ -8,7 +8,8 @@ import { Splitter } from "#/components/ui/splitter";
 // `h-full`). Drag a rule, or Tab onto one and use the arrows, Home, End and
 // Enter (collapse); double click resets a panel. Sizes, limits and
 // collapsing are the panels' own props: "Inbox" collapses past its minimum,
-// "Reply" collapses to nothing.
+// "Reply" collapses to nothing, also with Enter on the rule above it (the
+// panel before, "Quarterly review", is not collapsible).
 export default function SplitterExample() {
     return (
         <Splitter.Template.Simple className="h-full">

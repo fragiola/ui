@@ -16,7 +16,8 @@ import { Splitter } from "#/components/ui/splitter";
 // its rule) to 3rem; its labels wear `split.expanded`, hidden while the
 // panel is collapsed, and the rail steps to the `soft` fill. The editor and
 // the terminal are a vertical group nested in the main panel; the terminal
-// collapses to nothing. Copy it and change what your app needs.
+// collapses to nothing, or with Enter on its rule: the editor above it is
+// not collapsible, so Enter toggles the panel after the rule. Copy it and change what your app needs.
 
 const VIEWS: { label: string; Icon: LucideIcon }[] = [
     { label: "Explorer", Icon: FolderTreeIcon },

@@ -9,7 +9,7 @@ description: "An accessible tree view with selection, checks, drag and drop, ren
 
 ## What it installs
 
-[Tree](https://fragiola.com/tree) is a headless tree view: expand and collapse, selection, the WAI-ARIA keyboard and type-ahead, drag and drop with the pointer and the keyboard, tri-state checks, inline rename, children loaded on demand and virtualization, with no look of its own. The item adds `@fragiola/tree-react@^0.1.0` to your dependencies (the range this layer is written for; the package is `0.x`, and a minor may break) and writes the styled layer over it:
+[Tree](https://fragiola.com/tree) is a headless tree view: expand and collapse, selection, the WAI-ARIA keyboard and type-ahead, drag and drop with the pointer and the keyboard, tri-state checks, inline rename, children loaded on demand and virtualization, with no look of its own. The item adds `@fragiola/tree-react@^0.1.1` to your dependencies (the range this layer is written for; the package is `0.x`, and a minor may break) and writes the styled layer over it:
 
 - `components/ui/tree.tsx`: one export, `Tree`, with the package's parts under the same names, each wearing its member of the `tree` family, plus the pieces the package leaves to the app and `Tree.Template.Simple`;
 - `components/families/tree.tsx`: the family.
@@ -41,7 +41,7 @@ What it renders follows the model's features (`model.get("features")`), never a 
 | feature | what the template adds |
 |---|---|
 | `dragAndDrop()`, `foreignDrop()` | the drop indicator |
-| `checkboxes()` | a check box in each row |
+| `checkboxes()` | a check box in each row (in `cascade`, a check leaves disabled descendants as they are) |
 | `rename()` | the rename field, opened by F2 |
 | `asyncChildren()` | the loading and load-error rows, with Retry (not in a virtualized tree, whose row sizes are the window's) |
 | `virtualization()` | only the rows in view, flat (give the root a height and `overflow-auto` through `className`) |

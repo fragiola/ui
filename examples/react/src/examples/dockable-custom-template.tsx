@@ -8,6 +8,7 @@ import {
     type RowNode,
     type TabOf,
     type TabsetNode,
+    useDockable,
 } from "@fragiola/dockable-react";
 import {
     FileCodeIcon,
@@ -28,7 +29,8 @@ import { Dockable } from "#/components/ui/dockable";
 //
 // This one is an editor's workbench: an icon on every tab (from its
 // component), a start border of tool panels, close buttons and the overflow
-// menu, and no maximize or popout. It is only the parts, assembled: no
+// menu, a file renamed in place (F2 on its tab, or a double click: type, then
+// Enter to keep the name or Escape to drop it), and no maximize or popout. It is only the parts, assembled: no
 // class of its own, so the palette, density and direction reach it as they
 // reach Template.Simple. Copy it and change what your app needs.
 
@@ -84,18 +86,41 @@ function renderNode(node: TabsetNode<Types> | RowNode<Types>): ReactNode {
         <Dockable.TabSet node={node}>
             <Dockable.TabSetHeader>
                 <Dockable.TabList<Types> aria-label="Open files">
-                    {(tab) => (
-                        <Dockable.Tab node={tab}>
-                            <TabIcon tab={tab} />
-                            <Dockable.TabLabel>{tab.label}</Dockable.TabLabel>
-                            <Dockable.TabClose node={tab} />
-                        </Dockable.Tab>
-                    )}
+                    {(tab) => <FileTab tab={tab} />}
                 </Dockable.TabList>
                 <Dockable.TabOverflowMenu node={node} />
             </Dockable.TabSetHeader>
             <Dockable.TabSetContent />
         </Dockable.TabSet>
+    );
+}
+
+// A file's tab. F2 reaches `onRenameRequest` only when the model allows
+// the rename; a double click asks the model the same question.
+function FileTab({ tab }: { tab: TabOf<Types> }) {
+    const { model } = useDockable<Types>();
+    const [renaming, setRenaming] = useState(false);
+    const rename = () => {
+        if (model.can("tab.rename", { tabId: tab.id, label: tab.label }))
+            setRenaming(true);
+    };
+    return (
+        <Dockable.Tab
+            node={tab}
+            onRenameRequest={rename}
+            onDoubleClick={rename}
+        >
+            <TabIcon tab={tab} />
+            {renaming ? (
+                <Dockable.TabRename
+                    node={tab}
+                    onDone={() => setRenaming(false)}
+                />
+            ) : (
+                <Dockable.TabLabel>{tab.label}</Dockable.TabLabel>
+            )}
+            <Dockable.TabClose node={tab} />
+        </Dockable.Tab>
     );
 }
 

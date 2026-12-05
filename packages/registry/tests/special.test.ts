@@ -451,6 +451,12 @@ describe("one design across Special", () => {
         }
     });
 
+    it("renames in place with one field: Field.Row two steps short, Input at a row's padding", () => {
+        // Tree's Rename and Dockable's TabRename.
+        expect(dock.tabRenameFrame()).toBe(tree.renameFrame());
+        expect(dock.tabRenameInput()).toBe(tree.renameInput());
+    });
+
     it("refuses a drop with one palette: danger", () => {
         for (const member of [
             tile.refused,

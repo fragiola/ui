@@ -9,7 +9,8 @@ import { Dockable } from "#/components/ui/dockable";
 // child renders a tab's content. Drag a tab to another tabset, beside one or
 // to the layout's edge; resize with the splitters (or Tab onto one and use
 // the arrows); close a tab, maximize a tabset, pop a tab out into a window
-// and dock it back. The narrow tabset hides what does not fit behind its
+// and dock it back — a tabset's selected tab from its header, the open
+// border's tab from its strip. The narrow tabset hides what does not fit behind its
 // overflow menu. "Overview" may not close: its header shows no button.
 //
 // The model is the package's: a JSON layout, created once. Each tab names a

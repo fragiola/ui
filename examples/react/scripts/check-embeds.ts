@@ -259,6 +259,137 @@ async function dragGrid(
     return (await items.count()) === count + 1;
 }
 
+// The Dockable examples, used in the frame (Dockable 0.4): the template's
+// border pops its open tab out into a window, and the window docks it back
+// into the layout; the workbench renames a file tab with F2 (Enter keeps the
+// name, Escape drops it, and focus goes back to the tab either way).
+const DOCK_USES: Record<
+    string,
+    (page: Page, frame: Frame) => Promise<string[]>
+> = {
+    dockable: async (page, frame) => {
+        const found: string[] = [];
+        // The active tabset's marker, from the tab's `data-tabset-active`:
+        // under the selected tab of the tabset last pressed, and only there.
+        await frame
+            .locator("[data-slot=dockable-tab]", { hasText: "Roadmap" })
+            .click();
+        const marked = await frame.evaluate(() =>
+            [
+                ...document.querySelectorAll<HTMLElement>(
+                    "[data-slot=dockable-tab] > span[aria-hidden]",
+                ),
+            ]
+                .filter((mark) => getComputedStyle(mark).display !== "none")
+                .map((mark) => mark.parentElement?.textContent),
+        );
+        if (marked.length !== 1 || marked[0] !== "Roadmap")
+            found.push(`the marker is under ${JSON.stringify(marked)}`);
+        const border = frame.locator("[data-slot=dockable-border]");
+        const activity = border.locator("[data-slot=dockable-tab]", {
+            hasText: "Activity",
+        });
+        await activity.click();
+        const trigger = border.locator("[data-slot=dockable-popout-button]");
+        if ((await trigger.count()) !== 1)
+            return ["the open border shows no pop out button"];
+        const opened = page.context().waitForEvent("page", { timeout: 5000 });
+        await trigger.click();
+        const popup = await opened.catch(() => undefined);
+        if (!popup) return ["the border's pop out button opened no window"];
+        await frame.waitForTimeout(300);
+        if ((await activity.count()) !== 0)
+            found.push("the popped-out border tab is still in the strip");
+        // The window's own trigger docks the tab back (and closes it).
+        const dock = popup.getByRole("button", { name: "Dock back" });
+        await dock.waitFor({ timeout: 5000 }).catch(() => undefined);
+        if ((await dock.count()) !== 1) {
+            found.push("the window shows no Dock back button");
+            await popup.close();
+        } else await dock.click();
+        await frame.waitForTimeout(500);
+        // Dockable docks it back into the main layout's tabsets, not into
+        // the border it came from (the package's dock-back target).
+        const back = frame.locator("[data-slot=dockable-tab]", {
+            hasText: "Activity",
+        });
+        if ((await back.count()) !== 1 || !popup.isClosed())
+            found.push("the tab did not dock back from its window");
+        return found;
+    },
+    "dockable-custom-template": async (page, frame) => {
+        const found: string[] = [];
+        const tab = (label: string) =>
+            frame.locator("[data-slot=dockable-tab]", { hasText: label });
+        await tab("app.tsx").click();
+        await page.keyboard.press("F2");
+        const field = frame.getByRole("textbox", { name: "Rename app.tsx" });
+        if ((await field.count()) !== 1)
+            return ["F2 on a file tab opens no rename field"];
+        if (
+            !(await field.evaluate((el) => el === document.activeElement)) ||
+            (await field.evaluate(
+                (el: HTMLInputElement) =>
+                    (el.selectionEnd ?? 0) - (el.selectionStart ?? 0),
+            )) !== "app.tsx".length
+        )
+            found.push("the rename field does not open focused and selected");
+        await page.keyboard.type("main.tsx");
+        await page.keyboard.press("Enter");
+        await frame.waitForTimeout(100);
+        if ((await tab("main.tsx").count()) !== 1)
+            found.push("Enter did not rename the tab");
+        const focused = () =>
+            tab("main.tsx").evaluate((el) => el === document.activeElement);
+        if (!(await focused())) found.push("Enter left focus off the tab");
+        await page.keyboard.press("F2");
+        await page.keyboard.type("dropped.tsx");
+        await page.keyboard.press("Escape");
+        await frame.waitForTimeout(100);
+        if (
+            (await tab("main.tsx").count()) !== 1 ||
+            (await tab("dropped.tsx").count()) !== 0
+        )
+            found.push("Escape did not keep the name");
+        if (!(await focused())) found.push("Escape left focus off the tab");
+        return found;
+    },
+};
+
+// The Splitter examples, used in the frame (Splitter 0.2): Enter on a
+// separator whose panel before is not collapsible toggles the panel after
+// it, once per press — nothing in the layer or the example handles Enter
+// itself, which would toggle it twice.
+const SPLITTER_USES: Record<
+    string,
+    (page: Page, frame: Frame) => Promise<string[]>
+> = {
+    "splitter-ide": async (page, frame) => {
+        const found: string[] = [];
+        const terminal = frame.locator(
+            "[data-slot=splitter-panel]:has(> section[aria-label=Terminal])",
+        );
+        const collapsed = async () =>
+            (await terminal.getAttribute("data-collapsed")) !== null;
+        if (await collapsed()) return ["the terminal starts collapsed"];
+        await frame
+            .getByRole("separator", { name: "Resize the terminal" })
+            .focus();
+        await page.keyboard.press("Enter");
+        await frame.waitForTimeout(300);
+        const height = (await terminal.boundingBox())?.height ?? -1;
+        if (!(await collapsed()) || height > 1)
+            found.push(
+                `Enter on the editor's rule did not collapse the terminal (${height}px)`,
+            );
+        await page.keyboard.press("Enter");
+        await frame.waitForTimeout(300);
+        if (await collapsed())
+            found.push("a second Enter did not expand the terminal");
+        return found;
+    },
+};
+
 // The Data Grid examples, used in the frame: a header sorted by a click and
 // a page turned (the template), a column filtered by typing (the
 // directory). Each tells whether the grid answered.
@@ -2135,6 +2266,14 @@ for (const example of selected) {
         const eventCalendarUse = EVENT_CALENDAR_USES[example.id];
         if (eventCalendarUse)
             for (const p of await eventCalendarUse(page, frame)) say(p);
+
+        // Dockable in the frame: a border's popout, an F2 rename.
+        const dockUse = DOCK_USES[example.id];
+        if (dockUse) for (const p of await dockUse(page, frame)) say(p);
+
+        // Splitter in the frame: Enter toggles the panel after a rule.
+        const splitterUse = SPLITTER_USES[example.id];
+        if (splitterUse) for (const p of await splitterUse(page, frame)) say(p);
 
         // Data Grid in the frame: a sort and a page, or a filter, answer.
         const gridUse = GRID_USES[example.id];

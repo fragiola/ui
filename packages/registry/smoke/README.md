@@ -33,7 +33,7 @@ pnpm registry:smoke -- --keep  # keep the projects to inspect them
 - Every npm package the registry declares is already in the scaffold's
   `package.json` (a pinned one with its range), so the CLI skips installing
   every package an item names bare. The test needs no network.
-- A package an item pins (`@fragiola/dockable-react@^0.3.0`, see
+- A package an item pins (`@fragiola/dockable-react@^0.4.0`, see
   `scripts/dependencies.ts`) is always installed by the CLI, whatever the
   project declares — that is how a user gets the range. A stub `npm` on
   `PATH` records the install instead of running it, and the test fails on

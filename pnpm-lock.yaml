@@ -24,8 +24,8 @@ importers:
         specifier: ^0.1.2
         version: 0.1.2(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/dockable-react':
-        specifier: ^0.3.0
-        version: 0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: ^0.4.0
+        version: 0.4.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/flow-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -45,11 +45,11 @@ importers:
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/splitter-react':
-        specifier: ^0.1.0
-        version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: ^0.2.0
+        version: 0.2.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/tree-react':
-        specifier: ^0.1.0
-        version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: ^0.1.1
+        version: 0.1.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       lucide-react:
         specifier: ^1.34.0
         version: 1.34.0(react@19.2.8)
@@ -103,8 +103,8 @@ importers:
         specifier: ^0.1.2
         version: 0.1.2(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/dockable-react':
-        specifier: ^0.3.0
-        version: 0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: ^0.4.0
+        version: 0.4.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/flow-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -121,11 +121,11 @@ importers:
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/splitter-react':
-        specifier: ^0.1.0
-        version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: ^0.2.0
+        version: 0.2.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/tree-react':
-        specifier: ^0.1.0
-        version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: ^0.1.1
+        version: 0.1.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       echarts:
         specifier: ^6.1.0
         version: 6.1.0
@@ -191,8 +191,8 @@ importers:
         specifier: ^0.1.2
         version: 0.1.2(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/dockable-react':
-        specifier: ^0.3.0
-        version: 0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: ^0.4.0
+        version: 0.4.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/flow-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -212,11 +212,11 @@ importers:
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/splitter-react':
-        specifier: ^0.1.0
-        version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: ^0.2.0
+        version: 0.2.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/tree-react':
-        specifier: ^0.1.0
-        version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: ^0.1.1
+        version: 0.1.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -743,14 +743,14 @@ packages:
   '@fragiola/dnd@0.1.2':
     resolution: {integrity: sha512-hRNS4IKldUxR3EDujb2TzUyMjt2sIcB7YU9YANkFF/SbZ6fxmTw0TxBEdGN759/Ndjzu6nvEDCDMWjDNE3cH4A==}
 
-  '@fragiola/dockable-react@0.3.0':
-    resolution: {integrity: sha512-T9HJ/85VCa0F3eQqYxNiZjsNAPQJ+zumF3XjU9hv8P2TnXKtDdVx08VDoqZxk1LK0z747IQuSoAbQ+jb5R7N5g==}
+  '@fragiola/dockable-react@0.4.0':
+    resolution: {integrity: sha512-XKMc+G1cUXGU5pCV2SUmp3buLqj8gD4pbqmbAUuXIpPmOT3hMw5K7ptMpI5C9q+oSx/NTh1Ju7f7Bi+ltsxtAg==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
 
-  '@fragiola/dockable@0.3.0':
-    resolution: {integrity: sha512-V8Nqya3fhRSmokCbnQnPuzkrMig+Gj3hyGAJitME7lu8exCGsqPBhjyV0RgPSdJ+Mz3C68zFUkh8bmYt+5Ljpg==}
+  '@fragiola/dockable@0.4.0':
+    resolution: {integrity: sha512-lf+bP9B0dhwL+46sGGXbeju3cj1QRjhQDKGHE79+wmHMT47CWlnlB6s8nzSAKZ8cd+8T2HtsDCwrMfQz0r9JRg==}
 
   '@fragiola/flow-react@0.1.0':
     resolution: {integrity: sha512-KhGYwE+7tM4Te7Phihrn+E5vuxePflnA9jYqvuvJ9kXMffsEAYNBycIS11vQfFgkcraNWB1ecU8Wh+Q3SoYQYQ==}
@@ -806,23 +806,23 @@ packages:
   '@fragiola/query-builder@0.1.0':
     resolution: {integrity: sha512-tuI82qDfXZAmqnDmt2TC+JnzIC7maHteL6/MElwSuDcV7rLihQeKRj6Rw96/Wcn4pUx6L4o0PiblVPM4S1GhJg==}
 
-  '@fragiola/splitter-react@0.1.0':
-    resolution: {integrity: sha512-SFBbutr71u372NKbETihcn13a4XuJ7PuN5qieknWXk4ikCp6Ctrqt218WAcraK0gU1yaMHZHzLMfP2QlkPRJVw==}
+  '@fragiola/splitter-react@0.2.0':
+    resolution: {integrity: sha512-oMsk4BFlGs86039UkFr/Ja65iLA99E8s9apHfRbA/JDE90gqM0NnY77G4lXpIMXpIJpbXIvUgn0qdI/qY3DC5g==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
 
-  '@fragiola/splitter@0.1.0':
-    resolution: {integrity: sha512-V8fXY/LPLzuX7MhcVsVBGrZhY7ho3UodEG+36j6tQ+g/MyXn09AmEhJWmu9Xn0PIS4VXPxbiJby7fFvzyOpD1g==}
+  '@fragiola/splitter@0.2.0':
+    resolution: {integrity: sha512-35X3dSmx3IKKI/liQEtF9zsi0gWmHEZrp8OcaUXNvSxtMOicrRbN9aYuvlc1xtaFBpPs4bC3Z+A7b38XrCYIYA==}
 
-  '@fragiola/tree-react@0.1.0':
-    resolution: {integrity: sha512-IcPgMj8K0qF6X6sVnr20OruoNeb1og48UNHfcMo09jZ9D9PSnRMfDINkK1PTpo6uXO8mhj6tPtIcDbn9fKrD2g==}
+  '@fragiola/tree-react@0.1.1':
+    resolution: {integrity: sha512-CCdtkTuH/PmJuk/8hmEIUdk155xYM3Xu2xD8O0fksp5cxJL8awp2fo16uZf5lDYBvnCdst1TjcuF31MIrG1YCw==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
 
-  '@fragiola/tree@0.1.0':
-    resolution: {integrity: sha512-Ii003JkHZbfsHqEV+BVC1LOVdW2k4olA287MPWY8dzA2fXkjZyuZOJSjiyPLPd1et4xHGFDkWoUVwdSLiTp3Kw==}
+  '@fragiola/tree@0.1.1':
+    resolution: {integrity: sha512-+1Z5aH+xkGPpZ1K1DAuDgAum55+RuxK2rprUqy2lut9S9dafcKTmc0+IeObsig8Fa9yQwLywjDy1KqnKKJ6D6Q==}
 
   '@hono/node-server@2.1.1':
     resolution: {integrity: sha512-ELuehkj5VCBdgEw9zs+ivkKwyzzUCSQuE96YmiPvn1ECBoZCczbFXJLeEGMTYjphP6gydh4pHMqEYPVMYUVgQg==}
@@ -3534,13 +3534,13 @@ snapshots:
 
   '@fragiola/dnd@0.1.2': {}
 
-  '@fragiola/dockable-react@0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@fragiola/dockable-react@0.4.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
-      '@fragiola/dockable': 0.3.0
+      '@fragiola/dockable': 0.4.0
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
 
-  '@fragiola/dockable@0.3.0': {}
+  '@fragiola/dockable@0.4.0': {}
 
   '@fragiola/flow-react@0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
@@ -3592,21 +3592,21 @@ snapshots:
 
   '@fragiola/query-builder@0.1.0': {}
 
-  '@fragiola/splitter-react@0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@fragiola/splitter-react@0.2.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
-      '@fragiola/splitter': 0.1.0
+      '@fragiola/splitter': 0.2.0
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
 
-  '@fragiola/splitter@0.1.0': {}
+  '@fragiola/splitter@0.2.0': {}
 
-  '@fragiola/tree-react@0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@fragiola/tree-react@0.1.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
-      '@fragiola/tree': 0.1.0
+      '@fragiola/tree': 0.1.1
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
 
-  '@fragiola/tree@0.1.0': {}
+  '@fragiola/tree@0.1.1': {}
 
   '@hono/node-server@2.1.1(hono@4.13.9)':
     dependencies:
