@@ -19,7 +19,8 @@ allowBuilds:
 # Grid Layout 0.1.0: Epic #94; Data Grid 0.1.0: Epic #98; Primitives 0.3.0, the
 # primitives base: Epic #150, bumped by Epic #184; DnD 0.1.2: Epic #201;
 # Query Builder 0.1.0: Epic #204; Pivot Table 0.1.0: Epic #207;
-# Flow 0.1.0: Epic #211; Calendar 0.1.0: Epic #215); exact versions, so the guard still covers anything else.
+# Flow 0.1.0: Epic #211; Calendar 0.1.0: Epic #215;
+# Gantt 0.1.0: Epic #219); exact versions, so the guard still covers anything else.
 minimumReleaseAgeExclude:
   - '@fragiola/dockable-react@0.3.0'
   - '@fragiola/dockable@0.3.0'
@@ -41,6 +42,8 @@ minimumReleaseAgeExclude:
   - '@fragiola/flow@0.1.0'
   - '@fragiola/calendar-react@0.1.0'
   - '@fragiola/calendar@0.1.0'
+  - '@fragiola/gantt-react@0.1.0'
+  - '@fragiola/gantt@0.1.0'
   - '@fragiola/primitives-react@0.3.0'
   - '@fragiola/primitives@0.3.0'
 verifyDepsBeforeRun: false
