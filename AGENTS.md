@@ -144,15 +144,18 @@ and 0.75rem radius. The frame is `palette-raised`; the inset, the preview's canv
 and its cards share `palette-surface`, the cards bordered: two tones. A sample card goes in `preview/cards/<group>.tsx`
 and in `CARDS` (`preview/canvas.tsx`), which deals cards into the shortest
 column by measured height; it reads `useTone()` for the design's classes and
-draws charts with `PreviewChart`. The special components lead the canvas, in
-`preview/band/special.tsx`, shown bare: each panel is the component edge to edge,
-with no title or description. The preview's stage (`[data-stage]`) is its
+draws charts with `PreviewChart`. The special components lead the canvas: all eleven, in
+`preview/band/special.tsx` (one file per panel beside it, with its sample data), in rows
+that span the masonry's ten columns, each panel two to four columns wide, shown bare:
+each panel is the component edge to edge (or on the panel's inset, for one that sits
+in a surface), with no title or description. The preview's stage (`[data-stage]`) is its
 scroller, and a modal opened in it covers the whole page: the preview speaks
 the embed half of overlay promotion, `shell/preview-promotion.ts` the host
 half. `pnpm --filter examples-react
 check:create` hosts it as fragiola.com does and checks the scroll, the overflow,
-the isolation, the two tones, the band (nothing clipped, the data grid at full width
-with its pager in view), the inset and the panel's order. `scenarios/atoms/theme-builder-edges.tsx` shows the palette
+the isolation, the two tones, the band (every special present by its root's `data-slot`,
+each at its panel's width, the rows on the grid, nothing clipped at the default design
+and again at the largest density and type scale, the data grid's pager in view), the inset and the panel's order. `scenarios/atoms/theme-builder-edges.tsx` shows the palette
 generator on the hues where it is hardest.
 
 When a scenario becomes something readers should see, it becomes an example,
