@@ -567,6 +567,10 @@
                 {
                     "label": "Event Calendar",
                     "path": "special/event-calendar"
+                },
+                {
+                    "label": "Gantt",
+                    "path": "special/gantt"
                 }
             ]
         },

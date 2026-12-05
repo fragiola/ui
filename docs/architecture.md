@@ -141,6 +141,7 @@ query       the query builder      query-builder
 pivot       the pivot table        pivot-table
 graph       the node editor        flow
 schedule    the event calendar     event-calendar
+timeline    the Gantt chart        gantt
 calendar    the date grids         every calendar, and the pickers' popups
 toast       the notification stack toast
 color       the colour controls    color area, wheel, slider, swatch, swatch picker, color picker
@@ -341,6 +342,28 @@ spacing scale, so density reaches it. A resize grip does not use the `handle` fa
 whose mark reads an orientation the event's handle does not carry. `tests/schedule.test.ts`
 pins it.
 
+`timeline` is the eleventh (Gantt, §5, Epic #219): the `root` and its `probe`, the scale's
+`scale`, `scaleRow` and `scaleCell`, the list's header (`listHeader`, `listHeaderName`,
+`listSpacer`), the rows' `row`, `cell`, `nameCell`, `name` and `toggle`, the
+`timelineCell`, the `bar` and its `progress`, the links' `links` and `link`, `danger`, and
+the features' `resizeHandle`, `progressHandle`, `dragPreview`, `linkHandle`, `linkPreview`,
+`baseline`, `dropIndicator` and `zoomControl`. The Rows have no member: the layer adds no
+class to the rows' layer. It is **`sheet`'s sibling** as `schedule` is: the list reads as
+Data Grid's rows (`sheet.row`, the cell's padding and secondary text, sticky cells opaque
+from their row's fill as a pinned column) and the scale as its header (`soft`, a `line`
+rule, the header's weight); the toggle is `tree.toggle` (a `data-disabled` row keeps its
+room as a tree's leaf) and the name column indents by the tree's four steps per level. A
+bar is the Badge's soft chip (`soft` behind `accent`) with its progress in `accent`, a
+summary a thinner `accent` bar, a milestone an `accent` diamond; a held bar lifts as a tile
+and the drag preview is `tile.placeholder`'s dashed box; a link is `graph.edgePath`'s
+stroke, the link being drawn `graph.connectionLine`'s; the drop indicator is
+`tree.dropIndicator`'s line and `dock.dropIndicator`'s box. `danger` is the only member
+with a palette: the critical path and a refused candidate, added by the parts from their
+state (a palette is not a utility). The list's widths (`--gantt-name`, `--gantt-column`)
+and a bar's place in its row are set from the spacing scale; the row height is the
+model's, in pixels, kept by the styled Root on nine steps (the probe, Data Grid's), so
+density reaches the engine. `tests/timeline.test.ts` pins it.
+
 `calendar` is the date grids' family (Epic #162): every calendar (day, range, multiple,
 month, year and their ranges), the presets and the view trigger, and through them the pickers'
 popups (a picker is `field.row` + `popup.content` + a calendar, no family of its own). A cell is
@@ -462,7 +485,9 @@ Layout's (`data-dragging`, `data-grabbed`, `data-dropping`, `data-drop-refused`,
 `data-connecting`, `data-valid`, `data-invalid`, `data-reconnecting`, `data-animated`,
 `data-position`, `data-variant`, …) for `graph`, and Calendar's (`data-today`,
 `data-outside`, `data-continues-before`, `data-continues-after`, `data-business-hours`,
-`data-edge`, `data-grabbed`, …) for `schedule`.
+`data-edge`, `data-grabbed`, …) for `schedule`, and Gantt's (`data-summary`,
+`data-milestone`, `data-critical`, `data-non-working`, `data-unit`, `data-end`,
+`data-drop-position`, …) for `timeline`.
 
 ### One visual language, one foundation family
 
@@ -772,7 +797,8 @@ Splitter the second (`@fragiola/splitter`, Epic #88), Tree the third
 Epic #94), Data Grid the fifth (`@fragiola/data-grid`, Epic #98), DnD the sixth
 (`@fragiola/dnd`, Epic #201), Query Builder the seventh (`@fragiola/query-builder`,
 Epic #204), Pivot Table the eighth (`@fragiola/pivot-table`, Epic #207), Flow the ninth
-(`@fragiola/flow`, Epic #211), Event Calendar the tenth (`@fragiola/calendar`, Epic #215).
+(`@fragiola/flow`, Epic #211), Event Calendar the tenth (`@fragiola/calendar`, Epic #215),
+Gantt the eleventh (`@fragiola/gantt`, Epic #219).
 The model, the commands and the behaviour stay the package's and are imported from
 it; the layer re-exports none of them. In the docs and the gallery they share one
 section, **Special**.
@@ -799,9 +825,9 @@ pinned version, and the smoke asserts that the CLI asks for exactly those ranges
 
 | # | Rule |
 |---|---|
-| S1 | One registry item per library, named after it (`dockable`, `splitter`, `tree`, `grid-layout`, `data-grid`, `dnd`, `query-builder`, `pivot-table`, `flow`, `event-calendar`), installed with `npx shadcn@latest add @fragiola/<name>`. No CLI of our own (§5). The one exception to the name: Calendar's item is `event-calendar`, since `calendar` is the date picker's item. |
+| S1 | One registry item per library, named after it (`dockable`, `splitter`, `tree`, `grid-layout`, `data-grid`, `dnd`, `query-builder`, `pivot-table`, `flow`, `event-calendar`, `gantt`), installed with `npx shadcn@latest add @fragiola/<name>`. No CLI of our own (§5). The one exception to the name: Calendar's item is `event-calendar`, since `calendar` is the date picker's item. |
 | S2 | The item depends on the React adapter only, at a pinned range (above). The adapter re-exports the core. Model APIs are imported from the package and never re-exported by the item. |
-| S3 | One export, a namespace named like the library (`Dockable`, `Splitter`, `Tree`, `GridLayout`, `DataGrid`, `Dnd`, `QueryBuilder`, `PivotTable`, `Flow`, `EventCalendar` — the item's name, not the library's). Its styled parts mirror the adapter's namespace one-to-one and forward `render`, `ref`, handlers and the generic type, with a value or function `className`. Inside, the package's namespace is aliased (`Dockable as DockablePrimitive`). |
+| S3 | One export, a namespace named like the library (`Dockable`, `Splitter`, `Tree`, `GridLayout`, `DataGrid`, `Dnd`, `QueryBuilder`, `PivotTable`, `Flow`, `EventCalendar`, `Gantt` — the item's name, not the library's). Its styled parts mirror the adapter's namespace one-to-one and forward `render`, `ref`, handlers and the generic type, with a value or function `className`. Inside, the package's namespace is aliased (`Dockable as DockablePrimitive`). |
 | S4 | One style family per library (`dock`, …): a shared `tv()` with zero variants and named members per part and state. State is styled from the library's own `data-*` vocabulary with Tailwind data-variants. Before writing a member, compare it with the closest existing family or component, then share the values or record why they differ. |
 | S5 | No new tokens, roles or palettes, and no `!important`. Shape comes from Tailwind scales and the existing radius and control-height tokens, and every class follows the design axes (§4). Parts the engine positions get no geometry: the structural inline style wins. |
 | S6 | Exactly one registry template, `<Name>.Template.Simple`, under the template rules (§3): no style of its own, no appearance props, one `className`, at most 7 flat props, behaviour props forwarded. Every other template is an example. |
@@ -1043,6 +1069,25 @@ in the remaining surface:
   indicator and the business hours leave their inline extent to the app; the `auto` day
   measure keeps a lane for "+N more" even when it sits in the day's header. See
   `docs/port-report-epic-215.md`.
+- **`gantt`** — settled in Epic #219, the eleventh special component: the item `gantt`
+  and the namespace `Gantt`, the `timeline` family, the package's 13 core parts plus the
+  `/drag` entry's ResizeHandle, ProgressHandle and DragPreview, the `/linking` entry's
+  LinkHandle and LinkPreview, the `/baselines` entry's Baseline and the `/reorder` entry's
+  DropIndicator, each imported from its own entry; the layer's ListHeader, ListSpacer and
+  TaskName, and the ZoomControl of `/zoom` (Button Group and Clickable, from the model's
+  commands); and `Gantt.Template.Simple` with three props of their own (`listLabel`,
+  `taskName`, `onDocumentChange`; the features fixed to selection, drag and linking, the
+  rest forwarded to the Root), no token and no palette added. The S1–S8 rules held
+  unchanged; the selection, zoom, working-time, scheduling and critical-path entries have
+  no part to style (their states are the core parts' attributes). The styled Root keeps
+  the model's row height on the spacing scale (`settings.set`, only while the document
+  leaves it to the chart) and renders its children after that first measure. The
+  package's limits: a link's path is memoised on its two bars, not on the row height, so a
+  density changed on a mounted chart leaves the drawn links at the old height until their
+  tasks change; a press on the Progress is not the bar's (the engine takes the closest
+  part), so the family makes the progress transparent to the pointer; non-working time is
+  marked on the scale's cells only, so the timeline under them is not striped. See
+  `docs/port-report-epic-219.md`.
 
 - **The visual language** — settled in Epic #107: one answer per visual question
   (`visual-language.md`), held by the `foundation` family that every family composes,
