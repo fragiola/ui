@@ -555,6 +555,10 @@
                 {
                     "label": "Query Builder",
                     "path": "special/query-builder"
+                },
+                {
+                    "label": "Pivot Table",
+                    "path": "special/pivot-table"
                 }
             ]
         },

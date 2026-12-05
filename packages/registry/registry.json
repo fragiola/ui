@@ -2979,6 +2979,81 @@
             ]
         },
         {
+            "name": "pivot-table",
+            "type": "registry:ui",
+            "title": "Pivot Table",
+            "description": "A headless, accessible pivot table — records grouped down the rows and across the columns, aggregated in every cell, subtotals and grand totals, collapsible groups, filters, a field list whose fields drag between its areas, one tab stop and a roving focus over the table, virtualization and TSV, CSV and JSON exports — from @fragiola/pivot-table-react, styled by the pivot family. A special component: the package's parts under the same names (Root, Areas, Area, Field, Value, Table, Head, Cols, Rows, Row, Corner, HeaderCell, Body, Cell) and its drag and drop entry's DropIndicator and DragPreview, each wearing its pivot member, plus the layout pieces the package leaves to the app (Frame, Zone, AreaLabel, AreaEmpty, FieldLabel, HeaderLabel); then the controls the package leaves to the app, composed from the registry and wired by its part hooks: Toggle (Clickable), FieldFilter (Popover, Field, Input, Checkbox) and ValueMenu (Popover, Select). Data Grid's sibling: the same cell padding, line rules and header type, totals bold on soft, the tree's chevron for a group, fields and values as chips in dashed areas that a drag outlines, the ring line where a field would drop. No tokens of its own. PivotTable.Template.Simple renders a whole pivot table from its records and fields. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/chip",
+                "@fragiola/clickable",
+                "@fragiola/field",
+                "@fragiola/input",
+                "@fragiola/checkbox",
+                "@fragiola/popover",
+                "@fragiola/select"
+            ],
+            "dependencies": [
+                "@fragiola/pivot-table-react@^0.1.0",
+                "lucide-react",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/pivot.ts",
+                    "type": "registry:lib",
+                    "target": "@components/families/pivot.ts"
+                },
+                {
+                    "path": "registry/ui/pivot-table/parts.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/pivot-table/parts.tsx"
+                },
+                {
+                    "path": "registry/ui/pivot-table/layout.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/pivot-table/layout.tsx"
+                },
+                {
+                    "path": "registry/ui/pivot-table/labels.ts",
+                    "type": "registry:ui",
+                    "target": "@ui/pivot-table/labels.ts"
+                },
+                {
+                    "path": "registry/ui/pivot-table/controls/toggle.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/pivot-table/controls/toggle.tsx"
+                },
+                {
+                    "path": "registry/ui/pivot-table/controls/field-filter.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/pivot-table/controls/field-filter.tsx"
+                },
+                {
+                    "path": "registry/ui/pivot-table/controls/value-menu.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/pivot-table/controls/value-menu.tsx"
+                },
+                {
+                    "path": "registry/ui/pivot-table/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "@ui/pivot-table/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/pivot-table/templates/simple.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/pivot-table/templates/simple.tsx"
+                },
+                {
+                    "path": "registry/ui/pivot-table.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/pivot-table.tsx"
+                }
+            ]
+        },
+        {
             "name": "authentication-01",
             "type": "registry:block",
             "title": "Authentication 01",
