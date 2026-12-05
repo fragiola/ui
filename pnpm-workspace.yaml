@@ -14,7 +14,7 @@ allowBuilds:
   "@parcel/watcher": false
 # pnpm 11 holds back a version younger than its minimum release age (a
 # supply-chain guard). These are this organisation's own packages, consumed
-# by the special items the day they are published (Dockable 0.3.0: Epic #85;
+# by the special items the day they are published (Dockable 0.4.0: Epic #232;
 # Splitter 0.1.0: Epic #88; Tree 0.1.0: Epic #91;
 # Grid Layout 0.1.0: Epic #94; Data Grid 0.1.0: Epic #98; Primitives 0.3.0, the
 # primitives base: Epic #150, bumped by Epic #184; DnD 0.1.2: Epic #201;
@@ -22,8 +22,8 @@ allowBuilds:
 # Flow 0.1.0: Epic #211; Calendar 0.1.0: Epic #215;
 # Gantt 0.1.0: Epic #219); exact versions, so the guard still covers anything else.
 minimumReleaseAgeExclude:
-  - '@fragiola/dockable-react@0.3.0'
-  - '@fragiola/dockable@0.3.0'
+  - '@fragiola/dockable-react@0.4.0'
+  - '@fragiola/dockable@0.4.0'
   - '@fragiola/splitter-react@0.1.0'
   - '@fragiola/splitter@0.1.0'
   - '@fragiola/tree-react@0.1.0'

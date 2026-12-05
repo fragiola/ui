@@ -24,8 +24,8 @@ importers:
         specifier: ^0.1.2
         version: 0.1.2(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/dockable-react':
-        specifier: ^0.3.0
-        version: 0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: ^0.4.0
+        version: 0.4.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/flow-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -103,8 +103,8 @@ importers:
         specifier: ^0.1.2
         version: 0.1.2(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/dockable-react':
-        specifier: ^0.3.0
-        version: 0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: ^0.4.0
+        version: 0.4.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/flow-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -191,8 +191,8 @@ importers:
         specifier: ^0.1.2
         version: 0.1.2(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/dockable-react':
-        specifier: ^0.3.0
-        version: 0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: ^0.4.0
+        version: 0.4.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/flow-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -743,14 +743,14 @@ packages:
   '@fragiola/dnd@0.1.2':
     resolution: {integrity: sha512-hRNS4IKldUxR3EDujb2TzUyMjt2sIcB7YU9YANkFF/SbZ6fxmTw0TxBEdGN759/Ndjzu6nvEDCDMWjDNE3cH4A==}
 
-  '@fragiola/dockable-react@0.3.0':
-    resolution: {integrity: sha512-T9HJ/85VCa0F3eQqYxNiZjsNAPQJ+zumF3XjU9hv8P2TnXKtDdVx08VDoqZxk1LK0z747IQuSoAbQ+jb5R7N5g==}
+  '@fragiola/dockable-react@0.4.0':
+    resolution: {integrity: sha512-XKMc+G1cUXGU5pCV2SUmp3buLqj8gD4pbqmbAUuXIpPmOT3hMw5K7ptMpI5C9q+oSx/NTh1Ju7f7Bi+ltsxtAg==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
 
-  '@fragiola/dockable@0.3.0':
-    resolution: {integrity: sha512-V8Nqya3fhRSmokCbnQnPuzkrMig+Gj3hyGAJitME7lu8exCGsqPBhjyV0RgPSdJ+Mz3C68zFUkh8bmYt+5Ljpg==}
+  '@fragiola/dockable@0.4.0':
+    resolution: {integrity: sha512-lf+bP9B0dhwL+46sGGXbeju3cj1QRjhQDKGHE79+wmHMT47CWlnlB6s8nzSAKZ8cd+8T2HtsDCwrMfQz0r9JRg==}
 
   '@fragiola/flow-react@0.1.0':
     resolution: {integrity: sha512-KhGYwE+7tM4Te7Phihrn+E5vuxePflnA9jYqvuvJ9kXMffsEAYNBycIS11vQfFgkcraNWB1ecU8Wh+Q3SoYQYQ==}
@@ -3534,13 +3534,13 @@ snapshots:
 
   '@fragiola/dnd@0.1.2': {}
 
-  '@fragiola/dockable-react@0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@fragiola/dockable-react@0.4.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
-      '@fragiola/dockable': 0.3.0
+      '@fragiola/dockable': 0.4.0
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
 
-  '@fragiola/dockable@0.3.0': {}
+  '@fragiola/dockable@0.4.0': {}
 
   '@fragiola/flow-react@0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:

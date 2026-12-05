@@ -178,7 +178,7 @@ async function scaffold(
         react: "*",
         "react-dom": "*",
     };
-    // An item may pin a range (`@fragiola/dockable-react@^0.3.0`): the
+    // An item may pin a range (`@fragiola/dockable-react@^0.4.0`): the
     // scaffold declares the package under its name, with that range.
     for (const dep of npmDependencies) {
         const { name, range } = splitDependency(dep);
@@ -371,7 +371,7 @@ async function main() {
     const workspace = await mkdtemp(path.join(tmpdir(), "fragiola-smoke-"));
 
     // The CLI skips a package the project already declares only when the item
-    // names it bare; a pinned range (`@fragiola/dockable-react@^0.3.0`) is
+    // names it bare; a pinned range (`@fragiola/dockable-react@^0.4.0`) is
     // always installed, so a user gets that range. Offline, `npm install`
     // would resolve the whole scaffold, so a stub npm on PATH records what
     // the CLI asks for instead: exactly the pinned ranges, nothing else.

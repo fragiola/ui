@@ -15,7 +15,7 @@
         "@fragiola/calendar-react": "^0.1.0",
         "@fragiola/data-grid-react": "^0.1.0",
         "@fragiola/dnd-react": "^0.1.2",
-        "@fragiola/dockable-react": "^0.3.0",
+        "@fragiola/dockable-react": "^0.4.0",
         "@fragiola/flow-react": "^0.1.0",
         "@fragiola/gantt-react": "^0.1.0",
         "@fragiola/grid-layout-react": "^0.1.0",
