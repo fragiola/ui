@@ -16,6 +16,7 @@
         "@fragiola/dockable-react": "^0.3.0",
         "@fragiola/grid-layout-react": "^0.1.0",
         "@fragiola/primitives-react": "0.3.0",
+        "@fragiola/query-builder-react": "^0.1.0",
         "@fragiola/splitter-react": "^0.1.0",
         "@fragiola/tree-react": "^0.1.0",
         "clsx": "^2.1.1",

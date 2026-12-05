@@ -551,6 +551,10 @@
                 {
                     "label": "DnD",
                     "path": "special/dnd"
+                },
+                {
+                    "label": "Query Builder",
+                    "path": "special/query-builder"
                 }
             ]
         },
