@@ -40,7 +40,9 @@ import { DragHandle, Item, List, Sortable, SortableGroup } from "../parts";
 // group's own props — group, strategy, scope, space, disabled, accepts,
 // data — are behaviour, forwarded via ...props (the items get the same
 // group, strategy, scope, space and disabled), not template configuration.
-// If an eighth is needed, stop and record it.
+// If an eighth is needed, stop and record it. It sorts within its one list:
+// a move from or into another group is left alone (compose the parts for a
+// board).
 //
 // Names: each item is named by its label (its key without `itemLabel`), its
 // handle "Move <label>". The words announced while sorting stay the app's

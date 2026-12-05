@@ -107,12 +107,17 @@ describe("drag family", () => {
         // The core moves a source and a sort's or a swap's neighbours with
         // `translate`, and places the overlay (`fixed`, its box): these
         // classes would do nothing, or fight it. The stacking is the app's
-        // (the package's styling guide), so `z-*` is allowed.
+        // (the package's styling guide), so `z-*` is allowed, and a held
+        // source's `relative`, which gives the `z-*` a stacking context.
         const structural =
             /^(?:[\w-]+:)*(?:absolute|relative|fixed|sticky|inset-|top-|bottom-|start-|end-|left-|right-|w-|h-|size-|min-[wh]-|max-[wh]-|translate-|transform|box-|pointer-events-)/;
         for (const name of [...SOURCES, "droppable", "overlay"] as const) {
             expect(
-                classes(drag[name]).filter((c) => structural.test(c)),
+                classes(drag[name]).filter(
+                    (c) =>
+                        structural.test(c) &&
+                        c !== "data-dnd-dragging:relative",
+                ),
                 name,
             ).toEqual([]);
         }

@@ -99,7 +99,14 @@ inline axis: `tests/drag.test.ts` pins it.
 - **The focus ring waits for the drop.** The core focuses the source a press grabs, so a
   pointer drag drew the ring around the moving card. `data-dnd-dragging:focus-visible:outline-0`
   keeps the focus member's style and brings the ring back when the drag ends; the lift
-  marks the held source meanwhile, for the keyboard too.
+  marks the held source meanwhile, for the keyboard too. The handle does the same, since
+  with one the handle holds the focus.
+- **A held source is `relative`.** Its `z-10` would do nothing on a static block (a plain
+  `ul` of `li`): the core shifts the neighbours with `translate`, and the held item would
+  slide under the later ones. `relative` gives it a stacking position without moving it,
+  and the geometry test allows exactly that class (the final review's finding).
+- **The template sorts within its one list.** A move from or into another group is left
+  alone; a board composes the parts (`moveBetween`), as the `dnd-board` example does.
 - **The default grip is a `button`.** Grid Layout's handle could not be one (its package
   exempts buttons); DnD exempts a control inside the activator, not the activator itself,
   and its own docs use a button handle. With a child of its own, the app's element is the

@@ -36,7 +36,7 @@ const [tasks, setTasks] = useState(initialTasks);
 </Dnd.Template.Simple>
 ```
 
-It takes seven props of its own: `items` (the list, in its order), `onReorder` (the list in its new order, after a drop that moved an item), `children` (what an item shows after its handle; its label unless given), `itemKey` (an item's id; the item itself when it is a string or a number, its `id` otherwise), `itemLabel` (an item's name, its accessible name and its handle's "Move …"; its key unless given), `handle` (`false` drags a row from anywhere on it) and `className`, which goes to the list. Everything else is forwarded to `Dnd.SortableGroup`: `group` (a name of its own unless given), `strategy`, `scope`, `space`, `disabled`, `accepts`… and the items get the same group, strategy, scope, space and `disabled`. Lay a list out in a row with `className="flex-row"` and `strategy={horizontalList}`.
+It takes seven props of its own: `items` (the list, in its order), `onReorder` (the list in its new order, after a drop that moved an item), `children` (what an item shows after its handle; its label unless given), `itemKey` (an item's id; the item itself when it is a string or a number, its `id` otherwise), `itemLabel` (an item's name, its accessible name and its handle's "Move …"; its key unless given), `handle` (`false` drags a row from anywhere on it) and `className`, which goes to the list. Everything else is forwarded to `Dnd.SortableGroup`: `group` (a name of its own unless given), `strategy`, `scope`, `space`, `disabled`… and the items get the same group, strategy, scope, space and `disabled`. It sorts within its one list: for items moving between lists, compose the parts (the board below). Lay a list out in a row with `className="flex-row"` and `strategy={horizontalList}`.
 
 ## Composing the parts
 
@@ -112,7 +112,7 @@ A board with a drag handle and an overlay: two lists that take each other's card
 | `Item` | a `div` + the `item` member: a row on the `raised` palette, closer to its edge when it starts with a drag handle |
 | `Template.Simple` | `SortableGroup`, `List`, `Sortable`, `Item` and `DragHandle` |
 
-The wrappers render no element of their own: the member's classes land on the element they wrap, merged with its own, so the look travels with that element and you can wrap any element that forwards its `ref` and props (a registry `Badge`, a card of yours). Every part forwards `render`, `ref`, its handlers, its options and the rest of its props, and takes a `className` given as a string or as a function of the part's state. They set no `data-slot`, so the element keeps its own; the package's `data-dnd-part` names the part. The core moves a dragged element, and a sort's or a swap's neighbours, with the CSS `translate` property, and places the overlay with inline styles that always win: the family sets none of them.
+The wrappers render no element of their own: the member's classes land on the element they wrap, merged with its own, so the look travels with that element and you can wrap any element that forwards its `ref` and props (a registry `Badge`, a card of yours). Every part forwards `render`, `ref`, its handlers, its options and the rest of its props (`DragHandle` and `DragOverlay` only their own: the package's pass nothing else on), and takes a `className` given as a string or as a function of the part's state. They set no `data-slot`, so the element keeps its own; the package's `data-dnd-part` names the part. The core moves a dragged element, and a sort's or a swap's neighbours, with the CSS `translate` property, and places the overlay with inline styles that always win: the family sets none of them.
 
 A drag handle is a grip button unless you give it a child, and is named "Move" unless you name it: say what it moves. A child you give is the handle instead, and names itself: the package's `DragHandle` passes no other prop on to it. Without a drag handle, an element drags from anywhere on it (the grab cursor follows), and it is the tab stop itself.
 
@@ -123,8 +123,8 @@ The wrappers emit their state as `data-dnd-*` attributes and the family reads th
 | state | attribute | look |
 |---|---|---|
 | a source at rest | | the grab cursor, unless a drag handle inside it is where it drags from; no text selection |
-| held (pointer or keyboard) | `data-dnd-dragging` | it lifts above its neighbours: the overlay shadow, a slight `scale`, the grabbing cursor; its focus ring waits for the drop |
-| held, shown by an overlay | `data-dnd-dragging`, `translate={false}` | it stays as its own placeholder: dimmed, no lift |
+| held (pointer or keyboard) | `data-dnd-dragging` | it lifts above its neighbours: the overlay shadow, a slight `scale`, the grabbing cursor; its focus ring (or its handle's) waits for the drop |
+| held, shown by an overlay | `data-dnd-dragging`, `translate={false}` | it stays as its own placeholder: dimmed, no lift, gliding from slot to slot in a sort |
 | a sort in progress | `data-dnd-sorting` on the items and the list | the neighbours glide aside; the drop itself never animates |
 | the item a swap would take | `data-dnd-swap-target` | it glides into the source's place, in the drop outline |
 | a drag it would accept | `data-dnd-active` on a drop target | the drop outline, dashed, at half strength |

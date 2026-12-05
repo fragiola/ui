@@ -86,7 +86,8 @@ import { foundation } from "./foundation";
 // registry's focus ring, no text selection, the grab cursor unless a drag
 // handle inside it is where it drags from; held — by a pointer or the
 // keyboard — it lifts over its neighbours (`shadow-lg`, `scale-102`, above
-// them) with the grabbing cursor, and the lift is what marks it: the core
+// them — `relative`, so its `z-10` stacks it in a plain block list too, over
+// the neighbours the core shifts) with the grabbing cursor, and the lift is what marks it: the core
 // focuses the source a press grabs, and a ring around a moving card would
 // only trail it, so the ring waits for the drop (`outline-0` keeps the
 // focus member's style, and the ring is back once the drag ends). Disabled,
@@ -97,7 +98,8 @@ const source = tv({
         `
         data-dnd-dragging:focus-visible:outline-0 select-none
         not-data-dnd-disabled:not-data-dnd-dragging:not-has-data-dnd-handle:cursor-grab
-        data-dnd-dragging:z-10 data-dnd-dragging:cursor-grabbing
+        data-dnd-dragging:relative data-dnd-dragging:z-10
+        data-dnd-dragging:cursor-grabbing
         data-dnd-dragging:shadow-lg data-dnd-dragging:scale-102
         data-dnd-disabled:cursor-not-allowed data-dnd-disabled:opacity-50
     `,
@@ -145,19 +147,23 @@ const swappable = tv({
 
 // A source an overlay shows instead (`translate={false}`): it stays in the
 // list, shifted to where it would land, as its own placeholder — no lift,
-// dimmed. Added by the source parts when `translate` is false, after the
-// source's member, so cn lets these win over the lift.
+// dimmed; it does not follow the pointer, so it glides from slot to slot as
+// its neighbours do. Added by the source parts when `translate` is false,
+// after the source's member, so cn lets these win over the lift.
 const placeholder = tv({
     base: `
         data-dnd-dragging:z-auto data-dnd-dragging:scale-100
         data-dnd-dragging:shadow-none data-dnd-dragging:opacity-50
+        data-dnd-sorting:data-dnd-dragging:transition-[translate,opacity]
+        data-dnd-sorting:data-dnd-dragging:duration-200
     `,
 });
 
 // Where its source drags from, and the source's tab stop: Grid Layout's drag
 // handle in the package's vocabulary (see the header). Lit while hovered or
-// while its source is held; dimmed, with no cursor, while its source cannot
-// be dragged. The package sets its `touch-action`.
+// while its source is held (its focus ring waiting for the drop, as its
+// source's does); dimmed, with no cursor, while its source cannot be
+// dragged. The package sets its `touch-action`.
 const handle = tv({
     base: [
         foundation.focus(),
@@ -168,6 +174,7 @@ const handle = tv({
         not-data-dnd-disabled:hover:bg-palette-soft
         not-data-dnd-disabled:hover:text-palette-contrast
         data-dnd-dragging:bg-palette-soft data-dnd-dragging:text-palette-contrast
+        data-dnd-dragging:focus-visible:outline-0
         data-dnd-disabled:opacity-50
         not-data-dnd-disabled:not-data-dnd-dragging:cursor-grab
         data-dnd-dragging:cursor-grabbing

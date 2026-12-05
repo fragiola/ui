@@ -36,8 +36,9 @@ import { cn } from "#/lib/cn";
 // wraps the package's part of the same name, imported from its own entry
 // (`/draggable`, `/droppable`, `/sortable`, `/swappable`; the overlay from
 // the root), and only adds its member's classes: `render`, `ref`, handlers,
-// the options and the rest pass through untouched, and `className` stays a
-// string or a function of the part's state.
+// the options and the rest pass through untouched (DragHandle and
+// DragOverlay take only their own: the package's pass nothing else on), and
+// `className` stays a string or a function of the part's state.
 //
 // The package's wrappers render no element of their own: each adds its
 // behaviour to the one element it wraps, so the classes land on that element
@@ -153,7 +154,10 @@ function Swappable({ className, ...props }: SwappableProps) {
 }
 
 type DragHandleProps = DragHandlePrimitiveProps & {
-    /** The default grip's name (default "Move"): say what it moves ("Move Report"). */
+    /**
+     * The default grip's name (default "Move"): say what it moves ("Move Report"). Only
+     * the grip takes it: a child or a `render` given names itself.
+     */
     "aria-label"?: string;
 };
 
