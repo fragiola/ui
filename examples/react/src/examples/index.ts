@@ -1129,7 +1129,7 @@ export const examples: Example[] = [
         id: "splitter-ide",
         title: "Splitter: an editor layout",
         description:
-            "Composed from the parts: a sidebar that collapses to a rail of icons, a nested editor and terminal, and a name for every separator.",
+            "Composed from the parts: a sidebar that collapses to a rail of icons, a nested editor and terminal (Enter on its rule toggles the terminal), and a name for every separator.",
         level: "special",
         order: 4,
         features: [

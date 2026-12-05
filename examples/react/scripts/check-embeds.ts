@@ -356,6 +356,40 @@ const DOCK_USES: Record<
     },
 };
 
+// The Splitter examples, used in the frame (Splitter 0.2): Enter on a
+// separator whose panel before is not collapsible toggles the panel after
+// it, once per press — nothing in the layer or the example handles Enter
+// itself, which would toggle it twice.
+const SPLITTER_USES: Record<
+    string,
+    (page: Page, frame: Frame) => Promise<string[]>
+> = {
+    "splitter-ide": async (page, frame) => {
+        const found: string[] = [];
+        const terminal = frame.locator(
+            "[data-slot=splitter-panel]:has(> section[aria-label=Terminal])",
+        );
+        const collapsed = async () =>
+            (await terminal.getAttribute("data-collapsed")) !== null;
+        if (await collapsed()) return ["the terminal starts collapsed"];
+        await frame
+            .getByRole("separator", { name: "Resize the terminal" })
+            .focus();
+        await page.keyboard.press("Enter");
+        await frame.waitForTimeout(300);
+        const height = (await terminal.boundingBox())?.height ?? -1;
+        if (!(await collapsed()) || height > 1)
+            found.push(
+                `Enter on the editor's rule did not collapse the terminal (${height}px)`,
+            );
+        await page.keyboard.press("Enter");
+        await frame.waitForTimeout(300);
+        if (await collapsed())
+            found.push("a second Enter did not expand the terminal");
+        return found;
+    },
+};
+
 // The Data Grid examples, used in the frame: a header sorted by a click and
 // a page turned (the template), a column filtered by typing (the
 // directory). Each tells whether the grid answered.
@@ -2236,6 +2270,10 @@ for (const example of selected) {
         // Dockable in the frame: a border's popout, an F2 rename.
         const dockUse = DOCK_USES[example.id];
         if (dockUse) for (const p of await dockUse(page, frame)) say(p);
+
+        // Splitter in the frame: Enter toggles the panel after a rule.
+        const splitterUse = SPLITTER_USES[example.id];
+        if (splitterUse) for (const p of await splitterUse(page, frame)) say(p);
 
         // Data Grid in the frame: a sort and a page, or a filter, answer.
         const gridUse = GRID_USES[example.id];
