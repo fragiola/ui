@@ -29,6 +29,7 @@ import {
     SelectionBox,
     Viewport,
 } from "./flow/parts";
+import { Template } from "./flow/templates";
 
 // Flow — node-based editors and diagrams (nodes, edges, handles,
 // connections, a pannable and zoomable viewport, selection, drag, sub-flows,
@@ -56,10 +57,14 @@ import {
 // entries add no part: their states are the core parts' data-* attributes,
 // which the `graph` family styles.
 //
+// Flow.Template.Simple renders a whole node editor from its nodes and
+// edges; the parts are there for the flow that outgrows it.
+//
 // See the parts for what each one adds, and families/graph.ts for why it
 // looks the way it does.
 
 export const Flow = {
+    Template,
     Root,
     Viewport,
     Background,

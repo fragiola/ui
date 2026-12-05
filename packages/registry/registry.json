@@ -3106,6 +3106,16 @@
                     "target": "@ui/flow/features/resize.tsx"
                 },
                 {
+                    "path": "registry/ui/flow/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "@ui/flow/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/flow/templates/simple.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/flow/templates/simple.tsx"
+                },
+                {
                     "path": "registry/ui/flow.tsx",
                     "type": "registry:ui",
                     "target": "@ui/flow.tsx"

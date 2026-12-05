@@ -353,4 +353,26 @@ describe("the flow layer", () => {
         );
         expect(namespace).not.toMatch(/^export (?!const Flow = )/m);
     });
+
+    it("leaves Template.Simple with no style of its own", async () => {
+        // The template rules: nothing beyond the parts — no tv(), no class,
+        // no family member. The one className goes to the Root.
+        const source = await readFile(
+            path.join(LAYER, "templates/simple.tsx"),
+            "utf-8",
+        );
+        const code = source.replace(/^\s*\/\/.*$/gm, "");
+        expect(code).not.toMatch(/\btv\(/);
+        expect(code).not.toMatch(/className="/);
+        expect(code).not.toMatch(/#\/families\//);
+        expect(code.match(/className=\{/g)).toEqual(["className={"]);
+        expect(code).toMatch(/className=\{className\}/);
+        // Its own props stay under the ceiling of 7, flat: the five it
+        // declares beside the Root's defaultNodes and defaultEdges.
+        const own =
+            code.match(/"aria-label">\s*& \{([\s\S]*?)\n\};/)?.[1] ?? "";
+        const props = own.match(/^\s+[\w"-]+\??:/gm) ?? [];
+        expect(props.length).toBe(5);
+        expect(code).not.toMatch(/\w+Props\??:/);
+    });
 });
