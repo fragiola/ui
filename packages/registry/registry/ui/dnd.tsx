@@ -11,6 +11,7 @@ import {
     SortableGroup,
     Swappable,
 } from "./dnd/parts";
+import { Template } from "./dnd/templates";
 
 // Dnd — headless drag and drop (drag sources, drop targets, sortable and
 // swappable lists, a drag handle, an overlay; pointer, touch and keyboard;
@@ -27,10 +28,15 @@ import {
 //
 //   import { arrayMove } from "@fragiola/dnd-react/sortable";
 //
+// Dnd.Template.Simple renders a whole sortable list from items and a
+// reorder callback; the parts are there for the arrangement that outgrows
+// it.
+//
 // See the parts for what each one adds, and families/drag.ts for why it
 // looks the way it does.
 
 export const Dnd = {
+    Template,
     Draggable,
     Droppable,
     Sortable,

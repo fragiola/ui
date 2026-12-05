@@ -367,6 +367,7 @@ describe("drag family", () => {
                 .match(/export const Dnd = \{([\s\S]*?)\};/)?.[1]
                 ?.match(/\w+/g),
         ).toEqual([
+            "Template",
             "Draggable",
             "Droppable",
             "Sortable",
@@ -377,5 +378,25 @@ describe("drag family", () => {
             "List",
             "Item",
         ]);
+    });
+    it("leaves Template.Simple with no style of its own", async () => {
+        // The template rules: nothing beyond the parts — no tv(), no class
+        // literal, no family member. The one className goes to the List.
+        const source = await readFile(
+            path.join(REGISTRY, "ui/dnd/templates/simple.tsx"),
+            "utf-8",
+        );
+        const code = source.replace(/^\s*\/\/.*$/gm, "");
+        expect(code).not.toMatch(/\btv\(/);
+        expect(code).not.toMatch(/className="/);
+        expect(code).not.toMatch(/#\/families\//);
+        expect(code.match(/className=\{/g)).toEqual(["className={"]);
+        expect(code).toMatch(/<List role="list" className=\{className\}>/);
+        // Its own props stay under the ceiling of 7, flat: the rest is the
+        // group's, forwarded.
+        const own = code.match(/> & \{([\s\S]*?)\n\} & \{/)?.[1] ?? "";
+        const props = own.match(/^\s+[\w"-]+\??:/gm) ?? [];
+        expect(props.length).toBe(7);
+        expect(code).not.toMatch(/\w+Props\??:/);
     });
 });
