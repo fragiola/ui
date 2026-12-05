@@ -136,6 +136,7 @@ split       the split view         splitter
 tree        the tree view          tree
 tile        the dashboard grid     grid-layout
 sheet       the data grid          data-grid
+drag        drag and drop          dnd
 calendar    the date grids         every calendar, and the pickers' popups
 toast       the notification stack toast
 color       the colour controls    color area, wheel, slider, swatch, swatch picker, color picker
@@ -217,6 +218,28 @@ cell, and holds the pinned ones sticky: the family sets no geometry and no `over
 them, only the pinned cells' stacking, which the package leaves to the app. Its pieces
 **compose more registry items** than Tree's — `Checkbox`, `Field` + `Input`, `Select`,
 `Pagination` — and each renders only when the grid's model has its feature installed.
+
+`drag` is the sixth (DnD, §5, Epic #201): a drag source (`draggable`, `sortable`,
+`swappable`, over one shared base), the `placeholder` a source shown by an overlay becomes,
+the drag `handle`, a drop target (`droppable`), a sortable list's container
+(`sortableGroup`), the `overlay`, a `list` and an `item`, and `refused`. It is the first
+family over wrappers that **render no element**: each of the package's parts adds its
+behaviour to the one element it wraps, so a member lands on an element the app owns and
+gives it no body (no fill, border or padding) — only what dragging means. The bodies are
+`list` and `item`, plain parts for a page that has none of its own. Its values are the
+other packages': a held source lifts as a held Grid Layout card (`shadow-lg`,
+`scale-102`, the grabbing cursor, the grab cursor only without a handle), the handle is
+`tile.dragHandle`'s grip button (the `handle` family is a resize bar's, drawn by an axis;
+a drag handle is not), a drop target is the libraries' drop outline (`dock.dropIndicator`'s
+and the placeholder's 2px `ring` stroke, dashed, over `ring/15`) drawn as an inset
+**outline** so the target's geometry never moves — at half strength while a drag it
+accepts runs (`data-dnd-active`) — and the overlay is `tile.dragPreview`, on the overlay
+tier. It declares two palettes: the overlay's `palette-raised` (it is portalled into the
+body, out of the app's palette scope) and `refused`'s `palette-danger`, which `Droppable`
+adds from its state as Grid Layout's `Root` does; the rows (`item`) are raised cards. The
+core moves elements with `translate`, so a sort's neighbours transition `translate` only
+under `data-dnd-sorting` (removed in the frame of the drop, so the drop never animates)
+and a draggable only at rest (it glides home on a cancel). `tests/drag.test.ts` pins it.
 
 `calendar` is the date grids' family (Epic #162): every calendar (day, range, multiple,
 month, year and their ranges), the presets and the view trigger, and through them the pickers'
@@ -328,9 +351,10 @@ same case for `split`, Tree's (`data-selected`, `data-focused`, `data-expanded`,
 `data-renaming`, `data-load-error`, …) for `tree` — a tree's `data-selected` lights a
 row while focus is elsewhere, so it is not the `highlighted` variant — and Grid
 Layout's (`data-dragging`, `data-grabbed`, `data-dropping`, `data-drop-refused`,
-`data-static`, `data-side`, `data-kind`, …) for `tile`, and Data Grid's (`data-active`,
+`data-static`, `data-side`, `data-kind`, …) for `tile`, Data Grid's (`data-active`,
 `data-interacting`, `data-editing`, `data-loading`, `data-pinned`, `data-sort`, …) for
-`sheet`.
+`sheet`, and DnD's, namespaced (`data-dnd-dragging`, `data-dnd-over`, `data-dnd-refused`,
+`data-dnd-sorting`, `data-dnd-swap-target`, …), for `drag`.
 
 ### One visual language, one foundation family
 
@@ -405,7 +429,8 @@ its grip between the panels it is given; two props), `Tree.Template.Simple` (the
 whole tree, with the UI of each feature the model has installed — read from the
 model, never from a prop; four props), `GridLayout.Template.Simple` (a whole
 dashboard; four props) and `DataGrid.Template.Simple` (a whole grid, with the piece of
-each feature installed; five props). The rules are the same for all:
+each feature installed; five props) and `Dnd.Template.Simple` (a whole sortable list from
+items and a reorder callback; seven props). The rules are the same for all:
 
 1. no style of its own — nothing beyond the parts and their family members;
 2. no appearance props;
@@ -631,7 +656,8 @@ item writes the parts (dressed by a family) and one template. Dockable is the
 first (`npx shadcn@latest add @fragiola/dockable` installs `@fragiola/dockable-react`),
 Splitter the second (`@fragiola/splitter`, Epic #88), Tree the third
 (`@fragiola/tree`, Epic #91), Grid Layout the fourth (`@fragiola/grid-layout`,
-Epic #94), Data Grid the fifth (`@fragiola/data-grid`, Epic #98).
+Epic #94), Data Grid the fifth (`@fragiola/data-grid`, Epic #98), DnD the sixth
+(`@fragiola/dnd`, Epic #201).
 The model, the commands and the behaviour stay the package's and are imported from
 it; the layer re-exports none of them. In the docs and the gallery they share one
 section, **Special**.
@@ -658,9 +684,9 @@ pinned version, and the smoke asserts that the CLI asks for exactly those ranges
 
 | # | Rule |
 |---|---|
-| S1 | One registry item per library, named after it (`dockable`, `splitter`, `tree`, `grid-layout`, `data-grid`), installed with `npx shadcn@latest add @fragiola/<name>`. No CLI of our own (§5). |
+| S1 | One registry item per library, named after it (`dockable`, `splitter`, `tree`, `grid-layout`, `data-grid`, `dnd`), installed with `npx shadcn@latest add @fragiola/<name>`. No CLI of our own (§5). |
 | S2 | The item depends on the React adapter only, at a pinned range (above). The adapter re-exports the core. Model APIs are imported from the package and never re-exported by the item. |
-| S3 | One export, a namespace named like the library (`Dockable`, `Splitter`, `Tree`, `GridLayout`, `DataGrid`). Its styled parts mirror the adapter's namespace one-to-one and forward `render`, `ref`, handlers and the generic type, with a value or function `className`. Inside, the package's namespace is aliased (`Dockable as DockablePrimitive`). |
+| S3 | One export, a namespace named like the library (`Dockable`, `Splitter`, `Tree`, `GridLayout`, `DataGrid`, `Dnd`). Its styled parts mirror the adapter's namespace one-to-one and forward `render`, `ref`, handlers and the generic type, with a value or function `className`. Inside, the package's namespace is aliased (`Dockable as DockablePrimitive`). |
 | S4 | One style family per library (`dock`, …): a shared `tv()` with zero variants and named members per part and state. State is styled from the library's own `data-*` vocabulary with Tailwind data-variants. Before writing a member, compare it with the closest existing family or component, then share the values or record why they differ. |
 | S5 | No new tokens, roles or palettes, and no `!important`. Shape comes from Tailwind scales and the existing radius and control-height tokens, and every class follows the design axes (§4). Parts the engine positions get no geometry: the structural inline style wins. |
 | S6 | Exactly one registry template, `<Name>.Template.Simple`, under the template rules (§3): no style of its own, no appearance props, one `className`, at most 7 flat props, behaviour props forwarded. Every other template is an example. |
@@ -816,6 +842,20 @@ in the remaining surface:
   virtualization exact; column widths stay pixel options and do not follow the density.
   The advanced features (ranges, fill, clipboard, grouping, master-detail, reordering,
   summary rows, spans) have no piece yet. See `docs/port-report-epic-98.md`.
+- **`dnd`** — settled in Epic #201, the sixth special component: the `drag` family, the
+  package's Draggable, Droppable, Sortable, SortableGroup, Swappable, DragHandle and
+  DragOverlay, each imported from its own entry, plus a List and an Item,
+  `Dnd.Template.Simple` (a sortable list) with seven props, no token and no palette
+  added. The S1–S8 rules held unchanged; S3's "forward the generic type" has nothing to
+  forward (the package's wrappers take none). Its wrappers render no element, so the
+  layer's classes land on the element they wrap and its parts set no `data-slot` (it
+  would replace the element's own). The package's limits: `DragHandle` and `DragOverlay`
+  pass no prop but their own on to the element, so the layer's grip and overlay box carry
+  their name and slot only when it draws them; a palette on a drop target's child and the
+  refused drop's danger meet on one element without `cn` (the layer reads the palette on
+  `Droppable`'s `className`); the keyboard step and the activation distance are pixels; the
+  overlay, portalled into the body, is out of a subtree's palette and axes. See
+  `docs/port-report-epic-201.md`.
 
 - **The visual language** — settled in Epic #107: one answer per visual question
   (`visual-language.md`), held by the `foundation` family that every family composes,
