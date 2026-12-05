@@ -720,6 +720,148 @@ const PIVOT_USES: Record<
     },
 };
 
+// The Flow examples, used in the frame: a zoom from the controls (the
+// template), a connection the rules refuse and one they accept (node
+// editor), a group dragged with its child (sub-flows), the lock (minimap),
+// a note duplicated from its toolbar (resize and toolbars), a node moved
+// from the keyboard (keyboard). Each returns what went wrong.
+const FLOW_USES: Record<
+    string,
+    (page: Page, frame: Frame) => Promise<string[]>
+> = {
+    flow: async (_page, frame) => {
+        const found: string[] = [];
+        if ((await frame.locator("[data-slot=flow-node]").count()) !== 6)
+            found.push("the template did not draw its six nodes");
+        if ((await frame.locator("[data-slot=flow-edge-path]").count()) !== 6)
+            found.push("the template did not draw its six edges");
+        if (
+            (await frame.locator("[data-slot=flow-minimap-node]").count()) !== 6
+        )
+            found.push("the minimap does not show every node");
+        const viewport = frame.locator("[data-slot=flow-viewport]");
+        const before = await viewport.getAttribute("style");
+        await frame.getByRole("button", { name: "Zoom in" }).click();
+        await frame.waitForTimeout(150);
+        if ((await viewport.getAttribute("style")) === before)
+            found.push("Zoom in did not change the view");
+        return found;
+    },
+    "flow-node-editor": async (page, frame) => {
+        const found: string[] = [];
+        const edges = frame.locator("[data-slot=flow-edge-path]");
+        const handle = (node: string, id: string) =>
+            frame.locator(
+                `[data-slot=flow-node][data-flow-id=${node}] [data-slot=flow-handle][data-flow-id="${id}"]`,
+            );
+        const connect = async (from: Locator, to: Locator) => {
+            const a = await from.boundingBox();
+            const b = await to.boundingBox();
+            if (!a || !b) return false;
+            await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+            await page.mouse.down();
+            await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, {
+                steps: 8,
+            });
+            await page.waitForTimeout(50);
+            const refused =
+                (await frame
+                    .locator("[data-slot=flow-connection-line][data-invalid]")
+                    .count()) === 1;
+            await page.mouse.up();
+            await page.waitForTimeout(100);
+            return refused;
+        };
+        const count = await edges.count();
+        // text into a number input: refused, and the line said so
+        if (
+            !(await connect(
+                handle("orders", "text-1"),
+                handle("report", "number-0"),
+            ))
+        )
+            found.push(
+                "the line did not turn refused over a port of another type",
+            );
+        if ((await edges.count()) !== count)
+            found.push("a text output joined a number input");
+        await connect(handle("orders", "text-1"), handle("format", "text-1"));
+        if ((await edges.count()) !== count + 1)
+            found.push("a text output did not join a text input");
+        return found;
+    },
+    "flow-sub-flows": async (page, frame) => {
+        const found: string[] = [];
+        const child = frame.locator("[data-slot=flow-node][data-flow-id=api]");
+        const label = frame.locator(
+            "[data-slot=flow-group][data-flow-id=backend] [data-slot=flow-group-label]",
+        );
+        const before = await child.boundingBox();
+        const at = await label.boundingBox();
+        if (!before || !at) return ["the Backend group or its API is missing"];
+        await page.mouse.move(at.x + 10, at.y + at.height / 2);
+        await page.mouse.down();
+        await page.mouse.move(at.x + 10, at.y + at.height / 2 + 40, {
+            steps: 6,
+        });
+        await page.mouse.up();
+        await page.waitForTimeout(100);
+        const after = await child.boundingBox();
+        if (!after || Math.abs(after.y - before.y) < 20)
+            found.push("the API did not move with its group");
+        return found;
+    },
+    "flow-minimap": async (_page, frame) => {
+        const found: string[] = [];
+        if (
+            (await frame.locator("[data-slot=flow-minimap-node]").count()) !==
+            40
+        )
+            found.push("the minimap does not show the forty steps");
+        const lock = frame.getByRole("button", { name: "Lock" });
+        await lock.click();
+        if ((await lock.getAttribute("aria-pressed")) !== "true")
+            found.push("the lock is not pressed after a click");
+        if (
+            (await frame
+                .locator("[data-slot=flow][data-interactive]")
+                .count()) !== 1
+        )
+            found.push("locking turned the flow's panning and zooming off");
+        await lock.click();
+        return found;
+    },
+    "flow-resize-toolbars": async (_page, frame) => {
+        const found: string[] = [];
+        if (
+            (await frame.locator("[data-slot=flow-resize-handle]").count()) !==
+            8
+        )
+            found.push("the selected note shows no resizer");
+        await frame.getByRole("button", { name: "Duplicate" }).click();
+        await frame.waitForTimeout(100);
+        if ((await frame.locator("[data-slot=flow-node]").count()) !== 3)
+            found.push("Duplicate did not add a note");
+        return found;
+    },
+    "flow-keyboard": async (page, frame) => {
+        const found: string[] = [];
+        const node = frame.locator("[data-slot=flow-node][data-flow-id=draft]");
+        await node.focus();
+        const before = await node.boundingBox();
+        await page.keyboard.press("Enter");
+        await page.keyboard.press("ArrowDown");
+        await page.keyboard.press("ArrowDown");
+        await page.waitForTimeout(100);
+        const after = await node.boundingBox();
+        if ((await node.getAttribute("data-selected")) === null)
+            found.push("Enter did not select the focused node");
+        if (!before || !after || after.y <= before.y)
+            found.push("the arrows did not move the node");
+        return found;
+    },
+};
+
 // The examples a landing shows as its showcase (contract §3.5): at the
 // width of a landing's content their content stays within a showcase's
 // height, with nothing wider than the frame — fragiola.com's home page
@@ -1610,6 +1752,11 @@ for (const example of selected) {
         // Pivot Table in the frame: a move, a filter, a collapse, a scroll.
         const pivotUse = PIVOT_USES[example.id];
         if (pivotUse) for (const p of await pivotUse(page, frame)) say(p);
+
+        // Flow in the frame: a zoom, a connection, a group, the lock, a
+        // toolbar, the keyboard.
+        const flowUse = FLOW_USES[example.id];
+        if (flowUse) for (const p of await flowUse(page, frame)) say(p);
 
         // Data Grid in the frame: a sort and a page, or a filter, answer.
         const gridUse = GRID_USES[example.id];
