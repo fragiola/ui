@@ -559,6 +559,10 @@
                 {
                     "label": "Pivot Table",
                     "path": "special/pivot-table"
+                },
+                {
+                    "label": "Flow",
+                    "path": "special/flow"
                 }
             ]
         },

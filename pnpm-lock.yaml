@@ -23,6 +23,9 @@ importers:
       '@fragiola/dockable-react':
         specifier: ^0.3.0
         version: 0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/flow-react':
+        specifier: ^0.1.0
+        version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/grid-layout-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -93,6 +96,9 @@ importers:
       '@fragiola/dockable-react':
         specifier: ^0.3.0
         version: 0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/flow-react':
+        specifier: ^0.1.0
+        version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/grid-layout-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -172,6 +178,9 @@ importers:
       '@fragiola/dockable-react':
         specifier: ^0.3.0
         version: 0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/flow-react':
+        specifier: ^0.1.0
+        version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/grid-layout-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -715,6 +724,15 @@ packages:
 
   '@fragiola/dockable@0.3.0':
     resolution: {integrity: sha512-V8Nqya3fhRSmokCbnQnPuzkrMig+Gj3hyGAJitME7lu8exCGsqPBhjyV0RgPSdJ+Mz3C68zFUkh8bmYt+5Ljpg==}
+
+  '@fragiola/flow-react@0.1.0':
+    resolution: {integrity: sha512-KhGYwE+7tM4Te7Phihrn+E5vuxePflnA9jYqvuvJ9kXMffsEAYNBycIS11vQfFgkcraNWB1ecU8Wh+Q3SoYQYQ==}
+    peerDependencies:
+      react: ^19.0.0
+      react-dom: ^19.0.0
+
+  '@fragiola/flow@0.1.0':
+    resolution: {integrity: sha512-tHREo/XbV7sX7JkCsBB8bo1D6bZilBj8kWB951H3qEAJvNtwdPD8aImu9VKSL3TJP6ThWII4MWszqFt75qnoEQ==}
 
   '@fragiola/grid-layout-react@0.1.0':
     resolution: {integrity: sha512-dDYu27RjkN/WpzbvrDc8I1llkTdtM5KNazH0g+ROA+nEHsI9LS8W6KpUcD5rVYTz8pfaeZ9G/QJRfgU/UK24Eg==}
@@ -3479,6 +3497,14 @@ snapshots:
       react-dom: 19.2.8(react@19.2.8)
 
   '@fragiola/dockable@0.3.0': {}
+
+  '@fragiola/flow-react@0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+    dependencies:
+      '@fragiola/flow': 0.1.0
+      react: 19.2.8
+      react-dom: 19.2.8(react@19.2.8)
+
+  '@fragiola/flow@0.1.0': {}
 
   '@fragiola/grid-layout-react@0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:

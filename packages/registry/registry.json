@@ -3054,6 +3054,75 @@
             ]
         },
         {
+            "name": "flow",
+            "type": "registry:ui",
+            "title": "Flow",
+            "description": "Node-based editors and diagrams — nodes, edges, handles and connections on a pannable, zoomable canvas, with selection, drag, reconnection, sub-flows, node resizing, the keyboard and a minimap — from @fragiola/flow-react, styled by the graph family. A special component: the package's parts under the same names (Root, Viewport, Background, Nodes, Node, Handle, Edges, Edge, EdgePath, EdgeLabel, ConnectionLine, ReconnectAnchor, Controls, ZoomIn, ZoomOut, FitView, ToggleInteractive, NodeToolbar, EdgeToolbar, SelectionBox, NodesSelection) and its feature entries' (MiniMap, MiniMapNode, MiniMapMask, NodeResizer, ResizeHandle), each wearing its graph member, plus the pieces the package leaves to the app (EdgeHit, Group, GroupLabel, Panel); the controls are a Button Group of icon Clickables. Grid Layout's sibling: nodes are its raised cards, the canvas a panel with line dots, edges stroke line and turn ring when selected, a refused connection turns danger, the resize marks are the handle family's. No tokens of its own. Flow.Template.Simple renders a whole node editor from its nodes and edges. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-raised",
+                "@fragiola/palette-danger",
+                "@fragiola/icon-size",
+                "@fragiola/foundation",
+                "@fragiola/handle",
+                "@fragiola/clickable",
+                "@fragiola/button-group"
+            ],
+            "dependencies": [
+                "@fragiola/flow-react@^0.1.0",
+                "lucide-react",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/graph.ts",
+                    "type": "registry:lib",
+                    "target": "@components/families/graph.ts"
+                },
+                {
+                    "path": "registry/ui/flow/parts.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/flow/parts.tsx"
+                },
+                {
+                    "path": "registry/ui/flow/controls.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/flow/controls.tsx"
+                },
+                {
+                    "path": "registry/ui/flow/layout.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/flow/layout.tsx"
+                },
+                {
+                    "path": "registry/ui/flow/features/minimap.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/flow/features/minimap.tsx"
+                },
+                {
+                    "path": "registry/ui/flow/features/resize.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/flow/features/resize.tsx"
+                },
+                {
+                    "path": "registry/ui/flow/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "@ui/flow/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/flow/templates/simple.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/flow/templates/simple.tsx"
+                },
+                {
+                    "path": "registry/ui/flow.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/flow.tsx"
+                }
+            ]
+        },
+        {
             "name": "authentication-01",
             "type": "registry:block",
             "title": "Authentication 01",

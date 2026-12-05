@@ -139,6 +139,7 @@ sheet       the data grid          data-grid
 drag        drag and drop          dnd
 query       the query builder      query-builder
 pivot       the pivot table        pivot-table
+graph       the node editor        flow
 calendar    the date grids         every calendar, and the pickers' popups
 toast       the notification stack toast
 color       the colour controls    color area, wheel, slider, swatch, swatch picker, color picker
@@ -289,6 +290,30 @@ of `tree` and `query` and, in the unused area it covers, `dock.dropIndicator`'s 
 toggle is `tree.toggle`'s chevron. A field is a tab stop only with `dragAndDrop()`, so its
 grab cursor reads `[tabindex]`: the layer adds no attribute. `tests/pivot.test.ts` pins it.
 
+`graph` is the ninth (Flow, §5, Epic #211; not `flow`, which would read as a layout flow):
+the `root`, the `background`, a `node` and a sub-flow's `group` with its `groupLabel`, a
+handle's `port`, the `edge`, its `edgePath`, `edgeHit` and `edgeLabel`, the
+`connectionLine`, the `reconnectAnchor`, the `controls` and the lock's
+`toggleInteractive`, a node's or an edge's `toolbar`, the `selectionBox`, the
+`nodesSelection`, a `panel` over the canvas, and the features' `minimap`, `minimapNode`,
+`minimapMask`, `resizeHandle` and `resizeMark`, with `refused`. The Viewport, the Nodes'
+and Edges' layers and a NodeResizer's box have no member: they are the engine's boxes. It
+is **Grid Layout's sibling**: the root is Data Grid's panel frame (`foundation.panel`), a
+node is `tile.item`'s card without `palette-raised` — the panel's values with the light
+shadow, lifted while dragged — so a palette swap on the root reaches the nodes' selection
+too; what floats over the canvas (the controls, a toolbar, a panel, the minimap) is
+`foundation.raised`, and the controls are a vertical Button Group of icon Clickables. "On"
+is `ring`: a selected node's border and a 1px ring, a selected or focused edge (an SVG
+group draws no outline, so an edge's focus is its line), the handle a connection starts
+at or would end at, the connection line, the selection box (`tile.placeholder`'s box,
+solid). The SVG parts take every colour from the palette's roles (`stroke-palette-*`,
+`fill-palette-*`, the background's marks in `currentColor` from `text-palette-line`). A
+refused connection is `palette-danger`, added by Handle and ConnectionLine from their
+state, the one state read in React. A resize corner draws `handle.edgeMark`, Grid
+Layout's mark. The canvas is a coordinate space: the handles' sides and the resize
+corners are physical and RTL does not mirror them, while the panels over it sit on logical
+sides. `tests/graph.test.ts` pins it.
+
 `calendar` is the date grids' family (Epic #162): every calendar (day, range, multiple,
 month, year and their ranges), the presets and the view trigger, and through them the pickers'
 popups (a picker is `field.row` + `popup.content` + a calendar, no family of its own). A cell is
@@ -406,7 +431,9 @@ Layout's (`data-dragging`, `data-grabbed`, `data-dropping`, `data-drop-refused`,
 (`data-muted`, `data-invalid`, `data-not`, `data-empty`, `data-drop-target`,
 `data-position`, `data-copy`, …) for `query`, and Pivot Table's (`data-axis`,
 `data-subtotal`, `data-total`, `data-expanded`, `data-missing`, `data-drop-target`,
-`data-orientation`, …) for `pivot`.
+`data-orientation`, …) for `pivot`, and Flow's (`data-selected`, `data-dragging`,
+`data-connecting`, `data-valid`, `data-invalid`, `data-reconnecting`, `data-animated`,
+`data-position`, `data-variant`, …) for `graph`.
 
 ### One visual language, one foundation family
 
@@ -484,7 +511,9 @@ dashboard; four props) and `DataGrid.Template.Simple` (a whole grid, with the pi
 each feature installed; five props), `Dnd.Template.Simple` (a whole sortable list from
 items and a reorder callback; seven props) and `QueryBuilder.Template.Simple` (a whole
 query builder from its fields; four props) and `PivotTable.Template.Simple` (a whole
-pivot table, its field list over the table, from its records and fields; six props). The
+pivot table, its field list over the table, from its records and fields; six props) and
+`Flow.Template.Simple` (a whole node editor from its nodes and edges, with the controls
+and the minimap; seven props). The
 rules are the same for all:
 
 1. no style of its own — nothing beyond the parts and their family members;
@@ -713,7 +742,8 @@ Splitter the second (`@fragiola/splitter`, Epic #88), Tree the third
 (`@fragiola/tree`, Epic #91), Grid Layout the fourth (`@fragiola/grid-layout`,
 Epic #94), Data Grid the fifth (`@fragiola/data-grid`, Epic #98), DnD the sixth
 (`@fragiola/dnd`, Epic #201), Query Builder the seventh (`@fragiola/query-builder`,
-Epic #204), Pivot Table the eighth (`@fragiola/pivot-table`, Epic #207).
+Epic #204), Pivot Table the eighth (`@fragiola/pivot-table`, Epic #207), Flow the ninth
+(`@fragiola/flow`, Epic #211).
 The model, the commands and the behaviour stay the package's and are imported from
 it; the layer re-exports none of them. In the docs and the gallery they share one
 section, **Special**.
@@ -740,9 +770,9 @@ pinned version, and the smoke asserts that the CLI asks for exactly those ranges
 
 | # | Rule |
 |---|---|
-| S1 | One registry item per library, named after it (`dockable`, `splitter`, `tree`, `grid-layout`, `data-grid`, `dnd`, `query-builder`, `pivot-table`), installed with `npx shadcn@latest add @fragiola/<name>`. No CLI of our own (§5). |
+| S1 | One registry item per library, named after it (`dockable`, `splitter`, `tree`, `grid-layout`, `data-grid`, `dnd`, `query-builder`, `pivot-table`, `flow`), installed with `npx shadcn@latest add @fragiola/<name>`. No CLI of our own (§5). |
 | S2 | The item depends on the React adapter only, at a pinned range (above). The adapter re-exports the core. Model APIs are imported from the package and never re-exported by the item. |
-| S3 | One export, a namespace named like the library (`Dockable`, `Splitter`, `Tree`, `GridLayout`, `DataGrid`, `Dnd`, `QueryBuilder`, `PivotTable`). Its styled parts mirror the adapter's namespace one-to-one and forward `render`, `ref`, handlers and the generic type, with a value or function `className`. Inside, the package's namespace is aliased (`Dockable as DockablePrimitive`). |
+| S3 | One export, a namespace named like the library (`Dockable`, `Splitter`, `Tree`, `GridLayout`, `DataGrid`, `Dnd`, `QueryBuilder`, `PivotTable`, `Flow`). Its styled parts mirror the adapter's namespace one-to-one and forward `render`, `ref`, handlers and the generic type, with a value or function `className`. Inside, the package's namespace is aliased (`Dockable as DockablePrimitive`). |
 | S4 | One style family per library (`dock`, …): a shared `tv()` with zero variants and named members per part and state. State is styled from the library's own `data-*` vocabulary with Tailwind data-variants. Before writing a member, compare it with the closest existing family or component, then share the values or record why they differ. |
 | S5 | No new tokens, roles or palettes, and no `!important`. Shape comes from Tailwind scales and the existing radius and control-height tokens, and every class follows the design axes (§4). Parts the engine positions get no geometry: the structural inline style wins. |
 | S6 | Exactly one registry template, `<Name>.Template.Simple`, under the template rules (§3): no style of its own, no appearance props, one `className`, at most 7 flat props, behaviour props forwarded. Every other template is an example. |
@@ -943,6 +973,27 @@ in the remaining surface:
   wires it); the estimates, the overscan and the drag threshold are pixels; the drop
   indicator and the drag preview are placed by the package from rects measured at the
   drag's start. See `docs/port-report-epic-207.md`.
+- **`flow`** — settled in Epic #211, the ninth special component: the `graph` family, the
+  package's Root, Viewport, Background, Nodes, Node, Handle, Edges, Edge, EdgePath,
+  EdgeLabel, ConnectionLine, ReconnectAnchor, Controls, ZoomIn, ZoomOut, FitView,
+  ToggleInteractive, NodeToolbar, EdgeToolbar, SelectionBox and NodesSelection plus the
+  `/minimap` entry's MiniMap, MiniMapNode and MiniMapMask and the `/resize` entry's
+  NodeResizer and ResizeHandle, each imported from its own entry, the layer's EdgeHit,
+  Group, GroupLabel and Panel, the controls composed from Clickable and Button Group, and
+  `Flow.Template.Simple` with seven props (`defaultNodes`, `defaultEdges`, `renderNode`,
+  `controls`, `minimap`, `aria-label`, `className`; a `model`, `features` — selection, drag,
+  connection, reconnection, sub-flows, the keyboard and the minimap unless given — and the
+  rest forwarded), no token and no palette added. The S1–S8 rules held unchanged; the
+  selection, drag, connection, reconnection, sub-flows and keyboard entries have no part to
+  style (their states are the core parts' attributes). The package's limits: no element
+  marks a sub-flow's parent, so the layer adds a Group for the app to pick; an edge is hit
+  on its visible stroke only, so the layer's Edge draws a wide transparent EdgeHit under its
+  path; which handles a connection could end at depends on its mode and start, which no
+  attribute says, so they are not marked before the pointer reaches one; an animated
+  edge's moving dash needs a keyframe the theme does not ship, so it is dashed and still;
+  the canvas is in flow units (the background's gap and size, the step of the keyboard)
+  and the minimap's size is pixels, so density does not reach them. See
+  `docs/port-report-epic-211.md`.
 
 - **The visual language** — settled in Epic #107: one answer per visual question
   (`visual-language.md`), held by the `foundation` family that every family composes,
