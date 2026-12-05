@@ -1,0 +1,189 @@
+---
+title: "Flow"
+description: "Node-based editors and diagrams: nodes, edges, handles and connections on a pannable, zoomable canvas, with a minimap, styled by the graph family."
+---
+
+<InstallCommand item="flow" />
+
+<Example id="flow" />
+
+## What it installs
+
+[Flow](https://fragiola.com/flow) is a headless node editor and diagram canvas: nodes and edges from a typed document, handles and connections with rules of your own, a viewport that pans and zooms, and opt-in features — selection, drag, connection, reconnection, sub-flows, node resizing, the keyboard and a minimap — each from its own entry, so a flow ships only what it imports. It paints nothing and writes no text. The item adds `@fragiola/flow-react@^0.1.0` to your dependencies (the range this layer is written for; the package is `0.x`, and a minor may break) and writes the styled layer over it:
+
+- `components/ui/flow.tsx`: one export, `Flow`, with the package's parts under the same names, each wearing its member of the `graph` family, the feature entries' parts, the pieces the package leaves to the app, and `Flow.Template.Simple`;
+- `components/ui/flow/`: the parts, the controls (`controls.tsx`), the pieces of the layer's own (`layout.tsx`), the feature parts (`features/minimap.tsx`, `features/resize.tsx`, each importing only its entry) and the template;
+- `components/families/graph.ts`: the family.
+
+It also installs the registry items the controls are made of: `clickable` and `button-group`.
+
+The model and everything around it are the package's: `createFlowModel`, `createFlowRef`, the hooks (`useFlow`, `useNodes`, `useSelection`, `useFlowStore`, …), the path helpers, the middleware (`veto`), the types, and on their own subpaths the features: `selection` (`/selection`), `drag` (`/drag`), `connection` (`/connection`), `reconnection` (`/reconnection`), `subflows` (`/subflows`), `resize` (`/resize`), `keyboard` (`/keyboard`) and `minimap` (`/minimap`). Import them from the package. Commands, undo, persistence and the full API are in [Flow's documentation](https://fragiola.com/flow).
+
+## Template.Simple
+
+`Flow.Template.Simple` renders a whole node editor from its nodes and edges: the dots, the nodes as cards with a target handle on top and a source one at the bottom (an `input` node with its source only, an `output` node with its target only, a `group` node as a dashed region holding its children), the edges with their labels and the anchors that move their ends, the connection line, the box selection, the controls and the minimap. Drag a node, draw a box with Shift, connect a bottom handle to a top one; Tab walks the flow.
+
+```tsx
+const NODES = [
+    { id: "start", type: "input", position: { x: 0, y: 0 }, data: { label: "Start" } },
+    { id: "build", type: "step", position: { x: 0, y: 120 }, data: { label: "Build" } },
+    { id: "ship", type: "output", position: { x: 0, y: 240 }, data: { label: "Ship" } },
+];
+const EDGES = [
+    { id: "e1", source: "start", target: "build" },
+    { id: "e2", source: "build", target: "ship", data: { label: "on green" } },
+];
+
+<Flow.Template.Simple defaultNodes={NODES} defaultEdges={EDGES} aria-label="Release" />
+```
+
+It takes seven props of its own: `defaultNodes` and `defaultEdges` (the document, read once), `renderNode` (what a node shows; its `data.label` when that is text), `controls` and `minimap` (shown unless `false`), `aria-label` (the flow's name, "Flow" unless given) and `className`, which goes to the root. Everything else is forwarded to `Flow.Root`: a `model` of your own, controlled `nodes` and `edges` with `onNodesChange` and `onEdgesChange`, `fitView` (on unless given), the engine's options and every event callback, and `features` — selection, drag, connection, reconnection, sub-flows, the keyboard and the minimap unless given; with features of your own, include `minimap()` or pass `minimap={false}`.
+
+The root has a default height (`h-96`); give it yours with `className`, or a flex layout. An edge's label is its `data.label` when that is text. Its words are English defaults: the controls "Zoom in", "Zoom out", "Fit view" and "Lock", the handles "Input" and "Output", the minimap "Minimap". A flow in another language, with node types of its own or handles on other sides, copies the template and edits the parts.
+
+## A node editor
+
+Composed from the parts, a node is anything you draw inside `Flow.Node`, and its handles are `Flow.Handle`s on any side, placed along it with a `style`. The rules of what may connect are a middleware on the model: it refuses an edge the same way for a drag, a paste or an import, and while a connection is drawn the handle it would end at fills with `ring`, or turns danger when the rules refuse it.
+
+<Example id="flow-node-editor" />
+
+```tsx
+const rules: Middleware<Types, typeof features> = (ctx, next) => {
+    if (ctx.command !== "edge.add") return next();
+    if (portType(ctx.payload.sourceHandle) !== portType(ctx.payload.targetHandle))
+        return veto("a port only joins a port of its own type");
+    return next();
+};
+
+const model = createFlowModel<Types, typeof features>(document, { features });
+model.use(rules);
+
+<Flow.Root model={model} aria-label="Report pipeline">
+    <Flow.Background />
+    <Flow.Viewport>
+        <Flow.Edges>{renderEdge}</Flow.Edges>
+        <Flow.Nodes>{renderNode}</Flow.Nodes>
+        <Flow.ConnectionLine />
+    </Flow.Viewport>
+</Flow.Root>
+```
+
+## Sub-flows
+
+With `subflows()`, a node with a `parentId` lives in another one: its position relative to its parent, moving with it, kept inside it with `extent: "parent"`. No element says a node is a parent, so draw it with `Flow.Group` — the package's `Node` as a dashed region — and name it with `Flow.GroupLabel`. Draw the group before its children.
+
+<Example id="flow-sub-flows" />
+
+```tsx
+function renderNode(node: FlowNode<Types>) {
+    if (node.type === "group")
+        return (
+            <Flow.Group node={node} aria-label={node.data.label}>
+                <Flow.GroupLabel>{node.data.label}</Flow.GroupLabel>
+            </Flow.Group>
+        );
+    return <Flow.Node node={node}>{node.data.label}</Flow.Node>;
+}
+```
+
+## Minimap and controls
+
+`Flow.MiniMap` (with `minimap()`) draws every node small, veils what the canvas does not show, and pans and zooms the flow from there; it sits at the canvas's bottom end corner. `Flow.Controls` is a column of icon buttons at the bottom start corner: `Flow.ZoomIn`, `Flow.ZoomOut`, `Flow.FitView` and `Flow.ToggleInteractive`, which locks dragging, connecting and selecting (pan and zoom stay). Each is disabled while its action cannot run.
+
+<Example id="flow-minimap" />
+
+```tsx
+<Flow.Controls>
+    <Flow.ZoomIn />
+    <Flow.ZoomOut />
+    <Flow.FitView />
+    <Flow.ToggleInteractive />
+</Flow.Controls>
+<Flow.MiniMap width={180} height={120} />
+```
+
+## Resizing and toolbars
+
+`Flow.NodeResizer` (with `resize()`) puts a mark on each corner and a line along each side of its node; render it while the node may be resized. `Flow.NodeToolbar` and `Flow.EdgeToolbar` stand beside a selected node and at a selected edge's middle, raised like the registry's Toolbar: put Clickables in them, and run the model's commands through `useFlow()`.
+
+<Example id="flow-resize-toolbars" />
+
+```tsx
+<Flow.Node node={node}>
+    {node.selected && <Flow.NodeResizer minWidth={140} minHeight={64} />}
+    <Flow.NodeToolbar aria-label="Note actions">
+        <Clickable.Button variant="ghost" size="sm" onClick={() => model.run("node.remove", { nodeId: node.id })}>
+            Delete
+        </Clickable.Button>
+    </Flow.NodeToolbar>
+    {node.data.text}
+</Flow.Node>
+```
+
+## Keyboard
+
+With `keyboard()`, nodes, edges, handles and resize handles take the focus, each with the registry's focus ring (an edge draws it as its line in `ring`). Tab walks them; Enter or Space selects; the arrows move the selection (Shift: a larger step); Delete removes it; Escape clears it. On a focused handle, Enter starts a connection and the arrows pick where it ends. The bindings are the package's: see [Flow's documentation](https://fragiola.com/flow).
+
+<Example id="flow-keyboard" />
+
+## Composing the parts
+
+Template.Simple is one arrangement; the parts make any other.
+
+| Part | Source |
+|---|---|
+| `Root`, `Background`, `Node`, `Handle`, `Edge`, `EdgePath`, `EdgeLabel`, `ConnectionLine`, `ReconnectAnchor`, `NodeToolbar`, `EdgeToolbar`, `SelectionBox`, `NodesSelection` | the package's part + its `graph` member; `Edge` draws an `EdgeHit` under its `EdgePath` unless given children |
+| `Viewport`, `Nodes`, `Edges` | the package's part: the engine's boxes, with nothing to draw |
+| `Controls` | the package's part rendered as a vertical `ButtonGroup`, raised |
+| `ZoomIn`, `ZoomOut`, `FitView`, `ToggleInteractive` | the package's part rendered as an icon `Clickable`, with an icon and a name |
+| `MiniMap`, `MiniMapNode`, `MiniMapMask` | the `/minimap` entry's parts + their members |
+| `NodeResizer`, `ResizeHandle` | the `/resize` entry's parts + their members; a corner draws the `handle` family's mark |
+| `EdgeHit` | the package's `EdgePath`, transparent and wide: the edge's hit area |
+| `Group`, `GroupLabel` | the package's `Node` as a sub-flow's region, and its name |
+| `Panel` | a `div` over the canvas that pans nothing and keeps its wheel |
+| `Template.Simple` | all of the above |
+
+Every part of the package forwards `render`, `ref`, its handlers, the generic types and the rest of its props, and takes a `className` given as a string or as a function of the part's state.
+
+## State styling
+
+The package emits its state as `data-*` attributes and the family reads them with Tailwind's data variants.
+
+| state | attribute | look |
+|---|---|---|
+| selected | `data-selected` on a node, an edge, its label, a minimap node | a `ring` border and a 1px ring on a node; the edge's line in `ring`, thicker |
+| dragged | `data-dragging` on a node, the root, the selection rectangle | the overlay shadow, the grabbing hand, no text selection |
+| resized | `data-resizing` on a node and its resizer | the overlay shadow; a side's line in `ring` |
+| panned | `data-panning` on the root | the grabbing hand |
+| a connection drawn | `data-connecting` on the root and the handle it starts at | a crosshair; the handle filled `ring`; a dashed `ring` line |
+| where it would end | `data-valid` / `data-invalid` on a handle and the connection line | the handle filled `ring` and the line solid; refused: `palette-danger` |
+| an end moved | `data-reconnecting` on an edge and its anchor | the old line dimmed; the anchor a faint `ring` disc |
+| animated | `data-animated` on an edge | its line dashed |
+| focused | the DOM focus on a node, a handle, an edge, a resize handle | the `ring` outline; an edge's line in `ring` |
+| disabled | `disabled` on a control button | Clickable's disabled look |
+| locked | `aria-pressed` on `ToggleInteractive` | the `current` mark, a closed lock |
+
+## Palette
+
+A node is a card in the canvas's palette, standing apart by its border and its shadow; the controls, the toolbars, a panel and the minimap float on `palette-raised`. Everything else paints from the palette in scope, so a palette class on the root (`Template.Simple`'s `className`) re-tints the canvas, its dots, the nodes' selection, the edges, the handles and the selection box. The SVG parts take their colours from the palette's roles, so they follow both themes and a palette swap.
+
+```tsx
+<Flow.Template.Simple defaultNodes={NODES} defaultEdges={EDGES} className="palette-surface-blue" />
+```
+
+## Density and RTL
+
+Density reaches the nodes' padding, the handles, the labels, the controls and the toolbars; the radius, typography, elevation and motion axes reach the corners, the text and icons, the shadows and the transitions, and the `data-handle` axis the resize marks. The canvas itself is in flow units: the positions, the background's gap and the zoom are the document's and the engine's, and the minimap's size is pixels (`width`, `height`).
+
+A flow is a coordinate space, like a map: x grows to the right in both directions, so `dir="rtl"` does not mirror the nodes, the handles' sides or the resize corners. What sits on the canvas as text follows the direction: a node's content, the labels and the toolbars read from the right, and the controls and the minimap swap corners.
+
+## Accessibility
+
+The package sets no role and writes no text, so the words are yours:
+
+- **Names**: name the flow (`aria-label`; the root and every node are groups), every node (its text, or `aria-label`), every handle that takes focus ("Input", "Output") and an edge ("Start to Build"). The controls have English names unless you give yours.
+- **Announcements**: every change is a command on the model and every gesture an event of the engine; say what matters in a live region, in your words.
+
+## Parts
+
+`Template.Simple`, `Root`, `Viewport`, `Background`, `Nodes`, `Node`, `Handle`, `Edges`, `Edge`, `EdgePath`, `EdgeHit`, `EdgeLabel`, `ConnectionLine`, `ReconnectAnchor`, `Controls`, `ZoomIn`, `ZoomOut`, `FitView`, `ToggleInteractive`, `NodeToolbar`, `EdgeToolbar`, `SelectionBox`, `NodesSelection`, `MiniMap`, `MiniMapNode`, `MiniMapMask`, `NodeResizer`, `ResizeHandle`, `Group`, `GroupLabel`, `Panel`.
