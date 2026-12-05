@@ -3212,6 +3212,48 @@
             ]
         },
         {
+            "name": "gantt",
+            "type": "registry:ui",
+            "title": "Gantt",
+            "description": "An accessible Gantt chart — a task treegrid beside a virtualized timeline; summaries, milestones and links; moving, resizing and setting a bar's progress by pointer and keyboard, drawing links, zoom levels, working time, automatic scheduling, the critical path, baselines and reordering rows — from @fragiola/gantt-react, styled by the timeline family. A special component: the package's parts under the same names (Root, Scale, ScaleRow, ScaleCell, Rows, Row, Cell, Toggle, TimelineCell, Bar, Progress, Links, Link) and its feature entries' (ResizeHandle, ProgressHandle, DragPreview, LinkHandle, LinkPreview, Baseline, DropIndicator), each wearing its timeline member, plus the pieces the package leaves to the app (ListHeader, ListSpacer, TaskName, and ZoomControl, the Button Group of two outline Clickables). Data Grid's sibling: the list reads as its rows, the scale as its header, bars soft chips with an accent progress, summaries thinner accent bars, milestones diamonds, links line strokes, the critical path danger, baselines a line ghost under the bar, non-working scale cells striped. The row height follows the density. No tokens of its own. Gantt.Template.Simple renders a whole chart from its document. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-danger",
+                "@fragiola/icon-size",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/button-group"
+            ],
+            "dependencies": [
+                "@fragiola/gantt-react@^0.1.0",
+                "lucide-react",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/timeline.ts",
+                    "type": "registry:lib",
+                    "target": "@components/families/timeline.ts"
+                },
+                {
+                    "path": "registry/ui/gantt/parts.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/gantt/parts.tsx"
+                },
+                {
+                    "path": "registry/ui/gantt/layout.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/gantt/layout.tsx"
+                },
+                {
+                    "path": "registry/ui/gantt.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/gantt.tsx"
+                }
+            ]
+        },
+        {
             "name": "authentication-01",
             "type": "registry:block",
             "title": "Authentication 01",
