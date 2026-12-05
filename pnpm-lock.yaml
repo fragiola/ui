@@ -29,6 +29,9 @@ importers:
       '@fragiola/flow-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/gantt-react':
+        specifier: ^0.1.0
+        version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/grid-layout-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -103,6 +106,9 @@ importers:
         specifier: ^0.3.0
         version: 0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/flow-react':
+        specifier: ^0.1.0
+        version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/gantt-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/grid-layout-react':
@@ -188,6 +194,9 @@ importers:
         specifier: ^0.3.0
         version: 0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/flow-react':
+        specifier: ^0.1.0
+        version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/gantt-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/grid-layout-react':
@@ -751,6 +760,15 @@ packages:
 
   '@fragiola/flow@0.1.0':
     resolution: {integrity: sha512-tHREo/XbV7sX7JkCsBB8bo1D6bZilBj8kWB951H3qEAJvNtwdPD8aImu9VKSL3TJP6ThWII4MWszqFt75qnoEQ==}
+
+  '@fragiola/gantt-react@0.1.0':
+    resolution: {integrity: sha512-9SDtnz2xL5CwM9HxESu9YBHBuhh+gc1OXFytBaRskxiaouqIXgUIvaNPp+xwJotRy2RpoLCj1LCLlZHrGXTwag==}
+    peerDependencies:
+      react: ^19.0.0
+      react-dom: ^19.0.0
+
+  '@fragiola/gantt@0.1.0':
+    resolution: {integrity: sha512-EIHSXr19+HiKavi9R43ncTPhPVI7HhQZoNBkxwfx0mXIwaxkFV8Wi/bawJysiQIhlEFapyHqQ7c4yiB3LDYHBw==}
 
   '@fragiola/grid-layout-react@0.1.0':
     resolution: {integrity: sha512-dDYu27RjkN/WpzbvrDc8I1llkTdtM5KNazH0g+ROA+nEHsI9LS8W6KpUcD5rVYTz8pfaeZ9G/QJRfgU/UK24Eg==}
@@ -3531,6 +3549,14 @@ snapshots:
       react-dom: 19.2.8(react@19.2.8)
 
   '@fragiola/flow@0.1.0': {}
+
+  '@fragiola/gantt-react@0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+    dependencies:
+      '@fragiola/gantt': 0.1.0
+      react: 19.2.8
+      react-dom: 19.2.8(react@19.2.8)
+
+  '@fragiola/gantt@0.1.0': {}
 
   '@fragiola/grid-layout-react@0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
