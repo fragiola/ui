@@ -29,6 +29,9 @@ importers:
       '@fragiola/primitives-react':
         specifier: 0.3.0
         version: 0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/query-builder-react':
+        specifier: ^0.1.0
+        version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/splitter-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -88,6 +91,9 @@ importers:
         specifier: ^0.3.0
         version: 0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/grid-layout-react':
+        specifier: ^0.1.0
+        version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/query-builder-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/splitter-react':
@@ -166,6 +172,9 @@ importers:
       '@fragiola/primitives-react':
         specifier: 0.3.0
         version: 0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/query-builder-react':
+        specifier: ^0.1.0
+        version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/splitter-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -715,6 +724,15 @@ packages:
 
   '@fragiola/primitives@0.3.0':
     resolution: {integrity: sha512-rTTaiHMvnKs20Yu0L52gMOeNp9cVbcBNwYe/o2om0Si9Zgjt3drSCAvfhTIAui+87XApDpUIe+Q9QeH51YaKWQ==}
+
+  '@fragiola/query-builder-react@0.1.0':
+    resolution: {integrity: sha512-t+csNdmLHR8t0NGFEMoO5MLSVSM7Sbk8MOVORFG6OZzUxJbbs21HzYT+qh2XASLy+MWJottkq3Hb/HEJlcdRaA==}
+    peerDependencies:
+      react: ^19.0.0
+      react-dom: ^19.0.0
+
+  '@fragiola/query-builder@0.1.0':
+    resolution: {integrity: sha512-tuI82qDfXZAmqnDmt2TC+JnzIC7maHteL6/MElwSuDcV7rLihQeKRj6Rw96/Wcn4pUx6L4o0PiblVPM4S1GhJg==}
 
   '@fragiola/splitter-react@0.1.0':
     resolution: {integrity: sha512-SFBbutr71u372NKbETihcn13a4XuJ7PuN5qieknWXk4ikCp6Ctrqt218WAcraK0gU1yaMHZHzLMfP2QlkPRJVw==}
@@ -3461,6 +3479,14 @@ snapshots:
   '@fragiola/primitives@0.3.0':
     dependencies:
       '@floating-ui/dom': 1.8.0
+
+  '@fragiola/query-builder-react@0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+    dependencies:
+      '@fragiola/query-builder': 0.1.0
+      react: 19.2.8
+      react-dom: 19.2.8(react@19.2.8)
+
+  '@fragiola/query-builder@0.1.0': {}
 
   '@fragiola/splitter-react@0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
