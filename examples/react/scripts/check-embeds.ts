@@ -577,6 +577,149 @@ const QUERY_USES: Record<
     },
 };
 
+// The Pivot Table examples, used in the frame: a field moved from the
+// keyboard and a filter kept to one value (the template), every group
+// expanded and the tabular layout (subtotals), a filter cleared (filters),
+// a window of a large table scrolled to its end (large), the TSV following
+// a collapse (export). Each returns what went wrong.
+const PIVOT_USES: Record<
+    string,
+    (page: Page, frame: Frame) => Promise<string[]>
+> = {
+    "pivot-table": async (page, frame) => {
+        const found: string[] = [];
+        const field = (area: string, name: string) =>
+            frame.locator(
+                `[data-slot=pivot-table-area][data-area=${area}] [data-slot=pivot-table-field][data-field=${name}]`,
+            );
+        // From the keyboard: Channel grabbed, moved through the places of
+        // the areas to the columns' end, dropped.
+        await field("unused", "channel").focus();
+        await page.keyboard.press("Space");
+        await page.waitForTimeout(50);
+        for (let step = 0; step < 6; step++) {
+            await page.keyboard.press("ArrowRight");
+            await page.waitForTimeout(30);
+            if (
+                (await frame
+                    .locator(
+                        "[data-slot=pivot-table-area][data-area=cols] [data-slot=pivot-table-drop-indicator]",
+                    )
+                    .count()) === 1 &&
+                (await frame
+                    .locator(
+                        "[data-slot=pivot-table-area][data-area=cols][data-drop-target]",
+                    )
+                    .count()) === 1
+            )
+                break;
+        }
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(200);
+        if ((await field("cols", "channel").count()) !== 1)
+            found.push("Space, the arrows and Enter did not move Channel");
+        // A filter kept to one value.
+        const rows = frame.locator(
+            "[data-slot=pivot-table-body] [data-slot=pivot-table-header-cell]",
+        );
+        const before = await rows.count();
+        await frame.getByRole("button", { name: "Filter Region" }).click();
+        await frame.getByRole("button", { name: "Only Europe" }).click();
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(150);
+        if ((await rows.count()) >= before)
+            found.push("Only Europe left every region in the table");
+        if (
+            (await frame
+                .getByRole("button", { name: "Filter Region" })
+                .getAttribute("data-checked")) === null
+        )
+            found.push("the filtered field's funnel is not checked");
+        return found;
+    },
+    "pivot-table-subtotals": async (_page, frame) => {
+        const found: string[] = [];
+        if (
+            (await frame
+                .getByRole("button", { name: "Expand Europe" })
+                .count()) !== 1
+        )
+            found.push("Europe does not start collapsed");
+        await frame.getByRole("button", { name: "Expand all" }).click();
+        if (
+            (await frame
+                .getByRole("button", { name: "Collapse Europe" })
+                .count()) !== 1
+        )
+            found.push("Expand all left Europe collapsed");
+        await frame.getByRole("radio", { name: "Tabular" }).click();
+        if (
+            (await frame
+                .locator("[data-slot=pivot-table-table][role=grid]")
+                .count()) !== 1
+        )
+            found.push("Tabular did not lay the rows out in columns");
+        return found;
+    },
+    "pivot-table-filters": async (page, frame) => {
+        const found: string[] = [];
+        const funnel = (name: string) =>
+            frame.getByRole("button", { name: `Filter ${name}` });
+        for (const name of ["Channel", "Year"])
+            if ((await funnel(name).getAttribute("data-checked")) === null)
+                found.push(`the ${name} funnel is not checked`);
+        await funnel("Year").click();
+        await frame.getByRole("button", { name: "Show all" }).click();
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(150);
+        if (!(await frame.getByText("Filtered by channel.").isVisible()))
+            found.push("Show all did not clear the year's filter");
+        if (
+            (await frame
+                .locator("[data-slot=pivot-table-head]")
+                .getByText("2023")
+                .count()) !== 1
+        )
+            found.push("2023 is not back in the table");
+        return found;
+    },
+    "pivot-table-large": async (_page, frame) => {
+        const found: string[] = [];
+        const rows = frame.locator("[data-slot=pivot-table-body] tr");
+        const lines = Number(
+            await frame
+                .locator("[data-slot=pivot-table-table]")
+                .getAttribute("aria-rowcount"),
+        );
+        if (!(lines > 1000)) found.push(`${lines} lines, not thousands`);
+        if ((await rows.count()) > 100)
+            found.push(`${await rows.count()} rows in the page, not a window`);
+        await frame
+            .locator("[data-slot=pivot-table-frame]")
+            .evaluate((el) => el.scrollTo({ top: el.scrollHeight }));
+        await frame.waitForTimeout(300);
+        if (
+            !(await frame
+                .locator("[data-slot=pivot-table-body]")
+                .getByText("Total", { exact: true })
+                .isVisible())
+        )
+            found.push("the end of the table did not render on scroll");
+        return found;
+    },
+    "pivot-table-export": async (_page, frame) => {
+        const found: string[] = [];
+        const tsv = frame.locator("pre");
+        if (!(await tsv.textContent())?.includes("Article"))
+            found.push("the TSV does not list the pages");
+        await frame.getByRole("button", { name: "Collapse Blog" }).click();
+        await frame.waitForTimeout(150);
+        if ((await tsv.textContent())?.includes("Article"))
+            found.push("the TSV did not follow the collapse");
+        return found;
+    },
+};
+
 // The examples a landing shows as its showcase (contract §3.5): at the
 // width of a landing's content their content stays within a showcase's
 // height, with nothing wider than the frame — fragiola.com's home page
@@ -1463,6 +1606,10 @@ for (const example of selected) {
         // Query Builder in the frame: an add, a limit, a fix, a move, the SQL.
         const queryUse = QUERY_USES[example.id];
         if (queryUse) for (const p of await queryUse(page, frame)) say(p);
+
+        // Pivot Table in the frame: a move, a filter, a collapse, a scroll.
+        const pivotUse = PIVOT_USES[example.id];
+        if (pivotUse) for (const p of await pivotUse(page, frame)) say(p);
 
         // Data Grid in the frame: a sort and a page, or a filter, answer.
         const gridUse = GRID_USES[example.id];
