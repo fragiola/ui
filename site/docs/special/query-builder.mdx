@@ -1,0 +1,204 @@
+---
+title: "Query Builder"
+description: "A headless query builder: nested groups with AND/OR and NOT, the registry's controls for every value, drag and drop and SQL exports, styled by the query family."
+---
+
+<InstallCommand item="query-builder" />
+
+<Example id="query-builder" />
+
+## What it installs
+
+[Query Builder](https://fragiola.com/query-builder) is a headless query builder: nested groups of rules joined by AND/OR with NOT, one tab stop and the arrows across the structure, drag and drop, validation as data, and the query written as parameterized SQL (five dialects), MongoDB, JsonLogic or CEL, with parsers back. It renders no control and writes no text: the field, operator and value controls are the app's, wired by its part hooks. The item adds `@fragiola/query-builder-react@^0.1.0` to your dependencies (the range this layer is written for; the package is `0.x`, and a minor may break) and writes the styled layer over it:
+
+- `components/ui/query-builder.tsx`: one export, `QueryBuilder`, with the package's parts under the same names, each wearing its member of the `query` family, the controls built from the registry, and `QueryBuilder.Template.Simple`;
+- `components/ui/query-builder/`: the parts, the controls (`controls/`), one piece per kind of value (`values/`), the controls' default words (`labels.ts`) and the template;
+- `components/families/query.ts`: the family.
+
+It also installs the registry items the controls are made of: `select`, `segmented-control`, `field`, `input`, `tags-input`, `combobox`, `switch` and `clickable`.
+
+The model and everything around it are the package's: `createQueryBuilderModel`, the part hooks (`useRuleField`, `useRuleValue`, `useGroup`, …), `useQueryBuilder`, the types, and on their own subpaths `dragAndDrop` (`/drag-and-drop`), the formats (`/format/sql`, `/format/mongodb`, `/format/jsonlogic`, `/format/cel`) and the parsers (`/parse/sql`, …). Import them from the package. Commands, undo, persistence and the full API are in [Query Builder's documentation](https://fragiola.com/query-builder).
+
+## Template.Simple
+
+`QueryBuilder.Template.Simple` renders the whole builder from its fields: the root group (its handle, the combinator as a segmented control, NOT and the add actions), every group inside it, recursively, with Duplicate and Remove, the empty state with its actions, and each rule as a row of its handle, the field, the operator, the value source (when the field allows two) and the value, then Duplicate and Remove.
+
+```tsx
+const FIELDS = [
+    { name: "name", label: "Name", datatype: "text" },
+    { name: "age", label: "Age", datatype: "number" },
+    { name: "plan", label: "Plan", datatype: "select", values: [{ value: "pro", label: "Pro" }] },
+];
+
+<QueryBuilder.Template.Simple
+    fields={FIELDS}
+    aria-label="Members filter"
+    onQueryChange={(document) => save(document)}
+/>
+```
+
+It takes four props of its own: `fields` (the model's fields, each with an optional `label`: the package keeps no label, so this is where the controls read them), `defaultQuery` (the document to start from: an empty AND group unless given), `onQueryChange` (the document, `{ version: 1, query }`, after every commit) and `className`, which goes to the root. Everything else is forwarded to `QueryBuilder.Root`: `aria-label` (the root group's name, "Query" unless given), `features`, `onAnnounce` and a `model` of your own — made with `createQueryBuilderModel` when you need operators, validators or `maxLevels` — in which case `fields` only names the fields. With `dragAndDrop()` in `features`, every node gets its drop indicator.
+
+<Example id="query-builder-nested" />
+
+```tsx
+const [model] = useState(() => createQueryBuilderModel(document, { fields: FIELDS, maxLevels: 3 }));
+
+<QueryBuilder.Template.Simple model={model} fields={FIELDS} aria-label="Orders filter" />
+```
+
+## Values
+
+`QueryBuilder.Value` renders the editor the package says a rule needs (`useRuleValue`: the field's datatype, the operator's arity and the value source decide it), each one a piece composed from the registry:
+
+| editor | when | piece |
+|---|---|---|
+| text, number, date | one value | `Input` in a `Field` frame (`type="number"`, `type="date"`) |
+| text, number, date | two bounds (`between`) | two of them, with "and" between |
+| text, number, date | a list (`in`, `notIn`) | a `Tags Input`: Enter or a comma adds a value |
+| select | one value, or another field as the source | `Select` |
+| multiselect | a list of a select's values | a multiple `Combobox`, each value a chip |
+| checkbox | a boolean | `Switch` |
+| none | a null check | nothing |
+
+A number is kept a number and an empty one `null`, a date an ISO day. Typing re-renders the value control only.
+
+## Validation
+
+A field's `validator` (or the model's) decides whether a node is valid, and the package marks an invalid node `data-invalid`. That attribute applies the `danger` palette by inheritance, so an invalid rule's controls become red strokes with red text — never a red block: a group and a rule have no fill. `model.is("query-valid")` says whether every node passes.
+
+<Example id="query-builder-validation" />
+
+```tsx
+const FIELDS = [
+    { name: "email", label: "Email", datatype: "text", validator: (rule) => String(rule.value).includes("@") },
+];
+```
+
+## Composing the parts
+
+Template.Simple is one arrangement. Here the builder is written from the parts, with `dragAndDrop()`: drag a rule by its grip, and a `ring` line shows where it lands between two rows, a `ring` box around a group it drops into, and the drop outline on that group's list; from the keyboard, Space grabs, Up and Down move, Enter drops and Escape cancels. The engine's announcements are data (`onAnnounce`): the words are the app's, in a live region.
+
+<Example id="query-builder-drag" />
+
+```tsx
+const FEATURES = [dragAndDrop()];
+
+function renderChild(child: QueryBuilderChild) {
+    return child.type === "group" ? <GroupBlock nodeId={child.id} /> : <RuleRow nodeId={child.id} />;
+}
+
+function GroupBlock({ nodeId }: { nodeId?: string }) {
+    return (
+        <QueryBuilder.Group nodeId={nodeId} aria-label="Group">
+            <QueryBuilder.Header>
+                <QueryBuilder.Handle aria-label="Move group" />
+                <QueryBuilder.CombinatorControl />
+                <QueryBuilder.Not />
+                <QueryBuilder.Actions>
+                    <QueryBuilder.AddRule />
+                    <QueryBuilder.AddGroup />
+                </QueryBuilder.Actions>
+            </QueryBuilder.Header>
+            <QueryBuilder.Rules>{renderChild}</QueryBuilder.Rules>
+            <QueryBuilder.Empty>No rules yet.</QueryBuilder.Empty>
+            <QueryBuilder.DropIndicator />
+        </QueryBuilder.Group>
+    );
+}
+
+function RuleRow({ nodeId }: { nodeId: string }) {
+    return (
+        <QueryBuilder.Rule nodeId={nodeId}>
+            <QueryBuilder.Handle aria-label="Move rule" />
+            <QueryBuilder.FieldSelect fields={FIELDS} />
+            <QueryBuilder.OperatorSelect />
+            <QueryBuilder.Value />
+            <QueryBuilder.Actions>
+                <QueryBuilder.Remove aria-label="Remove rule" />
+            </QueryBuilder.Actions>
+            <QueryBuilder.DropIndicator />
+        </QueryBuilder.Rule>
+    );
+}
+
+<QueryBuilder.Root model={model} features={FEATURES} onAnnounce={announce}>
+    <GroupBlock />
+</QueryBuilder.Root>
+```
+
+`QueryBuilder.Rules` calls its children function for each child: declare it outside the component (or in a `useCallback`), so an edit calls no child again.
+
+The document goes wherever the app needs it. Here `onQueryChange` hands it to the package's `formatSql`, which writes a parameterized PostgreSQL WHERE clause: the values are parameters, never SQL text, and only the configured fields become identifiers.
+
+<Example id="query-builder-sql" />
+
+```tsx
+import { formatSql } from "@fragiola/query-builder-react/format/sql";
+
+<QueryBuilder.Template.Simple
+    fields={FIELDS}
+    onQueryChange={(document) => setSql(formatSql(document, { fields: FIELDS, dialect: "postgres" }))}
+/>
+```
+
+| Part | Source |
+|---|---|
+| `Root`, `Group`, `Rules`, `Rule`, `Empty` | the package's part + its `query` member |
+| `Handle` | the package's part + the `handle` member; a grip icon unless given children |
+| `Combinator` | the package's button (a press switches to the next combinator) + Clickable's small outline button; its name unless given children |
+| `Not` | the package's toggle + Clickable's small outline button, `current` while pressed; "Not" unless given children |
+| `DropIndicator` | the drag and drop entry's part + the `dropIndicator` member |
+| `Header`, `Actions` | a `div` + the `header` or `actions` member: a group's header line, the actions at the inline end |
+| `CombinatorControl` | `SegmentedControl` on `useGroupCombinator`: every combinator, upper case |
+| `FieldSelect`, `OperatorSelect`, `ValueSourceSelect` | `Select` on `useRuleField`, `useRuleOperator`, `useRuleValueSource` |
+| `Value` | the value pieces above, on `useRuleValue` |
+| `AddRule`, `AddGroup`, `Clone`, `Remove` | `Clickable` running `rule.add`, `group.add` (disabled where `maxLevels` refuses one), `node.clone`, `node.remove`; "Rule" and "Group" named "Add rule" and "Add group", the icon buttons "Duplicate" and "Remove", unless given children or an `aria-label` |
+| `Template.Simple` | all of the above |
+
+Every part of the package forwards `render`, `ref`, its handlers, the generic query types and the rest of its props, and takes a `className` given as a string or as a function of the part's state. A control reads its rule or group from the enclosing `QueryBuilder.Rule` or `Group`, unless given `ruleId`, `groupId` or `nodeId`; it carries the part's attributes (`data-query-builder-part`, `data-node-id`) and keeps the registry item's own `data-slot`.
+
+## State styling
+
+The package emits its state as `data-*` attributes and the family reads them with Tailwind's data variants.
+
+| state | attribute | look |
+|---|---|---|
+| invalid | `data-invalid` on a rule or a group | the `danger` palette by inheritance: red strokes and red text |
+| disabled | `data-disabled` on a node and every node below it | its controls disabled and dimmed; the nodes do not dim again |
+| muted (left out of the formats) | `data-muted` on a node and every node below it | the outermost muted node dimmed, once |
+| negated | `data-not` on a group, `aria-pressed` on `Not` | `Not` pressed (`current`) |
+| an empty group | `data-empty` on its list | the list takes no room; the empty state shows instead |
+| held | `data-dragging` on the root and the dragged node | the node dimmed, its handle lit; no text selection |
+| a drop into a group | `data-drop-target` on its list | the dashed `ring` drop outline over a light `ring` fill |
+| where it lands | `data-position` on `DropIndicator` | `before` / `after`: a `ring` line in the gap; `inside`: a `ring` box; dashed with `data-copy` |
+| draggable | `data-draggable` on the root (the layer's own) | the handles' grab cursor |
+
+## Palette
+
+The family declares no palette: groups nest, so every part paints from the palette in scope, and a palette class on the root (`Template.Simple`'s `className`) or on any group re-tints its subtree — the rings, the "on" colours and the drop outlines.
+
+```tsx
+<QueryBuilder.Template.Simple fields={FIELDS} className="palette-surface-blue" />
+```
+
+## Density and RTL
+
+Density reaches the controls, the rows' and the groups' padding and gaps and the nesting, one tree level (four spacing steps) per group; the radius, typography, elevation and motion axes reach the corners, the text and icons, the popups and the transitions. The drag threshold (`dragAndDrop({ threshold })`) is the package's, in pixels: it does not follow the density.
+
+Nothing to configure for right to left: the handles sit at the start (the right), the children step in from the right, the actions sit at the end, and the segmented control's arrows follow the reading order.
+
+## Accessibility
+
+The package builds the structure from roles a screen reader knows: a group is a named `group`, its children a `list` of `listitem`s. Its words are yours:
+
+- **Names**: name every group (`aria-label`, the template names the root by its `aria-label`, a nested group "Group") and every handle (the template names a rule's by its field: "Rule: Age"). The controls are named "Field", "Operator", "Value" unless given an `aria-label`.
+- **Announcements**: `onAnnounce` gives each structural change and drag step as data (`{ kind, nodeId, to }`); say it in a live region, in your words, as the drag example does.
+
+## Keyboard
+
+The handles are the structure's one tab stop: Down and Up go to the next and previous node, Home and End to the first and last, Left to the parent group and Right into a group; Tab goes on to the controls, which keep their own keys. With `dragAndDrop()`, Space on a handle grabs its node, the arrows move it, Enter drops and Escape cancels. A node added from the keyboard gets the focus. The bindings are the package's: see [Query Builder's documentation](https://fragiola.com/query-builder).
+
+## Parts
+
+`Template.Simple`, `Root`, `Group`, `Header`, `Actions`, `Rules`, `Rule`, `Combinator`, `Not`, `Handle`, `Empty`, `DropIndicator`, `CombinatorControl`, `FieldSelect`, `OperatorSelect`, `ValueSourceSelect`, `Value`, `AddRule`, `AddGroup`, `Clone`, `Remove`.
