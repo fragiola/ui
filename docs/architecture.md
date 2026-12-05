@@ -880,11 +880,25 @@ all four scaffolds.
 (Dockable 0.2.0 renamed `enableClose` to `closable`). A bare name in an item's
 `dependencies` installs whatever is newest, an API the item, its examples and its
 docs were not written for. So an ecosystem package carries its range
-(`@fragiola/dockable-react@^0.3.0`), and it is the range this registry builds and
+(`@fragiola/dockable-react@^0.4.0`), and it is the range this registry builds and
 tests against (`packages/registry/package.json`). The build refuses anything else
 (`scripts/dependencies.ts`). The shadcn CLI always installs a dependency that has
 a range, even when the project already declares it. That is how a user gets the
 pinned version, and the smoke asserts that the CLI asks for exactly those ranges.
+
+**Moving a range.** A new release of a package moves its item's range in one change:
+the registry's, the examples' and the playground's manifests, the item's `dependencies`
+(and any other item that names the package, as blocks do), the S8 exclusion to the new
+exact versions (core and React), the lockfile, the docs page's range. The layer takes
+what the release adds when it replaces layer code or answers a known gap, with the same
+look, and an example shows each new behaviour a reader can try, driven by
+`check:embeds`. Epic #232 moved the three older ones (`docs/port-report-epic-232.md`):
+Dockable to `^0.4.0` (the active tabset's marker from the tab's own
+`data-tabset-active`, one `renderSplitter` on `Root`, a border's popout trigger in
+`Template.Simple`, `Dockable.TabRename` for F2), Splitter to `^0.2.0` (Enter toggles the
+panel after a rule when the one before is not collapsible; nothing in the layer handles
+Enter itself) and Tree to `^0.1.1` (a cascade check leaves disabled descendants as they
+are). `tests/special.test.ts` reads each range from the registry's manifest.
 
 **The rules every special item follows** (they generalize Dockable's Epic #66):
 

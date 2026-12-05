@@ -9,7 +9,7 @@ description: "Resizable split views with nested groups, collapsible panels and k
 
 ## What it installs
 
-[Splitter](https://fragiola.com/splitter) is a headless library of resizable panel groups: pointer and keyboard resizing, nested groups, collapsible panels, size limits in any unit and RTL, with no look of its own. The item adds `@fragiola/splitter-react@^0.1.0` to your dependencies (the range this layer is written for; the package is `0.x`, and a minor may break) and writes the styled layer over it:
+[Splitter](https://fragiola.com/splitter) is a headless library of resizable panel groups: pointer and keyboard resizing, nested groups, collapsible panels, size limits in any unit and RTL, with no look of its own. The item adds `@fragiola/splitter-react@^0.2.0` to your dependencies (the range this layer is written for; the package is `0.x`, and a minor may break) and writes the styled layer over it:
 
 - `components/ui/splitter.tsx`: one export, `Splitter`, with the package's primitives under the same names (`Splitter.Group`, `Splitter.Panel`, `Splitter.Separator`), each wearing its member of the `split` family, plus `Splitter.Grip` and `Splitter.Template.Simple`;
 - `components/families/split.ts`: the family.
@@ -98,7 +98,7 @@ Density reaches the hit area and the grip through `--spacing`; the rule stays 1p
 
 ## Keyboard
 
-Every separator that is not disabled is in the tab order. The arrows along the group move it by 5% (`keyboardStep` on the group), Home and End move the panel before it to its limits, Enter collapses or expands that panel, and F6 moves to the next separator. A double click resets the panel before it to its default size. The bindings are the package's: see [Splitter's documentation](https://fragiola.com/splitter).
+Every separator that is not disabled is in the tab order. The arrows along the group move it by 5% (`keyboardStep` on the group), Home and End move the panel before it to its limits, Enter collapses or expands that panel (or the panel after it, when the one before is not collapsible: an editor's terminal, a reply under a message), and F6 moves to the next separator. A double click resets the panel before it to its default size. The bindings are the package's: see [Splitter's documentation](https://fragiola.com/splitter).
 
 ## Parts
 
