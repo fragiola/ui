@@ -135,10 +135,10 @@ const area = tv({
     `,
 });
 
-// What an empty area says: secondary text, the badge's type, on the chips'
-// line.
+// What an empty area says: secondary text, the badge's type, centred on a
+// chip's line.
 const areaEmpty = tv({
-    base: [foundation.secondary(), "px-1.5 text-xs"],
+    base: [foundation.secondary(), "flex h-7 items-center px-1.5 text-xs"],
 });
 
 // A field: the chip, a step taller, holding its label and its filter. The
