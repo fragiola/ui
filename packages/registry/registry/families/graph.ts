@@ -16,6 +16,9 @@
 // `data-reconnecting`, `data-disabled`, `data-position`, `data-variant`,
 // `data-direction`, `data-end`). Every member reads that state with Tailwind
 // data variants — one exception, the refused connection (see `refused`).
+// One attribute is the layer's: Root adds `data-draggable` when its
+// features include `drag()`, so a node shows the grab hand only where it
+// drags.
 //
 // The name is `graph`, not `flow`: a family named `flow` would read as a
 // layout flow (`flex`, the document's flow).
@@ -142,8 +145,11 @@ const background = tv({ base: "text-palette-line" });
 
 // A node, as a card (see the header). Its content is text at the root's
 // size, padded like a card's header row, and never selected by a drag.
-// Selected: a `ring` border with a 1px ring outside it. Dragged: the
-// overlay shadow and the grabbing hand.
+// Selected: a `ring` border with a 1px ring outside it. The grab hand at rest
+// where it drags — the root marked `data-draggable` (the layer, from
+// `drag()` among its features) and not locked (`data-interactive`), as Grid
+// Layout's card and DnD's source show it. Dragged: the overlay shadow and
+// the grabbing hand.
 const node = tv({
     base: [
         foundation.focus(),
@@ -153,6 +159,7 @@ const node = tv({
         transition-[border-color,box-shadow] duration-150
         data-selected:border-palette-ring data-selected:ring-1
         data-selected:ring-palette-ring
+        group-data-draggable/flow:group-data-interactive/flow:not-data-dragging:cursor-grab
         data-dragging:shadow-lg data-dragging:cursor-grabbing
         data-resizing:shadow-lg
     `,
@@ -161,7 +168,8 @@ const node = tv({
 
 // A sub-flow's parent node (`subflows()`): a dashed region the size the
 // document gives it, see-through so the dots show the canvas goes on
-// inside it, its children drawn above it. The node's selection and focus.
+// inside it, its children drawn above it. The node's selection, focus and
+// cursors.
 const group = tv({
     base: [
         foundation.focus(),
@@ -170,6 +178,7 @@ const group = tv({
         select-none transition-[border-color,box-shadow] duration-150
         data-selected:border-solid data-selected:border-palette-ring
         data-selected:ring-1 data-selected:ring-palette-ring
+        group-data-draggable/flow:group-data-interactive/flow:not-data-dragging:cursor-grab
         data-dragging:cursor-grabbing
     `,
     ],
