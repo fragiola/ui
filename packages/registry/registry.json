@@ -3272,6 +3272,16 @@
                     "target": "@ui/gantt/features/zoom.tsx"
                 },
                 {
+                    "path": "registry/ui/gantt/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "@ui/gantt/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/gantt/templates/simple.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/gantt/templates/simple.tsx"
+                },
+                {
                     "path": "registry/ui/gantt.tsx",
                     "type": "registry:ui",
                     "target": "@ui/gantt.tsx"

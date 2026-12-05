@@ -25,6 +25,7 @@ import {
     TimelineCell,
     Toggle,
 } from "./gantt/parts";
+import { Template } from "./gantt/templates";
 
 // Gantt — an accessible Gantt chart (a task treegrid beside a virtualized
 // timeline; summaries, milestones and links; moving, resizing and setting a
@@ -64,6 +65,7 @@ import {
 // looks the way it does.
 
 export const Gantt = {
+    Template,
     Root,
     Scale,
     ScaleRow,
