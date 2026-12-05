@@ -138,6 +138,7 @@ tile        the dashboard grid     grid-layout
 sheet       the data grid          data-grid
 drag        drag and drop          dnd
 query       the query builder      query-builder
+pivot       the pivot table        pivot-table
 calendar    the date grids         every calendar, and the pickers' popups
 toast       the notification stack toast
 color       the colour controls    color area, wheel, slider, swatch, swatch picker, color picker
@@ -264,6 +265,30 @@ the one part the family positions. One attribute is the layer's: Root adds
 `data-draggable` when its features include `dragAndDrop()`, so the handle shows the grab
 cursor only where it drags. `tests/query.test.ts` pins it.
 
+`pivot` is the eighth (Pivot Table, §5, Epic #207): the `root`, the field list's `areas`,
+each area's `zone`, `areaLabel`, `area` and `areaEmpty`, a `field` and a `value` (chips)
+with their `fieldLabel`, the `dropIndicator` and the `dragPreview`, the table's `frame`,
+`table`, `head`, `row`, `corner`, `headerCell` with its `headerLabel`, `cell`, a group's
+`toggle` (and a leaf's `toggleSpace`), and the pieces for the controls the package leaves to
+the app (`filterTrigger`, `filterContent`, `filterValues`, `filterValue`, `count`,
+`valueTrigger`, `valueContent`, `valuePicker`, `valueRemove`). It is **Data Grid's
+sibling**: `sheet`'s cell padding (`px-3`), `line` rules, header type and `soft` fill, body
+text, frame and row hover, at the grid's heights (nine steps a row, ten a column header)
+set on the cells — the package measures the lines it virtualizes, so density moves them
+with no option. It differs where a pivot does: the rules are drawn per cell over separate
+borders (a sticky cell keeps its own), the row headers are full `contrast` over their row's
+opaque fill with a rule at their inline end, indented four steps a depth from
+`--pivot-depth` (which the styled HeaderCell sets from its state, as the package leaves the
+indentation to the app), and totals are bold on `soft`. With `virtualization()` the head
+and the row headers are sticky by the package's style: the head is a stacking context
+over the row headers, its corner over its column headers. Like `sheet`, no member declares a
+palette. The field list reuses the other families' values: fields, values and the preview
+are `chip.item`'s soft badge, an area is the dashed `line` box of an empty drop area that
+a drag targeting it outlines as `drag.droppable` does, the drop line is the `ring` line
+of `tree` and `query` and, in the unused area it covers, `dock.dropIndicator`'s box; the
+toggle is `tree.toggle`'s chevron. A field is a tab stop only with `dragAndDrop()`, so its
+grab cursor reads `[tabindex]`: the layer adds no attribute. `tests/pivot.test.ts` pins it.
+
 `calendar` is the date grids' family (Epic #162): every calendar (day, range, multiple,
 month, year and their ranges), the presets and the view trigger, and through them the pickers'
 popups (a picker is `field.row` + `popup.content` + a calendar, no family of its own). A cell is
@@ -379,7 +404,9 @@ Layout's (`data-dragging`, `data-grabbed`, `data-dropping`, `data-drop-refused`,
 `sheet`, and DnD's, namespaced (`data-dnd-dragging`, `data-dnd-over`, `data-dnd-refused`,
 `data-dnd-sorting`, `data-dnd-swap-target`, …), for `drag`, and Query Builder's
 (`data-muted`, `data-invalid`, `data-not`, `data-empty`, `data-drop-target`,
-`data-position`, `data-copy`, …) for `query`.
+`data-position`, `data-copy`, …) for `query`, and Pivot Table's (`data-axis`,
+`data-subtotal`, `data-total`, `data-expanded`, `data-missing`, `data-drop-target`,
+`data-orientation`, …) for `pivot`.
 
 ### One visual language, one foundation family
 
@@ -456,7 +483,9 @@ model, never from a prop; four props), `GridLayout.Template.Simple` (a whole
 dashboard; four props) and `DataGrid.Template.Simple` (a whole grid, with the piece of
 each feature installed; five props), `Dnd.Template.Simple` (a whole sortable list from
 items and a reorder callback; seven props) and `QueryBuilder.Template.Simple` (a whole
-query builder from its fields; four props). The rules are the same for all:
+query builder from its fields; four props) and `PivotTable.Template.Simple` (a whole
+pivot table, its field list over the table, from its records and fields; six props). The
+rules are the same for all:
 
 1. no style of its own — nothing beyond the parts and their family members;
 2. no appearance props;
@@ -684,7 +713,7 @@ Splitter the second (`@fragiola/splitter`, Epic #88), Tree the third
 (`@fragiola/tree`, Epic #91), Grid Layout the fourth (`@fragiola/grid-layout`,
 Epic #94), Data Grid the fifth (`@fragiola/data-grid`, Epic #98), DnD the sixth
 (`@fragiola/dnd`, Epic #201), Query Builder the seventh (`@fragiola/query-builder`,
-Epic #204).
+Epic #204), Pivot Table the eighth (`@fragiola/pivot-table`, Epic #207).
 The model, the commands and the behaviour stay the package's and are imported from
 it; the layer re-exports none of them. In the docs and the gallery they share one
 section, **Special**.
@@ -711,9 +740,9 @@ pinned version, and the smoke asserts that the CLI asks for exactly those ranges
 
 | # | Rule |
 |---|---|
-| S1 | One registry item per library, named after it (`dockable`, `splitter`, `tree`, `grid-layout`, `data-grid`, `dnd`, `query-builder`), installed with `npx shadcn@latest add @fragiola/<name>`. No CLI of our own (§5). |
+| S1 | One registry item per library, named after it (`dockable`, `splitter`, `tree`, `grid-layout`, `data-grid`, `dnd`, `query-builder`, `pivot-table`), installed with `npx shadcn@latest add @fragiola/<name>`. No CLI of our own (§5). |
 | S2 | The item depends on the React adapter only, at a pinned range (above). The adapter re-exports the core. Model APIs are imported from the package and never re-exported by the item. |
-| S3 | One export, a namespace named like the library (`Dockable`, `Splitter`, `Tree`, `GridLayout`, `DataGrid`, `Dnd`, `QueryBuilder`). Its styled parts mirror the adapter's namespace one-to-one and forward `render`, `ref`, handlers and the generic type, with a value or function `className`. Inside, the package's namespace is aliased (`Dockable as DockablePrimitive`). |
+| S3 | One export, a namespace named like the library (`Dockable`, `Splitter`, `Tree`, `GridLayout`, `DataGrid`, `Dnd`, `QueryBuilder`, `PivotTable`). Its styled parts mirror the adapter's namespace one-to-one and forward `render`, `ref`, handlers and the generic type, with a value or function `className`. Inside, the package's namespace is aliased (`Dockable as DockablePrimitive`). |
 | S4 | One style family per library (`dock`, …): a shared `tv()` with zero variants and named members per part and state. State is styled from the library's own `data-*` vocabulary with Tailwind data-variants. Before writing a member, compare it with the closest existing family or component, then share the values or record why they differ. |
 | S5 | No new tokens, roles or palettes, and no `!important`. Shape comes from Tailwind scales and the existing radius and control-height tokens, and every class follows the design axes (§4). Parts the engine positions get no geometry: the structural inline style wins. |
 | S6 | Exactly one registry template, `<Name>.Template.Simple`, under the template rules (§3): no style of its own, no appearance props, one `className`, at most 7 flat props, behaviour props forwarded. Every other template is an example. |
@@ -897,6 +926,23 @@ in the remaining surface:
   SegmentedControl for the template; no element says the builder drags, so the layer's
   Root marks `data-draggable`; the drag threshold is in pixels (the fifth package). See
   `docs/port-report-epic-204.md`.
+- **`pivot-table`** — settled in Epic #207, the eighth special component: the `pivot`
+  family, the package's Root, Areas, Area, Field, Value, Table, Head, Cols, Rows, Row,
+  Corner, HeaderCell, Body and Cell plus the `/drag-and-drop` entry's DropIndicator and
+  DragPreview, the layer's Frame, Zone, AreaLabel, AreaEmpty, FieldLabel and HeaderLabel,
+  the controls the package leaves to the app (Toggle, FieldFilter, ValueMenu) composed
+  from registry items over its part hooks, and `PivotTable.Template.Simple` with six props
+  (`records`, `fields`, `defaultConfig`, `onConfigChange`, `aria-label`, `className`; a
+  `model`, `features` — `dragAndDrop()` unless given — and the rest forwarded), no token
+  and no palette added. The S1–S8 rules held unchanged; the virtualization entry has no
+  part to style (Rows and Row render its window). The package's limits: the model keeps no
+  label, so the controls and the template take the `fields` with their labels; no part
+  carries a compact row header's indentation, so the styled HeaderCell sets
+  `--pivot-depth` from its state; the element that scrolls a virtual window is the root
+  unless `scrollElement` is given a function (the layer's Frame takes a ref, so the app
+  wires it); the estimates, the overscan and the drag threshold are pixels; the drop
+  indicator and the drag preview are placed by the package from rects measured at the
+  drag's start. See `docs/port-report-epic-207.md`.
 
 - **The visual language** — settled in Epic #107: one answer per visual question
   (`visual-language.md`), held by the `foundation` family that every family composes,
