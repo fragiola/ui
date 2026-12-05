@@ -77,7 +77,10 @@ const PLAN: GanttDocumentInput = {
             expanded: false,
             data: { name: "Later" },
         },
-        task("hidden", "Hidden", "2026-12-21", "2026-12-23", {
+        // Inside the release's window: a task ending after the release
+        // would end the project, and the critical path would be this hidden
+        // task alone (criticalPath() measures slack against the last end).
+        task("hidden", "Hidden", "2026-12-14", "2026-12-16", {
             parentId: "later",
         }),
         {
