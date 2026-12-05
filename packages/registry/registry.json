@@ -342,7 +342,7 @@
             "name": "foundation",
             "type": "registry:lib",
             "title": "foundation family",
-            "description": "The visual language every family composes: focus (outside, inset, field, nested), the control box, the panel, raised and overlay tiers, hover, highlighted, checked, rail, knob, disabled and secondary text. One member per idea, zero variants.",
+            "description": "The visual language every family composes: focus (outside, inset, field, nested), the control box, the panel, raised and overlay tiers, hover, highlighted, checked, rail, knob, disabled, secondary text and the drag handle's grip. One member per idea, zero variants.",
             "registryDependencies": ["@fragiola/theme"],
             "dependencies": ["tailwind-variants"],
             "files": [
