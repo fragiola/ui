@@ -29,6 +29,7 @@ import {
     Table,
     Value,
 } from "./pivot-table/parts";
+import { Template } from "./pivot-table/templates";
 
 // PivotTable — a headless, accessible pivot table (records grouped down
 // the rows and across the columns, aggregated in every cell, with
@@ -56,10 +57,14 @@ import {
 //   import { virtualization } from "@fragiola/pivot-table-react/virtualization";
 //   import { toTsv } from "@fragiola/pivot-table-react/export";
 //
+// PivotTable.Template.Simple renders a whole pivot table from its records
+// and fields; the parts are there for the pivot that outgrows it.
+//
 // See the parts for what each one adds, and families/pivot.ts for why it
 // looks the way it does.
 
 export const PivotTable = {
+    Template,
     Root,
     Areas,
     Area,

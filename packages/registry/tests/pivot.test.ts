@@ -375,6 +375,7 @@ describe("pivot-table layer", () => {
                 .match(/export const PivotTable = \{([\s\S]*?)\};/)?.[1]
                 ?.match(/\w+/g),
         ).toEqual([
+            "Template",
             "Root",
             "Areas",
             "Area",
@@ -401,5 +402,28 @@ describe("pivot-table layer", () => {
             "FieldFilter",
             "ValueMenu",
         ]);
+    });
+
+    it("leaves Template.Simple with no style of its own", async () => {
+        // The template rules: nothing beyond the parts — no tv(), no class,
+        // no family member. The one className goes to the Root.
+        const source = await readFile(
+            path.join(LAYER, "templates/simple.tsx"),
+            "utf-8",
+        );
+        const code = source.replace(/^\s*\/\/.*$/gm, "");
+        expect(code).not.toMatch(/\btv\(/);
+        expect(code).not.toMatch(/className="/);
+        expect(code).not.toMatch(/#\/families\//);
+        expect(code.match(/className=\{/g)).toEqual(["className={"]);
+        expect(code).toMatch(/className=\{className\}/);
+        // Its own props stay under the ceiling of 7, flat: the rest is the
+        // Root's, forwarded. Its own are the four it declares beside the
+        // Root's records, defaultConfig and onConfigChange.
+        const own =
+            code.match(/"aria-label"\n> & \{([\s\S]*?)\n\};/)?.[1] ?? "";
+        const props = own.match(/^\s+[\w"-]+\??:/gm) ?? [];
+        expect(props.length).toBe(3);
+        expect(code).not.toMatch(/\w+Props\??:/);
     });
 });

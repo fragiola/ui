@@ -3037,6 +3037,16 @@
                     "target": "@ui/pivot-table/controls/value-menu.tsx"
                 },
                 {
+                    "path": "registry/ui/pivot-table/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "@ui/pivot-table/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/pivot-table/templates/simple.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/pivot-table/templates/simple.tsx"
+                },
+                {
                     "path": "registry/ui/pivot-table.tsx",
                     "type": "registry:ui",
                     "target": "@ui/pivot-table.tsx"
