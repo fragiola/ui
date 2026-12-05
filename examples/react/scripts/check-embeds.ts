@@ -720,6 +720,177 @@ const PIVOT_USES: Record<
     },
 };
 
+// The Event Calendar examples, used in the frame: the views switched
+// (template), a day's hidden events opened (month), a span selected into
+// an event and an event moved (week), the events of a server loaded and an
+// empty month (list), the repeat marks (recurring), a task dropped from
+// outside (external drop), another zone picked (time zones). Each returns
+// what went wrong.
+const EVENT_CALENDAR_USES: Record<
+    string,
+    (page: Page, frame: Frame) => Promise<string[]>
+> = {
+    "event-calendar": async (_page, frame) => {
+        const found: string[] = [];
+        if (
+            (await frame
+                .locator("[data-slot=event-calendar-time-event]")
+                .count()) < 4
+        )
+            found.push("the week did not draw its timed events");
+        await frame.getByRole("radio", { name: "Month" }).click();
+        await frame.waitForTimeout(150);
+        if (
+            (await frame
+                .locator("[data-slot=event-calendar-day-grid]")
+                .count()) !== 1
+        )
+            found.push("Month did not show the month's grid");
+        await frame.getByRole("radio", { name: "List" }).click();
+        await frame.waitForTimeout(150);
+        if (
+            (await frame
+                .locator("[data-slot=event-calendar-list-event]")
+                .count()) < 4
+        )
+            found.push("List did not list the events");
+        return found;
+    },
+    "event-calendar-month": async (_page, frame) => {
+        const found: string[] = [];
+        const segments = frame.locator("[data-slot=event-calendar-segment]");
+        if ((await segments.count()) === 0) found.push("no event shows");
+        const more = frame
+            .getByRole("button", { name: /^\+\d+ more$/ })
+            .first();
+        if ((await more.count()) === 0) {
+            found.push("no day hides events behind +N more");
+            return found;
+        }
+        await more.click();
+        await frame.waitForTimeout(250);
+        if (!(await frame.locator("[data-slot=popover-content]").isVisible()))
+            found.push("+N more opened no popover");
+        else if (
+            (await frame
+                .locator(
+                    "[data-slot=popover-content] [data-slot=event-calendar-list-heading]",
+                )
+                .count()) !== 1
+        )
+            found.push("the popover does not name its day");
+        return found;
+    },
+    "event-calendar-week": async (page, frame) => {
+        const found: string[] = [];
+        const events = frame.locator("[data-slot=event-calendar-time-event]");
+        const before = await events.count();
+        // Drag over two slots of the first column at 10:00 and 10:30: a new
+        // event (inside the business hours, on a weekday).
+        const slot = (time: string) =>
+            frame
+                .locator(`[data-slot=event-calendar-slot][data-time="${time}"]`)
+                .first();
+        await slot("10:00").scrollIntoViewIfNeeded();
+        await dragTo(page, slot("10:00"), slot("10:30"));
+        await frame.waitForTimeout(250);
+        if ((await events.count()) !== before + 1)
+            found.push("a span selected did not become an event");
+        // Move the stand-up down by an hour, held by its middle (its edges
+        // resize it): its times change.
+        const standup = events.filter({ hasText: "Stand-up" });
+        const was = await standup.textContent();
+        const box = await standup.boundingBox();
+        if (box) {
+            await page.mouse.move(
+                box.x + box.width / 2,
+                box.y + box.height / 2,
+            );
+            await page.mouse.down();
+            await page.mouse.move(
+                box.x + box.width / 2,
+                box.y + box.height / 2 + 8,
+                {
+                    steps: 4,
+                },
+            );
+            await page.mouse.move(
+                box.x + box.width / 2,
+                box.y + box.height / 2 + 64,
+                {
+                    steps: 8,
+                },
+            );
+            await page.mouse.up();
+            await frame.waitForTimeout(250);
+        }
+        if ((await standup.textContent()) === was)
+            found.push("the stand-up dragged an hour down did not move");
+        return found;
+    },
+    "event-calendar-list": async (_page, frame) => {
+        const found: string[] = [];
+        const rows = frame.locator("[data-slot=event-calendar-list-event]");
+        await rows
+            .first()
+            .waitFor({ timeout: 3000 })
+            .catch(() => undefined);
+        if ((await rows.count()) === 0)
+            found.push("the server's events did not load");
+        // Two months on, the fake server has nothing: Empty.
+        await frame.getByRole("button", { name: "Next month" }).click();
+        await frame.waitForTimeout(900);
+        await frame.getByRole("button", { name: "Next month" }).click();
+        await frame.waitForTimeout(900);
+        if (!(await frame.getByText("No meetings").isVisible()))
+            found.push("an empty month does not say so");
+        return found;
+    },
+    "event-calendar-recurring": async (_page, frame) => {
+        const found: string[] = [];
+        if ((await frame.getByLabel("Repeats").count()) < 6)
+            found.push("the occurrences of the rules are not all marked");
+        return found;
+    },
+    "event-calendar-external-drop": async (_page, frame) => {
+        const found: string[] = [];
+        const events = frame.locator("[data-slot=event-calendar-time-event]");
+        const before = await events.count();
+        await frame
+            .getByText("Review invoices", { exact: true })
+            .dragTo(
+                frame
+                    .locator(
+                        '[data-slot=event-calendar-slot][data-time="13:00"]',
+                    )
+                    .first(),
+            );
+        await frame.waitForTimeout(300);
+        if ((await events.count()) !== before + 1)
+            found.push("a task dropped on a slot did not become an event");
+        else if (
+            (await frame
+                .getByText("Review invoices", { exact: true })
+                .count()) !== 1
+        )
+            found.push("a planned task stayed in the list");
+        return found;
+    },
+    "event-calendar-time-zones": async (_page, frame) => {
+        const found: string[] = [];
+        const sync = frame
+            .locator("[data-slot=event-calendar-time-event]")
+            .filter({ hasText: "Global sync" });
+        const was = await sync.textContent();
+        await frame.getByRole("combobox", { name: "Time zone" }).click();
+        await frame.getByRole("option", { name: "Lisbon" }).click();
+        await frame.waitForTimeout(250);
+        if ((await sync.textContent()) === was)
+            found.push("another zone did not change the event's times");
+        return found;
+    },
+};
+
 // The Flow examples, used in the frame: a zoom from the controls (the
 // template), a connection the rules refuse and one they accept (node
 // editor), a group dragged with its child (sub-flows), the lock (minimap),
@@ -1757,6 +1928,12 @@ for (const example of selected) {
         // toolbar, the keyboard.
         const flowUse = FLOW_USES[example.id];
         if (flowUse) for (const p of await flowUse(page, frame)) say(p);
+
+        // Event Calendar in the frame: the views, +N more, a selection, a
+        // move, a server, a drop from outside, a zone.
+        const eventCalendarUse = EVENT_CALENDAR_USES[example.id];
+        if (eventCalendarUse)
+            for (const p of await eventCalendarUse(page, frame)) say(p);
 
         // Data Grid in the frame: a sort and a page, or a filter, answer.
         const gridUse = GRID_USES[example.id];
