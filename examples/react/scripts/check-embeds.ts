@@ -436,6 +436,147 @@ const DND_USES: Record<
     },
 };
 
+// The Query Builder examples, used in the frame: a rule added and removed
+// (the template), the deepest group refusing another level (nested), an
+// invalid rule fixed (validation), a rule moved by its grip and from the
+// keyboard (drag), the SQL following an edit (sql). Each returns what went
+// wrong.
+const QUERY_USES: Record<
+    string,
+    (page: Page, frame: Frame) => Promise<string[]>
+> = {
+    "query-builder": async (_page, frame) => {
+        const found: string[] = [];
+        const rules = frame.locator("[data-slot=query-builder-rule]");
+        const before = await rules.count();
+        const root = frame.getByRole("group", { name: "Members filter" });
+        await root
+            .locator("[data-slot=query-builder-header]")
+            .first()
+            .getByRole("button", { name: "Add rule" })
+            .click();
+        if ((await rules.count()) !== before + 1)
+            found.push("Rule did not add a rule");
+        await rules.last().getByRole("button", { name: "Remove rule" }).click();
+        if ((await rules.count()) !== before)
+            found.push("Remove rule did not remove it");
+        return found;
+    },
+    "query-builder-nested": async (_page, frame) => {
+        const found: string[] = [];
+        const groups = frame.locator("[data-slot=query-builder-group]");
+        if ((await groups.count()) !== 3)
+            found.push(`${await groups.count()} groups, not 3`);
+        const deepest = groups
+            .last()
+            .locator("[data-slot=query-builder-header]")
+            .getByRole("button", { name: "Add group" });
+        if (!(await deepest.isDisabled()))
+            found.push("the deepest group adds a group past maxLevels");
+        if (
+            (await frame
+                .locator('[data-slot=query-builder-not][aria-pressed="true"]')
+                .count()) !== 1
+        )
+            found.push("the negated group's Not is not pressed");
+        return found;
+    },
+    "query-builder-validation": async (_page, frame) => {
+        const found: string[] = [];
+        const invalid = frame.locator(
+            "[data-slot=query-builder-rule][data-invalid]",
+        );
+        if ((await invalid.count()) !== 2)
+            found.push(`${await invalid.count()} invalid rules, not 2`);
+        const danger = await invalid
+            .first()
+            .evaluate((el) =>
+                getComputedStyle(el).getPropertyValue("--palette-base"),
+            );
+        const calm = await frame
+            .locator("[data-slot=query-builder-rule]:not([data-invalid])")
+            .first()
+            .evaluate((el) =>
+                getComputedStyle(el).getPropertyValue("--palette-base"),
+            );
+        if (danger === calm) found.push("an invalid rule is not in danger");
+        await invalid
+            .first()
+            .getByRole("textbox", { name: "Value" })
+            .fill("@example.com");
+        await invalid.first().getByRole("spinbutton").fill("40");
+        if ((await invalid.count()) !== 0)
+            found.push("fixing the rules left them invalid");
+        if (!(await frame.getByText("Every rule is valid.").isVisible()))
+            found.push("the message did not clear");
+        return found;
+    },
+    "query-builder-drag": async (page, frame) => {
+        const found: string[] = [];
+        const order = async () =>
+            frame
+                .locator(
+                    "[data-slot=query-builder-rule] [data-slot=query-builder-handle]",
+                )
+                .evaluateAll((all) =>
+                    all.map((handle) => handle.getAttribute("aria-label")),
+                );
+        const start = await order();
+        // From the keyboard: grab the first rule, down once, drop.
+        await frame.getByRole("button", { name: "Move Title" }).focus();
+        await page.keyboard.press("Space");
+        await page.waitForTimeout(50);
+        await page.keyboard.press("ArrowDown");
+        await page.waitForTimeout(50);
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(250);
+        const moved = await order();
+        if (moved[0] === start[0])
+            found.push("Space, ArrowDown and Enter did not move the rule");
+        if (!(await frame.getByRole("status").textContent())?.includes("Moved"))
+            found.push("the move is not announced");
+        // With the pointer: the grip onto the nested group's rule.
+        let indicator = false;
+        await dragTo(
+            page,
+            frame.getByRole("button", { name: "Move Priority" }),
+            frame.getByRole("button", { name: "Move Done" }),
+            {
+                hold: async () => {
+                    await page.waitForTimeout(100);
+                    indicator =
+                        (await frame
+                            .locator("[data-slot=query-builder-drop-indicator]")
+                            .count()) === 1;
+                },
+            },
+        );
+        if (!indicator) found.push("no drop indicator while dragging");
+        const nested = frame
+            .locator("[data-slot=query-builder-group]")
+            .nth(1)
+            .getByRole("button", { name: "Move Priority" });
+        if ((await nested.count()) !== 1)
+            found.push(
+                "the rule dragged by its grip did not land in the group",
+            );
+        return found;
+    },
+    "query-builder-sql": async (_page, frame) => {
+        const found: string[] = [];
+        await frame
+            .locator("[data-slot=query-builder-rule]")
+            .first()
+            .getByRole("textbox", { name: "Value" })
+            .fill("Porto");
+        if (!(await frame.getByText('["Porto"').isVisible()))
+            found.push("the parameters did not follow the edit");
+        if (!(await frame.getByText('"city" = $1').isVisible()))
+            found.push("the SQL is not a parameterized clause");
+        return found;
+    },
+};
+
 // The examples a landing shows as its showcase (contract §3.5): at the
 // width of a landing's content their content stays within a showcase's
 // height, with nothing wider than the frame — fragiola.com's home page
@@ -1318,6 +1459,10 @@ for (const example of selected) {
         // DnD in the frame: a sort, a drop, a refusal, a swap, an overlay.
         const dndUse = DND_USES[example.id];
         if (dndUse) for (const p of await dndUse(page, frame)) say(p);
+
+        // Query Builder in the frame: an add, a limit, a fix, a move, the SQL.
+        const queryUse = QUERY_USES[example.id];
+        if (queryUse) for (const p of await queryUse(page, frame)) say(p);
 
         // Data Grid in the frame: a sort and a page, or a filter, answer.
         const gridUse = GRID_USES[example.id];
