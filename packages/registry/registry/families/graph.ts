@@ -301,7 +301,7 @@ const toolbar = tv({
 // The box selection being drawn (`selection()`): a `ring` box over a faint
 // `ring` fill (see the header).
 const selectionBox = tv({
-    base: "rounded-sm border border-palette-ring bg-palette-ring/10",
+    base: "rounded-sm border border-palette-ring bg-palette-ring/15",
 });
 
 // The rectangle around the selected nodes: the same box, dashed, which

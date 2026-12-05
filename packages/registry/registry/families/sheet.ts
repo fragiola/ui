@@ -69,15 +69,18 @@ import { foundation } from "./foundation";
 
 // The frame: the scroll container (the package's root, which sets
 // `position` and `overflow`). It names the Tailwind group `sheet`. The
-// grid's own focus ring is drawn here (see FOCUS).
+// grid's own focus ring is drawn here (see FOCUS). A panel on the floor
+// (`foundation.panel`), the frame Flow, Event Calendar and Gantt share.
 const root = tv({
-    base: `
-        group/sheet rounded-lg border border-palette-line bg-palette-base
-        text-sm text-palette-contrast
+    base: [
+        foundation.panel(),
+        `
+        group/sheet text-sm
         has-[>[data-grid-part=grid]:focus-visible]:outline-2
         has-[>[data-grid-part=grid]:focus-visible]:outline-offset-2
         has-[>[data-grid-part=grid]:focus-visible]:outline-palette-ring
     `,
+    ],
 });
 
 // The probe the styled Root measures the spacing scale with: ten steps

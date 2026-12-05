@@ -136,10 +136,8 @@ const rule = tv({
 const handle = tv({
     base: [
         foundation.focus(),
+        foundation.grip(),
         `
-        inline-flex size-6 shrink-0 items-center justify-center rounded-md
-        text-palette-accent/85 transition-colors duration-150
-        [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-icon
         not-data-disabled:hover:bg-palette-soft
         not-data-disabled:hover:text-palette-contrast
         data-dragging:bg-palette-soft data-dragging:text-palette-contrast
@@ -181,8 +179,8 @@ const empty = tv({
 
 // Where a drag would drop (see the header). Placed inside its node:
 // `before` / `after`, a 2px `ring` line centred in the gap (`gap-2`) above
-// or below it; `inside`, a `ring` box around the group. Dashed while the
-// copy modifier is held.
+// or below it; `inside`, a `ring` box over `ring/15` around the group (the
+// drop box every special draws). Dashed while the copy modifier is held.
 const dropIndicator = tv({
     base: `
         pointer-events-none absolute inset-x-0 z-10 border-palette-ring
@@ -191,6 +189,7 @@ const dropIndicator = tv({
         not-data-[position=inside]:border-t-2
         data-[position=inside]:inset-y-0 data-[position=inside]:rounded-lg
         data-[position=inside]:border-2
+        data-[position=inside]:bg-palette-ring/15
         data-copy:border-dashed
     `,
 });

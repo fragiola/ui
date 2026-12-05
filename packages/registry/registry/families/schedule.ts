@@ -247,7 +247,8 @@ const morePopover = tv({ base: "flex w-56 flex-col gap-1" });
 
 // What every event shares: the Badge's soft chip in the event's palette,
 // the inset focus ring, no text selection, lifted while held (`tile.item`'s
-// `shadow-lg`) and dimmed where it was. It names the group `schedule-event`
+// `shadow-lg`) and dimmed where it was (to half, as DnD's placeholder and a
+// dragged tree row). It names the group `schedule-event`
 // (its resize handles read it).
 const event = tv({
     base: [
@@ -256,9 +257,9 @@ const event = tv({
         group/schedule-event min-w-0 cursor-default overflow-hidden
         rounded-md bg-palette-soft text-xs text-palette-accent select-none
         transition-[box-shadow,opacity] duration-150
-        data-dragging:opacity-60 data-dragging:shadow-lg
-        data-grabbed:opacity-60 data-grabbed:shadow-lg
-        data-resizing:opacity-60 data-resizing:shadow-lg
+        data-dragging:opacity-50 data-dragging:shadow-lg
+        data-grabbed:opacity-50 data-grabbed:shadow-lg
+        data-resizing:opacity-50 data-resizing:shadow-lg
     `,
     ],
 });
