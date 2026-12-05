@@ -3247,6 +3247,31 @@
                     "target": "@ui/gantt/layout.tsx"
                 },
                 {
+                    "path": "registry/ui/gantt/features/drag.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/gantt/features/drag.tsx"
+                },
+                {
+                    "path": "registry/ui/gantt/features/linking.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/gantt/features/linking.tsx"
+                },
+                {
+                    "path": "registry/ui/gantt/features/baselines.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/gantt/features/baselines.tsx"
+                },
+                {
+                    "path": "registry/ui/gantt/features/reorder.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/gantt/features/reorder.tsx"
+                },
+                {
+                    "path": "registry/ui/gantt/features/zoom.tsx",
+                    "type": "registry:ui",
+                    "target": "@ui/gantt/features/zoom.tsx"
+                },
+                {
                     "path": "registry/ui/gantt.tsx",
                     "type": "registry:ui",
                     "target": "@ui/gantt.tsx"

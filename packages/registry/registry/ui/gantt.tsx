@@ -1,5 +1,14 @@
 "use client";
 
+import { Baseline } from "./gantt/features/baselines";
+import {
+    DragPreview,
+    ProgressHandle,
+    ResizeHandle,
+} from "./gantt/features/drag";
+import { LinkHandle, LinkPreview } from "./gantt/features/linking";
+import { DropIndicator } from "./gantt/features/reorder";
+import { ZoomControl } from "./gantt/features/zoom";
 import { ListHeader, ListSpacer, TaskName } from "./gantt/layout";
 import {
     Bar,
@@ -68,7 +77,15 @@ export const Gantt = {
     Progress,
     Links,
     Link,
+    ResizeHandle,
+    ProgressHandle,
+    DragPreview,
+    LinkHandle,
+    LinkPreview,
+    Baseline,
+    DropIndicator,
     ListHeader,
     ListSpacer,
     TaskName,
+    ZoomControl,
 };
