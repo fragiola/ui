@@ -1,0 +1,157 @@
+---
+title: "Event Calendar"
+description: "Month, week, day and list views of events: select, move and resize them, drop them in, repeat them, load them from a server, styled by the schedule family."
+---
+
+<InstallCommand item="event-calendar" />
+
+<Example id="event-calendar" />
+
+## What it installs
+
+[Calendar](https://fragiola.com/calendar) is a headless event calendar: a model of events, calendars and settings with its commands, a month grid, time grids for a week, a day or any number of days, and a list, with the roving focus, the gestures and the measuring done by its engine, and opt-in features — selection, drag and drop, resize, external drop, the now indicator, constraints, recurrence and event sources — each from its own entry, so a calendar ships only what it imports. It paints nothing and writes no text. The item adds `@fragiola/calendar-react@^0.1.0` to your dependencies (the range this layer is written for; the package is `0.x`, and a minor may break) and writes the styled layer over it:
+
+- `components/ui/event-calendar.tsx`: one export, `EventCalendar`, with the package's parts under the same names, each wearing its member of the `schedule` family, the feature entries' parts, the pieces the package leaves to the app, and `EventCalendar.Template.Simple`;
+- `components/ui/event-calendar/`: the parts, the controls (`controls.tsx`), the pieces of the layer's own (`layout.tsx`), the feature parts (`features/selection.tsx`, `features/drag-and-drop.tsx`, `features/resize.tsx`, `features/now-indicator.tsx`, `features/constraints.tsx`, `features/event-sources.tsx`, each importing only its entry) and the template;
+- `components/families/schedule.ts`: the family.
+
+It also installs the registry items the layer is made of: `clickable`, `button-group`, `segmented-control`, `popover` and `spinner`.
+
+The item is `event-calendar` and its family `schedule`, not `calendar`: the registry's `calendar` is the date picker's grid, and stays as it is.
+
+The model and everything around it are the package's: `createCalendarModel`, `createCalendarRef`, the hooks (`useCalendar`, `useCalendarRef`, `useCalendarView`, `useCalendarTitle`, `useDayHeader`, `useSlotLabel`, …), the date helpers, the types, and on their own subpaths the features: `selection` (`/selection`), `dragAndDrop` (`/drag-and-drop`), `resize` (`/resize`), `externalDrop` (`/external-drop`), `nowIndicator` (`/now-indicator`), `constraints` (`/constraints`), `recurrence` (`/recurrence`) and `eventSources` (`/event-sources`). Import them from the package. Commands, settings, time zones and the full API are in [Calendar's documentation](https://fragiola.com/calendar).
+
+## Template.Simple
+
+`EventCalendar.Template.Simple` renders a whole calendar from its events: a toolbar (the view's title, Today, Previous and Next, a view switch) above the view shown — a month (the weekdays, each day's number and its events, "+N more" opening the day's hidden events), a week or a day (the days' headers, the all-day row, the hours with the timed events over them, the current time, opened at 08:00) or a list (each day's heading and its events). Select a span of days or slots; move and resize an event.
+
+```tsx
+const EVENTS = [
+    { id: "standup", title: "Stand-up", allDay: false,
+      start: "2026-12-07T09:00:00-03:00", end: "2026-12-07T09:15:00-03:00" },
+    { id: "offsite", title: "Offsite", allDay: true, start: "2026-12-10", end: "2026-12-12" },
+];
+
+<EventCalendar.Template.Simple defaultEvents={EVENTS} defaultView="week" />
+```
+
+It takes one prop of its own: `views`, the views the switch offers (Month, Week, Day and List unless given). Everything else is forwarded to `EventCalendar.Root`: `defaultEvents`, `defaultView` and `defaultDate` (read once), or controlled `events`, `view` and `date` with their `on*Change`, `settings` (a day of a month shows two events and "+N more" unless `dayMaxEvents` says otherwise), the engine's callbacks (`onEventClick`, `onSelect`, `onEventDrop`, …) and `className`, which goes to the root. Its features are fixed: selection, drag and drop, resize and the now indicator.
+
+The root has a default height (`h-160`); give it yours with `className`, or a flex layout. Its words are English defaults: "Today", "Previous", "Next", the views' names, "All day", "+N more" and "No events". A calendar with a palette per calendar, an editor, week numbers, other features or another language copies the template and edits the parts.
+
+## A month
+
+Composed from the parts, a month is a `DayGrid` of `Weeks`, each `Week` a row of `Day`s holding a `DayHeader` (its `DayNumber`, its "+N more") and their `DayEvents`. An event's palette is the app's, per event: the `Segment`'s `className` as a function of its state returns a palette class — never a colour. With `dayMaxEvents: "auto"` the engine measures how many events fit; `MorePopover` opens the rest in the registry's Popover.
+
+<Example id="event-calendar-month" />
+
+```tsx
+const PALETTES = { work: "palette-blue", personal: "palette-green", travel: "palette-orange" };
+
+<EventCalendar.Segment segment={segment} className={(state) => PALETTES[state.calendarId ?? ""]}>
+    <EventCalendar.EventTitle>{title}</EventCalendar.EventTitle>
+</EventCalendar.Segment>
+```
+
+## A week, with every gesture
+
+A time grid is `ColumnHeaders`, an `AllDayRow`, then a `Scroller` holding a `Body` with the `SlotRows` and the `Columns` over them. Each feature has its part: `Selection` (with `selection()`) draws the selected range, `DragPreview` (with `dragAndDrop()` or `resize()`) where an event lands — render the new times in it —, `ResizeHandle` an event's edge, `NowIndicator` (with `nowIndicator()`) the current time, and `BusinessHours` (with `constraints()`) the hours outside of which events may not go; the days and slots outside them are dimmed.
+
+<Example id="event-calendar-week" />
+
+```tsx
+<EventCalendar.Column column={column}>
+    <EventCalendar.BusinessHours />
+    <EventCalendar.ColumnEvents>{(segment) => <Event segment={segment} />}</EventCalendar.ColumnEvents>
+    <EventCalendar.NowIndicator />
+    <EventCalendar.Selection />
+    <EventCalendar.DragPreview>
+        {({ preview }) => <EventCalendar.EventTime>{times(preview.start, preview.end)}</EventCalendar.EventTime>}
+    </EventCalendar.DragPreview>
+</EventCalendar.Column>
+```
+
+## A list from a server
+
+With `eventSources()`, the events of a range are fetched as the view moves to it. `EventCalendar.Loading` spins while a source is loading (the package's `is("event-source-loading")`), and `Empty` says when a range has none.
+
+<Example id="event-calendar-list" />
+
+## Recurring events
+
+With `recurrence()`, an event's rule (an RFC 5545 RRULE) repeats it: every occurrence is laid out, moved and selected like an event. No attribute marks an occurrence, so the example asks the model (`is("event-recurring")`) and shows an icon.
+
+<Example id="event-calendar-recurring" />
+
+## Events from outside
+
+With `externalDrop()`, an element of the app's dragged onto the grid becomes an event: the `DragPreview` shows where it lands, solid since it comes from outside, and `onExternalDrop` hears the drop.
+
+<Example id="event-calendar-external-drop" />
+
+## Time zones
+
+The calendar shows its events in `settings.timeZone`: changing it moves them across the grid and changes their times. Here through Template.Simple's `settings`, from the registry's Select.
+
+<Example id="event-calendar-time-zones" />
+
+## Composing the parts
+
+Template.Simple is one arrangement; the parts make any other.
+
+| Part | Source |
+|---|---|
+| `Root`, `DayGrid`, `ColumnHeaders`, `ColumnHeader`, `Week`, `WeekNumber`, `Day`, `DayEvents`, `Segment`, `More`, `TimeGrid`, `AllDayRow`, `Scroller`, `SlotRow`, `SlotLabel`, `Slot`, `Columns`, `Column`, `ColumnEvents`, `TimeEvent`, `List`, `ListDay`, `ListEvent` | the package's part + its `schedule` member |
+| `Weeks`, `Days`, `SlotRows`, `Slots`, `ListDays` | the package's part: a list of the parts it renders, with no element |
+| `Previous`, `Next`, `Today` | the package's part rendered as an outline `Clickable`, with an icon or a label |
+| `ViewButton` | the package's part rendered as a ghost `Clickable`, pressed while its view is shown |
+| `Selection`, `DragPreview`, `ResizeHandle`, `NowIndicator`, `BusinessHours` | the feature entries' parts + their members |
+| `Toolbar`, `Title`, `ViewSwitch` | the row above the grid, the view's title from the package's title parts, and the views as a `SegmentedControl` |
+| `DayHeader`, `DayNumber`, `EventTitle`, `EventTime`, `AllDayLabel`, `Body`, `ListHeading`, `Empty` | the pieces the package leaves to the app |
+| `MorePopover` | the package's `More` as a `Popover`'s trigger |
+| `Loading` | a `Spinner` while an event source loads |
+| `Template.Simple` | all of the above |
+
+Every part of the package forwards `render`, `ref`, its handlers, the generic types and the rest of its props, and takes a `className` given as a string or as a function of the part's state.
+
+## State styling
+
+The package emits its state as `data-*` attributes and the family reads them with Tailwind's data variants.
+
+| state | attribute | look |
+|---|---|---|
+| today | `data-today` on a day, a column, a header | the day's number marked `current`; the header's text in `contrast` |
+| outside the month | `data-outside` on a day | its number secondary (it still holds events and takes drops) |
+| outside `validRange` | `data-disabled` on a day or a slot | the foundation's disabled look |
+| selected | `data-selected` on a day or a slot | the `soft` fill; the `Selection` box in `ring` |
+| focused | `data-focused` and the DOM focus on a day, a slot, an event | the inset `ring` outline |
+| an event continues | `data-continues-before` / `data-continues-after` on a segment | its corner square on that side |
+| held | `data-grabbed`, `data-dragging`, `data-resizing` on an event | lifted, dimmed where it was; the `DragPreview` dashed where it lands, solid from outside |
+| business hours | `data-business-hours` on a day or a slot | outside them, a faint `soft` fill |
+| the view shown | `aria-pressed` on a `ViewButton` | the `current` mark |
+
+## Palette
+
+A grid is a panel on the floor, ruled by `line`, its header on `soft`. An event is a soft chip (the Badge's soft: `soft` behind `accent`) in the palette the app gives it; the now indicator is `palette-danger`'s line. Everything else paints from the palette in scope, so a palette class on the root (`Template.Simple`'s `className`) re-tints the rules, the selection, the focus and every event without a palette of its own.
+
+```tsx
+<EventCalendar.Template.Simple defaultEvents={EVENTS} className="palette-surface-blue" />
+```
+
+## Density and RTL
+
+Density reaches the slots, a day's lanes (`--calendar-lane-size`), the gap between days' events (`--calendar-day-gap`), the time axis (`--calendar-row-inset`), the toolbar and the chips: the geometry the engine reads is set from the spacing scale. The radius, typography, elevation and motion axes reach the corners, the text, the shadows and the transitions.
+
+With `dir="rtl"`, the days run from the right, the time axis sits on the right, the chevrons point the reading direction's way, an event's continuing edge and the now indicator's dot mirror.
+
+## Accessibility
+
+The month and the time grids are grids (`role="grid"`) with a roving focus over their days and slots; name each with `aria-label`. The package writes no text, so the words are yours:
+
+- **Names**: name the grid ("December", "Week"), the navigation (English "Previous" and "Next" unless you give yours) and an event (its title and time inside it).
+- **Announcements**: the `Title` is a polite live region, so moving the range is announced. Every other change is a command on the model and every gesture an event of the engine; say what matters in a live region, in your words.
+- **Keyboard**: the arrows move between days and slots, Enter or Space selects, an event is a tab stop of its own. The bindings are the package's: see [Calendar's documentation](https://fragiola.com/calendar).
+
+## Parts
+
+`Template.Simple`, `Root`, `DayGrid`, `ColumnHeaders`, `ColumnHeader`, `Weeks`, `Week`, `WeekNumber`, `Days`, `Day`, `DayEvents`, `Segment`, `More`, `TimeGrid`, `AllDayRow`, `Scroller`, `SlotRows`, `SlotRow`, `SlotLabel`, `Slots`, `Slot`, `Columns`, `Column`, `ColumnEvents`, `TimeEvent`, `List`, `ListDays`, `ListDay`, `ListEvent`, `Previous`, `Next`, `Today`, `ViewButton`, `Selection`, `DragPreview`, `ResizeHandle`, `NowIndicator`, `BusinessHours`, `Toolbar`, `Title`, `ViewSwitch`, `DayHeader`, `DayNumber`, `EventTitle`, `EventTime`, `AllDayLabel`, `Body`, `ListHeading`, `Empty`, `MorePopover`, `Loading`.
