@@ -563,6 +563,10 @@
                 {
                     "label": "Flow",
                     "path": "special/flow"
+                },
+                {
+                    "label": "Event Calendar",
+                    "path": "special/event-calendar"
                 }
             ]
         },

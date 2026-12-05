@@ -14,6 +14,9 @@ importers:
 
   apps/playground:
     dependencies:
+      '@fragiola/calendar-react':
+        specifier: ^0.1.0
+        version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/data-grid-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -87,6 +90,9 @@ importers:
 
   examples/react:
     dependencies:
+      '@fragiola/calendar-react':
+        specifier: ^0.1.0
+        version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/data-grid-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -169,6 +175,9 @@ importers:
       '@base-ui/react':
         specifier: ^1.7.0
         version: 1.7.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/calendar-react':
+        specifier: ^0.1.0
+        version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/data-grid-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -697,6 +706,15 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@fragiola/calendar-react@0.1.0':
+    resolution: {integrity: sha512-m552XBtwihYELg7+5pCunhoyoAUbcxJmBv264LVNul/ReCTTkUyb1JTNqj7UggZ+SV+Zn30DC04X8Y8dKz+6lA==}
+    peerDependencies:
+      react: ^19.0.0
+      react-dom: ^19.0.0
+
+  '@fragiola/calendar@0.1.0':
+    resolution: {integrity: sha512-kmaHiECljC4b5cSguQYLM1vFfXUB9n0kwj1Hsn5Vrvy43c3QsHUSd9qtXnZyfJs2ZF1O8SHiRMe0vduueKvKUg==}
 
   '@fragiola/data-grid-react@0.1.0':
     resolution: {integrity: sha512-NMOR+80CFvN+V0h0yVChmhKZOsNGTFO4aMtKjbxt0UcPBzVuBpl2VU3UC+RalBzho/0MhtNmkrxDjJ9gEzzm4g==}
@@ -3473,6 +3491,14 @@ snapshots:
       react-dom: 19.2.8(react@19.2.8)
 
   '@floating-ui/utils@0.2.12': {}
+
+  '@fragiola/calendar-react@0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+    dependencies:
+      '@fragiola/calendar': 0.1.0
+      react: 19.2.8
+      react-dom: 19.2.8(react@19.2.8)
+
+  '@fragiola/calendar@0.1.0': {}
 
   '@fragiola/data-grid-react@0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:

@@ -140,6 +140,7 @@ drag        drag and drop          dnd
 query       the query builder      query-builder
 pivot       the pivot table        pivot-table
 graph       the node editor        flow
+schedule    the event calendar     event-calendar
 calendar    the date grids         every calendar, and the pickers' popups
 toast       the notification stack toast
 color       the colour controls    color area, wheel, slider, swatch, swatch picker, color picker
@@ -314,6 +315,32 @@ Layout's mark. The canvas is a coordinate space: the handles' sides and the resi
 corners are physical and RTL does not mirror them, while the panels over it sit on logical
 sides. `tests/graph.test.ts` pins it.
 
+`schedule` is the tenth (Event Calendar, §5, Epic #215; not `calendar`, the date grids'
+family below): the `root`, the `toolbar`, its `title` and `chevron`, a `viewButton`, the
+month's `dayGrid`, `columnHeaders`, `columnHeader`, `week`, `weekNumber`, `day`,
+`dayHeader`, `dayNumber`, `dayEvents`, `more` and `morePopover`, the time grid's
+`timeGrid`, `allDayRow`, `allDayLabel`, `scroller`, `body`, `slotRow`, `slotLabel`,
+`slot`, `columns`, `column` and `columnEvents`, the events' `segment` and `timeEvent` with
+their `eventTitle` and `eventTime`, the list's `list`, `listHeading`, `listDay`,
+`listEvent` and `empty`, and the features' `selection` (with `pending`), `dragPreview`
+(with `external`), `resizeHandle`, `nowIndicator` and `businessHours`. The Weeks, Days,
+SlotRows, Slots and ListDays have no member: they render no element. It is **`sheet`'s
+sibling**: the grid is Data Grid's panel frame ruled by `line`, its header on `soft`. A day
+shares the date picker's cell states (today `foundation.current` on its number, a day
+outside `validRange` `foundation.disabled`; a day outside the month only turns its number
+secondary, since it holds events and takes drops). An event is the Badge's soft chip
+(`soft` behind `accent`) in the palette the app gives it per event, from the part's
+className function — never a colour; a timed event adds a 1px `base` ring so overlapping
+events stay apart. The drag preview is `tile.placeholder`'s dashed `ring` box, solid from
+outside; the selection `graph.selectionBox`'s solid box, dashed while drawn — the two
+states read in React, since no attribute marks them. The now indicator is the only member
+with a palette (`palette-danger`'s line). The geometry the engine reads — a lane
+(`--calendar-lane-size`, `--spacing(5)`), the gap between days' events
+(`--calendar-day-gap`) and the time axis (`--calendar-row-inset`) — is set from the
+spacing scale, so density reaches it. A resize grip does not use the `handle` family,
+whose mark reads an orientation the event's handle does not carry. `tests/schedule.test.ts`
+pins it.
+
 `calendar` is the date grids' family (Epic #162): every calendar (day, range, multiple,
 month, year and their ranges), the presets and the view trigger, and through them the pickers'
 popups (a picker is `field.row` + `popup.content` + a calendar, no family of its own). A cell is
@@ -433,7 +460,9 @@ Layout's (`data-dragging`, `data-grabbed`, `data-dropping`, `data-drop-refused`,
 `data-subtotal`, `data-total`, `data-expanded`, `data-missing`, `data-drop-target`,
 `data-orientation`, …) for `pivot`, and Flow's (`data-selected`, `data-dragging`,
 `data-connecting`, `data-valid`, `data-invalid`, `data-reconnecting`, `data-animated`,
-`data-position`, `data-variant`, …) for `graph`.
+`data-position`, `data-variant`, …) for `graph`, and Calendar's (`data-today`,
+`data-outside`, `data-continues-before`, `data-continues-after`, `data-business-hours`,
+`data-edge`, `data-grabbed`, …) for `schedule`.
 
 ### One visual language, one foundation family
 
@@ -743,7 +772,7 @@ Splitter the second (`@fragiola/splitter`, Epic #88), Tree the third
 Epic #94), Data Grid the fifth (`@fragiola/data-grid`, Epic #98), DnD the sixth
 (`@fragiola/dnd`, Epic #201), Query Builder the seventh (`@fragiola/query-builder`,
 Epic #204), Pivot Table the eighth (`@fragiola/pivot-table`, Epic #207), Flow the ninth
-(`@fragiola/flow`, Epic #211).
+(`@fragiola/flow`, Epic #211), Event Calendar the tenth (`@fragiola/calendar`, Epic #215).
 The model, the commands and the behaviour stay the package's and are imported from
 it; the layer re-exports none of them. In the docs and the gallery they share one
 section, **Special**.
@@ -770,9 +799,9 @@ pinned version, and the smoke asserts that the CLI asks for exactly those ranges
 
 | # | Rule |
 |---|---|
-| S1 | One registry item per library, named after it (`dockable`, `splitter`, `tree`, `grid-layout`, `data-grid`, `dnd`, `query-builder`, `pivot-table`, `flow`), installed with `npx shadcn@latest add @fragiola/<name>`. No CLI of our own (§5). |
+| S1 | One registry item per library, named after it (`dockable`, `splitter`, `tree`, `grid-layout`, `data-grid`, `dnd`, `query-builder`, `pivot-table`, `flow`, `event-calendar`), installed with `npx shadcn@latest add @fragiola/<name>`. No CLI of our own (§5). The one exception to the name: Calendar's item is `event-calendar`, since `calendar` is the date picker's item. |
 | S2 | The item depends on the React adapter only, at a pinned range (above). The adapter re-exports the core. Model APIs are imported from the package and never re-exported by the item. |
-| S3 | One export, a namespace named like the library (`Dockable`, `Splitter`, `Tree`, `GridLayout`, `DataGrid`, `Dnd`, `QueryBuilder`, `PivotTable`, `Flow`). Its styled parts mirror the adapter's namespace one-to-one and forward `render`, `ref`, handlers and the generic type, with a value or function `className`. Inside, the package's namespace is aliased (`Dockable as DockablePrimitive`). |
+| S3 | One export, a namespace named like the library (`Dockable`, `Splitter`, `Tree`, `GridLayout`, `DataGrid`, `Dnd`, `QueryBuilder`, `PivotTable`, `Flow`, `EventCalendar` — the item's name, not the library's). Its styled parts mirror the adapter's namespace one-to-one and forward `render`, `ref`, handlers and the generic type, with a value or function `className`. Inside, the package's namespace is aliased (`Dockable as DockablePrimitive`). |
 | S4 | One style family per library (`dock`, …): a shared `tv()` with zero variants and named members per part and state. State is styled from the library's own `data-*` vocabulary with Tailwind data-variants. Before writing a member, compare it with the closest existing family or component, then share the values or record why they differ. |
 | S5 | No new tokens, roles or palettes, and no `!important`. Shape comes from Tailwind scales and the existing radius and control-height tokens, and every class follows the design axes (§4). Parts the engine positions get no geometry: the structural inline style wins. |
 | S6 | Exactly one registry template, `<Name>.Template.Simple`, under the template rules (§3): no style of its own, no appearance props, one `className`, at most 7 flat props, behaviour props forwarded. Every other template is an example. |
@@ -994,6 +1023,26 @@ in the remaining surface:
   the canvas is in flow units (the background's gap and size, the step of the keyboard)
   and the minimap's size is pixels, so density does not reach them. See
   `docs/port-report-epic-211.md`.
+- **`event-calendar`** — settled in Epic #215, the tenth special component: the item
+  `event-calendar` and the namespace `EventCalendar` (the registry's `calendar` is the date
+  picker's), the `schedule` family, the package's 32 core parts plus the `/selection`
+  entry's Selection, the `/drag-and-drop` entry's DragPreview, the `/resize` entry's
+  ResizeHandle, the `/now-indicator` entry's NowIndicator and the `/constraints` entry's
+  BusinessHours, each imported from its own entry; the controls composed from Clickable,
+  Button Group and Segmented Control (the ViewSwitch); the layer's Toolbar, Title,
+  DayHeader, DayNumber, EventTitle, EventTime, AllDayLabel, Body, ListHeading, Empty,
+  MorePopover (the registry's Popover) and Loading (its Spinner); and
+  `EventCalendar.Template.Simple` with one prop of its own (`views`; the features fixed to
+  selection, drag and drop, resize and the now indicator, `dayMaxEvents: 2` unless given,
+  the rest forwarded to the Root), no token and no palette added. The S1–S8 rules held
+  unchanged; the external-drop, recurrence and event-sources entries have no part to style.
+  The package's limits: a refused drop (outside the constraints or `validRange`) shows no
+  preview, so there is nothing to style; no attribute marks a recurring occurrence, an
+  event source loading, a drag preview from outside or a selection being drawn (the layer
+  reads the last two from the parts' state, the first two from `model.is`); the now
+  indicator and the business hours leave their inline extent to the app; the `auto` day
+  measure keeps a lane for "+N more" even when it sits in the day's header. See
+  `docs/port-report-epic-215.md`.
 
 - **The visual language** — settled in Epic #107: one answer per visual question
   (`visual-language.md`), held by the `foundation` family that every family composes,
