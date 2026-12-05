@@ -23,8 +23,10 @@ import { Clickable } from "#/atoms/clickable";
 // AddRule and AddGroup act on the enclosing `QueryBuilder.Group` (or the
 // root group) unless given `groupId`; Clone and Remove on the enclosing
 // `QueryBuilder.Rule` or `Group` unless given `nodeId` — never the root
-// group, which is the query. The words are English defaults: children
-// replace a button's text, `aria-label` an icon button's name.
+// group, which is the query. The words are English defaults: AddRule and
+// AddGroup show "Rule" and "Group" and are named "Add rule" and "Add
+// group" unless given children (which name them) or an `aria-label`;
+// Clone and Remove are named "Duplicate" and "Remove".
 
 type ActionProps = Omit<
     React.ComponentProps<typeof Clickable.Button>,
@@ -34,6 +36,7 @@ type ActionProps = Omit<
 function AddRule({
     groupId,
     children,
+    "aria-label": ariaLabel = children === undefined ? "Add rule" : undefined,
     ...props
 }: ActionProps & { groupId?: string | undefined }) {
     const { model } = useQueryBuilder();
@@ -42,6 +45,7 @@ function AddRule({
         <Clickable.Button
             variant="ghost"
             size="sm"
+            aria-label={ariaLabel}
             disabled={state.disabled}
             {...props}
             onClick={() => model.run("rule.add", { groupId: state.nodeId })}
@@ -59,6 +63,7 @@ function AddRule({
 function AddGroup({
     groupId,
     children,
+    "aria-label": ariaLabel = children === undefined ? "Add group" : undefined,
     ...props
 }: ActionProps & { groupId?: string | undefined }) {
     const { model } = useQueryBuilder();
@@ -69,6 +74,7 @@ function AddGroup({
         <Clickable.Button
             variant="ghost"
             size="sm"
+            aria-label={ariaLabel}
             disabled={state.disabled || refused}
             {...props}
             onClick={() => model.run("group.add", { groupId: state.nodeId })}
