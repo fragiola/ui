@@ -1,0 +1,209 @@
+---
+title: "Pivot Table"
+description: "A headless pivot table: records grouped down the rows and across the columns, subtotals and totals, collapsible groups, filters and a field list that drags, styled by the pivot family."
+---
+
+<InstallCommand item="pivot-table" />
+
+<Example id="pivot-table" />
+
+## What it installs
+
+[Pivot Table](https://fragiola.com/pivot-table) is a headless pivot table: records grouped down the rows and across the columns, every cell an aggregator's value (a sum, a count, an average, a share of the total, …), subtotals and grand totals, collapsible groups, filters and orders, a field list whose fields move between its areas by pointer or keyboard, one tab stop with a roving focus over the table, virtualization for thousands of lines and CSV, TSV and JSON exports. It renders no control and writes no text: the field list's controls and every word are the app's, wired by its part hooks. The item adds `@fragiola/pivot-table-react@^0.1.0` to your dependencies (the range this layer is written for; the package is `0.x`, and a minor may break) and writes the styled layer over it:
+
+- `components/ui/pivot-table.tsx`: one export, `PivotTable`, with the package's parts under the same names, each wearing its member of the `pivot` family, the layout pieces and controls the package leaves to the app, and `PivotTable.Template.Simple`;
+- `components/ui/pivot-table/`: the parts, the layout pieces (`layout.tsx`), the controls (`controls/`), the default words and number formats (`labels.ts`) and the template;
+- `components/families/pivot.ts`: the family.
+
+It also installs the registry items the controls are made of: `clickable`, `popover`, `field`, `input`, `checkbox` and `select`.
+
+The model and everything around it are the package's: `createPivotTableModel`, the part hooks (`useGroupToggle`, `useFieldFilter`, `useValueControls`, `useOrderControl`, `useCell`, …), `usePivotTableState`, `usePivotTableRef`, the types, and on their own subpaths `dragAndDrop` (`/drag-and-drop`), `virtualization` (`/virtualization`), the exports (`/export`), the statistics aggregators (`/aggregators/stats`) and derived fields (`/derive`). Import them from the package. Commands, undo, persistence and the full API are in [Pivot Table's documentation](https://fragiola.com/pivot-table).
+
+## Template.Simple
+
+`PivotTable.Template.Simple` renders the whole pivot table from its records and fields: the field list — the fields not in use, the rows, the columns and the values, each a labelled area of chips: a field with its filter, a value with its aggregator menu, "None" in an empty one — over the table in its frame: the corner, the column headers, the row headers (a group's with its collapse chevron, indented by its depth) and the value cells, formatted by their aggregator's kind. Drag a field to another area, or press Space on it, the arrow keys, then Enter.
+
+```tsx
+const FIELDS = [
+    { name: "region", label: "Region" },
+    { name: "year", label: "Year" },
+    { name: "revenue", label: "Revenue", areas: ["values"] },
+];
+
+<PivotTable.Template.Simple
+    records={sales}
+    fields={FIELDS}
+    defaultConfig={{
+        version: 1,
+        rows: ["region"],
+        cols: ["year"],
+        values: [{ id: "revenue", aggregator: "sum", fields: ["revenue"] }],
+    }}
+    aria-label="Revenue by region and year"
+    onConfigChange={(document) => save(document)}
+/>
+```
+
+It takes six props of its own: `records`, `fields` (the model's fields — their datatype and the areas they may take — each with an optional `label`: the package keeps no label, so this is where the template and the controls read them), `defaultConfig` (the document to start from), `onConfigChange` (the document after every change), `aria-label` (the table's name, "Pivot table" unless given) and `className`, which goes to the root. Everything else is forwarded to `PivotTable.Root`: a controlled `config`, `aggregators`, `features` (`dragAndDrop()` unless given — `[]` keeps the fields still), `onAnnounce`, `pivotTableRef` and a `model` of your own, made with `createPivotTableModel`, in which case `fields` only names the fields.
+
+Its words are English defaults: the areas "Fields", "Rows", "Columns" and "Values", a value "Sum of Revenue", a total "Total", a subtotal line "Europe total", the missing key "(blank)", a field's filter "Filter Region" and a group's chevron "Collapse Europe" or "Expand Europe". A pivot in another language copies the template and `labels.ts`.
+
+## Subtotals and collapsing
+
+Every group of the rows (and of the columns) has its own line, its subtotal, in medium weight, and a chevron that collapses it; the grand totals close the table, bold on `soft`. The document says which groups start collapsed (`collapsed`), whether the totals show (`totals`) and how the row headers are laid out: one indented tree column (`compact`, a treegrid) or a column per field (`tabular`, a grid). The template forwards `pivotTableRef`, so a toolbar outside the table runs the model's commands.
+
+<Example id="pivot-table-subtotals" />
+
+```tsx
+const table = usePivotTableRef();
+
+<Clickable.Button onClick={() => table.current?.model.run("groups.expand-all", { axis: "rows" })}>
+    Expand all
+</Clickable.Button>
+<PivotTable.Template.Simple records={sales} fields={FIELDS} defaultConfig={CONFIG} pivotTableRef={table} />
+```
+
+## Filters
+
+A field's funnel (`PivotTable.FieldFilter`) opens its values with how many records hold each: search them, leave one out, keep "Only" one, or "Show all". The funnel is `checked` while a filter applies, wherever the field is — a field outside the table filters it too. Filters are part of the document (`filters`), so they start from `defaultConfig` and come back through `onConfigChange`.
+
+<Example id="pivot-table-filters" />
+
+```tsx
+const CONFIG = {
+    version: 1,
+    rows: ["category", "product"],
+    cols: ["year"],
+    values: [{ id: "revenue", aggregator: "sum", fields: ["revenue"] }],
+    filters: { channel: { exclude: ["Marketplace"] }, year: { include: [2024, 2025] } },
+};
+```
+
+## A large data set
+
+`virtualization()`, from the package's own entry, renders only the lines in view (and a few past each edge): `PivotTable.Rows` and `PivotTable.Row` render its window with their spacers, the head and the row headers stay in view, and the keyboard still reaches every cell. The element that scrolls is the root unless the feature is given a `scrollElement`: here it is `PivotTable.Frame`, given a height. The lines are measured as they render, so a density changes their height with no option to set.
+
+<Example id="pivot-table-large" />
+
+```tsx
+const frame = useRef<HTMLDivElement>(null);
+const features = useMemo(() => [virtualization({ scrollElement: () => frame.current })], []);
+
+<PivotTable.Root defaultConfig={CONFIG} records={orders} features={features}>
+    <PivotTable.Frame ref={frame} className="h-96">
+        <PivotTable.Table aria-label="Units by region, country, product and month">
+            <PivotTable.Head>
+                <PivotTable.Cols>{renderHeadRow}</PivotTable.Cols>
+            </PivotTable.Head>
+            <PivotTable.Body>
+                <PivotTable.Rows>{renderBodyRow}</PivotTable.Rows>
+            </PivotTable.Body>
+        </PivotTable.Table>
+    </PivotTable.Frame>
+</PivotTable.Root>
+```
+
+`PivotTable.Cols`, `PivotTable.Rows`, `PivotTable.Row` and `PivotTable.Area` call their children function once per item: declare it outside the component (or in a `useCallback`), so a change calls it again only for the items that changed.
+
+```tsx
+function renderHeadRow(rowIndex: number) {
+    return <PivotTable.Row rowIndex={rowIndex}>{renderCell}</PivotTable.Row>;
+}
+
+function renderBodyRow(row: BodyRow) {
+    return <PivotTable.Row rowIndex={row.rowIndex}>{renderCell}</PivotTable.Row>;
+}
+
+function renderCell(cell: GridCell) {
+    if (cell.part === "corner") return <PivotTable.Corner />;
+    if (cell.part === "header-cell") return <PivotTable.HeaderCell cell={cell}>{renderHeader}</PivotTable.HeaderCell>;
+    return <PivotTable.Cell cell={cell}>{(state) => String(state.value ?? "")}</PivotTable.Cell>;
+}
+
+const renderHeader = (state: HeaderCellState) => (
+    <PivotTable.HeaderLabel>
+        <PivotTable.Toggle header={state} label={String(state.key.at(-1) ?? "Total")} />
+        {String(state.key.at(-1) ?? "Total")}
+    </PivotTable.HeaderLabel>
+);
+```
+
+## Export
+
+The computed table is one read, `model.get("table")`, and the package's `/export` entry writes it as TSV, CSV or JSON, laid out as the table shows it. Make the model in the app, hand it to the template, and read the table beside it with `usePivotTableState`: every change of the field list, a filter or a collapse rewrites the text.
+
+<Example id="pivot-table-export" />
+
+```tsx
+import { toTsv } from "@fragiola/pivot-table-react/export";
+
+const [model] = useState(() => createPivotTableModel(CONFIG, { records, fields: FIELDS, features: [dragAndDrop()] }));
+const tsv = usePivotTableState((read) => toTsv(read.get("table")), { model });
+
+<PivotTable.Template.Simple model={model} fields={FIELDS} />
+```
+
+## Composing the parts
+
+Template.Simple is one arrangement; the parts make any other — the field list in a sidebar, in a popover, or left out.
+
+| Part | Source |
+|---|---|
+| `Root`, `Areas`, `Area`, `Field`, `Value`, `Table`, `Head`, `Row`, `Corner`, `HeaderCell`, `Body`, `Cell` | the package's part + its `pivot` member; `HeaderCell` also indents a compact row header by its depth (`--pivot-depth`) |
+| `Cols`, `Rows` | the package's own: they render no element |
+| `DropIndicator`, `DragPreview` | the drag and drop entry's parts + their members: put a `DropIndicator` inside each area (through its `render`), a `DragPreview` inside the root |
+| `Frame` | a `div` + the `frame` member: the table's scroll frame |
+| `Zone`, `AreaLabel`, `AreaEmpty` | a `div` or `span` + its member: an area with its label above it, the label, what an empty area says |
+| `FieldLabel`, `HeaderLabel` | a `span` + its member: a chip's label, a header's content |
+| `Toggle` | `Clickable` on `useGroupToggle`: the chevron, named "Collapse" or "Expand" and the header's label; a leaf row header's room |
+| `FieldFilter` | `Popover`, `Field` + `Input`, `Checkbox` and `Clickable` on `useFieldFilter` |
+| `ValueMenu` | `Popover`, `Select` and `Clickable` on `useValueControls` |
+| `Template.Simple` | all of the above |
+
+Every part of the package forwards `render`, `ref`, its handlers, the generic types and the rest of its props, and takes a `className` given as a string or as a function of the part's state. A control keeps the registry item's own `data-slot`.
+
+## State styling
+
+The package emits its state as `data-*` attributes and the family reads them with Tailwind's data variants.
+
+| state | attribute | look |
+|---|---|---|
+| a column or a row header | `data-axis` on a header cell | a column header ten spacing steps tall on the head's `soft`; a row header nine, on its row, with a rule at its end |
+| a subtotal | `data-subtotal` on a group's line and its cells | `contrast` in medium weight |
+| a grand total | `data-total` on its line, headers and cells | bold on `soft` |
+| collapsed, expanded | `data-expanded` / `data-collapsed` on a group's toggle | the chevron at the inline end, turned a quarter when expanded |
+| a missing key | `data-missing` on a header | its label in italics |
+| focused | the DOM focus on a header or a cell | the `ring` outline inside it |
+| filtered | `data-checked` on `FieldFilter` (the layer's, from the hook) | the funnel `checked` |
+| held | `data-dragging` on the root and the dragged field | the field dimmed; no text selection |
+| a drop into an area | `data-drop-target` on the area | the dashed `ring` drop outline over a light `ring` fill |
+| where it lands | `data-orientation` on `DropIndicator` | a 2px `ring` line; in the unused area a `ring` box |
+
+## Palette
+
+The family declares no palette: a pivot sits in any surface and paints from the palette in scope, so a palette class on the root (`Template.Simple`'s `className`) — or on anything around it — re-tints every part: the head, the totals, the chips, the rings and the drop marks.
+
+```tsx
+<PivotTable.Template.Simple records={sales} fields={FIELDS} defaultConfig={CONFIG} className="palette-surface-blue" />
+```
+
+## Density and RTL
+
+Density reaches the cells' heights and padding, the chips, the areas and the indentation, one tree level (four spacing steps) per depth; the radius, typography, elevation and motion axes reach the corners, the text and icons, the popups and the transitions. With `virtualization()` the lines are measured, so they follow the density; the estimates (`estimateRowSize`, `estimateColSize`) and the drag's threshold are the package's pixels.
+
+Nothing to configure for right to left: the row headers sit at the right, the chevrons point at the inline end and mirror, the indentation steps in from the right and the drop line follows the areas' reading order.
+
+## Accessibility
+
+The table is a `treegrid` in the compact layout (each row group a `row` with its `aria-level` and `aria-expanded`) and a `grid` in the tabular one, with native `table` elements, spans and headers. Its words are yours:
+
+- **Names**: name the table (`aria-label`; the template's "Pivot table" unless given) and every area (the template names each by its label). The controls are named by the field or the header they act on: "Filter Region", "Collapse Europe".
+- **Announcements**: `onAnnounce` gives each command and drag step as data (`{ kind, field, to }`); say it in a live region, in your words. The template forwards it and says nothing itself.
+
+## Keyboard
+
+The table is one tab stop with a roving focus: the arrow keys move between the headers and the cells, Home and End to the first and last stop of a row, Ctrl+Home and Ctrl+End of the table, PageUp and PageDown a page of rows. On a group header, Enter or Space collapses or expands it; in the compact layout Right expands a group (or goes into it) and Left collapses it (or goes to its parent). With `dragAndDrop()` each field is a tab stop of its own: Space grabs it, the arrow keys go through the places it may take, Enter drops and Escape cancels. The bindings are the package's: see [Pivot Table's documentation](https://fragiola.com/pivot-table).
+
+## Parts
+
+`Template.Simple`, `Root`, `Areas`, `Area`, `Field`, `Value`, `Table`, `Head`, `Cols`, `Rows`, `Row`, `Corner`, `HeaderCell`, `Body`, `Cell`, `DropIndicator`, `DragPreview`, `Frame`, `Zone`, `AreaLabel`, `AreaEmpty`, `FieldLabel`, `HeaderLabel`, `Toggle`, `FieldFilter`, `ValueMenu`.
