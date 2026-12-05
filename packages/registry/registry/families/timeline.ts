@@ -130,7 +130,7 @@ const scaleRow = tv({
 
 // A scale cell: its label secondary `text-xs` at the header's weight, a
 // `line` rule on its inline end; a day's or an hour's centred. Today's in
-// `contrast` (a day's or an hour's on the floor's `base`); a non-working one (`workingTime()`)
+// `contrast` at the header's weight (Event Calendar's column header) (a day's or an hour's on the floor's `base`); a non-working one (`workingTime()`)
 // striped with `line` hairlines.
 const scaleCell = tv({
     base: [
@@ -140,7 +140,7 @@ const scaleCell = tv({
         text-xs font-medium select-none
         data-[unit=day]:justify-center data-[unit=hour]:justify-center
         data-non-working:bg-[repeating-linear-gradient(-45deg,var(--palette-line)_0_1px,transparent_1px_--spacing(1.5))]
-        data-today:font-semibold data-today:text-palette-contrast
+        data-today:text-palette-contrast
         data-[unit=day]:data-today:bg-palette-base
         data-[unit=hour]:data-today:bg-palette-base
     `,
@@ -206,11 +206,12 @@ const cell = tv({
 });
 
 // The name column (the first): as wide as the name, indented by its row's
-// level — the tree's four steps per level, plus two — with the toggle
+// level — the tree's four steps per level, plus three: a grid cell's `px-3`,
+// where a tree row's two sit inside its root's one — with the toggle
 // before the name; a summary's name at medium weight.
 const nameCell = tv({
     base: `
-        w-(--gantt-name) ps-[calc((var(--gantt-level,1)-1)*var(--spacing)*4+var(--spacing)*2)]
+        w-(--gantt-name) ps-[calc((var(--gantt-level,1)-1)*var(--spacing)*4+var(--spacing)*3)]
         text-palette-contrast group-data-summary/timeline-row:font-medium
     `,
 });
@@ -399,7 +400,7 @@ const baseline = tv({
 // above the sticky list cells, under the scale. Refused: `danger`.
 const dropIndicator = tv({
     base: `
-        z-1 border-palette-ring
+        pointer-events-none z-1 border-palette-ring
         not-data-[drop-position=inside]:-mt-px
         not-data-[drop-position=inside]:border-t-2
         data-[drop-position=inside]:rounded-md

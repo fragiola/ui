@@ -81,14 +81,21 @@ function withRefused<State extends { invalid: boolean }>(
 // The flow: owns the model and the engine, and fills the box it is given
 // (a default height until the app gives one). A `group` (the package sets
 // no role): name it with `aria-label`. Put the Background, the Viewport and
-// the panels (Controls, MiniMap, a Panel) inside.
+// the panels (Controls, MiniMap, a Panel) inside. With drag() in its
+// `features`, it marks itself `data-draggable` (the nodes' grab cursor): the
+// one attribute the layer adds. A `model` of the app's carries its own
+// features, which the Root cannot read: give the attribute yourself.
 function Root<
     T extends FlowTypes = AnyTypes,
     F extends FlowFeatures = readonly [],
 >({ className, ...props }: RootProps<T, F>) {
+    const draggable = (props.features ?? []).some(
+        (feature) => feature.name === "drag",
+    );
     return (
         <FlowPrimitive.Root<T, F>
             data-slot="flow"
+            data-draggable={draggable ? "" : undefined}
             role="group"
             className={withClass(graph.root(), className)}
             {...props}

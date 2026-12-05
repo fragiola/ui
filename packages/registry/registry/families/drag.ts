@@ -167,10 +167,8 @@ const placeholder = tv({
 const handle = tv({
     base: [
         foundation.focus(),
+        foundation.grip(),
         `
-        inline-flex size-6 shrink-0 items-center justify-center rounded-md
-        text-palette-accent/85 transition-colors duration-150
-        [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-icon
         not-data-dnd-disabled:hover:bg-palette-soft
         not-data-dnd-disabled:hover:text-palette-contrast
         data-dnd-dragging:bg-palette-soft data-dnd-dragging:text-palette-contrast

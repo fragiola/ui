@@ -166,10 +166,8 @@ const content = tv({
 const dragHandle = tv({
     base: [
         foundation.focus(),
+        foundation.grip(),
         `
-        inline-flex size-6 shrink-0 items-center justify-center rounded-md
-        text-palette-accent/85 transition-colors duration-150
-        [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-icon
         data-draggable:hover:bg-palette-soft
         data-draggable:hover:text-palette-contrast
         data-dragging:bg-palette-soft data-dragging:text-palette-contrast
@@ -262,16 +260,20 @@ const dragSource = tv({
     ],
 });
 
-// What follows the pointer while it brings a new item: a lifted card. Over
+// What follows the pointer while it brings a new item: a lifted card, the
+// overlay tier (`foundation.overlay`) at a held item's `scale-102`, as DnD's
+// overlay. Over
 // the grid the placeholder shows where it lands, so the card fades out —
 // unless the grid refuses it there, when it stays, in danger (`refused`).
 const dragPreview = tv({
-    base: `
-        palette-raised rounded-lg border border-palette-line bg-palette-base
-        px-3 py-2 text-sm font-medium text-palette-contrast shadow-lg
+    base: [
+        foundation.overlay(),
+        `
+        px-3 py-2 text-sm font-medium scale-102
         transition-opacity duration-150
         data-over:not-data-drop-refused:opacity-0
     `,
+    ],
 });
 
 // A drop the grid refuses: the danger palette, added by Root and DragPreview

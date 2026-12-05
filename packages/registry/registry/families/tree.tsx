@@ -159,6 +159,7 @@ const dropIndicator = tv({
         data-[drop-position=inside]:not-data-[depth=0]:-ms-3
         data-[drop-position=inside]:rounded-md
         data-[drop-position=inside]:border-2
+        data-[drop-position=inside]:bg-palette-ring/15
     `,
 });
 

@@ -23,10 +23,15 @@ import { chromium, type Frame, type Page } from "playwright";
 //   - two tones, in both schemes: the frame differs from the inset; the
 //     canvas (`[data-stage]`) and the cards are one colour (white in
 //     light), the cards set apart by a visible border; no card is raised
-//   - the band: no panel has a title or a description; every panel's
-//     content stays inside its rounded border (nothing overflows the panel,
-//     nothing visible lies outside it); the data grid's header row and rows
-//     span its whole width, and its pager lies inside the panel
+//   - the band: the eleven special components in ten panels (Tree shares
+//     Splitter's), each found by its root's `data-slot`, in rows of ten
+//     columns lined up with the masonry's; no panel has a title or a
+//     description; each component spans its panel's width (less the
+//     panel's inset); every panel's content stays inside its rounded border
+//     (nothing overflows the panel, nothing visible lies outside it); the
+//     data grid's header row and rows span its whole width, and its pager
+//     lies inside the panel. Checked again after the design changes to the
+//     largest density and type scale, full radius and RTL
 //   - the inset: rounded at every corner, the docs' 0.5rem margin on all
 //     four sides
 //   - the panel: no <header>; the links, the actions, the controls and Get
@@ -281,14 +286,64 @@ async function tones(create: Frame, preview: Frame, scheme: string) {
 // outside its panel only where it is visible: clipped by every scroller
 // between it and the panel (a virtualized grid's rows below its body are
 // not outside).
+// Each panel by its accessible name, with the `data-slot` of every
+// component it shows; the first is the root that spans the panel (DnD's
+// parts render on the app's elements, so its board has no root of its own:
+// `null`).
+const PANELS: Record<string, { root: string | null; slots: string[] }> = {
+    Dockable: { root: "dockable", slots: [] },
+    "Data Grid": { root: "data-grid", slots: [] },
+    "Grid Layout": { root: "grid-layout", slots: [] },
+    "Tree · Splitter": { root: "splitter-group", slots: ["tree"] },
+    "Event Calendar": { root: "event-calendar", slots: [] },
+    Flow: { root: "flow", slots: [] },
+    "Query Builder": { root: "query-builder", slots: [] },
+    Gantt: { root: "gantt", slots: [] },
+    "Pivot Table": { root: "pivot-table", slots: [] },
+    DnD: { root: null, slots: ["dnd-list", "dnd-item", "dnd-drag-handle"] },
+};
+
 async function band(preview: Frame, at: string) {
-    const report = await preview.evaluate(() => {
+    const report = await preview.evaluate((specs) => {
         const panels = [
             ...document.querySelectorAll<HTMLElement>("[data-band-panel]"),
         ];
         return panels.map((panel) => {
             const name = panel.getAttribute("aria-label") ?? "?";
             const box = panel.getBoundingClientRect();
+            const spec = specs[name];
+            const missing: string[] = [];
+            let width: string | null = null;
+            if (spec) {
+                for (const slot of spec.root
+                    ? [spec.root, ...spec.slots]
+                    : spec.slots)
+                    if (!panel.querySelector(`[data-slot="${slot}"]`))
+                        missing.push(slot);
+                const component = spec.root
+                    ? panel.querySelector<HTMLElement>(
+                          `[data-slot="${spec.root}"]`,
+                      )
+                    : null;
+                if (component) {
+                    // the panel's width less the padding of every box
+                    // between it and the component: the component fills it
+                    let room = panel.clientWidth;
+                    for (
+                        let a = component.parentElement;
+                        a && a !== panel;
+                        a = a.parentElement
+                    ) {
+                        const s = getComputedStyle(a);
+                        room -=
+                            Number.parseFloat(s.paddingLeft) +
+                            Number.parseFloat(s.paddingRight);
+                    }
+                    const w = component.getBoundingClientRect().width;
+                    if (Math.abs(w - room) > 1)
+                        width = `${Math.round(w)}px of ${Math.round(room)}px`;
+                }
+            }
             const titled =
                 panel.querySelector(
                     ":scope > header, :scope > h1, :scope > h2, :scope > h3, :scope > p",
@@ -360,6 +415,12 @@ async function band(preview: Frame, at: string) {
             }
             return {
                 name,
+                left: box.left,
+                right: box.right,
+                top: box.top,
+                known: spec !== undefined,
+                missing,
+                width,
                 titled,
                 overflow,
                 outside,
@@ -367,10 +428,46 @@ async function band(preview: Frame, at: string) {
                 hasGrid: root !== null,
             };
         });
-    });
-    if (report.length !== 4)
-        problems.push(`${at}: ${report.length} band panels, expected 4`);
+    }, PANELS);
+    const expected = Object.keys(PANELS);
+    const names = report.map((panel) => panel.name);
+    if (report.length !== expected.length)
+        problems.push(
+            `${at}: ${report.length} band panels, expected ${expected.length}`,
+        );
+    for (const name of expected)
+        if (!names.includes(name))
+            problems.push(`${at}: no ${name} panel in the band`);
+    // The rows: panels sharing a top edge; each row starts at the first
+    // row's start and ends at its end, so every row spans the same ten
+    // columns as the masonry below.
+    const rows = new Map<number, typeof report>();
     for (const panel of report) {
+        const top = Math.round(panel.top);
+        rows.set(top, [...(rows.get(top) ?? []), panel]);
+    }
+    const [first] = rows.values();
+    const start = Math.min(...(first ?? []).map((p) => p.left));
+    const end = Math.max(...(first ?? []).map((p) => p.right));
+    for (const row of rows.values()) {
+        const left = Math.min(...row.map((p) => p.left));
+        const right = Math.max(...row.map((p) => p.right));
+        if (Math.abs(left - start) > 1 || Math.abs(right - end) > 1)
+            problems.push(
+                `${at}: the band row of ${row.map((p) => p.name).join(", ")} does not span the grid`,
+            );
+    }
+    for (const panel of report) {
+        if (!panel.known)
+            problems.push(`${at}: an unexpected band panel, ${panel.name}`);
+        if (panel.missing.length > 0)
+            problems.push(
+                `${at}: the ${panel.name} panel has no ${panel.missing.join(", ")}`,
+            );
+        if (panel.width)
+            problems.push(
+                `${at}: the ${panel.name} panel's component spans ${panel.width}`,
+            );
         if (panel.titled)
             problems.push(`${at}: the ${panel.name} panel has a title`);
         if (panel.overflow)
@@ -599,6 +696,10 @@ for (const [width, height] of [
                 `the preview did not apply the design: ${JSON.stringify(applied)}`,
             );
         }
+        // The band again at the largest density and type scale: nothing
+        // clipped, every component still at its panel's width.
+        await settle(preview);
+        await band(preview, `${at} spacious large full rtl`);
         await choose(page, create, "Handle", "ide");
         await page.keyboard.press("Escape");
         const handle = await preview.evaluate(

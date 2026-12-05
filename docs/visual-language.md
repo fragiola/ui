@@ -183,6 +183,28 @@ seam between frameless tabsets; a dashboard card's resize marks sit on its borde
 keep a 40% floor while the card is hovered, and stay at every level (a card's edge has
 no rule to stand in for them).
 
+## Drag, drop and grids (the special components)
+
+The eleven special components answer the same questions with one value each
+(architecture §2, "One design across Special"; `tests/special.test.ts` pins them):
+
+| idea | treatment | where |
+|---|---|---|
+| the grip (a drag handle) | a `size-6` square, the icon secondary, lit `soft` + `contrast` on hover and while held, dimmed while it cannot drag | `foundation.grip`: Grid Layout, DnD, Query Builder |
+| can drag / dragging | the `grab` cursor at rest where it drags, `grabbing` while held | every family that drags |
+| a held item | `shadow-lg`; `scale-102` where its size is no one's geometry (a card, a source, a floating copy) | tile, drag, graph, schedule, timeline, pivot |
+| what it leaves behind | `opacity-50` | DnD's placeholder, a tree row, a calendar event |
+| a floating copy | the overlay tier (`foundation.overlay`), or the chip it copies, lifted | Grid Layout, DnD, Pivot Table |
+| the drop box (where it lands, or what it drops into) | a 2px `ring` stroke over `ring/15`, at the radius of what it frames; dashed or solid as each package tells two drops apart (architecture §2) | every family that drops |
+| the drop line (between two items) | 2px of `ring`, under the pointer | Tree, Query Builder, Pivot Table, Gantt |
+| a selection box | a 1px `ring` stroke over `ring/15` | Flow, Event Calendar |
+| a refused drop | `palette-danger`, a plain class | Grid Layout, DnD, Flow, Gantt |
+| a grid's header | `soft`, ruled by `line`; a column's title `contrast` at `font-medium`, a time axis's labels secondary `text-xs` at the same weight, today in `contrast` | Data Grid, Pivot Table, Event Calendar, Gantt |
+| a grid's cell | `px-3`, secondary text, the `line` rule | Data Grid, Pivot Table, Gantt |
+| a level of a tree | four steps, the first three steps in | Tree, Pivot Table, Gantt |
+| focus inside a grid | the inset ring (`focusInset`) | every grid |
+| the frame | `foundation.panel` | Data Grid, Pivot Table, Flow, Event Calendar, Gantt |
+
 ## Motion
 
 | kind | duration |

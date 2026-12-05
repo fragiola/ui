@@ -176,23 +176,21 @@ const dropIndicator = tv({
     `,
 });
 
-// What follows the pointer during a pointer drag: the field's chip, lifted.
+// What follows the pointer during a pointer drag: the field's chip, lifted
+// as every held item is (`shadow-lg`, `scale-102`).
 // The package places it (`position: fixed`, a transform).
 const dragPreview = tv({
     extend: chip.item,
-    base: "z-50 h-7 cursor-grabbing shadow-lg",
+    base: "z-50 h-7 cursor-grabbing shadow-lg scale-102",
 });
 
 // ─── THE TABLE ──────────────────────────────────────────────────────────────
 
-// The table's frame: `sheet.root`'s, a scroll container (the layer's
-// Frame). With virtualization() it is the element that scrolls — give it a
-// height.
+// The table's frame: `sheet.root`'s panel (`foundation.panel`), a scroll
+// container (the layer's Frame). With virtualization() it is the element
+// that scrolls — give it a height.
 const frame = tv({
-    base: `
-        min-w-0 overflow-auto rounded-lg border border-palette-line
-        bg-palette-base
-    `,
+    base: [foundation.panel(), "min-w-0 overflow-auto"],
 });
 
 // The table: as wide as its columns, at least its frame's width; separate

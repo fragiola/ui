@@ -307,8 +307,10 @@ too; what floats over the canvas (the controls, a toolbar, a panel, the minimap)
 `foundation.raised`, and the controls are a vertical Button Group of icon Clickables. "On"
 is `ring`: a selected node's border and a 1px ring, a selected or focused edge (an SVG
 group draws no outline, so an edge's focus is its line), the handle a connection starts
-at or would end at, the connection line, the selection box (`tile.placeholder`'s box,
-solid). The SVG parts take every colour from the palette's roles (`stroke-palette-*`,
+at or would end at, the connection line, the selection box (a 1px `ring` stroke over
+`ring/15`, Event Calendar's selection). A node shows the grab hand where it drags: the
+Root adds `data-draggable` when its features include `drag()` (Query Builder's
+attribute), and a locked flow (no `data-interactive`) shows none. The SVG parts take every colour from the palette's roles (`stroke-palette-*`,
 `fill-palette-*`, the background's marks in `currentColor` from `text-palette-line`). A
 refused connection is `palette-danger`, added by Handle and ConnectionLine from their
 state, the one state read in React. A resize corner draws `handle.edgeMark`, Grid
@@ -497,8 +499,8 @@ focus is drawn, what "on" and "selected" are. Before the visual-language pass ea
 family answered them in its own words, and the registry read as several designs. The
 answers are written down in **[`visual-language.md`](visual-language.md)**. They live
 in one family, `foundation`, whose members (`focus`, `focusInset`, `fieldFocus`,
-`box`, `hover`, `highlighted`, `checked`, `rail`, `knob`, `disabled`, `secondary`, and the
-surface tiers `panel`, `raised`, `overlay`)
+`box`, `hover`, `highlighted`, `checked`, `rail`, `knob`, `disabled`, `secondary`, `grip`,
+and the surface tiers `panel`, `raised`, `overlay`)
 every other family composes inside its own `tv()`:
 
 ```ts
@@ -508,6 +510,69 @@ const row = tv({ base: [foundation.box(), foundation.fieldFocus(), "…"] });
 `tests/foundation.test.ts` fails when a file other than the foundation spells one of
 its ideas (a `palette-ring` outline, the `soft` hover, the `highlighted` fill, the
 `checked` fill).
+
+### One design across Special
+
+The eleven special families were written one Epic at a time, each comparing itself with
+the closest family before it (S4). Epic #222 compared them all at once, idea by idea,
+and left one value per idea (`visual-language.md`, "Drag, drop and grids"). Where a
+family can compose the value it does, from `foundation` (the owner of an idea three or
+more families use): `grip`, the drag handle's square (Grid Layout, DnD, Query Builder),
+`panel`, the frame (Data Grid, the pivot's table, Flow, Event Calendar, Gantt), `overlay`,
+a card's floating copy (Grid Layout, DnD), `focusInset`, focus inside a grid. Where a
+family reads the idea from its own package's state — a data variant on an attribute only
+that package sets (`data-[drop-position=inside]:`, `data-dnd-dragging:`) — no member can
+be composed, so the value is pinned instead. `tests/special.test.ts` does both: it fails
+when a family spells the grip or the panel frame, and when a family's member for a
+shared idea lacks the idea's value. It also holds every special item to S1–S8's
+mechanical pieces (the item, the pinned range and its release-age exclusion, one
+namespace over the aliased package, one family without variants, one
+`Template.Simple`, the docs page, the overview row, the sidebar entry, the parts and
+matrix scenarios).
+
+Values the audit unified (the families that moved): the drop box's `ring/15` fill
+(Tree's and Query Builder's `inside` box had none); a selection box's `ring/15` (Flow's
+was `ring/10`); a floating copy's `scale-102` (Grid Layout's preview and Pivot Table's
+chip had none, DnD's overlay had it); the item left behind at `opacity-50` (Event
+Calendar's held event was at 60%); the drop line under the pointer (Gantt's was not);
+the first tree level three steps in (Gantt's names were two in, beside list cells at
+`px-3`); today in a time axis's header in `contrast` at the header's weight (Gantt's was
+also `font-semibold`); the frame and the grip composed instead of spelled (Data Grid's
+and the pivot's frames, the three drag handles, Grid Layout's preview). Flow's nodes
+gained the grab hand at rest every other dragging family shows.
+
+Differences that remain, each with its reason:
+
+- **A held item's scale.** `scale-102` lifts a card, a DnD source and every floating
+  copy. A Flow node, a calendar event and a Gantt bar only take the shadow: a node's
+  handles are measured for its edges, and an event's or a bar's extent is its time — a
+  2% wider bar would misstate its dates.
+- **Dashed or solid.** The drop box is one stroke, and each package tells two drops apart
+  with the dash: Dockable dashes a drop at the layout's edge (a new row), Grid Layout and
+  Event Calendar draw solid where an item comes from outside, Query Builder dashes a copy,
+  Gantt draws its preview solid while a bar is held by the keyboard (the bar itself then
+  carries the dashed ring, since a bar is not the focus target: its cell is).
+- **The drop box's radius** is the radius of what it frames: `rounded-md` around a row
+  or an event, `rounded-lg` around a card (Grid Layout) or a group (Query Builder).
+- **Outline or border.** DnD's drop target is drawn as an inset outline, at half strength
+  while a drag it accepts runs, because the target is the app's element and its geometry
+  must not move; every other drop box is an element of its own.
+- **The drop line's stacking.** Gantt's line is `z-1`, above the sticky list cells and
+  under the sticky scale; the others are `z-10` over their rows.
+- **The toggle.** Tree's and Gantt's chevron is `size-4` decoration inside the focused
+  row; Pivot Table's is a `size-5` Clickable, since a pivot's row header is a cell whose
+  toggle takes the press.
+- **The cursor of an event or a bar.** Calendar events and Gantt bars keep the default
+  cursor: a press selects them first, the drag starts past a threshold, and their resize
+  edges carry their own cursors.
+- **Header type.** A column's title (Data Grid, Pivot Table) is `text-sm` in `contrast`;
+  a time axis's labels (Event Calendar's weekdays, Gantt's scale) are secondary
+  `text-xs`, labels of an axis, not titles. Gantt's list header shares the scale's row,
+  so it takes the scale's `text-xs`.
+- **A scale cell's padding.** `px-2` on a day or an hour (a column a few steps wide);
+  `px-3` on every other cell.
+- **The selection rectangle around Flow's selected nodes** is dashed over `ring/5`, not
+  `ring/15`: it lies over the nodes it frames, which must stay readable.
 
 ---
 
@@ -833,6 +898,12 @@ pinned version, and the smoke asserts that the CLI asks for exactly those ranges
 | S6 | Exactly one registry template, `<Name>.Template.Simple`, under the template rules (§3): no style of its own, no appearance props, one `className`, at most 7 flat props, behaviour props forwarded. Every other template is an example. |
 | S7 | A docs page `special/<name>.mdx` with `<InstallCommand item="<name>" />`, a row in `special/overview.mdx`, public examples, and dev scenarios in `scenarios/special/` covering light/dark, a palette swap, density, `dir="rtl"` and the design axes. |
 | S8 | A package younger than pnpm's minimum release age is excluded by exact version in `pnpm-workspace.yaml`, with the reason. The smoke declares the package in its scaffolds, because it runs offline. |
+
+`tests/special.test.ts` holds all eleven items to the rules' mechanical pieces and their
+families to one value per shared idea (§2, "One design across Special"): a new special
+item joins its list, and the test fails until it has every piece. The Create page shows
+all eleven in its band (`examples/react/src/create/preview/band/`), re-themed by every
+design control, and `check:create` finds each one there.
 
 ### Blocks
 

@@ -15,6 +15,7 @@ import { chip } from "../registry/families/chip";
 import { dock } from "../registry/families/dock";
 import { foundation } from "../registry/families/foundation";
 import { graph } from "../registry/families/graph";
+import { pivot } from "../registry/families/pivot";
 import { sheet } from "../registry/families/sheet";
 import { tile } from "../registry/families/tile";
 import { timeline } from "../registry/families/timeline";
@@ -280,10 +281,16 @@ describe("timeline family", () => {
         // A row that cannot expand keeps the toggle's room: the tree's leaf.
         expect(classes(tree.toggle)).toContain("data-leaf:invisible");
         expect(classes(timeline.toggle)).toContain("data-disabled:invisible");
-        // Four steps per level, plus two: the tree's indentation.
+        // Four steps per level: the tree's indentation. The first level
+        // starts three steps in, as a tree row does (its root's one and its
+        // own two) and as every grid cell's `px-3` and Pivot Table's row
+        // headers do.
         expect(tree.row()).toContain("var(--spacing)*4+var(--spacing)*2");
         expect(timeline.nameCell()).toContain(
-            "var(--spacing)*4+var(--spacing)*2",
+            "var(--spacing)*4+var(--spacing)*3",
+        );
+        expect(pivot.headerCell()).toContain(
+            "var(--spacing)*4+var(--spacing)*3",
         );
     });
 
