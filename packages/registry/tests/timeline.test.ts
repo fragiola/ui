@@ -413,8 +413,13 @@ describe("the gantt layer", () => {
         // Each piece imports its own entry, and no other file of the layer
         // but the template imports a feature entry; the zoom's piece runs
         // the model's commands and imports none.
+        // `/drag`'s file is `bar-drag.tsx`: a `drag.tsx` would share its name
+        // with families/drag.ts, and the CLI rewrites an import to the
+        // installed file of the same name.
+        const files: Record<string, string> = { drag: "bar-drag" };
         for (const entry of ["drag", "linking", "baselines", "reorder"]) {
-            const source = (await read(`features/${entry}.tsx`)).replace(
+            const file = files[entry] ?? entry;
+            const source = (await read(`features/${file}.tsx`)).replace(
                 /^\s*\/\/.*$/gm,
                 "",
             );

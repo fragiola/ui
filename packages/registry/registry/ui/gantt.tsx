@@ -1,11 +1,11 @@
 "use client";
 
-import { Baseline } from "./gantt/features/baselines";
 import {
     DragPreview,
     ProgressHandle,
     ResizeHandle,
-} from "./gantt/features/drag";
+} from "./gantt/features/bar-drag";
+import { Baseline } from "./gantt/features/baselines";
 import { LinkHandle, LinkPreview } from "./gantt/features/linking";
 import { DropIndicator } from "./gantt/features/reorder";
 import { ZoomControl } from "./gantt/features/zoom";

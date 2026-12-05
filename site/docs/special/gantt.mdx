@@ -12,7 +12,7 @@ description: "A task list beside a timeline: summaries, milestones and links; mo
 [Gantt](https://fragiola.com/gantt) is a headless Gantt chart: a model of tasks, links and settings with its commands, a task treegrid beside a virtualized timeline, with the roving focus, the window and the gestures done by its engine, and opt-in features — selection, drag, linking, zoom, working time, auto-scheduling, the critical path, baselines and reorder — each from its own entry, so a chart ships only what it imports. It paints nothing and writes no text. The item adds `@fragiola/gantt-react@^0.1.0` to your dependencies (the range this layer is written for; the package is `0.x`, and a minor may break) and writes the styled layer over it:
 
 - `components/ui/gantt.tsx`: one export, `Gantt`, with the package's parts under the same names, each wearing its member of the `timeline` family, the feature entries' parts, the pieces the package leaves to the app, and `Gantt.Template.Simple`;
-- `components/ui/gantt/`: the parts, the pieces of the layer's own (`layout.tsx`), the feature parts (`features/drag.tsx`, `features/linking.tsx`, `features/baselines.tsx`, `features/reorder.tsx`, each importing only its entry, and `features/zoom.tsx`, the zoom's buttons) and the template;
+- `components/ui/gantt/`: the parts, the pieces of the layer's own (`layout.tsx`), the feature parts (`features/bar-drag.tsx`, `features/linking.tsx`, `features/baselines.tsx`, `features/reorder.tsx`, each importing only its entry, and `features/zoom.tsx`, the zoom's buttons) and the template;
 - `components/families/timeline.ts`: the family.
 
 It also installs the registry items the layer is made of: `clickable` and `button-group`.

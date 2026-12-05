@@ -101,7 +101,9 @@ Recorded as the package's, never patched from here (`../gantt` is untouched):
 - **Item `gantt`, namespace `Gantt`, family `timeline`**, as the Epic set.
 - **Files**: the core parts in `ui/gantt/parts.tsx`, the layer's pieces in `layout.tsx`, the
   feature parts in `features/` (one per entry with parts, plus `zoom.tsx`), the template in
-  `templates/`.
+  `templates/`. `/drag`'s file is `features/bar-drag.tsx`: the CLI rewrites an import to the
+  installed file of the same name, so a `drag.tsx` turned Drag and Drop's
+  `@/components/families/drag` into the gantt file (caught by `registry:smoke`).
 - **The bar** is the Badge's soft chip with an `accent` progress, not the Epic's solid
   `accent` bar with a `contrast` progress (see "Not shared").
 - **The row height** is kept by the Root on nine steps (Data Grid's row), measured from

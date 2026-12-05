@@ -15,7 +15,11 @@ import { drag } from "@fragiola/gantt-react/drag";
 import { linking } from "@fragiola/gantt-react/linking";
 import { selection } from "@fragiola/gantt-react/selection";
 import * as React from "react";
-import { DragPreview, ProgressHandle, ResizeHandle } from "../features/drag";
+import {
+    DragPreview,
+    ProgressHandle,
+    ResizeHandle,
+} from "../features/bar-drag";
 import { LinkHandle, LinkPreview } from "../features/linking";
 import { ListHeader, ListSpacer, TaskName } from "../layout";
 import {

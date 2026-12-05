@@ -3247,9 +3247,9 @@
                     "target": "@ui/gantt/layout.tsx"
                 },
                 {
-                    "path": "registry/ui/gantt/features/drag.tsx",
+                    "path": "registry/ui/gantt/features/bar-drag.tsx",
                     "type": "registry:ui",
-                    "target": "@ui/gantt/features/drag.tsx"
+                    "target": "@ui/gantt/features/bar-drag.tsx"
                 },
                 {
                     "path": "registry/ui/gantt/features/linking.tsx",
