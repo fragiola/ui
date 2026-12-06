@@ -1,8 +1,8 @@
 # Registry smoke test
 
-Installs every registry item with the real shadcn CLI (the exact version in
-`package.json`) into four throwaway projects — Next and Vite, each with and
-without `src/` — and fails if:
+Installs every registry item of every base with the real shadcn CLI (the
+exact version in `package.json`) into four throwaway projects — Next and Vite,
+each with and without `src/` — and fails if:
 
 - any request leaves for a host other than the local registry (for example
   `ui.shadcn.com`, which is where a bare `registryDependencies` name goes);
@@ -15,14 +15,19 @@ without `src/` — and fails if:
 - the CLI installs anything but exactly the packages items pin to a range.
 
 ```bash
-pnpm registry:smoke            # from the repo root; builds dist/r first
-pnpm registry:smoke -- --keep  # keep the projects to inspect them
+pnpm registry:smoke               # from the repo root; builds dist/r first
+pnpm registry:smoke --base base   # one base only (CI runs one job per base)
+pnpm registry:smoke -- --keep     # keep the projects to inspect them
 ```
 
 ## How it works
 
-- `dist/r` is served on `127.0.0.1`, and `components.json` points
-  `@fragiola` at it.
+- One base at a time, its four projects installed at once. Each project has
+  its own local registry server, proxy and npm log, so whatever one of them
+  records is reported under its own label, and each report prints whole when
+  its install ends (the order of the four lines varies).
+- The base's output (`dist/r`, or `dist/r/<base>`) is served on `127.0.0.1`,
+  and `components.json` points `@fragiola` at it.
 - `HTTP_PROXY`/`HTTPS_PROXY` point at a local proxy that records and refuses
   every request, so nothing external is reachable and every attempt is
   reported. `NO_PROXY` exempts only the local registry.
