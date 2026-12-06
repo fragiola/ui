@@ -30,3 +30,6 @@ Thumbs.db
 
 # Per-base tsconfigs written by typecheck-bases.ts
 tsconfig.*.tmp.json
+
+# Left by an interrupted styles test (apps/playground)
+.tmp-styles-test-*/
