@@ -35,8 +35,8 @@
 // focus.
 //
 // Focus is `focusInset` on the cell: the grid packs its cells, so the ring is
-// drawn inside, following the cell's control radius (a circle at
-// `data-radius="full"`).
+// drawn inside, following the cell's radius: a day is an item in its grid
+// (`rounded-md`, architecture §4 "Radius roles"), never a circle.
 //
 // Zero variants, like every family.
 
@@ -95,7 +95,7 @@ const cell = tv({
         foundation.focusInset(),
         `
         group/cell relative size-9 p-0 text-center align-middle
-        rounded-control
+        rounded-md
         `,
     ],
 });
@@ -105,7 +105,7 @@ const cell = tv({
 const monthCell = tv({
     base: [
         foundation.focusInset(),
-        "group/cell relative h-control w-20 p-0 text-center align-middle rounded-control",
+        "group/cell relative h-control w-20 p-0 text-center align-middle rounded-md",
     ],
 });
 
@@ -119,7 +119,7 @@ const item = tv({
         foundation.disabled(),
         `
         relative flex size-full cursor-pointer select-none items-center
-        justify-center rounded-control tabular-nums
+        justify-center rounded-md tabular-nums
         transition-colors duration-150
         data-unavailable:line-through
         `,
@@ -133,7 +133,7 @@ const band = tv({
     base: `
         pointer-events-none absolute inset-y-0 inset-x-0 bg-palette-soft
         data-[edge=start]:start-1/2 data-[edge=end]:end-1/2
-        group-first/cell:rounded-s-control group-last/cell:rounded-e-control
+        group-first/cell:rounded-s-md group-last/cell:rounded-e-md
         group-has-data-range-preview/calendar:hidden
     `,
 });
@@ -143,7 +143,7 @@ const band = tv({
 const preview = tv({
     base: `
         pointer-events-none absolute inset-0 bg-palette-soft/50
-        group-first/cell:rounded-s-control group-last/cell:rounded-e-control
+        group-first/cell:rounded-s-md group-last/cell:rounded-e-md
     `,
 });
 
@@ -161,7 +161,7 @@ const preset = tv({
         foundation.focus(),
         foundation.disabled(),
         `
-        flex h-8 w-full cursor-pointer items-center rounded-control px-3
+        flex h-8 w-full cursor-pointer items-center rounded-md px-3
         text-start text-sm text-palette-accent transition-colors duration-150
         `,
     ],

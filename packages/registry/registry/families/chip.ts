@@ -2,7 +2,7 @@
 // Tags Input's tags, a Tag Group's tags (Epic #172).
 //
 // Origin: the Combobox's Chip wrote its look in place (a soft badge: `soft`
-// fill, `contrast` text, `rounded-md`, `text-xs`). A Tags Input's tags must
+// fill, `contrast` text, `rounded-pill`, `text-xs`). A Tags Input's tags must
 // look the same, and a Tag Group's too, so the look moved here once instead
 // of being copied (the Epic's risk). The type is the badge's (`text-xs
 // font-medium`, docs/visual-language.md "Type").
@@ -39,7 +39,7 @@ const item = tv({
         foundation.focus(),
         foundation.focusNested(),
         `
-        inline-flex max-w-full items-center gap-1 rounded-md bg-palette-soft
+        inline-flex max-w-full items-center gap-1 rounded-pill bg-palette-soft
         px-2 py-0.5 text-xs font-medium text-palette-contrast
         transition-colors duration-150
         data-editing:bg-transparent
@@ -54,7 +54,7 @@ const tag = tv({
 });
 
 const remove = tv({
-    base: "-me-1 shrink-0 rounded-sm text-inherit hover:bg-current/15",
+    base: "-me-1 shrink-0 rounded-pill text-inherit hover:bg-current/15",
 });
 
 const input = tv({

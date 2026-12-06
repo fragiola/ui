@@ -245,7 +245,7 @@ const timelineCell = tv({
 
 // A task's bar (its inline place the package's): two steps inside its row
 // on the block axis, the Badge's soft chip — `soft` behind `accent`, a
-// `line` edge, `rounded-md` — with its progress in `accent`. A summary is a
+// `line` edge, `rounded-sm` (an item on the grid) — with its progress in `accent`. A summary is a
 // thinner `accent` bar, a milestone an `accent` diamond on its date (a
 // `before:` mark, centred on the bar's start, which is the date). A
 // selected bar has `ring`'s 2px ring; a held one lifts (`tile.item`'s
@@ -254,12 +254,12 @@ const timelineCell = tv({
 // handles read.
 const bar = tv({
     base: `
-        group/timeline-bar inset-y-2 flex items-center rounded-md border
+        group/timeline-bar inset-y-2 flex items-center rounded-sm border
         border-palette-line bg-palette-soft text-xs font-medium
         text-palette-accent select-none
         transition-[background-color,border-color,box-shadow,opacity]
         duration-150 motion-reduce:transition-none
-        data-summary:inset-y-3.5 data-summary:rounded-sm
+        data-summary:inset-y-3.5
         data-summary:border-palette-accent data-summary:bg-palette-accent
         data-milestone:inset-y-0 data-milestone:overflow-visible
         data-milestone:border-0 data-milestone:bg-transparent
@@ -324,7 +324,7 @@ const resizeHandle = tv({
         absolute inset-y-0 z-1 w-2 cursor-ew-resize touch-none
         data-[edge=start]:start-0 data-[edge=end]:end-0
         after:absolute after:inset-y-1 after:start-0.5 after:w-1
-        after:rounded-full after:bg-palette-base after:ring-1
+        after:rounded-pill after:bg-palette-base after:ring-1
         after:ring-palette-accent/40 after:opacity-0
         after:transition-opacity after:duration-150
         group-hover/timeline-bar:after:opacity-100
@@ -358,7 +358,7 @@ const progressHandle = tv({
 // keyboard drag (`data-grabbed`). Refused: `danger`.
 const dragPreview = tv({
     base: `
-        before:absolute before:inset-x-0 before:inset-y-2 before:rounded-md
+        before:absolute before:inset-x-0 before:inset-y-2 before:rounded-sm
         before:border-2 before:border-dashed before:border-palette-ring
         before:bg-palette-ring/15
         data-grabbed:before:border-solid
@@ -391,7 +391,7 @@ const linkPreview = tv({
 // `line` ghost under the bar — one step tall, in the step between the bar
 // and the row's edge.
 const baseline = tv({
-    base: "bottom-1 h-1 rounded-full bg-palette-line",
+    base: "bottom-1 h-1 rounded-pill bg-palette-line",
 });
 
 // Where a dragged row lands (`reorder()`, its place the package's):
@@ -403,7 +403,6 @@ const dropIndicator = tv({
         pointer-events-none z-1 border-palette-ring
         not-data-[drop-position=inside]:-mt-px
         not-data-[drop-position=inside]:border-t-2
-        data-[drop-position=inside]:rounded-md
         data-[drop-position=inside]:border-2
         data-[drop-position=inside]:bg-palette-ring/15
     `,

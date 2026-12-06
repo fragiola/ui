@@ -161,16 +161,16 @@ const value = tv({ extend: chip.item, base: "h-7 min-w-0 px-0.5" });
 
 // Where a drag would drop (see the header). The package places it; the
 // family gives the line its thickness and centres it on its offset: 2px
-// `ring`, rounded caps. In the unused area there is no line: the box
+// `ring`, square as every drop line. In the unused area there is no line: the box
 // covers the area, Dockable's drop box.
 const dropIndicator = tv({
     base: `
-        pointer-events-none z-10 rounded-full bg-palette-ring
+        pointer-events-none z-10 bg-palette-ring
         data-[orientation=vertical]:w-0.5
         data-[orientation=vertical]:-ms-px
         data-[orientation=horizontal]:h-0.5
         data-[orientation=horizontal]:-mt-px
-        not-data-orientation:rounded-md not-data-orientation:border-2
+        not-data-orientation:rounded-lg not-data-orientation:border-2
         not-data-orientation:border-palette-ring
         not-data-orientation:bg-palette-ring/15
     `,
@@ -289,7 +289,7 @@ const toggleSpace = tv({ base: "invisible size-5 shrink-0" });
 const filterTrigger = tv({
     base: [
         foundation.checked(),
-        "size-6 shrink-0 rounded-md [&_svg:not([class*='size-'])]:size-icon-xs",
+        "size-6 shrink-0 [&_svg:not([class*='size-'])]:size-icon-xs",
     ],
 });
 

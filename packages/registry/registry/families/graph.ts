@@ -254,7 +254,7 @@ const edgeHit = tv({
 // border turns `ring`; a press on it selects the edge.
 const edgeLabel = tv({
     base: `
-        cursor-pointer rounded-md border border-palette-line bg-palette-base
+        cursor-pointer rounded-pill border border-palette-line bg-palette-base
         px-1.5 py-0.5 text-xs font-medium text-palette-contrast select-none
         transition-colors duration-150
         data-selected:border-palette-ring

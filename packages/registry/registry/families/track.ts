@@ -7,11 +7,11 @@
 // Decisions in docs/architecture.md §2 (orthogonal families) and style
 // families (tv with zero variants). Drift resolved — recorded in the port
 // report:
-//  - rail: `bg-palette-line` (stroke role), `rounded-full`, hairline height
+//  - rail: `bg-palette-line` (stroke role), `rounded-pill`, hairline height
 //    on the cross axis. `--radius-full` and `bg-palette-line`/`bg-palette-base`
 //    are the role choices; no colour literal.
 //  - fill: `bg-palette-ring` (the foundation's `checked`, the colour of every
-//    "on" state — docs/visual-language.md), `rounded-full`. It was
+//    "on" state — docs/visual-language.md), `rounded-pill`. It was
 //    `bg-palette-base`, which made a progress bar on a neutral or `surface-*`
 //    palette a white fill on a grey rail. The
 //    primitive sets the geometry inline — `inset-inline-start` + `width` for
@@ -46,7 +46,7 @@ const rail = tv({
     base: [
         foundation.rail(),
         `
-        relative w-full grow rounded-full
+        relative w-full grow rounded-pill
         h-1.5
         data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5
     `,
@@ -57,7 +57,7 @@ const rail = tv({
 // rounded ends. Geometry comes from the primitive's inline styles. See the
 // header for why `absolute` is safe and why no block-axis inset is here.
 const fill = tv({
-    base: "absolute rounded-full bg-palette-ring",
+    base: "absolute rounded-pill bg-palette-ring",
 });
 
 export const track = { rail, fill };

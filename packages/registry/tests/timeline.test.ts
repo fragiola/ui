@@ -295,8 +295,9 @@ describe("timeline family", () => {
     });
 
     it("draws a bar as the Badge's soft chip and a held one as a tile (S4)", () => {
+        // A bar is an item on the grid (`rounded-sm`), not the chip's pill.
+        expect(classes(timeline.bar)).toContain("rounded-sm");
         shares(chip.item, timeline.bar, [
-            "rounded-md",
             "bg-palette-soft",
             "text-xs",
             "font-medium",
@@ -334,7 +335,6 @@ describe("timeline family", () => {
             "border-palette-ring",
             "not-data-[drop-position=inside]:-mt-px",
             "not-data-[drop-position=inside]:border-t-2",
-            "data-[drop-position=inside]:rounded-md",
             "data-[drop-position=inside]:border-2",
         ]);
         expect(classes(dock.dropIndicator)).toContain("bg-palette-ring/15");
