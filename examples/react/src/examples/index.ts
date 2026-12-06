@@ -2885,6 +2885,19 @@ export const examples: Example[] = [
         load: () => import("./builder-03.tsx"),
     },
     {
+        id: "builder-04",
+        title: "Builder 04: workflow editor",
+        description:
+            "A workflow automation editor on Flow: a searchable palette of steps to drag onto the canvas or add from the keyboard, steps as cards with a status badge and handles, connections to draw, move and delete, the minimap, the selected step's properties by its kind, and a toolbar to tidy, validate, run step by step and export the JSON. Three Splitter panes when wide; on a phone, one view at a time (the canvas, the steps, the properties) with a way back.",
+        level: "blocks",
+        order: 23,
+        features: ["Flow", "Splitter", "Toolbar", "Clipboard", "Toast"],
+        docs: "/docs/blocks/overview",
+        layout: "fill",
+        height: 760,
+        load: () => import("./builder-04.tsx"),
+    },
+    {
         id: "data-01",
         title: "Data 01: users management",
         description:
