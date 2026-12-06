@@ -16,6 +16,7 @@ import {
 } from "#/blocks/builder-02/data";
 import { GridLayout } from "#/ui/grid-layout";
 import { Toggle } from "#/ui/toggle";
+import { Tooltip } from "#/ui/tooltip";
 
 // The form's fields, top to bottom, as cards on a one-column Grid Layout:
 // vertical compaction closes every gap, so a card dragged above another
@@ -85,29 +86,53 @@ export function FormCanvas({
                                             <span aria-hidden="true"> *</span>
                                         )}
                                     </GridLayout.Title>
-                                    <Toggle
-                                        size="sm"
-                                        shape="square"
-                                        aria-label={`Edit ${label}`}
-                                        pressed={selectedId === item.id}
-                                        onPressedChange={(pressed) =>
-                                            onSelect(
-                                                pressed ? item.id : undefined,
-                                            )
-                                        }
-                                    >
-                                        <SlidersHorizontalIcon aria-hidden="true" />
-                                    </Toggle>
-                                    <Clickable.Button
-                                        variant="icon"
-                                        size="sm"
-                                        shape="square"
-                                        className="-me-2"
-                                        aria-label={`Remove ${label}`}
-                                        onClick={() => onRemove(item.id)}
-                                    >
-                                        <XIcon aria-hidden="true" />
-                                    </Clickable.Button>
+                                    <Tooltip.Root>
+                                        <Tooltip.Trigger
+                                            render={
+                                                <Toggle
+                                                    size="sm"
+                                                    shape="square"
+                                                    aria-label={`Edit ${label}`}
+                                                    pressed={
+                                                        selectedId === item.id
+                                                    }
+                                                    onPressedChange={(
+                                                        pressed,
+                                                    ) =>
+                                                        onSelect(
+                                                            pressed
+                                                                ? item.id
+                                                                : undefined,
+                                                        )
+                                                    }
+                                                />
+                                            }
+                                        >
+                                            <SlidersHorizontalIcon aria-hidden="true" />
+                                        </Tooltip.Trigger>
+                                        <Tooltip.Content>Edit</Tooltip.Content>
+                                    </Tooltip.Root>
+                                    <Tooltip.Root>
+                                        <Tooltip.Trigger
+                                            render={
+                                                <Clickable.Button
+                                                    variant="icon"
+                                                    size="sm"
+                                                    shape="square"
+                                                    className="-me-2"
+                                                    aria-label={`Remove ${label}`}
+                                                    onClick={() =>
+                                                        onRemove(item.id)
+                                                    }
+                                                />
+                                            }
+                                        >
+                                            <XIcon aria-hidden="true" />
+                                        </Tooltip.Trigger>
+                                        <Tooltip.Content>
+                                            Remove
+                                        </Tooltip.Content>
+                                    </Tooltip.Root>
                                 </GridLayout.Header>
                                 <GridLayout.Content className="text-sm text-palette-accent/85">
                                     {field ? summary(field) : ""}

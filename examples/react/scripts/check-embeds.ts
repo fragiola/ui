@@ -2420,6 +2420,11 @@ function fitProblems(frame: Frame): Promise<string[]> {
             const style = getComputedStyle(el);
             if (style.display === "none" || style.visibility === "hidden")
                 continue;
+            // A Flow canvas is a coordinate space that pans and zooms: its
+            // viewport and what it holds move past the canvas's edges by
+            // design, and the canvas clips them (builder-04).
+            const canvas = el.closest('[data-slot="flow"]');
+            if (el.closest('[data-slot="flow-viewport"]')) continue;
             const r = el.getBoundingClientRect();
             if (r.width <= 1 || r.height <= 1) continue;
             if ((r.right > width + 1 || r.left < -1) && !scrollsSideways(el)) {
@@ -2428,6 +2433,7 @@ function fitProblems(frame: Frame): Promise<string[]> {
                 );
             }
             if (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) continue;
+            if (el === canvas) continue;
             if (
                 /hidden|clip/.test(style.overflowX) &&
                 el.scrollWidth > el.clientWidth + 1
@@ -2461,6 +2467,38 @@ const focusedHeading = (frame: Frame) =>
     );
 const toastTitles = (frame: Frame) =>
     frame.locator('[data-slot="toast-title"]').allTextContents();
+
+// An icon-only button's Tooltip: hovered, it shows `text`; the pointer
+// then leaves the frame.
+async function tipShown(
+    page: Page,
+    frame: Frame,
+    trigger: Locator,
+    text: string,
+): Promise<boolean> {
+    await trigger.hover();
+    const tip = frame.locator('[data-slot="tooltip-content"]', {
+        hasText: text,
+    });
+    const shown = await tip
+        .waitFor({ state: "visible", timeout: 3000 })
+        .then(() => true)
+        .catch(() => false);
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(300);
+    return shown;
+}
+
+// A Clipboard's copy button pressed: what the clipboard then holds.
+async function copied(page: Page, frame: Frame, trigger: Locator) {
+    await page
+        .context()
+        .grantPermissions(["clipboard-read", "clipboard-write"]);
+    await trigger.click();
+    await page.waitForTimeout(200);
+    if ((await trigger.getAttribute("data-copied")) === null) return null;
+    return frame.evaluate(() => navigator.clipboard.readText());
+}
 
 async function signIn(page: Page, frame: Frame): Promise<string[]> {
     const found: string[] = [];
@@ -2692,6 +2730,8 @@ const BLOCK_USES: Record<
         if (!(await focusedHeading(frame)).includes("Mobile app"))
             found.push("a navigation menu's link does not go to its page");
         const bell = frame.getByRole("button", { name: /^Notifications/ });
+        if (!(await tipShown(page, frame, bell, "Notifications")))
+            found.push("the bell shows no tooltip");
         if (
             (await bell.getAttribute("aria-label")) !==
             "Notifications, 2 unread"
@@ -2725,7 +2765,10 @@ const BLOCK_USES: Record<
         const tab = frame.getByRole("tab", { name: "README.md" });
         if ((await tab.getAttribute("aria-selected")) !== "true")
             found.push("choosing a file in the tree does not open its tab");
-        await frame.getByRole("button", { name: "Close README.md" }).click();
+        const close = frame.getByRole("button", { name: "Close README.md" });
+        if (!(await tipShown(page, frame, close, "Close tab")))
+            found.push("the tab's close button shows no tooltip");
+        await close.click();
         if ((await frame.getByRole("tab", { name: "README.md" }).count()) !== 0)
             found.push("closing a tab leaves it open");
         if (
@@ -2763,13 +2806,29 @@ const BLOCK_USES: Record<
                 .count()) !== 4
         )
             found.push("the stat cards show no trend badges");
-        const summary = frame.getByText(/in the last \d+ days/);
+        const summary = frame.getByText(
+            /(in the last \d+ days|from \w+ \d+ to)/,
+        );
         const before = await summary.textContent();
         await frame.getByText("90 days", { exact: true }).click();
         await page.waitForTimeout(300);
         const after = (await summary.textContent()) ?? "";
         if (after === before || !after.includes("90 days"))
             found.push("the range toggle does not change the chart's data");
+        // A custom range: two days in the picker's calendar.
+        await frame.getByRole("button", { name: "Custom range" }).click();
+        const days = frame.locator(
+            '[data-slot="range-calendar-item"]:not([data-disabled]):not([data-outside-month])',
+        );
+        await days.nth(2).click();
+        await days.nth(9).click();
+        await page.waitForTimeout(300);
+        if (
+            !/^\d[\d,]* from \w+ \d+ to \w+ \d+$/.test(
+                (await summary.textContent())?.trim() ?? "",
+            )
+        )
+            found.push("a custom range does not change the chart's data");
         if ((await frame.locator("[_echarts_instance_] svg").count()) < 1)
             found.push("the chart is not drawn");
         const total = frame.getByRole("columnheader", { name: /Total/ });
@@ -2807,6 +2866,14 @@ const BLOCK_USES: Record<
             .first()
             .evaluate((el) => el.getBoundingClientRect().width);
         if (filled < 1) found.push("the sprint's progress bars are empty");
+        const team = frame.getByRole("navigation", { name: "Team pages" });
+        await team.getByRole("button", { name: "Page 2" }).click();
+        const cell = (name: string) =>
+            frame.getByRole("cell", { name, exact: true }).count();
+        if (!(await cell("RP Radia Perlman")))
+            found.push("the team table's second page is not shown");
+        if (await cell("GH Grace Hopper"))
+            found.push("the team table's first page stays shown");
         return found;
     },
     "builder-01": async (page, frame) => {
@@ -2841,7 +2908,10 @@ const BLOCK_USES: Record<
         if (((await metric.boundingBox())?.height ?? 0) < 200)
             found.push("Shift and an arrow did not resize the card");
         const count = await items.count();
-        await frame.getByRole("button", { name: "Remove Note 1" }).click();
+        const removeNote = frame.getByRole("button", { name: "Remove Note 1" });
+        if (!(await tipShown(page, frame, removeNote, "Remove")))
+            found.push("a card's remove button shows no tooltip");
+        await removeNote.click();
         await page.waitForTimeout(200);
         if ((await items.count()) !== count - 1)
             found.push("the remove button did not remove its card");
@@ -2872,7 +2942,10 @@ const BLOCK_USES: Record<
             found.push("a click on the palette did not add a field");
         if (!(await frame.getByText("Switch properties").isVisible()))
             found.push("a new field is not open in the properties panel");
-        await frame.getByRole("button", { name: "Edit Full name" }).click();
+        const editName = frame.getByRole("button", { name: "Edit Full name" });
+        if (!(await tipShown(page, frame, editName, "Edit")))
+            found.push("a field's edit toggle shows no tooltip");
+        await editName.click();
         await page.waitForTimeout(100);
         const focused = await frame.evaluate(
             () => (document.activeElement as HTMLInputElement)?.value,
@@ -3005,6 +3078,174 @@ const BLOCK_USES: Record<
             found.push("the console toggle does not close the console");
         return found;
     },
+    "builder-04": async (page) => {
+        const found: string[] = [];
+        // Wide: the three panes (the docs column is narrower than they need).
+        const frame = await open(page, "builder-04", 760, {
+            theme: "light",
+            width: 1280,
+        });
+        const nodes = frame.locator("[data-flow-part=node]");
+        const edges = frame.locator("[data-flow-part=edge]");
+        const step = (name: string) =>
+            frame.locator(`[data-flow-part=node][aria-label="${name}"]`);
+        const status = frame.locator("header [role=status]");
+        const focusedPart = () =>
+            frame.evaluate(
+                () =>
+                    (document.activeElement as HTMLElement | null)?.dataset
+                        .flowPart,
+            );
+        const startNodes = await nodes.count();
+        const startEdges = await edges.count();
+        // The palette's search.
+        const search = frame.getByRole("searchbox", { name: "Search steps" });
+        const palette = frame.locator("aside").first().getByRole("button");
+        await search.fill("slack");
+        if ((await palette.filter({ hasText: "Send email" }).count()) !== 0)
+            found.push("the search does not narrow the steps");
+        await frame.getByRole("button", { name: "Clear search" }).click();
+        // A step added from the keyboard.
+        await frame.getByRole("button", { name: /^Send email/ }).focus();
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(300);
+        if ((await nodes.count()) !== startNodes + 1)
+            found.push("Enter on a palette step did not add it");
+        if ((await focusedPart()) !== "node")
+            found.push(
+                "a step added from the keyboard does not take the focus",
+            );
+        if (!(await frame.getByText("Action properties").isVisible()))
+            found.push("a new step is not open in the properties panel");
+        // Its properties.
+        await frame.getByLabel("Name", { exact: true }).fill("Welcome email");
+        if ((await step("Welcome email, action").count()) !== 1)
+            found.push("the name typed in the properties is not on its card");
+        // Backspace in a field edits the field, not the canvas.
+        await page.keyboard.type("!");
+        await page.keyboard.press("Backspace");
+        if ((await nodes.count()) !== startNodes + 1)
+            found.push("Backspace in the properties deletes the step");
+        // Validation marks the loose step and announces the count.
+        await frame.getByRole("button", { name: "Validate" }).click();
+        if (!(await status.textContent())?.includes("1 step is not connected"))
+            found.push("Validate does not announce the loose step");
+        const loose = frame.getByText("Not connected", { exact: true });
+        if ((await loose.count()) !== 1)
+            found.push("Validate does not mark the loose step");
+        // A connection drawn from a handle to another.
+        const from = await frame
+            .getByLabel("Notify sales output", { exact: true })
+            .boundingBox();
+        const to = await frame
+            .getByLabel("Welcome email input", { exact: true })
+            .boundingBox();
+        if (from && to) {
+            await page.mouse.move(
+                from.x + from.width / 2,
+                from.y + from.height / 2,
+            );
+            await page.mouse.down();
+            await page.mouse.move(to.x + 4, to.y + 4, { steps: 8 });
+            await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, {
+                steps: 4,
+            });
+            await page.mouse.up();
+            await page.waitForTimeout(200);
+        }
+        if ((await edges.count()) !== startEdges + 1)
+            found.push("dragging from a handle to another does not connect");
+        if ((await loose.count()) !== 0)
+            found.push("a connected step stays marked loose");
+        // The connection selected from the keyboard and deleted.
+        const connection = frame.locator(
+            '[data-flow-part=edge][aria-label="Notify sales to Welcome email"]',
+        );
+        await connection.focus();
+        await page.keyboard.press("Enter");
+        await frame.getByRole("button", { name: "Delete connection" }).click();
+        await page.waitForTimeout(200);
+        if ((await edges.count()) !== startEdges)
+            found.push("a connection's toolbar does not delete it");
+        // A test run, step by step, ending in a toast.
+        await frame.getByRole("button", { name: "Run", exact: true }).click();
+        await page.waitForTimeout(200);
+        if (
+            (await frame
+                .locator("[data-flow-part=node] [data-slot=spinner]")
+                .count()) !== 1
+        )
+            found.push("a run does not show the step it is on");
+        await page.waitForTimeout(2600);
+        if (!(await toastTitles(frame)).includes("Test run finished"))
+            found.push("a run ends in no toast");
+        if ((await frame.getByText("Done", { exact: true }).count()) !== 4)
+            found.push("a run does not mark the four steps it ran done");
+        if ((await frame.getByText("Skipped", { exact: true }).count()) !== 2)
+            found.push("a run does not skip the branch the record leaves");
+        // The JSON, with its copy button.
+        await frame.getByRole("button", { name: "Export JSON" }).click();
+        await page.waitForTimeout(400);
+        const dialog = frame.getByRole("dialog");
+        if (!(await dialog.getByText('"Welcome email"').count()))
+            found.push("the export does not show the workflow's JSON");
+        if (!(await dialog.getByRole("button", { name: "Copy JSON" }).count()))
+            found.push("the export has no copy button");
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(400);
+        // Tidy: the loose step moves into a row.
+        const before = await step("Welcome email, action").boundingBox();
+        await frame.getByRole("button", { name: "Tidy up" }).click();
+        await page.waitForTimeout(500);
+        const after = await step("Welcome email, action").boundingBox();
+        if (!before || !after || (before.x === after.x && before.y === after.y))
+            found.push("Tidy up does not move the steps");
+        // On a phone: one view at a time, with a way back.
+        const phone = await open(page, "builder-04", 760, {
+            theme: "light",
+            width: 375,
+        });
+        const phoneNodes = phone.locator("[data-flow-part=node]");
+        const count = await phoneNodes.count();
+        await phone.getByRole("button", { name: "Add step" }).click();
+        await page.waitForTimeout(100);
+        if (
+            !(
+                await phone.evaluate(() =>
+                    document.activeElement?.getAttribute("aria-label"),
+                )
+            )?.includes("Search steps")
+        )
+            found.push("narrow, the steps view does not take the focus");
+        await phone.getByRole("button", { name: /^Wait/ }).focus();
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(300);
+        if ((await phoneNodes.count()) !== count + 1)
+            found.push("narrow, Enter on a step does not add it");
+        if (
+            (await phone.evaluate(
+                () =>
+                    (document.activeElement as HTMLElement | null)?.dataset
+                        .flowPart,
+            )) !== "node"
+        )
+            found.push("narrow, the new step does not take the focus");
+        await phone.getByRole("button", { name: "Edit step" }).click();
+        await page.waitForTimeout(100);
+        if (
+            (await phone.evaluate(
+                () => (document.activeElement as HTMLInputElement)?.value,
+            )) !== "Wait"
+        )
+            found.push("narrow, Edit step does not focus the step's name");
+        await phone.getByRole("button", { name: "Back to the canvas" }).click();
+        await page.waitForTimeout(200);
+        if (
+            !(await phone.getByRole("button", { name: "Add step" }).isVisible())
+        )
+            found.push("narrow, the properties do not lead back to the canvas");
+        return found;
+    },
     "data-01": async (page, frame) => {
         const found: string[] = [];
         const count = frame.getByText(/people (in the workspace|match)/);
@@ -3044,10 +3285,12 @@ const BLOCK_USES: Record<
                 grid.scrollLeft = grid.scrollWidth;
             });
         await toEnd();
-        await frame
+        const actions = frame
             .getByRole("button", { name: /^Actions for / })
-            .nth(1)
-            .click();
+            .nth(1);
+        if (!(await tipShown(page, frame, actions, "Actions")))
+            found.push("a row's actions button shows no tooltip");
+        await actions.click();
         await frame.getByRole("menuitem", { name: "Edit" }).click();
         const drawer = frame.getByRole("dialog", { name: "Edit user" });
         await drawer.waitFor({ state: "visible", timeout: 3000 });
@@ -3099,6 +3342,8 @@ const BLOCK_USES: Record<
         if ((await current()) !== "Photos")
             found.push("a folder in the list does not open");
         const grid = frame.getByRole("button", { name: "Grid" });
+        if (!(await tipShown(page, frame, grid, "Grid view")))
+            found.push("the grid view toggle shows no tooltip");
         await grid.click();
         if ((await grid.getAttribute("aria-pressed")) !== "true")
             found.push("the grid view does not toggle on");
@@ -3116,6 +3361,28 @@ const BLOCK_USES: Record<
         const details = frame.getByRole("complementary", { name: "Details" });
         if (!(await details.getByText("Notes.txt").isVisible()))
             found.push("the details do not show the selected file");
+        const link = await details.getByLabel("Share link").inputValue();
+        if (
+            !link.startsWith("https://") ||
+            (await copied(
+                page,
+                frame,
+                details.getByRole("button", { name: "Copy", exact: true }),
+            )) !== link
+        )
+            found.push("the file's share link is not copied");
+        // A file's context menu: the details' actions on a right-click.
+        await frame
+            .getByRole("button", { name: "Notes.txt" })
+            .click({ button: "right" });
+        await frame.getByRole("menuitem", { name: "Copy link" }).click();
+        await page.waitForTimeout(300);
+        if (
+            !(await toastTitles(frame)).includes("Link copied") ||
+            (await frame.evaluate(() => navigator.clipboard.readText())) !==
+                link
+        )
+            found.push("a file's context menu does not copy its link");
         const rule = frame.getByRole("separator", {
             name: "Resize the folders",
         });
@@ -3141,6 +3408,462 @@ const BLOCK_USES: Record<
         await phone.getByRole("button", { name: "Finance" }).click();
         if ((await focused()) !== "Finance")
             found.push("narrow, the details do not lead back to the files");
+        return found;
+    },
+    "data-03": async (page, frame) => {
+        const found: string[] = [];
+        const count = async () =>
+            Number(
+                (
+                    (await frame
+                        .getByText(/of 180 customers match/)
+                        .textContent()) ?? ""
+                ).match(/\d+/)?.[0],
+            );
+        const shownQuery = () =>
+            frame
+                .getByRole("region", { name: "Query" })
+                .locator("pre:visible")
+                .textContent()
+                .then((text) => text ?? "");
+        const showing = () =>
+            frame.getByText(/^Showing \d+–\d+ of \d+$/).textContent();
+        const before = await count();
+        const sql = await shownQuery();
+        const rows = await showing();
+        // Editing the query: the count, the results and the SQL follow.
+        await frame
+            .getByRole("button", { name: "Remove rule" })
+            .first()
+            .click();
+        await page.waitForTimeout(200);
+        if ((await count()) === before)
+            found.push("removing a rule does not change the count");
+        if ((await showing()) === rows)
+            found.push("removing a rule does not change the results");
+        if ((await shownQuery()) === sql)
+            found.push("removing a rule does not change the SQL");
+        await frame.getByRole("button", { name: "Page 2" }).click();
+        if (!(await frame.getByText(/^Showing 9–16 of/).isVisible()))
+            found.push("the result pages do not move");
+        await frame.getByRole("tab", { name: "MongoDB" }).click();
+        await page.waitForTimeout(300);
+        if (!(await shownQuery()).includes("$"))
+            found.push("the MongoDB tab shows no MongoDB filter");
+        const copy = frame.getByRole("button", { name: "Copy MongoDB query" });
+        await copy.click();
+        await page.waitForTimeout(200);
+        if (
+            (await copy.getAttribute("data-copied")) === null &&
+            (await copy.getAttribute("data-failed")) === null
+        )
+            found.push("the copy button does not copy");
+        // A rule without a value: the save refuses it and shows it red.
+        await frame.getByRole("button", { name: "Add rule" }).first().click();
+        const save = frame.getByRole("button", { name: "Save segment" });
+        await save.click();
+        if (
+            !(await frame
+                .locator("[data-query-builder-part=rule][data-invalid]")
+                .count())
+        )
+            found.push("a rule without a value is not shown invalid");
+        if (!(await frame.getByRole("alert").isVisible()))
+            found.push("a save with an invalid rule says nothing");
+        if (
+            !(await frame.evaluate(() =>
+                Boolean(document.activeElement?.closest("[data-invalid]")),
+            ))
+        )
+            found.push("the focus did not move to the invalid rule");
+        await page.keyboard.type("ada");
+        await page.waitForTimeout(100);
+        await save.click();
+        await page.waitForTimeout(900);
+        if (!(await toastTitles(frame)).includes("Segment saved"))
+            found.push("a valid save ends in no toast");
+        // A saved segment loads back into the builder.
+        await frame.getByRole("combobox", { name: "Saved segments" }).click();
+        await frame
+            .getByRole("option", { name: "Lapsed paying customers" })
+            .click();
+        await page.waitForTimeout(200);
+        if (
+            (await frame.getByLabel("Name", { exact: true }).inputValue()) !==
+            "Lapsed paying customers"
+        )
+            found.push("a saved segment does not load its name");
+        if (
+            (await frame.locator("[data-query-builder-part=rule]").count()) !==
+            2
+        )
+            found.push("a saved segment does not load its rules");
+        await frame.getByRole("button", { name: "New" }).click();
+        await save.click();
+        if ((await errorsShown(frame)) !== 1)
+            found.push("a segment without a name shows no error");
+        return found;
+    },
+    "data-04": async (page) => {
+        const found: string[] = [];
+        // Wide: the field list beside the report (the docs column is
+        // narrower than 56rem, where it folds).
+        const frame = await open(page, "data-04", 720, {
+            theme: "light",
+            width: 1280,
+        });
+        const caption = () =>
+            frame
+                .locator("figcaption")
+                .textContent()
+                .then((text) => text ?? "");
+        const headers = () =>
+            frame
+                .getByRole("treegrid")
+                .getByRole("columnheader")
+                .allTextContents();
+        const view = (name: string) =>
+            frame.getByRole("button", { name, exact: true }).click();
+        await view("Chart");
+        const chartBefore = await caption();
+        const bars = frame.locator('[data-slot="chart"] svg path');
+        await bars
+            .first()
+            .waitFor({ state: "attached", timeout: 3000 })
+            .catch(() => found.push("the chart draws nothing"));
+        await view("Table");
+        // Drag Quarter out of the columns, back to the unused fields.
+        const quarter = frame
+            .locator('[data-pivot-table-part="area"][data-area="cols"]')
+            .getByText("Quarter", { exact: true });
+        const unused = frame.locator(
+            '[data-pivot-table-part="area"][data-area="unused"]',
+        );
+        const from = await quarter.boundingBox();
+        const to = await unused.boundingBox();
+        if (!from || !to) found.push("the field list is not shown");
+        else {
+            await page.mouse.move(from.x + 8, from.y + from.height / 2);
+            await page.mouse.down();
+            for (let step = 1; step <= 10; step++) {
+                await page.mouse.move(
+                    from.x +
+                        8 +
+                        ((to.x + to.width - 20 - from.x - 8) * step) / 10,
+                    from.y +
+                        from.height / 2 +
+                        ((to.y + to.height / 2 - from.y - from.height / 2) *
+                            step) /
+                            10,
+                );
+                await page.waitForTimeout(30);
+            }
+            await page.mouse.up();
+            await page.waitForTimeout(300);
+        }
+        if ((await headers()).some((text) => /^Q\d/.test(text.trim())))
+            found.push(
+                "moving a field out of the columns does not update the table",
+            );
+        await view("Chart");
+        if ((await caption()) === chartBefore)
+            found.push("moving a field does not update the chart");
+        await view("Table");
+        // A preset sets the whole configuration.
+        await frame.getByRole("combobox", { name: "View" }).click();
+        await frame.getByRole("option", { name: "Channel mix" }).click();
+        await page.waitForTimeout(200);
+        if (!(await frame.getByRole("rowheader", { name: "Online" }).count()))
+            found.push("a preset does not set the rows");
+        // Drill down: a cell lists its orders.
+        await frame.locator('[data-slot="pivot-table-cell"]').first().click();
+        const drawer = frame.getByRole("dialog");
+        await drawer.waitFor({ state: "visible", timeout: 3000 });
+        if (!(await drawer.getByRole("row").count()))
+            found.push("a drill-down lists no orders");
+        if (!(await drawer.getByText("Channel: Online").isVisible()))
+            found.push("a drill-down does not say which cell it lists");
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(500);
+        // Export: a toast, and the CSV ready to copy.
+        await frame.getByRole("button", { name: "Export CSV" }).click();
+        await page.waitForTimeout(600);
+        if (!(await toastTitles(frame)).includes("CSV exported"))
+            found.push("an export ends in no toast");
+        if (
+            !(await frame.evaluate(
+                () => document.activeElement?.textContent === "CSV export",
+            ))
+        )
+            found.push("after an export the focus is not on the CSV");
+        if (
+            !(await frame.getByRole("button", { name: "Copy CSV" }).isVisible())
+        )
+            found.push("the export has no copy button");
+        // On a phone the field list folds behind a button.
+        const phone = await open(page, "data-04", 720, {
+            theme: "light",
+            width: 375,
+        });
+        const fields = phone.getByRole("button", { name: "Fields" });
+        if (
+            (await phone
+                .locator('[data-pivot-table-part="area"][data-area="rows"]')
+                .count()) !== 0
+        )
+            found.push("narrow, the field list is not folded");
+        await fields.click();
+        if ((await fields.getAttribute("aria-expanded")) !== "true")
+            found.push("narrow, Fields does not unfold the field list");
+        if (
+            !(await phone.evaluate(
+                () => document.activeElement?.textContent === "Report fields",
+            ))
+        )
+            found.push("narrow, the field list does not take the focus");
+        return found;
+    },
+    "project-01": async (page, frame) => {
+        const found: string[] = [];
+        const status = frame.getByRole("status").first();
+        const said = async () => (await status.textContent()) ?? "";
+        const timelineCell = (name: string) =>
+            frame.locator(
+                `[data-slot="gantt-timeline-cell"][aria-label="${name}"]`,
+            );
+        const bar = (name: string) =>
+            timelineCell(name).locator('[data-slot="gantt-bar"]');
+        // Moved from the keyboard: Space holds the bar, an arrow moves it a
+        // day, Enter drops it; QA testing waits for it and follows.
+        const before = await bar("Front end").boundingBox();
+        await timelineCell("Front end").focus();
+        await page.keyboard.press("Space");
+        if (!(await said()).includes("grabbed"))
+            found.push("Space on a bar's cell does not say it is grabbed");
+        await page.keyboard.press("ArrowRight");
+        await page.keyboard.press("ArrowRight");
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(200);
+        const after = await bar("Front end").boundingBox();
+        if (!before || !after || after.x <= before.x)
+            found.push("the arrows and Enter did not move the task");
+        if (!(await said()).includes("moved too"))
+            found.push("a task moved later does not push the one after it");
+        // Moved by the pointer: Content writing two weeks later (pressed
+        // past its middle, clear of the links that cross it).
+        const box = await bar("Content writing").boundingBox();
+        if (box) {
+            const x = box.x + box.width * 0.8;
+            const y = box.y + box.height / 2;
+            await page.mouse.move(x, y);
+            await page.mouse.down();
+            await page.mouse.move(x + 10, y, { steps: 4 });
+            await page.mouse.move(x + 160, y, { steps: 10 });
+            await page.mouse.up();
+            await page.waitForTimeout(250);
+        }
+        const moved = await bar("Content writing").boundingBox();
+        if (!box || !moved || moved.x <= box.x + 40)
+            found.push("a bar dragged by the pointer did not move");
+        if (!(await said()).startsWith("Content writing:"))
+            found.push("a pointer move is not said");
+        // The zoom: a day per column.
+        const cells = frame.locator('[data-slot="gantt-scale-cell"]');
+        const weeks = await cells.count();
+        await frame.getByRole("radio", { name: "Day" }).click();
+        await page.waitForTimeout(200);
+        if ((await cells.count()) <= weeks)
+            found.push("the Day zoom does not show more columns");
+        await frame.getByRole("radio", { name: "Week" }).click();
+        // The critical path, off and on.
+        const critical = frame.locator(
+            '[data-slot="gantt-bar"][data-critical]',
+        );
+        if (!(await critical.count()))
+            found.push("the critical path is not shown");
+        const toggle = frame.getByRole("button", { name: "Critical path" });
+        await toggle.click();
+        await page.waitForTimeout(200);
+        if ((await critical.count()) !== 0)
+            found.push("the toggle does not hide the critical path");
+        await toggle.click();
+        await page.waitForTimeout(200);
+        if (!(await critical.count()))
+            found.push("the toggle does not show the critical path again");
+        // Selecting a task opens its details; saving updates the chart.
+        await frame
+            .locator('[data-slot="gantt-task-name"]', { hasText: "Wireframes" })
+            .click();
+        const drawer = frame.getByRole("dialog", { name: "Task details" });
+        await drawer.waitFor({ state: "visible", timeout: 3000 });
+        await drawer.getByLabel("Name").fill("");
+        await drawer.getByRole("button", { name: "Save changes" }).click();
+        if ((await errorsShown(frame)) !== 1)
+            found.push("an empty name shows no error in the drawer");
+        await drawer.getByLabel("Name").fill("Wireframes and flows");
+        await drawer
+            .getByRole("button", { name: "Remove the link from Sign-off" })
+            .click();
+        await drawer.getByRole("button", { name: "Save changes" }).click();
+        await page.waitForTimeout(900);
+        if (!(await toastTitles(frame)).includes("Task updated"))
+            found.push("saving the drawer ends in no toast");
+        if (!(await timelineCell("Wireframes and flows").count()))
+            found.push("the new name is not in the chart");
+        // Deleting asks first, then the focus goes to the title.
+        await frame
+            .locator('[data-slot="gantt-task-name"]', { hasText: "Interviews" })
+            .click();
+        await drawer.waitFor({ state: "visible", timeout: 3000 });
+        await drawer.getByRole("button", { name: "Delete" }).click();
+        const confirm = frame.getByRole("alertdialog");
+        await confirm.waitFor({ state: "visible", timeout: 3000 });
+        await confirm.getByRole("button", { name: "Delete task" }).click();
+        await page.waitForTimeout(900);
+        if (!(await toastTitles(frame)).includes("Task deleted"))
+            found.push("a confirmed delete ends in no toast");
+        if (await timelineCell("Interviews").count())
+            found.push("the deleted task is still in the chart");
+        if ((await focusedHeading(frame)) !== "Website relaunch")
+            found.push("after a delete the focus is not on the title");
+        // Adding a task.
+        await frame.getByRole("button", { name: "Add task" }).click();
+        const adding = frame.getByRole("dialog", { name: "Add task" });
+        await adding.waitFor({ state: "visible", timeout: 3000 });
+        await adding.getByLabel("Name").fill("Usability tests");
+        await adding.getByRole("button", { name: "Add task" }).click();
+        await page.waitForTimeout(900);
+        if (!(await toastTitles(frame)).includes("Task added"))
+            found.push("adding a task ends in no toast");
+        if (!(await timelineCell("Usability tests").count()))
+            found.push("the new task is not in the chart");
+        return found;
+    },
+    "project-02": async (page, frame) => {
+        const found: string[] = [];
+        const status = frame.getByRole("status").first();
+        const said = async () => (await status.textContent()) ?? "";
+        const column = (name: string) => frame.getByRole("region", { name });
+        const card = (title: string) =>
+            frame.getByRole("listitem", { name: title, exact: true });
+        // Across columns by keyboard: picked up in Review, down past its
+        // last card into Done, dropped.
+        await card("Search results paging").focus();
+        await page.keyboard.press("Space");
+        await page.waitForTimeout(150);
+        if (!(await said()).includes("picked up"))
+            found.push("picking a card up from the keyboard is not said");
+        await page.keyboard.press("ArrowDown");
+        await page.waitForTimeout(150);
+        await page.keyboard.press("ArrowDown");
+        await page.waitForTimeout(150);
+        if (!(await said()).includes("Done, 1 of"))
+            found.push("a keyboard move into the next column is not said");
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(300);
+        if (
+            !(await column("Done")
+                .getByRole("listitem", { name: "Search results paging" })
+                .count())
+        )
+            found.push("the card moved by keyboard is not in Done");
+        if (!(await said()).includes("moved to Done"))
+            found.push("a keyboard drop across columns is not said");
+        const focused = await frame.evaluate(
+            () => document.activeElement?.getAttribute("aria-label") ?? "",
+        );
+        if (focused !== "Search results paging")
+            found.push("the focus does not follow the moved card");
+        // The filters.
+        const cards = frame.locator("[data-card]");
+        const every = await cards.count();
+        await frame
+            .getByRole("searchbox", { name: "Search cards" })
+            .fill("bug");
+        await page.waitForTimeout(150);
+        if ((await cards.count()) !== 2)
+            found.push("the search does not narrow the cards");
+        await frame.getByRole("button", { name: "Reset" }).click();
+        await frame.getByRole("button", { name: "Sam Okafor" }).click();
+        await page.waitForTimeout(150);
+        if ((await cards.count()) !== 3)
+            found.push("the people filter does not narrow the cards");
+        await frame.getByRole("button", { name: "Sam Okafor" }).click();
+        if ((await cards.count()) !== every)
+            found.push("the people filter does not let every card back");
+        // Added at a column's foot.
+        await column("Backlog")
+            .getByRole("button", { name: "Add a card" })
+            .click();
+        await page.keyboard.type("Write the release notes");
+        await page.keyboard.press("Enter");
+        await page.keyboard.press("Escape");
+        if (!(await card("Write the release notes").count()))
+            found.push("a card typed at a column's foot was not added");
+        // The menu: moved to In progress (over its limit), duplicated,
+        // deleted with an undo.
+        await frame
+            .getByRole("button", {
+                name: "Actions for Write the release notes",
+            })
+            .click();
+        await frame.getByRole("menuitem", { name: "In progress" }).click();
+        await page.waitForTimeout(200);
+        if (
+            !(await column("In progress")
+                .getByRole("listitem", { name: "Write the release notes" })
+                .count())
+        )
+            found.push("Move to does not move the card");
+        await frame
+            .getByRole("button", {
+                name: "Actions for Offline mode for the inbox",
+            })
+            .click();
+        await frame.getByRole("menuitem", { name: "In progress" }).click();
+        await page.waitForTimeout(200);
+        if (!(await column("In progress").getByText("Over limit").count()))
+            found.push("a column past its limit does not say so");
+        await frame
+            .getByRole("button", {
+                name: "Actions for Write the release notes",
+            })
+            .click();
+        await frame.getByRole("menuitem", { name: "Duplicate" }).click();
+        await page.waitForTimeout(200);
+        if (!(await card("Write the release notes (copy)").count()))
+            found.push("Duplicate does not copy the card");
+        await frame
+            .getByRole("button", {
+                name: "Actions for Write the release notes (copy)",
+            })
+            .click();
+        await frame.getByRole("menuitem", { name: "Delete" }).click();
+        await page.waitForTimeout(900);
+        if (!(await toastTitles(frame)).includes("Card deleted"))
+            found.push("a deleted card ends in no toast");
+        if (await card("Write the release notes (copy)").count())
+            found.push("the deleted card is still on the board");
+        // The dialog: an empty title is refused, a label and a new title
+        // are saved.
+        await frame
+            .getByRole("button", { name: "Onboarding checklist", exact: true })
+            .click();
+        const dialog = frame.getByRole("dialog", { name: "Edit card" });
+        await dialog.waitFor({ state: "visible", timeout: 3000 });
+        await dialog.getByLabel("Title").fill("");
+        await dialog.getByRole("button", { name: "Save card" }).click();
+        if ((await errorsShown(frame)) !== 1)
+            found.push("an empty title shows no error in the dialog");
+        await dialog.getByLabel("Title").fill("First-run checklist");
+        await dialog.getByLabel("Labels").fill("Urgent");
+        await page.keyboard.press("Enter");
+        await dialog.getByRole("button", { name: "Save card" }).click();
+        await page.waitForTimeout(900);
+        if (!(await toastTitles(frame)).includes("Card saved"))
+            found.push("saving the dialog ends in no toast");
+        if (!(await card("First-run checklist").getByText("Urgent").count()))
+            found.push("the dialog's changes are not on the card");
         return found;
     },
     "communication-01": async (page) => {
@@ -3255,6 +3978,15 @@ const BLOCK_USES: Record<
         await page.waitForTimeout(1800);
         if ((await thread.locator(":scope > li").count()) !== 4)
             found.push("the answer does not arrive");
+        if (
+            !(await tipShown(
+                page,
+                frame,
+                frame.getByRole("button", { name: "Attach files" }),
+                "Attach files",
+            ))
+        )
+            found.push("the attach button shows no tooltip");
         const attach = async () => {
             const chooser = page.waitForEvent("filechooser");
             await frame.getByRole("button", { name: "Attach files" }).click();
@@ -3371,6 +4103,18 @@ const BLOCK_USES: Record<
         const slots = frame.locator('[data-slot="otp-field-input"]');
         if (!(await slots.first().isVisible()))
             found.push("enabling two-factor shows no OTP step");
+        const key = await frame
+            .getByLabel("Add this key to your authenticator app")
+            .inputValue();
+        if (
+            (await copied(
+                page,
+                frame,
+                frame.getByRole("button", { name: "Copy", exact: true }),
+            )) !== key
+        )
+            found.push("the setup key's copy button does not copy it");
+        await slots.first().focus();
         await page.keyboard.type("123456");
         await page.waitForTimeout(900);
         if (!(await frame.getByRole("button", { name: "Disable" }).isVisible()))
@@ -3443,11 +4187,36 @@ const BLOCK_USES: Record<
         await page.waitForTimeout(800);
         if (!(await frame.getByText("Visa ending in 1111").isVisible()))
             found.push("a saved card does not replace the one shown");
-        // Invoices: one downloaded.
-        await frame.getByRole("button", { name: "Download INV-2048" }).click();
+        // Invoices: one downloaded, then the next page.
+        const download = frame.getByRole("button", {
+            name: "Download INV-2048",
+        });
+        if (!(await tipShown(page, frame, download, "Download")))
+            found.push("the download button shows no tooltip");
+        await download.click();
         await page.waitForTimeout(600);
         if (!(await toastTitles(frame)).includes("Invoice downloaded"))
             found.push("a download ends in no toast");
+        const pages = frame.getByRole("navigation", { name: "Invoice pages" });
+        const next = pages.getByRole("button", { name: "Go to next page" });
+        await next.click();
+        if (!(await frame.getByText("INV-1822").isVisible()))
+            found.push("the invoices' next page is not shown");
+        await next.click();
+        await page.keyboard.press("Enter");
+        if (
+            (await pages
+                .getByRole("button", { name: "Page 3" })
+                .getAttribute("aria-current")) !== "page" ||
+            (await next.getAttribute("aria-disabled")) !== "true"
+        )
+            found.push("the invoices' pages do not stop at the last one");
+        if (
+            !(await next.evaluate(
+                (button) => button === document.activeElement,
+            ))
+        )
+            found.push("the focus leaves Next at the last page");
         return found;
     },
     "onboarding-01": async (page, frame) => {
@@ -3537,8 +4306,17 @@ const BLOCK_USES: Record<
         if ((await options.count()) === 0)
             found.push("picking a date lists no slot");
         const first = (await options.first().textContent()) ?? "";
-        // The time zone rewrites the times.
-        await frame.getByRole("combobox", { name: "Time zone" }).click();
+        // The time zone is searched, and rewrites the times.
+        const zone = frame.getByRole("combobox", { name: "Time zone" });
+        await zone.fill("tok");
+        await page.waitForTimeout(200);
+        const cities = await frame
+            .locator('[data-slot="combobox-item"]')
+            .allTextContents();
+        if (cities.join() !== "Tokyo")
+            found.push(
+                `typing in the time zone does not narrow the cities (${cities.join()})`,
+            );
         await frame.getByRole("option", { name: "Tokyo" }).click();
         await page.waitForTimeout(200);
         if ((await options.first().textContent()) === first)
@@ -3562,6 +4340,118 @@ const BLOCK_USES: Record<
             found.push("the confirmation does not sum up the time zone");
         return found;
     },
+    "scheduling-02": async (page, frame) => {
+        const found: string[] = [];
+        const root = frame.locator("[data-view]").first();
+        // Each view from the switch.
+        for (const [label, view] of [
+            ["Month", "month"],
+            ["Day", "day"],
+            ["List", "list"],
+            ["Week", "week"],
+        ] as const) {
+            await frame
+                .getByRole("radiogroup", { name: "View" })
+                .getByRole("radio", { name: label })
+                .click();
+            await page.waitForTimeout(150);
+            if ((await root.getAttribute("data-view")) !== view)
+                found.push(`${label} does not show the ${view} view`);
+        }
+        // A team calendar hides and shows its events, from the drawer the
+        // side panel goes behind at this width.
+        const engineering = frame.locator('[data-calendar-id="engineering"]');
+        const before = await engineering.count();
+        if (before === 0) found.push("the week shows no Engineering event");
+        await frame.getByRole("button", { name: "Calendars" }).click();
+        const drawer = frame.getByRole("dialog", { name: "Calendars" });
+        await drawer.waitFor({ state: "visible", timeout: 3000 });
+        const box = drawer.getByRole("checkbox", { name: "Engineering" });
+        await box.click();
+        await page.waitForTimeout(150);
+        if ((await engineering.count()) !== 0)
+            found.push("unchecking Engineering does not hide its events");
+        await box.click();
+        await page.waitForTimeout(150);
+        if ((await engineering.count()) !== before)
+            found.push("checking Engineering does not show its events again");
+        await drawer.getByRole("button", { name: "Done" }).click();
+        await page.waitForTimeout(500);
+        // A new event through the dialog: an empty title is refused.
+        await frame.getByRole("button", { name: "New event" }).click();
+        const dialog = frame.getByRole("dialog", { name: "New event" });
+        await dialog.waitFor({ state: "visible", timeout: 3000 });
+        await dialog.getByRole("button", { name: "Create event" }).click();
+        if ((await errorsShown(frame)) !== 1)
+            found.push("an untitled event shows no error");
+        await dialog.getByLabel("Title").fill("Design review");
+        await dialog.getByRole("button", { name: "Create event" }).click();
+        await page.waitForTimeout(600);
+        if (!(await toastTitles(frame)).includes("Event created"))
+            found.push("creating an event ends in no toast");
+        if (
+            !(await frame
+                .locator("[data-event-id]", { hasText: "Design review" })
+                .count())
+        )
+            found.push("the new event is not on the calendar");
+        // Editing one: a click opens it, Save changes it.
+        const event = (title: string) =>
+            frame.locator("[data-event-id]", { hasText: title }).first();
+        await event("Sprint planning").click();
+        const edit = frame.getByRole("dialog", { name: "Edit event" });
+        await edit.waitFor({ state: "visible", timeout: 3000 });
+        await edit.getByLabel("Title").fill("Sprint kickoff");
+        await edit.getByRole("button", { name: "Save changes" }).click();
+        await page.waitForTimeout(600);
+        if (!(await toastTitles(frame)).includes("Event updated"))
+            found.push("saving an event ends in no toast");
+        if (!(await event("Sprint kickoff").count()))
+            found.push("the edited title is not on the calendar");
+        // Moving and resizing from the keyboard: Space, the arrows, Enter.
+        await event("Roadmap review").focus();
+        await page.keyboard.press("Space");
+        await page.keyboard.press("ArrowDown");
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(400);
+        if (!(await toastTitles(frame)).includes("Event moved"))
+            found.push("a keyboard move ends in no toast");
+        await event("Roadmap review").focus();
+        await page.keyboard.press("Space");
+        await page.keyboard.press("Shift+ArrowDown");
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(400);
+        if (!(await toastTitles(frame)).includes("Event resized"))
+            found.push("a keyboard resize ends in no toast");
+        // A recurring event offers to delete one occurrence or all.
+        await event("Stand-up").click();
+        await edit.waitFor({ state: "visible", timeout: 3000 });
+        await edit.getByRole("button", { name: "Delete" }).click();
+        const confirm = frame.getByRole("alertdialog");
+        await confirm.waitFor({ state: "visible", timeout: 3000 });
+        if (
+            !(await confirm
+                .getByRole("button", { name: "Delete this event" })
+                .count())
+        )
+            found.push("a recurring event offers no single deletion");
+        await confirm.getByRole("button", { name: "Cancel" }).click();
+        await page.waitForTimeout(500);
+        // Deleting one ends in a toast, the focus on the title.
+        await event("Demo day").click();
+        await edit.waitFor({ state: "visible", timeout: 3000 });
+        await edit.getByRole("button", { name: "Delete" }).click();
+        await confirm.waitFor({ state: "visible", timeout: 3000 });
+        await confirm.getByRole("button", { name: "Delete" }).click();
+        await page.waitForTimeout(800);
+        if (!(await toastTitles(frame)).includes("Event deleted"))
+            found.push("deleting an event ends in no toast");
+        if (await event("Demo day").count())
+            found.push("the deleted event is still on the calendar");
+        if ((await focusedHeading(frame)) !== "Team calendar")
+            found.push("after a delete the focus is not on the title");
+        return found;
+    },
 };
 
 // ─── Any weekday ────────────────────────────────────────────────────────────
@@ -3571,7 +4461,11 @@ const BLOCK_USES: Record<
 // browser's clock on every day of one week (2026-12-06 is a Sunday) and must
 // draw its timed events on all seven: a week that starts on another day than
 // the one the events are anchored on is empty one day in seven.
-const WEEKDAY_EXAMPLES: Record<string, number> = { "event-calendar": 4 };
+const WEEKDAY_EXAMPLES: Record<string, number> = {
+    "event-calendar": 4,
+    // The team calendar's day at this width (an on-call handoff every day).
+    "scheduling-02": 1,
+};
 const WEEK_OF_DAYS = [
     "2026-12-06",
     "2026-12-07",
@@ -3708,6 +4602,8 @@ const MODALS: Record<
     "dashboard-01": { width: 400, slot: "sidebar-trigger" },
     // The form builder's JSON dialog.
     "builder-02": { slot: "dialog-trigger" },
+    // The workflow editor's JSON export, from its toolbar.
+    "builder-04": { slot: "dialog-trigger" },
     // The users block's drawer, from "Add user" (a row's Edit and the delete
     // confirmations open from code, from a menu or the bulk bar).
     "data-01": { slot: "drawer-trigger" },

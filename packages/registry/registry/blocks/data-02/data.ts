@@ -48,6 +48,11 @@ export const FOLDERS: TreeJson<FolderTypes> = {
     expandedItemIds: [ROOT_FOLDER, "projects"],
 };
 
+/** A file's share link (the app's own URL scheme). */
+export function fileLink(file: FileEntry): string {
+    return `https://drive.example.com/f/${file.id}`;
+}
+
 /** A folder's name. */
 export function folderLabel(folder: string): string {
     return FOLDERS.items[folder]?.label ?? folder;

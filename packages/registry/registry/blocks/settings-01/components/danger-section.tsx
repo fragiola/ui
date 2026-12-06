@@ -9,6 +9,7 @@ import { DELETE_PHRASE, deleteAccount } from "#/blocks/settings-01/data";
 import { AlertDialog } from "#/ui/alert-dialog";
 import { Card } from "#/ui/card";
 import { Field } from "#/ui/field";
+import { Spinner } from "#/ui/spinner";
 import { Toast, type ToastData } from "#/ui/toast";
 
 // The danger zone: deleting the account, behind a confirmation that asks
@@ -107,6 +108,7 @@ export function DangerSection() {
                                         disabled={!confirmed || pending}
                                         onClick={remove}
                                     >
+                                        {pending && <Spinner aria-hidden />}
                                         {pending
                                             ? "Deleting…"
                                             : "Delete account"}

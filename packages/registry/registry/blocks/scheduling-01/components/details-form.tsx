@@ -12,6 +12,7 @@ import {
 } from "#/blocks/scheduling-01/data";
 import { Field } from "#/ui/field";
 import { Form } from "#/ui/form";
+import { Spinner } from "#/ui/spinner";
 
 const FIELDS = ["name", "email", "notes"] as const;
 
@@ -135,6 +136,7 @@ export function DetailsForm({
                     className="palette-neutral"
                     disabled={pending}
                 >
+                    {pending && <Spinner aria-hidden />}
                     {pending ? "Booking…" : "Confirm booking"}
                 </Clickable.Button>
             </div>

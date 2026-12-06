@@ -10,6 +10,7 @@ import { pageOf } from "#/blocks/application-shell-03/data";
 import { foundation } from "#/families/foundation";
 import { cn } from "#/lib/cn";
 import { Toast } from "#/ui/toast";
+import { Tooltip } from "#/ui/tooltip";
 
 // Application Shell 03 — a top navigation: the header holds the app's mark,
 // a navigation menu (links, and menus of the pages under them), the
@@ -52,10 +53,12 @@ export function ApplicationShell03({ className }: { className?: string }) {
                     <div className="hidden @2xl:block">
                         <TopNav current={current} onNavigate={setCurrent} />
                     </div>
-                    <div className="ms-auto flex items-center gap-1">
-                        <Notifications />
-                        <AccountMenu onNavigate={setCurrent} />
-                    </div>
+                    <Tooltip.Provider>
+                        <div className="ms-auto flex items-center gap-1">
+                            <Notifications />
+                            <AccountMenu onNavigate={setCurrent} />
+                        </div>
+                    </Tooltip.Provider>
                 </header>
                 <main
                     ref={content}

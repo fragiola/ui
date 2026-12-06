@@ -3276,6 +3276,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/password-input",
                 "@fragiola/separator",
+                "@fragiola/spinner",
                 "@fragiola/toast"
             ],
             "dependencies": ["lucide-react"],
@@ -3322,6 +3323,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/password-input",
                 "@fragiola/separator",
+                "@fragiola/spinner",
                 "@fragiola/text",
                 "@fragiola/toast"
             ],
@@ -3374,6 +3376,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/password-input",
                 "@fragiola/separator",
+                "@fragiola/spinner",
                 "@fragiola/text",
                 "@fragiola/toast"
             ],
@@ -3429,6 +3432,7 @@
                 "@fragiola/palette-green",
                 "@fragiola/palette-neutral",
                 "@fragiola/palette-surface",
+                "@fragiola/spinner",
                 "@fragiola/text",
                 "@fragiola/toast"
             ],
@@ -3484,7 +3488,8 @@
                 "@fragiola/palette-green",
                 "@fragiola/palette-neutral",
                 "@fragiola/palette-surface",
-                "@fragiola/password-input"
+                "@fragiola/password-input",
+                "@fragiola/spinner"
             ],
             "dependencies": ["lucide-react"],
             "files": [
@@ -3640,7 +3645,8 @@
                 "@fragiola/palette-surface",
                 "@fragiola/popover",
                 "@fragiola/text",
-                "@fragiola/toast"
+                "@fragiola/toast",
+                "@fragiola/tooltip"
             ],
             "dependencies": ["lucide-react"],
             "files": [
@@ -3687,6 +3693,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/splitter",
                 "@fragiola/tabs",
+                "@fragiola/tooltip",
                 "@fragiola/tree"
             ],
             "dependencies": ["@fragiola/tree-react@^0.1.1", "lucide-react"],
@@ -3717,17 +3724,19 @@
             "name": "dashboard-01",
             "type": "registry:block",
             "title": "Dashboard 01",
-            "description": "Analytics in Application Shell 01: stat cards with trend badges, daily visitors as an area chart with a 7, 30 or 90-day toggle, and the recent orders in a Data Grid that sorts. Stacks on a phone, the grid scrolling inside itself. A block, the same files on every base.",
+            "description": "Analytics in Application Shell 01: stat cards with trend badges, daily visitors as an area chart with a 7, 30 or 90-day toggle or a custom range from a Date Range Picker, and the recent orders in a Data Grid that sorts. Stacks on a phone, the grid scrolling inside itself. A block, the same files on every base.",
             "registryDependencies": [
                 "@fragiola/application-shell-01",
                 "@fragiola/badge",
                 "@fragiola/card",
                 "@fragiola/chart",
                 "@fragiola/data-grid",
+                "@fragiola/date-range-picker",
                 "@fragiola/palette-blue",
                 "@fragiola/palette-danger",
                 "@fragiola/palette-green",
                 "@fragiola/palette-orange",
+                "@fragiola/range-calendar",
                 "@fragiola/segmented-control"
             ],
             "dependencies": [
@@ -3767,7 +3776,7 @@
             "name": "dashboard-02",
             "type": "registry:block",
             "title": "Dashboard 02",
-            "description": "Operations at a glance: the services' load as meters, the sprint's goals as progress bars, tabs over the week's throughput, latency and error charts, the activity feed and the team in a table. A block, the same files on every base.",
+            "description": "Operations at a glance: the services' load as meters, the sprint's goals as progress bars, tabs over the week's throughput, latency and error charts, the activity feed and the team in a paginated table. A block, the same files on every base.",
             "registryDependencies": [
                 "@fragiola/avatar",
                 "@fragiola/badge",
@@ -3776,6 +3785,7 @@
                 "@fragiola/clickable",
                 "@fragiola/cn",
                 "@fragiola/meter",
+                "@fragiola/pagination",
                 "@fragiola/palette-blue",
                 "@fragiola/palette-green",
                 "@fragiola/palette-orange",
@@ -3835,7 +3845,8 @@
                 "@fragiola/palette-danger",
                 "@fragiola/palette-green",
                 "@fragiola/palette-surface",
-                "@fragiola/toggle"
+                "@fragiola/toggle",
+                "@fragiola/tooltip"
             ],
             "dependencies": [
                 "@fragiola/grid-layout-react@^0.1.0",
@@ -3893,12 +3904,14 @@
                 "@fragiola/palette-surface",
                 "@fragiola/radio",
                 "@fragiola/select",
+                "@fragiola/spinner",
                 "@fragiola/splitter",
                 "@fragiola/switch",
                 "@fragiola/tabs",
                 "@fragiola/text",
                 "@fragiola/toast",
-                "@fragiola/toggle"
+                "@fragiola/toggle",
+                "@fragiola/tooltip"
             ],
             "dependencies": [
                 "@fragiola/grid-layout-react@^0.1.0",
@@ -4005,6 +4018,92 @@
             ]
         },
         {
+            "name": "builder-04",
+            "type": "registry:block",
+            "title": "Builder 04",
+            "description": "A workflow automation editor on Flow: a searchable palette of triggers, actions, conditions and delays to drag onto the canvas or add from the keyboard; steps as cards with an icon, a status badge and handles; connections to draw, move and delete; selection, pan, zoom, the controls and the minimap; the selected step's properties by its kind; and a toolbar to tidy the steps, validate the workflow, run it step by step and export it as JSON. Three Splitter panes when wide, one view at a time on a phone. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/badge",
+                "@fragiola/clickable",
+                "@fragiola/clipboard",
+                "@fragiola/cn",
+                "@fragiola/dialog",
+                "@fragiola/empty",
+                "@fragiola/field",
+                "@fragiola/flow",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/kbd",
+                "@fragiola/number-field",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-purple",
+                "@fragiola/palette-surface",
+                "@fragiola/search-field",
+                "@fragiola/select",
+                "@fragiola/spinner",
+                "@fragiola/splitter",
+                "@fragiola/switch",
+                "@fragiola/toast",
+                "@fragiola/toolbar"
+            ],
+            "dependencies": ["@fragiola/flow-react@^0.1.0", "lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/builder-04/builder-04.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-04/builder-04.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/export-dialog.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-04/components/export-dialog.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/step-icon.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-04/components/step-icon.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/step-palette.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-04/components/step-palette.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/step-properties.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-04/components/step-properties.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/builder-04/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/workflow-canvas.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-04/components/workflow-canvas.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/workflow-model.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/builder-04/components/workflow-model.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/workflow-toolbar.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/builder-04/components/workflow-toolbar.tsx"
+                },
+                {
+                    "path": "registry/blocks/builder-04/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/builder-04/data.ts"
+                }
+            ]
+        },
+        {
             "name": "data-01",
             "type": "registry:block",
             "title": "Data 01",
@@ -4029,9 +4128,11 @@
                 "@fragiola/palette-surface",
                 "@fragiola/search-field",
                 "@fragiola/select",
+                "@fragiola/spinner",
                 "@fragiola/text",
                 "@fragiola/toast",
-                "@fragiola/toolbar"
+                "@fragiola/toolbar",
+                "@fragiola/tooltip"
             ],
             "dependencies": [
                 "@fragiola/data-grid-react@^0.1.0",
@@ -4084,11 +4185,13 @@
             "name": "data-02",
             "type": "registry:block",
             "title": "Data 02",
-            "description": "A file manager: the folders in a Tree, the folder's files as a list or a grid with a drop zone that adds files, the breadcrumb that follows the folder, and the selected file's details, in three resizable Splitter panes; narrower than 720px the panes become one view at a time with a way back. A block, the same files on every base.",
+            "description": "A file manager: the folders in a Tree, the folder's files as a list or a grid with a drop zone that adds files and a context menu on each file, the breadcrumb that follows the folder, and the selected file's details with its share link to copy, in three resizable Splitter panes; narrower than 720px the panes become one view at a time with a way back. A block, the same files on every base.",
             "registryDependencies": [
                 "@fragiola/breadcrumb",
                 "@fragiola/clickable",
+                "@fragiola/clipboard",
                 "@fragiola/cn",
+                "@fragiola/context-menu",
                 "@fragiola/drop-zone",
                 "@fragiola/empty",
                 "@fragiola/featured-icon",
@@ -4101,6 +4204,7 @@
                 "@fragiola/toast",
                 "@fragiola/toggle",
                 "@fragiola/toggle-group",
+                "@fragiola/tooltip",
                 "@fragiola/tree"
             ],
             "dependencies": ["@fragiola/tree-react@^0.1.1", "lucide-react"],
@@ -4143,6 +4247,284 @@
             ]
         },
         {
+            "name": "data-03",
+            "type": "registry:block",
+            "title": "Data 03",
+            "description": "An audience segment builder on the Query Builder: the segment's name and its conditions over a customers schema (text, number, date, enum and boolean fields, nested groups, NOT, drag and drop to reorder), the live count and the matching customers in a table with pages, the query as SQL and MongoDB with a copy button each, a save that checks every rule (a rule without a value is shown invalid) and ends in a toast, and the saved segments, which load back into the builder. Narrower than 72rem the results go under the builder. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/clipboard",
+                "@fragiola/cn",
+                "@fragiola/empty",
+                "@fragiola/field",
+                "@fragiola/input",
+                "@fragiola/pagination",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-purple",
+                "@fragiola/palette-surface",
+                "@fragiola/query-builder",
+                "@fragiola/select",
+                "@fragiola/table",
+                "@fragiola/tabs",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": [
+                "@fragiola/query-builder-react@^0.1.0",
+                "lucide-react"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/data-03/data-03.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-03/data-03.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-03/components/query-panel.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-03/components/query-panel.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-03/components/saved-segments.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-03/components/saved-segments.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-03/components/segment-editor.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-03/components/segment-editor.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-03/components/segment-results.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-03/components/segment-results.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-03/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/data-03/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "data-04",
+            "type": "registry:block",
+            "title": "Data 04",
+            "description": "A sales report on the Pivot Table: a year of orders by region, product, channel and quarter, the field list beside it (drag a field between the rows, the columns and the values, an aggregator per value, a filter per field), preset views, the report as the table or as a chart of its totals, a drill-down that lists a cell's orders in a drawer, and a CSV export through the package's export, ready to copy, that ends in a toast. Narrower than 56rem the field list folds behind a button. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/chart",
+                "@fragiola/clickable",
+                "@fragiola/clipboard",
+                "@fragiola/cn",
+                "@fragiola/drawer",
+                "@fragiola/empty",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/pivot-table",
+                "@fragiola/select",
+                "@fragiola/table",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toggle",
+                "@fragiola/toggle-group"
+            ],
+            "dependencies": [
+                "@fragiola/pivot-table-react@^0.1.0",
+                "echarts",
+                "lucide-react"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/data-04/data-04.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-04/data-04.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/csv-export.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-04/components/csv-export.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/drill-drawer.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-04/components/drill-drawer.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/field-list.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-04/components/field-list.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/report-chart.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-04/components/report-chart.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/report-table.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-04/components/report-table.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/data-04/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/data-04/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/data-04/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "project-01",
+            "type": "registry:block",
+            "title": "Project 01",
+            "description": "A project roadmap on the Gantt chart: four phases of tasks and milestones with their owners, progress and links; bars that move, resize, set their progress and link by pointer and keyboard, a task pushed later pushing the ones after it; a zoom by day, week or month, the critical path on a toggle, and a details drawer (name, owner, dates, progress, dependencies) with a confirmed delete. Narrow, the list keeps only the task names. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/alert-dialog",
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/combobox",
+                "@fragiola/date-picker",
+                "@fragiola/date-range-picker",
+                "@fragiola/drawer",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/gantt",
+                "@fragiola/input",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-purple",
+                "@fragiola/palette-surface",
+                "@fragiola/range-calendar",
+                "@fragiola/segmented-control",
+                "@fragiola/select",
+                "@fragiola/slider",
+                "@fragiola/toast",
+                "@fragiola/toggle"
+            ],
+            "dependencies": ["@fragiola/gantt-react@^0.1.0", "lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/project-01/project-01.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-01/project-01.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-01/components/delete-task-dialog.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-01/components/delete-task-dialog.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-01/components/roadmap-chart.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-01/components/roadmap-chart.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-01/components/task-drawer.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-01/components/task-drawer.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-01/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/project-01/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/project-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/project-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "project-02",
+            "type": "registry:block",
+            "title": "Project 02",
+            "description": "A sprint's Kanban board on DnD: Backlog, In progress, Review and Done with their counts and work-in-progress limits; cards sorted within a column and moved across columns by pointer and keyboard, every step announced; a card's labels, people (names in tooltips), due date and menu (move to, duplicate, delete with an undo); a search and a people filter; a card added at a column's foot and a dialog to edit one. Narrow, the columns scroll sideways inside the board. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/date-picker",
+                "@fragiola/dialog",
+                "@fragiola/dnd",
+                "@fragiola/dropdown-menu",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-purple",
+                "@fragiola/palette-rose",
+                "@fragiola/palette-surface",
+                "@fragiola/search-field",
+                "@fragiola/tags-input",
+                "@fragiola/toast",
+                "@fragiola/toggle",
+                "@fragiola/toggle-group",
+                "@fragiola/tooltip"
+            ],
+            "dependencies": ["@fragiola/dnd-react@^0.1.2", "lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/project-02/project-02.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-02/project-02.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-02/components/board-column.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-02/components/board-column.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-02/components/board-filters.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-02/components/board-filters.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-02/components/card-dialog.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-02/components/card-dialog.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-02/components/card-menu.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-02/components/card-menu.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-02/components/kanban-card.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-02/components/kanban-card.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/project-02/data.ts"
+                }
+            ]
+        },
+        {
             "name": "communication-01",
             "type": "registry:block",
             "title": "Communication 01",
@@ -4162,6 +4544,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/search-field",
                 "@fragiola/separator",
+                "@fragiola/spinner",
                 "@fragiola/splitter",
                 "@fragiola/tabs",
                 "@fragiola/text",
@@ -4225,7 +4608,8 @@
                 "@fragiola/palette-neutral",
                 "@fragiola/palette-surface",
                 "@fragiola/tag-group",
-                "@fragiola/text"
+                "@fragiola/text",
+                "@fragiola/tooltip"
             ],
             "dependencies": ["lucide-react"],
             "files": [
@@ -4265,13 +4649,14 @@
             "name": "settings-01",
             "type": "registry:block",
             "title": "Settings 01",
-            "description": "Account settings: a section nav beside the sections it scrolls to (profile with an avatar upload and a validated form, notification switches, security with a password change, two-factor authentication through an OTP step and the sessions to revoke, and a danger zone behind a typed confirmation). Every change ends in a toast. A block, the same files on every base.",
+            "description": "Account settings: a section nav beside the sections it scrolls to (profile with an avatar upload and a validated form, notification switches, security with a password change, two-factor authentication through a setup key to copy and an OTP step, the sessions to revoke, and a danger zone behind a typed confirmation). Every change ends in a toast. A block, the same files on every base.",
             "registryDependencies": [
                 "@fragiola/alert-dialog",
                 "@fragiola/avatar",
                 "@fragiola/badge",
                 "@fragiola/card",
                 "@fragiola/clickable",
+                "@fragiola/clipboard",
                 "@fragiola/cn",
                 "@fragiola/field",
                 "@fragiola/file-upload",
@@ -4285,6 +4670,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/password-input",
                 "@fragiola/separator",
+                "@fragiola/spinner",
                 "@fragiola/switch",
                 "@fragiola/text",
                 "@fragiola/toast"
@@ -4352,7 +4738,7 @@
             "name": "settings-02",
             "type": "registry:block",
             "title": "Settings 02",
-            "description": "Billing: the plans as radio cards (a switch confirmed by a toast), the usage against the plan as meters, the card on file with an edit dialog (a validated form) and the invoices in a table, each downloadable. A block, the same files on every base.",
+            "description": "Billing: the plans as radio cards (a switch confirmed by a toast), the usage against the plan as meters, the card on file with an edit dialog (a validated form) and a year of invoices in a paginated table, each downloadable. A block, the same files on every base.",
             "registryDependencies": [
                 "@fragiola/badge",
                 "@fragiola/card",
@@ -4364,14 +4750,17 @@
                 "@fragiola/foundation",
                 "@fragiola/input",
                 "@fragiola/meter",
+                "@fragiola/pagination",
                 "@fragiola/palette-green",
                 "@fragiola/palette-neutral",
                 "@fragiola/palette-orange",
                 "@fragiola/palette-surface",
                 "@fragiola/radio",
+                "@fragiola/spinner",
                 "@fragiola/table",
                 "@fragiola/text",
-                "@fragiola/toast"
+                "@fragiola/toast",
+                "@fragiola/tooltip"
             ],
             "dependencies": ["lucide-react"],
             "files": [
@@ -4426,6 +4815,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/radio",
                 "@fragiola/select",
+                "@fragiola/spinner",
                 "@fragiola/steps",
                 "@fragiola/tags-input",
                 "@fragiola/text"
@@ -4473,13 +4863,14 @@
             "name": "scheduling-01",
             "type": "registry:block",
             "title": "Scheduling 01",
-            "description": "Booking a meeting: a calendar of the next 60 days (weekends closed), the chosen date's time slots in the guest's time zone, a validated details form and a confirmation that sums it up. A block, the same files on every base.",
+            "description": "Booking a meeting: a calendar of the next 60 days (weekends closed), the chosen date's time slots in the guest's time zone (a searchable Combobox of cities), a validated details form and a confirmation that sums it up. A block, the same files on every base.",
             "registryDependencies": [
                 "@fragiola/avatar",
                 "@fragiola/calendar",
                 "@fragiola/card",
                 "@fragiola/clickable",
                 "@fragiola/cn",
+                "@fragiola/combobox",
                 "@fragiola/featured-icon",
                 "@fragiola/field",
                 "@fragiola/form",
@@ -4488,7 +4879,7 @@
                 "@fragiola/palette-green",
                 "@fragiola/palette-neutral",
                 "@fragiola/palette-surface",
-                "@fragiola/select",
+                "@fragiola/spinner",
                 "@fragiola/text"
             ],
             "dependencies": ["lucide-react"],
@@ -4522,6 +4913,84 @@
                     "path": "registry/blocks/scheduling-01/data.ts",
                     "type": "registry:lib",
                     "target": "@components/blocks/scheduling-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "scheduling-02",
+            "type": "registry:block",
+            "title": "Scheduling 02",
+            "description": "A team calendar on the Event Calendar: a side panel with New event, a month that moves the view and the team's calendars as check boxes in their palettes that show or hide their events; month, week, day and list views; events selected, moved and resized by pointer and keyboard (announced, each ending in a toast), and a validated dialog that creates, edits and deletes an event (title, calendar, all day, days, times, repeat), recurring and multi-day ones included. Narrow, the side panel goes behind a drawer and the calendar opens on the list. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/alert-dialog",
+                "@fragiola/button-group",
+                "@fragiola/calendar",
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/date-range-picker",
+                "@fragiola/dialog",
+                "@fragiola/drawer",
+                "@fragiola/event-calendar",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/kbd",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-purple",
+                "@fragiola/palette-surface",
+                "@fragiola/range-calendar",
+                "@fragiola/select",
+                "@fragiola/switch",
+                "@fragiola/text",
+                "@fragiola/time-range-field",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["@fragiola/calendar-react@^0.1.0", "lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/scheduling-02/scheduling-02.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/scheduling-02/scheduling-02.tsx"
+                },
+                {
+                    "path": "registry/blocks/scheduling-02/components/calendar-sidebar.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/scheduling-02/components/calendar-sidebar.tsx"
+                },
+                {
+                    "path": "registry/blocks/scheduling-02/components/calendars-drawer.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/scheduling-02/components/calendars-drawer.tsx"
+                },
+                {
+                    "path": "registry/blocks/scheduling-02/components/delete-event-dialog.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/scheduling-02/components/delete-event-dialog.tsx"
+                },
+                {
+                    "path": "registry/blocks/scheduling-02/components/event-dialog.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/scheduling-02/components/event-dialog.tsx"
+                },
+                {
+                    "path": "registry/blocks/scheduling-02/components/team-calendar-view.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/scheduling-02/components/team-calendar-view.tsx"
+                },
+                {
+                    "path": "registry/blocks/scheduling-02/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/scheduling-02/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/scheduling-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/scheduling-02/data.ts"
                 }
             ]
         }

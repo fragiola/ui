@@ -15,6 +15,7 @@ import { Card } from "#/ui/card";
 import { Field } from "#/ui/field";
 import { Form } from "#/ui/form";
 import { PasswordInput } from "#/ui/password-input";
+import { Spinner } from "#/ui/spinner";
 
 // Step two, what the emailed link opens: the new password and the same
 // again. Checked on submit (the rule, then the match); a valid pair waits
@@ -154,6 +155,7 @@ export function NewPasswordStep({
                         className="palette-neutral w-full"
                         disabled={pending}
                     >
+                        {pending && <Spinner aria-hidden />}
                         {pending ? "Saving…" : "Reset password"}
                     </Clickable.Button>
                 </Form>

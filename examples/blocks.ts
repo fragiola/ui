@@ -50,13 +50,19 @@ export const BLOCKS: BlocksDeclaration = {
             id: "builder",
             title: "Builders",
             description:
-                "Blocks where the user assembles the screen: a dashboard on Grid Layout, a form on Grid Layout and Splitter, and a workspace on Dockable and Tree.",
+                "Blocks where the user assembles the screen: a dashboard on Grid Layout, a form on Grid Layout and Splitter, a workspace on Dockable, and a workflow on Flow.",
         },
         {
             id: "data",
             title: "Data",
             description:
-                "Blocks for managing records and files: users on a Data Grid, and a file manager on a Tree and a Splitter.",
+                "Blocks for managing records, files and reports: users on a Data Grid, a file manager, a segment on Query Builder and a report on Pivot Table.",
+        },
+        {
+            id: "project",
+            title: "Projects",
+            description:
+                "Blocks for running a project: a roadmap on a Gantt chart with its critical path, and a Kanban board whose cards move between columns.",
         },
         {
             id: "communication",
@@ -80,15 +86,15 @@ export const BLOCKS: BlocksDeclaration = {
             id: "scheduling",
             title: "Scheduling",
             description:
-                "A block for booking a time: a calendar, the date's slots in the guest's time zone, a details form and a confirmation.",
+                "Blocks for time: booking a slot in the guest's time zone, and a team calendar on Event Calendar with views, recurring events and drag.",
         },
     ],
     featured: [
         "dashboard-01",
         "builder-01",
         "builder-03",
-        "authentication-02",
-        "application-shell-01",
+        "scheduling-02",
+        "project-01",
     ],
 };
 

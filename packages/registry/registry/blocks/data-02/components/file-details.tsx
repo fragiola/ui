@@ -1,19 +1,27 @@
 "use client";
 
 import { DownloadIcon, FileIcon, InfoIcon, Trash2Icon } from "lucide-react";
+import { useId } from "react";
 import { Clickable } from "#/atoms/clickable";
+import { Text } from "#/atoms/text";
 import {
     formatDate,
     formatSize,
     KIND_ICONS,
 } from "#/blocks/data-02/components/file-list";
-import { type FileEntry, folderLabel, folderPath } from "#/blocks/data-02/data";
+import {
+    type FileEntry,
+    fileLink,
+    folderLabel,
+    folderPath,
+} from "#/blocks/data-02/data";
+import { Clipboard } from "#/ui/clipboard";
 import { Empty } from "#/ui/empty";
 import { FeaturedIcon } from "#/ui/featured-icon";
 
 // The selected file: its kind's icon, its name, then its type, size, date
-// and folder, and what can be done with it. Nothing selected, it says how
-// to select one.
+// and folder, its share link to copy (a Clipboard), and what can be done
+// with it. Nothing selected, it says how to select one.
 export function FileDetails({
     file,
     folder,
@@ -25,6 +33,7 @@ export function FileDetails({
     onDownload: (file: FileEntry) => void;
     onDelete: (file: FileEntry) => void;
 }) {
+    const id = useId();
     if (!file) {
         return (
             <Empty.Root>
@@ -63,6 +72,14 @@ export function FileDetails({
                     </div>
                 ))}
             </dl>
+            <div className="flex flex-col gap-2">
+                <Text.Label htmlFor={`${id}-link`}>Share link</Text.Label>
+                <Clipboard.Template.Simple
+                    id={`${id}-link`}
+                    value={fileLink(file)}
+                    announcement="Link copied"
+                />
+            </div>
             <div className="flex flex-wrap gap-2">
                 <Clickable.Button
                     variant="outline"

@@ -1,6 +1,7 @@
 "use client";
 
 import {
+    DownloadIcon,
     FileArchiveIcon,
     FileCodeIcon,
     FileIcon,
@@ -8,7 +9,10 @@ import {
     FileSpreadsheetIcon,
     FileTextIcon,
     FolderIcon,
+    InfoIcon,
+    LinkIcon,
     type LucideIcon,
+    Trash2Icon,
 } from "lucide-react";
 import {
     type FileEntry,
@@ -18,6 +22,7 @@ import {
 } from "#/blocks/data-02/data";
 import { foundation } from "#/families/foundation";
 import { cn } from "#/lib/cn";
+import { ContextMenu } from "#/ui/context-menu";
 import { Empty } from "#/ui/empty";
 
 export type View = "list" | "grid";
@@ -60,7 +65,9 @@ const entry = cn(
 
 // The folder's contents: its folders first, then its files, as a list
 // (name, size, date) or a grid of tiles. Both are lists of buttons in the
-// tab order; nothing in them needs the arrows.
+// tab order; nothing in them needs the arrows. A file's Context Menu
+// (right-click, a long press, or Shift+F10) holds what the details pane
+// offers: show the details, download, copy the link, delete.
 export function FileList({
     folder,
     files,
@@ -68,6 +75,9 @@ export function FileList({
     selected,
     onOpenFolder,
     onSelectFile,
+    onDownload,
+    onCopyLink,
+    onDelete,
 }: {
     folder: string;
     files: readonly FileEntry[];
@@ -75,6 +85,9 @@ export function FileList({
     selected: string | null;
     onOpenFolder: (folder: string) => void;
     onSelectFile: (file: FileEntry) => void;
+    onDownload: (file: FileEntry) => void;
+    onCopyLink: (file: FileEntry) => void;
+    onDelete: (file: FileEntry) => void;
 }) {
     const folders = subfolders(folder);
     if (folders.length + files.length === 0) {
@@ -131,38 +144,77 @@ export function FileList({
                 const Icon = KIND_ICONS[file.kind] ?? FileIcon;
                 return (
                     <li key={file.id}>
-                        <button
-                            type="button"
-                            aria-current={file.id === selected || undefined}
-                            className={cn(entry, grid && "flex-col py-4")}
-                            onClick={() => onSelectFile(file)}
-                        >
-                            <Icon
-                                aria-hidden="true"
-                                className={cn(
-                                    "shrink-0 text-palette-accent/85",
-                                    grid ? "size-8" : "size-4",
-                                )}
-                            />
-                            <span
-                                className={cn(
-                                    "min-w-0 flex-1 break-words",
-                                    grid && "text-center",
-                                )}
+                        <ContextMenu.Root>
+                            <ContextMenu.Trigger
+                                render={
+                                    <button
+                                        type="button"
+                                        aria-current={
+                                            file.id === selected || undefined
+                                        }
+                                        className={cn(
+                                            entry,
+                                            grid && "flex-col py-4",
+                                        )}
+                                        onClick={() => onSelectFile(file)}
+                                    />
+                                }
                             >
-                                {file.name}
-                            </span>
-                            {!grid && (
-                                <>
-                                    <span className="shrink-0 text-palette-accent/85 tabular-nums">
-                                        {formatSize(file.size)}
-                                    </span>
-                                    <span className="hidden w-28 shrink-0 text-end text-palette-accent/85 @md:block">
-                                        {formatDate(file.modified)}
-                                    </span>
-                                </>
-                            )}
-                        </button>
+                                <Icon
+                                    aria-hidden="true"
+                                    className={cn(
+                                        "shrink-0 text-palette-accent/85",
+                                        grid ? "size-8" : "size-4",
+                                    )}
+                                />
+                                <span
+                                    className={cn(
+                                        "min-w-0 flex-1 break-words",
+                                        grid && "text-center",
+                                    )}
+                                >
+                                    {file.name}
+                                </span>
+                                {!grid && (
+                                    <>
+                                        <span className="shrink-0 text-palette-accent/85 tabular-nums">
+                                            {formatSize(file.size)}
+                                        </span>
+                                        <span className="hidden w-28 shrink-0 text-end text-palette-accent/85 @md:block">
+                                            {formatDate(file.modified)}
+                                        </span>
+                                    </>
+                                )}
+                            </ContextMenu.Trigger>
+                            <ContextMenu.Content>
+                                <ContextMenu.Item
+                                    onClick={() => onSelectFile(file)}
+                                >
+                                    <InfoIcon />
+                                    Show details
+                                </ContextMenu.Item>
+                                <ContextMenu.Item
+                                    onClick={() => onDownload(file)}
+                                >
+                                    <DownloadIcon />
+                                    Download
+                                </ContextMenu.Item>
+                                <ContextMenu.Item
+                                    onClick={() => onCopyLink(file)}
+                                >
+                                    <LinkIcon />
+                                    Copy link
+                                </ContextMenu.Item>
+                                <ContextMenu.Separator />
+                                <ContextMenu.Item
+                                    className="palette-danger"
+                                    onClick={() => onDelete(file)}
+                                >
+                                    <Trash2Icon />
+                                    Delete
+                                </ContextMenu.Item>
+                            </ContextMenu.Content>
+                        </ContextMenu.Root>
                     </li>
                 );
             })}

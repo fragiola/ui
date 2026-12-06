@@ -112,6 +112,7 @@ export const ACTIVITY: Activity[] = [
 
 export type Presence = "On call" | "Available" | "Away";
 
+// More people than a page of the table.
 export const TEAM: {
     name: string;
     initials: string;
@@ -146,5 +147,47 @@ export const TEAM: {
         role: "Engineering manager",
         presence: "Away",
         tickets: 1,
+    },
+    {
+        name: "Barbara Liskov",
+        initials: "BL",
+        role: "Backend",
+        presence: "Available",
+        tickets: 5,
+    },
+    {
+        name: "Margaret Hamilton",
+        initials: "MH",
+        role: "Site reliability",
+        presence: "On call",
+        tickets: 3,
+    },
+    {
+        name: "Dennis Ritchie",
+        initials: "DR",
+        role: "Infrastructure",
+        presence: "Away",
+        tickets: 0,
+    },
+    {
+        name: "Frances Allen",
+        initials: "FA",
+        role: "Compilers",
+        presence: "Available",
+        tickets: 6,
+    },
+    {
+        name: "Edsger Dijkstra",
+        initials: "ED",
+        role: "Backend",
+        presence: "Available",
+        tickets: 2,
+    },
+    {
+        name: "Radia Perlman",
+        initials: "RP",
+        role: "Networking",
+        presence: "On call",
+        tickets: 4,
     },
 ];

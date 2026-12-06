@@ -934,7 +934,7 @@ dashboards, builders, data, communication, settings, onboarding, scheduling).
 five, and `/ui/blocks/<category>/`, a chip per category; www contract v1.9), each block in a live
 preview at the width the reader picks, with its code as a file tree and its install command. The
 export declares that page: `examples/blocks.ts` (pure data, beside `gallery.ts`) holds its title,
-description, the nine categories in the chips' order and the featured blocks, which `site:export`
+description, the ten categories in the chips' order and the featured blocks, which `site:export`
 writes to `project.json` `blocks`, and the manifest gives every `level: "blocks"` example its
 `block: { category, item }`: the category is the prefix of the block's id, checked against the
 declaration, the item the id itself (`build-manifest.ts`). Blocks are not in the gallery and no
@@ -963,12 +963,16 @@ sideways, an element outside the frame or a box that clips its content, and uses
 controls (B2). `scenarios/blocks/blocks-axes.tsx` shows every block under a palette swap, RTL
 and the axes.
 
-**The catalog.** 22 blocks in nine categories, one Blocks page chip each, featuring five
-(`dashboard-01`, `builder-01`, `builder-03`, `authentication-02`, `application-shell-01`):
+**The catalog.** 28 blocks in ten categories, one Blocks page chip each, featuring five
+(`dashboard-01`, `builder-01`, `builder-03`, `scheduling-02`, `project-01`):
 Authentication (`authentication-01`…`05`), Application shell (`application-shell-01`…`04`),
-Dashboard (`dashboard-01`, `02`), Builders (`builder-01`…`03`), Data (`data-01`, `02`),
-Communication (`communication-01`, `02`), Settings (`settings-01`, `02`), Onboarding
-(`onboarding-01`) and Scheduling (`scheduling-01`).
+Dashboard (`dashboard-01`, `02`), Builders (`builder-01`…`04`), Data (`data-01`…`04`),
+Projects (`project-01`, `02`), Communication (`communication-01`, `02`), Settings
+(`settings-01`, `02`), Onboarding (`onboarding-01`) and Scheduling (`scheduling-01`, `02`).
+Every special component is in at least one block (Epic #248): Grid Layout (`builder-01`,
+`builder-02`), Splitter, Tree, Dockable (`builder-03`), Data Grid (`data-01`, `dashboard-01`),
+Flow (`builder-04`), Query Builder (`data-03`), Pivot Table (`data-04`), Gantt (`project-01`),
+DnD (`project-02`) and Event Calendar (`scheduling-02`).
 
 **Their own width.** A block is mounted in whatever column the app gives it (a route, a shell's
 inset, a docs frame), so its panes and columns follow its own box, not the window: container
