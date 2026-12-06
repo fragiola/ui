@@ -2907,10 +2907,17 @@ export const examples: Example[] = [
         id: "data-02",
         title: "Data 02: file manager",
         description:
-            "Folders in a Tree, the folder's files as a list or a grid with a drop zone, a breadcrumb that follows the folder and the selected file's details, in three Splitter panes; on a phone, one pane at a time with a way back.",
+            "Folders in a Tree, the folder's files as a list or a grid with a drop zone, a breadcrumb that follows the folder and the selected file's details with a share link to copy, in three Splitter panes; on a phone, one pane at a time with a way back.",
         level: "blocks",
         order: 16,
-        features: ["Tree", "Splitter", "Breadcrumb", "DropZone", "ToggleGroup"],
+        features: [
+            "Tree",
+            "Splitter",
+            "Breadcrumb",
+            "DropZone",
+            "ToggleGroup",
+            "Clipboard",
+        ],
         docs: "/docs/blocks/overview",
         layout: "fill",
         height: 720,
@@ -2946,7 +2953,7 @@ export const examples: Example[] = [
         id: "settings-01",
         title: "Settings 01: account",
         description:
-            "A section nav beside the sections it scrolls to: a profile with an avatar upload, notification switches, a password change, two-factor authentication through an OTP step, the sessions to revoke, and a danger zone behind a typed confirmation.",
+            "A section nav beside the sections it scrolls to: a profile with an avatar upload, notification switches, a password change, two-factor authentication through a setup key to copy and an OTP step, the sessions to revoke, and a danger zone behind a typed confirmation.",
         level: "blocks",
         order: 19,
         features: [
@@ -2954,6 +2961,7 @@ export const examples: Example[] = [
             "Switch",
             "PasswordInput",
             "OTPField",
+            "Clipboard",
             "AlertDialog",
         ],
         docs: "/docs/blocks/overview",

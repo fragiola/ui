@@ -2462,6 +2462,17 @@ const focusedHeading = (frame: Frame) =>
 const toastTitles = (frame: Frame) =>
     frame.locator('[data-slot="toast-title"]').allTextContents();
 
+// A Clipboard's copy button pressed: what the clipboard then holds.
+async function copied(page: Page, frame: Frame, trigger: Locator) {
+    await page
+        .context()
+        .grantPermissions(["clipboard-read", "clipboard-write"]);
+    await trigger.click();
+    await page.waitForTimeout(200);
+    if ((await trigger.getAttribute("data-copied")) === null) return null;
+    return frame.evaluate(() => navigator.clipboard.readText());
+}
+
 async function signIn(page: Page, frame: Frame): Promise<string[]> {
     const found: string[] = [];
     await frame.getByRole("button", { name: "Sign in", exact: true }).click();
@@ -3124,6 +3135,16 @@ const BLOCK_USES: Record<
         const details = frame.getByRole("complementary", { name: "Details" });
         if (!(await details.getByText("Notes.txt").isVisible()))
             found.push("the details do not show the selected file");
+        const link = await details.getByLabel("Share link").inputValue();
+        if (
+            !link.startsWith("https://") ||
+            (await copied(
+                page,
+                frame,
+                details.getByRole("button", { name: "Copy", exact: true }),
+            )) !== link
+        )
+            found.push("the file's share link is not copied");
         const rule = frame.getByRole("separator", {
             name: "Resize the folders",
         });
@@ -3379,6 +3400,18 @@ const BLOCK_USES: Record<
         const slots = frame.locator('[data-slot="otp-field-input"]');
         if (!(await slots.first().isVisible()))
             found.push("enabling two-factor shows no OTP step");
+        const key = await frame
+            .getByLabel("Add this key to your authenticator app")
+            .inputValue();
+        if (
+            (await copied(
+                page,
+                frame,
+                frame.getByRole("button", { name: "Copy", exact: true }),
+            )) !== key
+        )
+            found.push("the setup key's copy button does not copy it");
+        await slots.first().focus();
         await page.keyboard.type("123456");
         await page.waitForTimeout(900);
         if (!(await frame.getByRole("button", { name: "Disable" }).isVisible()))
