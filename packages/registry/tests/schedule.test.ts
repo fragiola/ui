@@ -200,8 +200,8 @@ describe("schedule family", () => {
             expect(classes(schedule.dayNumber), c).toContain(c);
             expect(classes(calendar.item), c).toContain(c);
         }
-        expect(classes(schedule.dayNumber)).toContain("rounded-control");
-        expect(classes(calendar.item)).toContain("rounded-control");
+        expect(classes(schedule.dayNumber)).toContain("rounded-md");
+        expect(classes(calendar.item)).toContain("rounded-md");
         for (const c of classes(foundation.disabled)) {
             expect(classes(schedule.day), c).toContain(c);
             expect(classes(calendar.item), c).toContain(c);
@@ -234,11 +234,17 @@ describe("schedule family", () => {
     });
 
     it("draws an event as a chip's soft badge, and its landing place as Grid Layout's (S4)", () => {
-        for (const c of ["rounded-md", "bg-palette-soft", "text-xs"]) {
+        for (const c of ["bg-palette-soft", "text-xs"]) {
             expect(classes(chip.item), c).toContain(c);
             expect(classes(schedule.segment), c).toContain(c);
             expect(classes(schedule.timeEvent), c).toContain(c);
         }
+        // An event is an item on the grid (`rounded-sm`), a chip is a pill;
+        // a list day's event is a row of a padded list (`rounded-md`).
+        expect(classes(schedule.segment)).toContain("rounded-sm");
+        expect(classes(schedule.timeEvent)).toContain("rounded-sm");
+        expect(classes(schedule.listEvent)).toContain("rounded-md");
+        expect(classes(schedule.listEvent)).not.toContain("rounded-sm");
         expect(classes(schedule.segment)).toContain("font-medium");
         expect(classes(chip.item)).toContain("font-medium");
         // The Badge's soft fill: `accent` on `soft`, which reads on a

@@ -102,7 +102,8 @@ function BreadcrumbSeparator({
             data-slot="breadcrumb-separator"
             aria-hidden="true"
             className={cn(
-                "inline-flex items-center text-palette-accent/60 [&_svg]:size-icon-sm",
+                foundation.secondary(),
+                "inline-flex items-center [&_svg]:size-icon-sm",
                 className as string,
             )}
             {...props}
@@ -121,7 +122,7 @@ function BreadcrumbEllipsis({
         <span
             data-slot="breadcrumb-ellipsis"
             className={cn(
-                "flex size-4 items-center justify-center",
+                "flex size-icon items-center justify-center",
                 className as string,
             )}
             {...props}

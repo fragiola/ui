@@ -84,12 +84,12 @@ const root = tv({
     base: `
         group/tree rounded-md p-1
         data-dragging:select-none
-        data-keyboard-dragging:outline-1 data-keyboard-dragging:outline-dashed
-        data-keyboard-dragging:-outline-offset-1
+        data-keyboard-dragging:outline-2 data-keyboard-dragging:outline-dashed
+        data-keyboard-dragging:-outline-offset-2
         data-keyboard-dragging:outline-palette-ring
-        data-dragging-from-other-tree:outline-1
+        data-dragging-from-other-tree:outline-2
         data-dragging-from-other-tree:outline-dashed
-        data-dragging-from-other-tree:-outline-offset-1
+        data-dragging-from-other-tree:-outline-offset-2
         data-dragging-from-other-tree:outline-palette-ring
     `,
 });
@@ -114,7 +114,8 @@ const row = tv({
         data-drop-target:text-palette-contrast
         data-disabled:opacity-50 data-dragging:opacity-50
         group-data-dragging/tree:cursor-grabbing
-        [:focus-visible>&]:outline-2 [:focus-visible>&]:outline-palette-ring
+        [:focus-visible>&]:outline-2 [:focus-visible>&]:-outline-offset-2
+        [:focus-visible>&]:outline-palette-ring
     `,
     ],
 });
@@ -165,21 +166,6 @@ const dropIndicator = tv({
 
 // The live region (`role="status"`): read, never seen.
 const liveRegion = tv({ base: "sr-only" });
-
-// The check box: the registry's Checkbox, plus the mixed state it does not
-// paint (Checkbox fills only `data-checked`). A mixed box takes the same
-// `ring` fill and `base` mark, so checked and mixed differ by their mark
-// (a check, a dash) and not by their colour.
-const checkbox = tv({
-    base: `
-        data-indeterminate:border-palette-ring
-        data-indeterminate:bg-palette-ring
-        data-indeterminate:text-palette-base
-    `,
-});
-
-// The mixed box's dash: Checkbox.Indicator's own layout.
-const checkboxDash = tv({ base: "grid place-content-center text-current" });
 
 // The rename field: the registry's Field.Root (its `data-invalid` turns the
 // field danger), taking the label's place in the row.
@@ -252,8 +238,6 @@ export const tree = {
     group,
     dropIndicator,
     liveRegion,
-    checkbox,
-    checkboxDash,
     rename,
     renameFrame,
     renameInput,

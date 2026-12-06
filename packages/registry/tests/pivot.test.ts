@@ -173,7 +173,7 @@ describe("pivot family", () => {
         for (const member of ["field", "value", "dragPreview"] as const) {
             const own = classes(pivot[member]);
             for (const shared of [
-                "rounded-md",
+                "rounded-pill",
                 "bg-palette-soft",
                 "text-xs",
                 "font-medium",

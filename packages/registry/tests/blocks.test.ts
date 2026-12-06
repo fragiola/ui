@@ -99,6 +99,83 @@ describe("the registry's blocks", () => {
     });
 });
 
+// A block composes what the registry answers (docs/architecture.md §5, B1):
+// a frame is `foundation.panel()`, a text size is a step of the type scale,
+// an icon beside text is sized by the text (`size-icon*`), never by the
+// spacing scale. What is refused here is the spelling, in code only.
+describe("the blocks' classes", () => {
+    const code = async () => {
+        const files = await registryFiles();
+        return [...files]
+            .filter(([file]) => file.startsWith("blocks/"))
+            .map(
+                ([file, source]) =>
+                    [
+                        file,
+                        source
+                            .replace(/\/\*[\s\S]*?\*\//g, "")
+                            .replace(/^\s*\/\/.*$/gm, ""),
+                    ] as const,
+            );
+    };
+
+    it("never spell the panel frame", async () => {
+        const found: string[] = [];
+        for (const [file, source] of await code()) {
+            if (/rounded-lg border border-palette-line/.test(source))
+                found.push(file);
+        }
+        expect(found).toEqual([]);
+    });
+
+    it("never size text off the type scale", async () => {
+        const found: string[] = [];
+        for (const [file, source] of await code()) {
+            for (const [size] of source.matchAll(
+                /(?<![\w-])text-\[[\d.]+(?:px|rem|em)\]/g,
+            ))
+                found.push(`${file}: ${size}`);
+        }
+        expect(found).toEqual([]);
+    });
+
+    it("size an icon beside text by the text", async () => {
+        // A lucide icon at a text size (up to `size-6`) follows the text
+        // axis through `size-icon*`. A larger one is an illustration, on
+        // the spacing scale.
+        const found: string[] = [];
+        for (const [file, source] of await code()) {
+            const lucide = new Set(
+                [
+                    ...source.matchAll(
+                        /import \{([^}]+)\} from "lucide-react"/g,
+                    ),
+                ].flatMap(([, names = ""]) =>
+                    names
+                        .split(",")
+                        .map((name) =>
+                            name
+                                .trim()
+                                .split(/\s+as\s+/)
+                                .pop(),
+                        )
+                        .filter(Boolean),
+                ),
+            );
+            for (const [tag, name = ""] of source.matchAll(/<(\w+)\b[^>]*>/g)) {
+                if (!lucide.has(name)) continue;
+                for (const [size, steps = ""] of tag.matchAll(
+                    /(?<![\w-])size-(\d+(?:\.\d+)?)(?![\w-])/g,
+                )) {
+                    if (Number(steps) <= 6)
+                        found.push(`${file}: <${name}> ${size}`);
+                }
+            }
+        }
+        expect(found).toEqual([]);
+    });
+});
+
 describe("the blocks guard", () => {
     const entry = `import { Card } from "#/ui/card";\nimport { Form } from "#/blocks/login-01/components/form";\nexport function Login01() { return <Card.Root><Form /></Card.Root>; }\n`;
     const form = `import { Input } from "#/atoms/fields";\nexport function Form() { return <Input />; }\n`;

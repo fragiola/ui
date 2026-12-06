@@ -57,7 +57,7 @@ export function BoardFilters({
                             }
                         >
                             <Avatar.Root aria-hidden="true" className="size-6">
-                                <Avatar.Fallback className="text-[0.625rem]">
+                                <Avatar.Fallback className="text-xs">
                                     {person.initials}
                                 </Avatar.Fallback>
                             </Avatar.Root>

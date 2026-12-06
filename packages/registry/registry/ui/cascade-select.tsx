@@ -57,7 +57,7 @@ function CascadeSelectTrigger({
             data-slot="cascade-select-trigger"
             className={cn(
                 field.row(),
-                "flex-row items-center justify-between gap-2 px-3 py-2",
+                "field-control flex-row items-center justify-between gap-2 px-3 py-2",
                 className as string,
             )}
             {...props}

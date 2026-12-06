@@ -46,7 +46,7 @@ function OTPFieldInput({
             data-slot="otp-field-input"
             className={cn(
                 field.row(),
-                "field-control h-control w-9 shrink-0 px-0 text-center text-base tabular-nums caret-palette-ring outline-none disabled:cursor-not-allowed",
+                "field-control h-control w-9 shrink-0 px-0 text-center text-base tabular-nums caret-palette-ring disabled:cursor-not-allowed",
                 className as string,
             )}
             {...props}

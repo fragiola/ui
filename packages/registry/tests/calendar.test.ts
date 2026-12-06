@@ -41,7 +41,9 @@ describe("calendar family", () => {
             for (const c of classes(foundation.focusInset)) {
                 expect(own, name).toContain(c);
             }
-            expect(own, name).toContain("rounded-control");
+            // A day is an item in its grid, never a control (shape policy).
+            expect(own, name).toContain("rounded-md");
+            expect(own, name).not.toContain("rounded-control");
         }
     });
 
@@ -54,8 +56,8 @@ describe("calendar family", () => {
         const band = classes(calendar.band);
         expect(band).toContain("data-[edge=start]:start-1/2");
         expect(band).toContain("data-[edge=end]:end-1/2");
-        expect(band).toContain("group-first/cell:rounded-s-control");
-        expect(band).toContain("group-last/cell:rounded-e-control");
+        expect(band).toContain("group-first/cell:rounded-s-md");
+        expect(band).toContain("group-last/cell:rounded-e-md");
         // the committed band gives way to the range being chosen
         expect(band).toContain("group-has-data-range-preview/calendar:hidden");
         expect(classes(calendar.root)).toContain("group/calendar");

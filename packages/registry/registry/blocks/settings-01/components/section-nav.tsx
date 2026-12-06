@@ -7,8 +7,7 @@ import {
     TriangleAlertIcon,
     UserIcon,
 } from "lucide-react";
-import { foundation } from "#/families/foundation";
-import { cn } from "#/lib/cn";
+import { menu } from "#/families/menu";
 
 export const SECTIONS = [
     { id: "profile", label: "Profile", icon: UserIcon },
@@ -22,13 +21,6 @@ export const SECTIONS = [
 }[];
 
 export type SectionId = (typeof SECTIONS)[number]["id"];
-
-const item = cn(
-    foundation.focus(),
-    foundation.hover(),
-    foundation.current(),
-    "flex items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm transition-colors duration-150 @3xl:w-full",
-);
 
 // The sections, the one in view marked current. A press scrolls to its
 // section (`onSelect`). A column beside the sections from 48rem, a row that
@@ -48,13 +40,14 @@ export function SectionNav({
                         <button
                             type="button"
                             aria-current={id === current || undefined}
-                            className={item}
+                            // The registry's navigation row; as wide as its label
+                            // while the sections are a wrapping row.
+                            className={menu.navItem({
+                                class: "w-auto @3xl:w-full",
+                            })}
                             onClick={() => onSelect(id)}
                         >
-                            <Icon
-                                aria-hidden="true"
-                                className="size-icon shrink-0"
-                            />
+                            <Icon aria-hidden="true" />
                             {label}
                         </button>
                     </li>

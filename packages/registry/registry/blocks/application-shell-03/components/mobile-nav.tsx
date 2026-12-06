@@ -4,7 +4,7 @@ import { MenuIcon } from "lucide-react";
 import { useState } from "react";
 import { Clickable } from "#/atoms/clickable";
 import { NAV } from "#/blocks/application-shell-03/data";
-import { foundation } from "#/families/foundation";
+import { menu } from "#/families/menu";
 import { Drawer } from "#/ui/drawer";
 import { Tooltip } from "#/ui/tooltip";
 
@@ -30,13 +30,7 @@ export function MobileNav({
                     onNavigate(id);
                     setOpen(false);
                 }}
-                className={foundation.hover({
-                    class: [
-                        foundation.current(),
-                        foundation.focusInset(),
-                        "flex h-9 w-full items-center rounded-md px-3 text-start text-sm text-palette-accent/85",
-                    ],
-                })}
+                className={menu.navItem()}
             >
                 {title}
             </button>
@@ -85,7 +79,9 @@ export function MobileNav({
                                                         key={entry.label}
                                                         className="flex flex-col gap-1 pt-2"
                                                     >
-                                                        <span className="px-3 text-xs font-medium text-palette-accent/85">
+                                                        <span
+                                                            className={menu.label()}
+                                                        >
                                                             {entry.label}
                                                         </span>
                                                         <ul className="flex flex-col gap-1">

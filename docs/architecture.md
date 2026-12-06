@@ -216,7 +216,7 @@ and `tree` it declares **no** palette. It is the registry's static `Table` made
 interactive, and shares its cell padding, its `line` row rule, its header type and fill
 and its body text (pinned on both sides by a test); `Table` itself is unchanged. Its
 selected row is `tree.row`'s (`soft`, `contrast` text), its resizer `split.separator`'s
-rule, its "select all" `tree.checkbox`'s mixed box, its loading cell `Skeleton`'s bar. A
+rule, its "select all" the registry's Checkbox, mixed (`foundation.checked`, the indicator's dash), its loading cell `Skeleton`'s bar. A
 pinned cell inherits its row's fill (`bg-inherit`), so every row fill is opaque — the
 hover is `soft` mixed half into `base`, not `soft/50`. The engine places every row and
 cell, and holds the pinned ones sticky: the family sets no geometry and no `overflow` on
@@ -431,11 +431,13 @@ ghost Clickable that turns `ring` while copied.
 one member per part — tabset, header, tab, panel, splitter, drop indicator, border —
 reading the package's `data-*` state with Tailwind's data variants. It paints the
 whole layout from **one** palette, the root's, so a palette class on the root
-re-tints every part: tabsets stand apart from the floor by their line and radius,
+re-tints every part: tabsets stand apart from the floor by their line (they are
+structure, square at every radius level: §4, "Radius roles"),
 never by a second palette, which would redeclare `ring` and swallow a surface-ring
 swap. It has no tokens: Dockable's own examples size the layout with ~25 `--dk-*`
-custom properties, and here the spacing scale, the radius tokens and `h-control`
-do it. Its tab takes the values of `tabs`' tab without sharing a member — the two
+custom properties, and here the spacing scale and `h-control`
+do it. Its tab takes the values of `tabs`' tab, except the radius (a dock tab is
+square), without sharing a member — the two
 read different state — and a test pins the shared values on both sides.
 
 ### Families are shared `tv()`, with zero variants
@@ -552,8 +554,9 @@ Differences that remain, each with its reason:
   Event Calendar draw solid where an item comes from outside, Query Builder dashes a copy,
   Gantt draws its preview solid while a bar is held by the keyboard (the bar itself then
   carries the dashed ring, since a bar is not the focus target: its cell is).
-- **The drop box's radius** is the radius of what it frames: `rounded-md` around a row
-  or an event, `rounded-lg` around a card (Grid Layout) or a group (Query Builder).
+- **The drop box's radius** is the radius of what it frames: `rounded-md` around a tree
+  row, `rounded-sm` around an event, `rounded-lg` around a card (Grid Layout), a group
+  (Query Builder) or a pivot area, square around a tabset or a Gantt row.
 - **Outline or border.** DnD's drop target is drawn as an inset outline, at half strength
   while a drag it accepts runs, because the target is the app's element and its geometry
   must not move; every other drop box is an element of its own.
@@ -562,9 +565,19 @@ Differences that remain, each with its reason:
 - **The toggle.** Tree's and Gantt's chevron is `size-4` decoration inside the focused
   row; Pivot Table's is a `size-5` Clickable, since a pivot's row header is a cell whose
   toggle takes the press.
-- **The cursor of an event or a bar.** Calendar events and Gantt bars keep the default
-  cursor: a press selects them first, the drag starts past a threshold, and their resize
-  edges carry their own cursors.
+- **The cursor of an event, a bar, a tree row or a dock tab.** Calendar events and Gantt
+  bars keep the default cursor: a press selects them first, the drag starts past a
+  threshold, and their resize edges carry their own cursors. A tree row (the default
+  cursor) and a dock tab (the pointer of a tab) are the same case: a press selects, so
+  neither shows the grab hand at rest; the tree shows `grabbing` while a row is held.
+- **A drop target that is not a box.** The tree that is the target of a drag (from
+  another tree, or by the keyboard) frames itself with the 2px dashed `ring` outline and
+  no fill, since its rows keep their own. Dockable's border strip lights `soft` while a
+  tab is over it: it is a bar, and the drop indicator already draws the box. Grid
+  Layout's root shows the dashed outline alone: its placeholder shows the landing.
+- **The empty drop area** (a sortable list, a query group or a pivot area with no item)
+  is one box, `rounded-lg` with a 1px dashed `line`: a border where the box is the
+  family's own element, an outline where it is the app's (`drag.sortableGroup`).
 - **Header type.** A column's title (Data Grid, Pivot Table) is `text-sm` in `contrast`;
   a time axis's labels (Event Calendar's weekdays, Gantt's scale) are secondary
   `text-xs`, labels of an axis, not titles. Gantt's list header shares the scale's row,
@@ -706,16 +719,55 @@ nothing (rule 8: verify by compiling). Tailwind 4.3 inlines more than it seems, 
   and the levels set `--elevation-*`. The cost is that `shadow-<color>` no longer tints
   these shadows; the registry uses none.
 
-**Radius roles.** A corner picks the member for its role:
+**Radius roles: the shape policy.** The radius axis exists to change the look of
+**things you press and things that float**. It must not turn a working layout into a set
+of pills. So every corner has one role, the role says which member it takes, and one
+role takes none:
 
-- `rounded-sm`, `rounded-md` and `rounded-lg` are the scale. Their existing uses were
-  kept as they were, so the default renders unchanged.
-- `rounded-control` is a standalone control (Clickable, the field box, a navigation
-  trigger). It is a pill at `full`.
-- `rounded-pill` is a pill by style (Badge, Switch and its thumb, the drawer handle). It
-  is square at `flat`.
-- `rounded-full` is an intrinsic circle (avatar, radio, slider thumb, track). It never
-  changes.
+| role | what | radius | follows the axis |
+|---|---|---|---|
+| **control** | something you press or type in, standing on its own: Button / Clickable, the field box, select and combobox triggers, a toggle, a navigation trigger, an OTP slot, a pagination button | `rounded-control` | yes (a pill at `full`) |
+| **pill** | a pill by style: Badge, a chip, Switch and its thumb, the drawer handle, a track (slider, progress, meter), a resize grip | `rounded-pill` | yes (square at `flat`) |
+| **circle** | an intrinsic circle: avatar, radio, a slider's thumb, a port, a status dot | `rounded-full` | never |
+| **container** | something that stands on the floor or floats over it: Card, a raised tile, an overlay (popover, menu, dialog, drawer, toast), a standalone accordion or collapsible, the frame of a special component | `rounded-lg` | yes |
+| **item** | an item inside a container that packs it: a menu item, a listbox option, a command row, a calendar day, a tree row, a tooltip, the grip | `rounded-md`, or `rounded-sm` on a grid (an event, a Gantt bar); floor 0 | yes, nested |
+| **small mark** | a checkbox's box, a text link's focus box, `kbd`, a tab's close button | `rounded-sm` | yes |
+| **structure** | a part of a layout that meets another part or the frame edge to edge, or that tiles: Dockable's tabsets, their header and tabs, its border bars and panels; Splitter's panes; the cells, rows, headers and time axis of Data Grid, Pivot Table, Gantt and Event Calendar; Grid Layout's cells; a block's shell regions (header bar, docked sidebar, footer bar) | **square**: no radius class, or `rounded-none` over a component's own | **never** |
+
+The rule of thumb: **what you press or what floats follows the axis; what builds the
+layout stays straight.** A special component is a framed tool: its frame is a container
+(it follows the axis, and clips what is inside it), its inside is structure. The cases
+decided:
+
+- **Dockable.** Tabsets, the tab strip, each tab, the active-tab marker, border bars,
+  panels, popout chrome, the drop indicator and the edge indicator are structure: square
+  at every level, with flat tabs (state by fill and the marker's underline, never by a
+  rounded chip). The root draws no frame (no border; the gutter separates the tabsets),
+  so it takes no radius or clip of its own: rounding a frameless box would only cut the
+  square tabsets' corners. A host that frames the dock is the container.
+- **Tabs.** A standalone tab list is a control group and its tabs keep `rounded-md`, also
+  when it switches views inside a bar. An editor's tab strip is structure: the app writes
+  `rounded-none` on its tabs. Dockable's tab shares `tabs`' other values, not the radius.
+- **Grids** (Data Grid, Pivot Table, Gantt, Event Calendar). The frame is a container;
+  header, cells, rows and pinned columns are square. A Gantt bar and a calendar event are
+  items on the grid: `rounded-sm`, capped by the cell. A date picker's day is an item
+  (`rounded-md`), never a circle.
+- **Grid Layout.** The grid's cells are structure; each card on it is a container. The root draws no frame: its radius only shapes the dashed outline of the area a drop lands in, a container's.
+- **Splitter.** Panes are structure; the handle keeps the `handle` family's pill mark.
+- **Flow.** The canvas is structure; a node is a container, a port a circle, an edge
+  label a pill.
+- **Tree.** Rows are items, also when the tree fills a docked pane.
+- **Blocks.** Shell regions (a header bar, a sidebar docked against the edge, a footer
+  bar) are structure; an inset sidebar or content area that stands apart from the frame
+  is a container; cards and controls keep their own roles.
+- **The focus ring and the drop box** take the radius of what they surround: a
+  structural tab gets a square ring, a drop on a tabset a square box.
+- **A slider's thumb** stays a circle on a pill rail.
+
+`tests/shape.test.ts` holds it: every family member that draws a corner is classified
+there and must carry its role's radius, a structure member may carry none, and an
+arbitrary radius must be an expression over a radius token that reaches 0 at `flat`. A
+new rounded member fails until it is given a role.
 
 The field box caps `--radius-control` at half the control height, so a textarea never
 becomes a stadium. Nested radii have a floor at zero. Dockable's header keeps a fixed
@@ -735,7 +787,7 @@ opacity at rest; `--handle-mask`, an image that cuts the pill into three dots
 `--handle-seam`, 0 or 1 under `ide` — and all reach the classes as `var()` or as
 expressions over them: the hovered rule mixes `ring` by `1 - seam` (else the `line`
 brightened towards `contrast`), the dragged rule is `1px + 2px × seam`, a bar's mark is
-lit to `1 - seam`, and Dockable's gap, gutter, tabset border and radius scale by
+lit to `1 - seam`, and Dockable's gap, gutter and tabset border scale by
 `1 - seam` (its splitter keeps `max(1px, …)`, the seam the engine measures, and a 9px
 hit area as a `::before` overlay). No React reads the attribute, and a level re-draws
 every handle under it without a render. The rule is centred with symmetric insets

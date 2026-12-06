@@ -216,7 +216,7 @@ const dayNumber = tv({
     base: [
         foundation.current(),
         `
-        flex size-6 shrink-0 items-center justify-center rounded-control
+        flex size-6 shrink-0 items-center justify-center rounded-md
         text-xs tabular-nums
         group-data-outside/schedule-day:text-palette-accent/85
     `,
@@ -234,7 +234,7 @@ const more = tv({
         foundation.hover(),
         foundation.secondary(),
         `
-        min-w-0 shrink truncate rounded-md px-1 text-xs font-medium
+        min-w-0 shrink truncate rounded-sm px-1 text-xs font-medium
         transition-colors duration-150
     `,
     ],
@@ -245,7 +245,8 @@ const morePopover = tv({ base: "flex w-56 flex-col gap-1" });
 
 // ─── EVENTS ─────────────────────────────────────────────────────────────────
 
-// What every event shares: the Badge's soft chip in the event's palette,
+// What every event shares: the Badge's soft chip in the event's palette, an
+// item on the grid (`rounded-sm`, architecture §4 "Radius roles"),
 // the inset focus ring, no text selection, lifted while held (`tile.item`'s
 // `shadow-lg`) and dimmed where it was (to half, as DnD's placeholder and a
 // dragged tree row). It names the group `schedule-event`
@@ -255,7 +256,7 @@ const event = tv({
         foundation.focusInset(),
         `
         group/schedule-event min-w-0 cursor-default overflow-hidden
-        rounded-md bg-palette-soft text-xs text-palette-accent select-none
+        rounded-sm bg-palette-soft text-xs text-palette-accent select-none
         transition-[box-shadow,opacity] duration-150
         data-dragging:opacity-50 data-dragging:shadow-lg
         data-grabbed:opacity-50 data-grabbed:shadow-lg
@@ -390,10 +391,11 @@ const listHeading = tv({
 // A list day: its events in a column.
 const listDay = tv({ base: "flex flex-col gap-1" });
 
-// An event of a list day: the chip as a row, the time before the title.
+// An event of a list day: the chip as a row, the time before the title. A
+// row in a padded list, not an item on the grid: it keeps `rounded-md`.
 const listEvent = tv({
     extend: event,
-    base: "flex items-center gap-3 px-3 py-2 text-sm",
+    base: "flex items-center gap-3 rounded-md px-3 py-2 text-sm",
 });
 
 // What an empty list shows: centred secondary text.
@@ -411,7 +413,7 @@ const empty = tv({
 // is drawn.
 const selection = tv({
     base: `
-        pointer-events-none rounded-md border border-palette-ring
+        pointer-events-none rounded-sm border border-palette-ring
         bg-palette-ring/15
     `,
 });
@@ -423,7 +425,7 @@ const pending = tv({ base: "border-dashed" });
 // (solid) for an event coming in from outside.
 const dragPreview = tv({
     base: `
-        pointer-events-none flex flex-col overflow-hidden rounded-md border-2
+        pointer-events-none flex flex-col overflow-hidden rounded-sm border-2
         border-dashed border-palette-ring bg-palette-ring/15 px-1.5 py-0.5
         text-xs font-medium text-palette-accent
     `,
@@ -463,7 +465,7 @@ const nowIndicator = tv({
         palette-danger pointer-events-none inset-x-0 z-2 h-0 border-t-2
         border-palette-base
         before:absolute before:-start-1 before:-top-[calc(1px+var(--spacing))]
-        before:size-2 before:rounded-pill before:bg-palette-base
+        before:size-2 before:rounded-full before:bg-palette-base
     `,
 });
 

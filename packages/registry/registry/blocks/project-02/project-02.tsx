@@ -3,6 +3,7 @@
 import type { SortEndEvent, SortEvent } from "@fragiola/dnd-react/sortable";
 import { CircleCheckIcon, Trash2Icon } from "lucide-react";
 import { useId, useRef, useState } from "react";
+import { Text } from "#/atoms/text";
 import { BoardColumn } from "#/blocks/project-02/components/board-column";
 import { BoardFilters } from "#/blocks/project-02/components/board-filters";
 import { CardDialog } from "#/blocks/project-02/components/card-dialog";
@@ -207,13 +208,13 @@ function SprintBoard({ className }: { className?: string | undefined }) {
         >
             <header className="flex flex-col gap-3 @3xl:flex-row @3xl:items-end @3xl:justify-between">
                 <div className="flex flex-col gap-1">
-                    <h1
+                    <Text.Heading
                         ref={title}
                         tabIndex={-1}
-                        className="text-2xl font-semibold outline-none"
+                        className="outline-none"
                     >
                         Sprint 14
-                    </h1>
+                    </Text.Heading>
                     <p className="text-sm text-palette-accent/85">
                         Mobile app, {all.length} cards
                         {late > 0 ? `, ${late} overdue` : ""}.

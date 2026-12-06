@@ -133,7 +133,7 @@ const item = tv({
         data-dragging:shadow-lg data-resizing:shadow-lg data-grabbed:shadow-lg
         data-dragging:scale-102 data-grabbed:scale-102
         data-pressing:scale-98
-        data-outside:opacity-60
+        data-outside:opacity-50
         data-static:bg-palette-soft
         data-draggable:not-data-dragging:not-has-data-[grid-layout-part=drag-handle]:cursor-grab
         data-dragging:cursor-grabbing

@@ -127,7 +127,7 @@ const sliderTrack = tv({
     base: [
         CHECKERBOARD,
         `
-        col-span-2 h-4 w-full rounded-full ${EDGE}
+        col-span-2 h-4 w-full rounded-pill ${EDGE}
         [background-image:var(--color-slider-track-background),var(--checkerboard)]
         [background-size:100%_100%,12px_12px]
         data-[orientation=vertical]:h-auto data-[orientation=vertical]:min-h-40
@@ -175,7 +175,7 @@ const swatchItem = tv({
         foundation.focus(),
         foundation.disabled(),
         `
-        flex cursor-pointer rounded-[calc(var(--radius-md)+2px)] p-0.5
+        flex cursor-pointer rounded-[calc(var(--radius-md)*1.25)] p-0.5
         transition-colors duration-150
         `,
     ],

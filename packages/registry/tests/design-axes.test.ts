@@ -191,7 +191,7 @@ const UTILITIES: Record<string, [property: string, value: string]> = {
     "shadow-lg": ["--tw-shadow", "var(--elevation-lg)"],
     "transition-colors": [
         "transition-duration",
-        "var(--tw-duration, calc(300ms * var(--motion-scale, 1)))",
+        "var(--tw-duration, calc(150ms * var(--motion-scale, 1)))",
     ],
     "duration-150": [
         "transition-duration",
@@ -230,11 +230,6 @@ const UTILITIES: Record<string, [property: string, value: string]> = {
     ],
     "border-\\[length\\:calc\\(\\(1_-_var\\(--handle-seam\\,0\\)\\)_\\*_1px\\)\\]":
         ["border-width", "calc((1 - var(--handle-seam,0)) * 1px)"],
-    "rounded-\\[calc\\(var\\(--radius-md\\)_\\*_\\(1_-_var\\(--handle-seam\\,0\\)\\)\\)\\]":
-        [
-            "border-radius",
-            "calc(var(--radius-md) * (1 - var(--handle-seam,0)))",
-        ],
     ...Object.fromEntries(
         Object.entries(ICON_SIZES).map(([name, rem]) => [
             name,

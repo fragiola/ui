@@ -41,6 +41,7 @@ import {
     PRESETS,
     valueLabel,
 } from "#/blocks/data-04/data";
+import { foundation } from "#/families/foundation";
 import { cn } from "#/lib/cn";
 import { PivotTable } from "#/ui/pivot-table";
 import { Select } from "#/ui/select";
@@ -283,8 +284,7 @@ function SalesReport({ className }: { className?: string }) {
                         id={fieldsId}
                         headingRef={fieldsHeading}
                         className={cn(
-                            narrow &&
-                                "rounded-lg border border-palette-line p-3",
+                            narrow && foundation.panel({ class: "p-3" }),
                         )}
                     />
                 )}

@@ -238,7 +238,7 @@ const edgePath = tv({
         group-focus-visible/edge:stroke-palette-ring
         group-focus-visible/edge:stroke-[3px]
         data-animated:[stroke-dasharray:6_4]
-        data-reconnecting:opacity-40
+        data-reconnecting:opacity-50
     `,
 });
 
@@ -254,7 +254,7 @@ const edgeHit = tv({
 // border turns `ring`; a press on it selects the edge.
 const edgeLabel = tv({
     base: `
-        cursor-pointer rounded-md border border-palette-line bg-palette-base
+        cursor-pointer rounded-pill border border-palette-line bg-palette-base
         px-1.5 py-0.5 text-xs font-medium text-palette-contrast select-none
         transition-colors duration-150
         data-selected:border-palette-ring

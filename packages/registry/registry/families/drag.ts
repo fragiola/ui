@@ -142,6 +142,7 @@ const swappable = tv({
         data-dnd-swap-target:outline-2 data-dnd-swap-target:-outline-offset-2
         data-dnd-swap-target:outline-dashed
         data-dnd-swap-target:outline-palette-ring
+        data-dnd-swap-target:bg-palette-ring/15
     `,
 });
 
@@ -208,8 +209,8 @@ const droppable = tv({
 const sortableGroup = tv({
     base: `
         [overflow-anchor:none]
-        empty:min-h-12 empty:rounded-lg empty:outline-2
-        empty:-outline-offset-2 empty:outline-dashed empty:outline-palette-line
+        empty:min-h-12 empty:rounded-lg empty:outline-1
+        empty:-outline-offset-1 empty:outline-dashed empty:outline-palette-line
         empty:transition-[outline-color] empty:duration-150
         data-dnd-sorting:empty:outline-palette-ring
         data-dnd-disabled:opacity-50

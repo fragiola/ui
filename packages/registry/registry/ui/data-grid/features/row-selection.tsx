@@ -10,9 +10,7 @@ import {
     type RowSelectionTypes,
     useSelectAll,
 } from "@fragiola/data-grid-react/row-selection";
-import { MinusIcon } from "lucide-react";
 import type * as React from "react";
-import { iconSize } from "#/atoms/icon";
 import { sheet } from "#/families/sheet";
 import { cn } from "#/lib/cn";
 import { Checkbox } from "#/ui/checkbox";
@@ -116,13 +114,7 @@ function SelectAllCell({
             }}
             className={cn(sheet.checkbox(), className)}
         >
-            {mixed ? (
-                <span className={sheet.checkboxDash()}>
-                    <MinusIcon className={iconSize.buttonSm} />
-                </span>
-            ) : (
-                <Checkbox.Indicator />
-            )}
+            <Checkbox.Indicator />
         </Checkbox.Root>
     );
 }

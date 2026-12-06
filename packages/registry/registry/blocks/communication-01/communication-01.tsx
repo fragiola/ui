@@ -20,6 +20,7 @@ import {
     type Message,
     sendReply,
 } from "#/blocks/communication-01/data";
+import { foundation } from "#/families/foundation";
 import { cn } from "#/lib/cn";
 import { Splitter } from "#/ui/splitter";
 import { Toast, type ToastData } from "#/ui/toast";
@@ -216,7 +217,11 @@ function Inbox({ className }: { className?: string }) {
                           : list}
                 </div>
             ) : (
-                <div className="flex min-h-0 flex-1 overflow-hidden rounded-lg border border-palette-line">
+                <div
+                    className={foundation.panel({
+                        class: "flex min-h-0 flex-1 overflow-hidden",
+                    })}
+                >
                     <Splitter.Group className="h-full w-full">
                         <Splitter.Panel
                             defaultSize="12rem"

@@ -32,6 +32,7 @@ import {
     ROOT_FOLDER,
     uploadFiles,
 } from "#/blocks/data-02/data";
+import { foundation } from "#/families/foundation";
 import { cn } from "#/lib/cn";
 import { DropZone } from "#/ui/drop-zone";
 import { Splitter } from "#/ui/splitter";
@@ -320,7 +321,11 @@ function FileManager({ className }: { className?: string }) {
                           : contents}
                 </div>
             ) : (
-                <div className="flex min-h-0 flex-1 overflow-hidden rounded-lg border border-palette-line">
+                <div
+                    className={foundation.panel({
+                        class: "flex min-h-0 flex-1 overflow-hidden",
+                    })}
+                >
                     <Splitter.Group className="h-full w-full">
                         <Splitter.Panel
                             defaultSize="14rem"

@@ -4,7 +4,6 @@ import { BracesIcon } from "lucide-react";
 import { Clickable } from "#/atoms/clickable";
 import { type FormField, schemaOf } from "#/blocks/builder-02/data";
 import { foundation } from "#/families/foundation";
-import { cn } from "#/lib/cn";
 import { Dialog } from "#/ui/dialog";
 
 // The form as JSON, what the app stores and renders from: a dialog with
@@ -31,10 +30,12 @@ export function SchemaDialog({ fields }: { fields: FormField[] }) {
                     <Dialog.Body>
                         {/* The browser makes the scrolling region a tab stop. */}
                         <pre
-                            className={cn(
-                                foundation.focusInset(),
-                                "max-h-80 overflow-auto rounded-control border border-palette-line p-3 font-mono text-xs leading-relaxed",
-                            )}
+                            className={foundation.panel({
+                                class: [
+                                    foundation.focusInset(),
+                                    "max-h-80 overflow-auto p-3 font-mono text-xs",
+                                ],
+                            })}
                         >
                             {json}
                         </pre>

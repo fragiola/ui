@@ -1,6 +1,7 @@
 "use client";
 
 import { type RefObject, useEffect, useRef, useState } from "react";
+import { Text } from "#/atoms/text";
 import { EditorTabs } from "#/blocks/application-shell-04/components/editor-tabs";
 import { FileTree } from "#/blocks/application-shell-04/components/file-tree";
 import { FIRST_FILE } from "#/blocks/application-shell-04/data";
@@ -44,7 +45,7 @@ export function ApplicationShell04({ className }: { className?: string }) {
             )}
         >
             <header className="flex h-12 shrink-0 items-center border-b border-palette-line px-4">
-                <h1 className="text-sm font-semibold">acme-web</h1>
+                <Text.Heading className="text-sm">acme-web</Text.Heading>
             </header>
             <main className="flex min-h-0 flex-1">
                 <Splitter.Group

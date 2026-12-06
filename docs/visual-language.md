@@ -67,6 +67,50 @@ for the field) and inner padding `px-3`.
 - **Placeholders are secondary text**, `accent/85`, like every other secondary text
   (AGENTS.md).
 
+## Shape
+
+The radius axis (`data-radius`) changes **what you press and what floats**. What builds
+the layout stays straight at every level, so a rounder theme never turns a tool into a
+set of pills. Every corner has one role (architecture.md §4, "Radius roles";
+`tests/shape.test.ts` enforces it):
+
+| role | what | radius | follows the axis |
+|---|---|---|---|
+| **control** | something you press or type in, standing on its own: Button / Clickable, the field box, select and combobox triggers, a toggle, a navigation trigger, an OTP slot, a pagination button | `rounded-control` | yes (a pill at `full`) |
+| **pill** | a pill by style: Badge, a chip, Switch and its thumb, the drawer handle, a track (slider, progress, meter), a resize grip | `rounded-pill` | yes (square at `flat`) |
+| **circle** | an intrinsic circle: avatar, radio, a slider's thumb, a port, a status dot | `rounded-full` | never |
+| **container** | something that stands on the floor or floats over it: Card, a raised tile, an overlay (popover, menu, dialog, drawer, toast), a standalone accordion or collapsible, the frame of a special component | `rounded-lg` | yes |
+| **item** | an item inside a container that packs it: a menu item, a listbox option, a command row, a calendar day, a tree row, a tooltip, the grip | `rounded-md`, or `rounded-sm` on a grid (an event, a Gantt bar); floor 0 | yes, nested |
+| **small mark** | a checkbox's box, a text link's focus box, `kbd`, a tab's close button | `rounded-sm` | yes |
+| **structure** | a part of a layout that meets another part or the frame edge to edge, or that tiles: Dockable's tabsets, their header and tabs, its border bars and panels; Splitter's panes; the cells, rows, headers and time axis of Data Grid, Pivot Table, Gantt and Event Calendar; Grid Layout's cells; a block's shell regions (header bar, docked sidebar, footer bar) | **square**: no radius class, or `rounded-none` over a component's own | **never** |
+
+A special component is a framed tool: its frame is a container, its inside is structure.
+
+- **Dockable.** Tabsets, the tab strip, each tab, the active-tab marker, border bars,
+  panels, popout chrome, the drop indicator and the edge indicator are structure: square
+  at every level, with flat tabs (state by fill and the marker's underline, never by a
+  rounded chip). The root draws no frame (no border; the gutter separates the tabsets),
+  so it takes no radius or clip of its own: rounding a frameless box would only cut the
+  square tabsets' corners. A host that frames the dock is the container.
+- **Tabs.** A standalone tab list is a control group and its tabs keep `rounded-md`, also
+  when it switches views inside a bar. An editor's tab strip is structure: the app writes
+  `rounded-none` on its tabs. Dockable's tab shares `tabs`' other values, not the radius.
+- **Grids** (Data Grid, Pivot Table, Gantt, Event Calendar). The frame is a container;
+  header, cells, rows and pinned columns are square. A Gantt bar and a calendar event are
+  items on the grid: `rounded-sm`, capped by the cell. A date picker's day is an item
+  (`rounded-md`), never a circle.
+- **Grid Layout.** The grid's cells are structure; each card on it is a container. The root draws no frame: its radius only shapes the dashed outline of the area a drop lands in, a container's.
+- **Splitter.** Panes are structure; the handle keeps the `handle` family's pill mark.
+- **Flow.** The canvas is structure; a node is a container, a port a circle, an edge
+  label a pill.
+- **Tree.** Rows are items, also when the tree fills a docked pane.
+- **Blocks.** Shell regions (a header bar, a sidebar docked against the edge, a footer
+  bar) are structure; an inset sidebar or content area that stands apart from the frame
+  is a container; cards and controls keep their own roles.
+- **The focus ring and the drop box** take the radius of what they surround: a
+  structural tab gets a square ring, a drop on a tabset a square box.
+- **A slider's thumb** stays a circle on a pill rail.
+
 ## Focus
 
 One ring: `outline-2` in `palette-ring`.
@@ -191,11 +235,12 @@ The eleven special components answer the same questions with one value each
 | idea | treatment | where |
 |---|---|---|
 | the grip (a drag handle) | a `size-6` square, the icon secondary, lit `soft` + `contrast` on hover and while held, dimmed while it cannot drag | `foundation.grip`: Grid Layout, DnD, Query Builder |
-| can drag / dragging | the `grab` cursor at rest where it drags, `grabbing` while held | every family that drags |
+| can drag / dragging | the `grab` cursor at rest where it drags, `grabbing` while held; not where a press selects first (an event, a bar, a tree row, a dock tab: architecture §2) | the families that drag |
 | a held item | `shadow-lg`; `scale-102` where its size is no one's geometry (a card, a source, a floating copy) | tile, drag, graph, schedule, timeline, pivot |
-| what it leaves behind | `opacity-50` | DnD's placeholder, a tree row, a calendar event |
+| what it leaves behind | `opacity-50` | DnD's placeholder, a tree row, a calendar event, a Flow edge being reconnected, a card held off its grid |
 | a floating copy | the overlay tier (`foundation.overlay`), or the chip it copies, lifted | Grid Layout, DnD, Pivot Table |
-| the drop box (where it lands, or what it drops into) | a 2px `ring` stroke over `ring/15`, at the radius of what it frames; dashed or solid as each package tells two drops apart (architecture §2) | every family that drops |
+| the drop box (where it lands, or what it drops into) | a 2px `ring` stroke over `ring/15`, at the radius of what it frames; dashed or solid as each package tells two drops apart (architecture §2) | every family that drops, and the file drop zone |
+| the empty drop area (a list with no item) | `rounded-lg`, a 1px dashed `line` | DnD, Query Builder, Pivot Table |
 | the drop line (between two items) | 2px of `ring`, under the pointer | Tree, Query Builder, Pivot Table, Gantt |
 | a selection box | a 1px `ring` stroke over `ring/15` | Flow, Event Calendar |
 | a refused drop | `palette-danger`, a plain class | Grid Layout, DnD, Flow, Gantt |

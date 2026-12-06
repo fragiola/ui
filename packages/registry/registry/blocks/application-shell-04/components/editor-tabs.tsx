@@ -3,6 +3,7 @@
 import { XIcon } from "lucide-react";
 import { Clickable } from "#/atoms/clickable";
 import { FILES } from "#/blocks/application-shell-04/data";
+import { Empty } from "#/ui/empty";
 import { Tabs } from "#/ui/tabs";
 import { Tooltip } from "#/ui/tooltip";
 
@@ -23,9 +24,11 @@ export function EditorTabs({
 }) {
     if (!active) {
         return (
-            <div className="flex h-full items-center justify-center p-6 text-center text-sm text-palette-accent/85">
-                Choose a file in the tree to open it here.
-            </div>
+            <Empty.Root className="h-full">
+                <Empty.Description>
+                    Choose a file in the tree to open it here.
+                </Empty.Description>
+            </Empty.Root>
         );
     }
     return (
@@ -38,7 +41,13 @@ export function EditorTabs({
                 <div className="min-w-0 flex-1 overflow-x-auto">
                     <Tabs.List aria-label="Open files" className="w-max">
                         {tabs.map((id) => (
-                            <Tabs.Tab key={id} value={id}>
+                            // An editor's tab strip is structure: square at
+                            // every radius level (the shape policy).
+                            <Tabs.Tab
+                                key={id}
+                                value={id}
+                                className="rounded-none"
+                            >
                                 {FILES[id]?.label}
                             </Tabs.Tab>
                         ))}

@@ -42,7 +42,9 @@ const dropZone = tv({
         flex w-full cursor-pointer flex-col items-center justify-center gap-3
         rounded-lg border border-dashed border-palette-line px-6 py-6
         text-center text-sm transition-colors duration-150
-        data-drop-target:border-palette-ring data-drop-target:bg-palette-ring/15
+        data-drop-target:border-transparent data-drop-target:outline-2
+        data-drop-target:-outline-offset-2 data-drop-target:outline-dashed
+        data-drop-target:outline-palette-ring data-drop-target:bg-palette-ring/15
         `,
     ],
 });

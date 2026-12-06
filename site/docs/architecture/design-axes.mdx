@@ -62,13 +62,22 @@ Radius sets the corner tokens. Each corner in the library uses the member that
 matches its role:
 
 - `rounded-sm`, `rounded-md` and `rounded-lg` are the scale: small marks
-  (checkbox), items and blocks, and containers (popup, dialog).
+  (checkbox) and items on a grid (a calendar event, a Gantt bar), items in a
+  container (a menu item, a calendar day, a tree row), and containers (card,
+  popup, dialog, the frame of a data grid).
 - `rounded-control` is a standalone control: a button, a field or a navigation
   trigger.
-- `rounded-pill` is a shape that is a pill by style: a badge, a switch or the
-  drawer handle.
-- `rounded-full` is an intrinsic circle, such as an avatar, a radio, a slider
-  thumb or a track. It never changes.
+- `rounded-pill` is a shape that is a pill by style: a badge, a chip, a switch,
+  the drawer handle or a slider's track.
+- `rounded-full` is an intrinsic circle, such as an avatar, a radio or a slider
+  thumb. It never changes.
+
+**What builds the layout stays straight.** The axis changes what you press and
+what floats. Structure takes no radius at any level: Dockable's tabsets and
+tabs, the cells, rows and headers of a grid, a splitter's panes, an app shell's
+bars. A rounder theme rounds the buttons, the chips and the cards of a tool,
+and leaves the tool's layout as it is. An editor's tab strip made of `Tabs`
+is structure too: write `rounded-none` on its tabs.
 
 | level | sm | md | lg | control | pill |
 |---|---|---|---|---|---|

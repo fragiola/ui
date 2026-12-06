@@ -13,6 +13,7 @@ import {
     TerminalIcon,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Text } from "#/atoms/text";
 import { ConsoleOutput } from "#/blocks/builder-03/components/console-output";
 import { Explorer } from "#/blocks/builder-03/components/explorer";
 import { FileEditor } from "#/blocks/builder-03/components/file-editor";
@@ -141,7 +142,7 @@ export function Builder03({ className }: { className?: string }) {
         >
             <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-palette-line px-4 py-3">
                 <div className="flex min-w-0 flex-1 basis-40 flex-col">
-                    <h1 className="text-lg font-semibold">Workspace</h1>
+                    <Text.Heading className="text-lg">Workspace</Text.Heading>
                     <p
                         aria-live="polite"
                         className="min-h-5 font-mono text-xs leading-5 break-all text-palette-accent/85"

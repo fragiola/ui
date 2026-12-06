@@ -16,6 +16,7 @@ import {
     type TaskDraft,
     validateTask,
 } from "#/blocks/project-01/data";
+import { foundation } from "#/families/foundation";
 import { Avatar } from "#/ui/avatar";
 import { Combobox } from "#/ui/combobox";
 import { DatePicker } from "#/ui/date-picker";
@@ -237,7 +238,7 @@ export function TaskDrawer({
                                                             aria-hidden="true"
                                                             className="size-5"
                                                         >
-                                                            <Avatar.Fallback className="text-[0.625rem]">
+                                                            <Avatar.Fallback className="text-xs">
                                                                 {owner.initials}
                                                             </Avatar.Fallback>
                                                         </Avatar.Root>
@@ -393,7 +394,13 @@ export function TaskDrawer({
                                                     one.
                                                 </p>
                                             ) : (
-                                                <ul className="flex flex-col divide-y divide-palette-line rounded-lg border border-palette-line">
+                                                <ul
+                                                    className={foundation.panel(
+                                                        {
+                                                            class: "flex flex-col divide-y divide-palette-line",
+                                                        },
+                                                    )}
+                                                >
                                                     {kept.map((link) => (
                                                         <li
                                                             key={link.linkId}

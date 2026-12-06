@@ -31,7 +31,16 @@ describe("file family", () => {
     it("draws the drag-over as the libraries' dashed ring drop outline", () => {
         const own = classes(file.dropZone);
         expect(own).toContain("border-dashed");
-        expect(own).toContain("data-drop-target:border-palette-ring");
+        // The drop box: a 2px `ring` stroke, drawn as an outline so the
+        // box's geometry does not move (`drag.droppable`'s spelling).
+        for (const c of [
+            "data-drop-target:outline-2",
+            "data-drop-target:-outline-offset-2",
+            "data-drop-target:outline-dashed",
+            "data-drop-target:outline-palette-ring",
+        ]) {
+            expect(own, c).toContain(c);
+        }
         expect(own).toContain("data-drop-target:bg-palette-ring/15");
         // the same stroke and fill as Grid Layout's placeholder
         expect(classes(tile.placeholder)).toEqual(

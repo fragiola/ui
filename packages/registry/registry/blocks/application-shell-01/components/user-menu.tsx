@@ -27,10 +27,8 @@ export function UserMenu({ onSettings }: { onSettings: () => void }) {
                         render={<Sidebar.MenuButton size="lg" />}
                         aria-label={`${USER.name}, account menu`}
                     >
-                        <Avatar.Root className="size-8 rounded-md">
-                            <Avatar.Fallback className="rounded-md">
-                                {USER.initials}
-                            </Avatar.Fallback>
+                        <Avatar.Root className="size-8">
+                            <Avatar.Fallback>{USER.initials}</Avatar.Fallback>
                         </Avatar.Root>
                         <span className="flex min-w-0 flex-col leading-tight">
                             <span className="truncate font-medium text-palette-contrast">

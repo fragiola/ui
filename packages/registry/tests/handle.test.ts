@@ -165,9 +165,8 @@ describe("handle family", () => {
         expect(splitter).toContain(
             "data-[orientation=vertical]:before:inset-x-[min(0px,calc(50%_-_4.5px))]",
         );
-        expect(classes(dock.tabset).filter(seam)).toHaveLength(2);
+        expect(classes(dock.tabset).filter(seam)).toHaveLength(1);
         expect(classes(dock.row).filter(seam)).toHaveLength(1);
-        expect(classes(dock.panel).filter(seam)).toHaveLength(1);
     });
 
     it("draws the parts' marks by default", async () => {

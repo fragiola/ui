@@ -152,7 +152,11 @@ describe("sheet family", () => {
         expect(table).toContain("font-medium text-palette-contrast");
         expect(classes(sheet.headerCell)).toContain("font-medium");
         expect(classes(sheet.headerCell)).toContain("text-palette-contrast");
-        expect(table).toContain("bg-palette-soft");
+        // On the header itself: the footer carries the class too, so a
+        // bare `toContain` would pass on a header with no fill.
+        expect(table).toMatch(
+            /data-slot="table-header"\s+className=\{cn\(\s*"bg-palette-soft /,
+        );
         expect(classes(sheet.header)).toContain("bg-palette-soft");
         expect(table).toContain("text-palette-accent/85");
         expect(classes(sheet.cell)).toContain("text-palette-accent/85");
@@ -252,12 +256,19 @@ describe("sheet family", () => {
         expect(own.filter((c) => /(?:^|:)(?:left|right)-/.test(c))).toEqual([]);
     });
 
-    it("paints select-all's mixed box with tree.checkbox's values (S4)", () => {
-        const own = classes(sheet.checkbox);
-        for (const shared of classes(tree.checkbox)) {
-            expect(own, shared).toContain(shared);
-        }
-        expect(classes(sheet.checkboxDash)).toEqual(classes(tree.checkboxDash));
+    it("leaves select-all's mixed box to the registry's Checkbox (S4)", async () => {
+        // `foundation.checked` paints the mixed box and Checkbox.Indicator
+        // draws its dash: the family adds only the box's place in a cell's
+        // line, and the piece renders the indicator alone, as the Tree does.
+        expect(classes(sheet.checkbox)).toEqual([
+            "inline-flex",
+            "align-middle",
+        ]);
+        expect(Object.keys(sheet)).not.toContain("checkboxDash");
+        expect(Object.keys(tree)).not.toContain("checkbox");
+        const selection = await read("ui/data-grid/features/row-selection.tsx");
+        expect(selection).not.toContain("MinusIcon");
+        expect(selection.match(/<Checkbox\.Indicator \/>/g)).toHaveLength(2);
     });
 
     it("composes the registry's controls unchanged", async () => {
