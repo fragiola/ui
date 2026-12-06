@@ -181,4 +181,10 @@ export const IDIOMS: FrameworkIdiom[] = [
         omits: ["PrimitivesDirection", "renderMarked"],
         reason: "Angular is served on Fragiola Primitives only, so every directive reads the one DirectionProvider, and a wrapper binds the foundation's attribute from the primitive's state on its own host, the consumer's element being the part: the bridge has nothing to do. The item stays, empty, so the items that depend on it are the same in every framework.",
     },
+    {
+        framework: "angular",
+        item: "input",
+        omits: ["Template"],
+        reason: "React hangs the templates on its Input function (`Input.Template.Simple`, `Object.assign`). Angular's Input is a directive class, and a template reaches a component only through `imports`, never through a property of a class: the templates are the TEMPLATE array (TemplateSimple, `[fuiTemplateSimple]`), React's Template namespace in Angular's idiom, with nothing left for `Input.Template` to name.",
+    },
 ];

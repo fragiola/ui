@@ -392,6 +392,165 @@
             ]
         },
         {
+            "name": "field",
+            "type": "registry:ui",
+            "title": "Field",
+            "description": "The field family (root, choiceRoot, row, body, control, addon, inset, label, description, error, and segments, segment, separator for the date and time fields — zero variants) plus the Field composition stitching Base UI's Field primitive to the family via render. The box is the row; the control is only its middle. Invalid state by inheritance from data-invalid. Addon sides via data-side in logical vocabulary.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/text",
+                "@fragiola/foundation",
+                "@fragiola/base"
+            ],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/field.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/field.ts"
+                },
+                {
+                    "path": "registry/ui/field/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/field/index.ts"
+                },
+                {
+                    "path": "registry/ui/field/field-addon.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/field/field-addon.vue"
+                },
+                {
+                    "path": "registry/ui/field/field-body.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/field/field-body.vue"
+                },
+                {
+                    "path": "registry/ui/field/field-choice-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/field/field-choice-root.vue"
+                },
+                {
+                    "path": "registry/ui/field/field-description.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/field/field-description.vue"
+                },
+                {
+                    "path": "registry/ui/field/field-error.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/field/field-error.vue"
+                },
+                {
+                    "path": "registry/ui/field/field-inset.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/field/field-inset.vue"
+                },
+                {
+                    "path": "registry/ui/field/field-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/field/field-label.vue"
+                },
+                {
+                    "path": "registry/ui/field/field-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/field/field-root.vue"
+                },
+                {
+                    "path": "registry/ui/field/field-row.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/field/field-row.vue"
+                }
+            ]
+        },
+        {
+            "name": "input",
+            "type": "registry:ui",
+            "title": "Input / Textarea / Numeric",
+            "description": "One input component — Input, Textarea and Numeric. None carry a border, background, height, radius, focus ring, invalid state or theme; the box comes from the row. Numeric is the thesis test: a control written from scratch with no box styling. Includes Input.Template.Simple — a composition template with at most 7 props, no appearance props.",
+            "registryDependencies": ["@fragiola/field", "@fragiola/base"],
+            "files": [
+                {
+                    "path": "registry/atoms/fields/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/atoms/fields/index.ts"
+                },
+                {
+                    "path": "registry/atoms/fields/fields-input.vue",
+                    "type": "registry:ui",
+                    "target": "components/atoms/fields/fields-input.vue"
+                },
+                {
+                    "path": "registry/atoms/fields/fields-textarea.vue",
+                    "type": "registry:ui",
+                    "target": "components/atoms/fields/fields-textarea.vue"
+                },
+                {
+                    "path": "registry/atoms/fields/fields-numeric.vue",
+                    "type": "registry:ui",
+                    "target": "components/atoms/fields/fields-numeric.vue"
+                },
+                {
+                    "path": "registry/atoms/fields/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/atoms/fields/templates/index.ts"
+                },
+                {
+                    "path": "registry/atoms/fields/templates/template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/atoms/fields/templates/template-simple.vue"
+                }
+            ]
+        },
+        {
+            "name": "badge",
+            "type": "registry:ui",
+            "title": "Badge",
+            "description": "A small status indicator. One axis (variant: soft / solid / outline), none of which is colour. Tone arrives as a palette class (palette-danger, palette-blue, etc.) — no variant=\"destructive\", no tone prop. The palette class overrides the six roles, so bg-palette-soft becomes the danger soft tint and text-palette-contrast becomes the danger contrast.",
+            "registryDependencies": ["@fragiola/theme", "@fragiola/cn"],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/atoms/badge/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/atoms/badge/index.ts"
+                },
+                {
+                    "path": "registry/atoms/badge/variants.ts",
+                    "type": "registry:ui",
+                    "target": "components/atoms/badge/variants.ts"
+                },
+                {
+                    "path": "registry/atoms/badge/badge-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/atoms/badge/badge-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "link",
+            "type": "registry:ui",
+            "title": "Link",
+            "description": "A link with the two states navigation gives it: current (aria-current=page) and disabled (focusable and announced, its press navigating nowhere, a router's included); the app's router link through render. Primitives-backed: Base UI has no link. Text.Link's look; the current page in the label weight, disabled the foundation's.",
+            "registryDependencies": [
+                "@fragiola/text",
+                "@fragiola/foundation",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/link/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/link/index.ts"
+                },
+                {
+                    "path": "registry/ui/link/link-anchor.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/link/link-anchor.vue"
+                }
+            ]
+        },
+        {
             "name": "track",
             "type": "registry:lib",
             "title": "track family",
@@ -403,6 +562,217 @@
                     "path": "registry/families/track.ts",
                     "type": "registry:lib",
                     "target": "components/families/track.ts"
+                }
+            ]
+        },
+        {
+            "name": "progress",
+            "type": "registry:ui",
+            "title": "Progress",
+            "description": "The rail without the interaction. Determinate and indeterminate; the indeterminate animation respects prefers-reduced-motion. Fills from the inline start and inverts under RTL (logical properties from the primitive). Tone arrives as a palette class from outside (palette-orange), not a prop. Uses the track family (rail + fill).",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/track",
+                "@fragiola/text",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/progress/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/progress/index.ts"
+                },
+                {
+                    "path": "registry/ui/progress/progress-indicator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/progress/progress-indicator.vue"
+                },
+                {
+                    "path": "registry/ui/progress/progress-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/progress/progress-label.vue"
+                },
+                {
+                    "path": "registry/ui/progress/progress-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/progress/progress-root.vue"
+                },
+                {
+                    "path": "registry/ui/progress/progress-track.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/progress/progress-track.vue"
+                },
+                {
+                    "path": "registry/ui/progress/progress-value.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/progress/progress-value.vue"
+                }
+            ]
+        },
+        {
+            "name": "button-group",
+            "type": "registry:ui",
+            "title": "Button Group",
+            "description": "Clickables joined into one row (or a column): every child but the first loses its start radius and start border, every child but the last its end radius, with logical properties, so the join mirrors in RTL; a focused child rises above its neighbours. Separator is a line rule between solid buttons. A role group with no keyboard behaviour: each button stays a tab stop (a Toolbar is one tab stop with arrow keys). No primitive, no family. Markup only, the same file on every base.",
+            "registryDependencies": ["@fragiola/theme", "@fragiola/cn"],
+            "files": [
+                {
+                    "path": "registry/ui/button-group/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/button-group/index.ts"
+                },
+                {
+                    "path": "registry/ui/button-group/button-group-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/button-group/button-group-root.vue"
+                },
+                {
+                    "path": "registry/ui/button-group/button-group-separator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/button-group/button-group-separator.vue"
+                }
+            ]
+        },
+        {
+            "name": "skeleton",
+            "type": "registry:ui",
+            "title": "Skeleton",
+            "description": "A placeholder for loading content. No primitive, no family. bg-palette-soft (a role) + animate-pulse (Tailwind built-in, respects prefers-reduced-motion automatically). Shape controlled by consumer via className.",
+            "registryDependencies": ["@fragiola/theme", "@fragiola/cn"],
+            "files": [
+                {
+                    "path": "registry/ui/skeleton/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/skeleton/index.ts"
+                },
+                {
+                    "path": "registry/ui/skeleton/skeleton-block.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/skeleton/skeleton-block.vue"
+                }
+            ]
+        },
+        {
+            "name": "card",
+            "type": "registry:ui",
+            "title": "Card",
+            "description": "A group of content that stands on the floor: Root, Header, Title, Description, Action, Content, Footer. No primitive, no family of its own: the box is the visual language's raised tier (foundation.raised: palette-raised, a line stroke, rounded-lg, shadow-sm); a palette class on the Root replaces raised. The Title is Text.Heading, the Description secondary text, the Action sits at the header's inline end. Markup only, the same file on every base.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/palette-raised",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/text"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/card/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/card/index.ts"
+                },
+                {
+                    "path": "registry/ui/card/card-action.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/card/card-action.vue"
+                },
+                {
+                    "path": "registry/ui/card/card-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/card/card-content.vue"
+                },
+                {
+                    "path": "registry/ui/card/card-description.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/card/card-description.vue"
+                },
+                {
+                    "path": "registry/ui/card/card-footer.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/card/card-footer.vue"
+                },
+                {
+                    "path": "registry/ui/card/card-header.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/card/card-header.vue"
+                },
+                {
+                    "path": "registry/ui/card/card-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/card/card-root.vue"
+                },
+                {
+                    "path": "registry/ui/card/card-title.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/card/card-title.vue"
+                }
+            ]
+        },
+        {
+            "name": "spinner",
+            "type": "registry:ui",
+            "title": "Spinner",
+            "description": "Something is loading and its length is unknown: a circle with a gap that turns, role status named Loading. It follows the motion axis (animate-spin is one turn per second times --motion-scale, still at none and under prefers-reduced-motion) and takes the text colour and the icon size it sits in. No primitive, no family. Markup only, the same file on every base.",
+            "registryDependencies": ["@fragiola/theme", "@fragiola/cn"],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/spinner/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/spinner/index.ts"
+                },
+                {
+                    "path": "registry/ui/spinner/spinner-icon.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/spinner/spinner-icon.vue"
+                }
+            ]
+        },
+        {
+            "name": "kbd",
+            "type": "registry:ui",
+            "title": "Kbd",
+            "description": "A key, or a combination of keys, to press: Kbd and KbdGroup. The visual language's keyboard-hint type (text-xs font-medium) on a key cap drawn with roles: a line stroke around a soft adornment, its text in accent. A menu's or a Command's shortcut stays the menu family's shortcut. No primitive, no family. Markup only, the same file on every base.",
+            "registryDependencies": ["@fragiola/theme", "@fragiola/cn"],
+            "files": [
+                {
+                    "path": "registry/ui/kbd/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/kbd/index.ts"
+                },
+                {
+                    "path": "registry/ui/kbd/kbd-key.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/kbd/kbd-key.vue"
+                },
+                {
+                    "path": "registry/ui/kbd/kbd-group.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/kbd/kbd-group.vue"
+                }
+            ]
+        },
+        {
+            "name": "separator",
+            "type": "registry:ui",
+            "title": "Separator",
+            "description": "A visual divider. Uses Base UI primitive for ARIA (role=separator, aria-orientation). No family — the menu family separator carries menu spacing. This separator is generic: bg-palette-line (a role) + orientation from primitive. Horizontal: h-px w-full. Vertical: h-full w-px.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/separator/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/separator/index.ts"
+                },
+                {
+                    "path": "registry/ui/separator/separator-rule.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/separator/separator-rule.vue"
                 }
             ]
         }

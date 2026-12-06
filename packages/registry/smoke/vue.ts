@@ -222,6 +222,16 @@ export async function smokeVue(keep: boolean): Promise<boolean> {
     const registry = createServer(async (req, res) => {
         const url = new URL(req.url ?? "/", "http://localhost");
         const name = url.pathname.replace(/^\/r\//, "");
+        // The CLI reads its own registry's icon map before it transforms
+        // any file (shadcn-vue 2.9: getRegistryIcons, on every add), and the
+        // project needs none: REGISTRY_URL (below) points it here, where it
+        // is empty, so the run stays offline.
+        if (url.pathname === "/shadcn-vue/icons/index.json") {
+            res.writeHead(200, { "content-type": "application/json" }).end(
+                "{}",
+            );
+            return;
+        }
         try {
             if (!url.pathname.startsWith("/r/") || name.includes("/"))
                 throw new Error();
@@ -239,6 +249,8 @@ export async function smokeVue(keep: boolean): Promise<boolean> {
         res.writeHead(403).end();
     });
     proxy.on("connect", (req, socket) => {
+        // A client that drops the refused tunnel must not crash the run.
+        socket.on("error", () => {});
         external.push(`https://${req.url}`);
         socket.end("HTTP/1.1 403 Forbidden\r\n\r\n");
     });
@@ -278,13 +290,21 @@ export async function smokeVue(keep: boolean): Promise<boolean> {
         const bin = path.join(workspace, "bin");
         await mkdir(bin, { recursive: true });
         await writeFile(npmLog, "", "utf-8");
-        for (const name of ["npm", "pnpm", "yarn", "bun"]) {
-            await writeFile(
-                path.join(bin, name),
-                `#!/bin/sh\nprintf '%s\\n' "$*" >> "${npmLog}"\n`,
-                "utf-8",
-            );
-            await chmod(path.join(bin, name), 0o755);
+        // The CLI runs the package manager through tinyexec, which puts the
+        // project's node_modules/.bin and Node's own folder (where setup-node
+        // and fnm keep the real npm) ahead of PATH: the stubs go in the
+        // project's node_modules/.bin too, which comes first.
+        const projectBin = path.join(dir, "node_modules", ".bin");
+        await mkdir(projectBin, { recursive: true });
+        for (const folder of [bin, projectBin]) {
+            for (const name of ["npm", "pnpm", "yarn", "bun"]) {
+                await writeFile(
+                    path.join(folder, name),
+                    `#!/bin/sh\nprintf '%s\\n' "$*" >> "${npmLog}"\n`,
+                    "utf-8",
+                );
+                await chmod(path.join(folder, name), 0o755);
+            }
         }
         const env: NodeJS.ProcessEnv = { ...process.env, CI: "1" };
         for (const key of Object.keys(env)) {
@@ -297,6 +317,7 @@ export async function smokeVue(keep: boolean): Promise<boolean> {
             https_proxy: proxyUrl,
             NO_PROXY: "127.0.0.1,localhost",
             no_proxy: "127.0.0.1,localhost",
+            REGISTRY_URL: `${registryUrl}/shadcn-vue`,
             PATH: `${bin}${path.delimiter}${process.env.PATH ?? ""}`,
         });
 
