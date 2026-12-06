@@ -59,6 +59,12 @@ export const BLOCKS: BlocksDeclaration = {
                 "Blocks for managing records and files: users on a Data Grid, and a file manager on a Tree and a Splitter.",
         },
         {
+            id: "project",
+            title: "Projects",
+            description:
+                "Blocks for running a project: a roadmap on a Gantt chart with its critical path, and a Kanban board whose cards move between columns.",
+        },
+        {
             id: "communication",
             title: "Communication",
             description:

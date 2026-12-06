@@ -4229,6 +4229,145 @@
             ]
         },
         {
+            "name": "project-01",
+            "type": "registry:block",
+            "title": "Project 01",
+            "description": "A project roadmap on the Gantt chart: four phases of tasks and milestones with their owners, progress and links; bars that move, resize, set their progress and link by pointer and keyboard, a task pushed later pushing the ones after it; a zoom by day, week or month, the critical path on a toggle, and a details drawer (name, owner, dates, progress, dependencies) with a confirmed delete. Narrow, the list keeps only the task names. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/alert-dialog",
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/combobox",
+                "@fragiola/date-picker",
+                "@fragiola/date-range-picker",
+                "@fragiola/drawer",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/gantt",
+                "@fragiola/input",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-purple",
+                "@fragiola/palette-surface",
+                "@fragiola/range-calendar",
+                "@fragiola/segmented-control",
+                "@fragiola/select",
+                "@fragiola/slider",
+                "@fragiola/toast",
+                "@fragiola/toggle"
+            ],
+            "dependencies": ["@fragiola/gantt-react@^0.1.0", "lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/project-01/project-01.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-01/project-01.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-01/components/delete-task-dialog.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-01/components/delete-task-dialog.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-01/components/roadmap-chart.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-01/components/roadmap-chart.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-01/components/task-drawer.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-01/components/task-drawer.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-01/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/project-01/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/project-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/project-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "project-02",
+            "type": "registry:block",
+            "title": "Project 02",
+            "description": "A sprint's Kanban board on DnD: Backlog, In progress, Review and Done with their counts and work-in-progress limits; cards sorted within a column and moved across columns by pointer and keyboard, every step announced; a card's labels, people (names in tooltips), due date and menu (move to, duplicate, delete with an undo); a search and a people filter; a card added at a column's foot and a dialog to edit one. Narrow, the columns scroll sideways inside the board. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/date-picker",
+                "@fragiola/dialog",
+                "@fragiola/dnd",
+                "@fragiola/dropdown-menu",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-purple",
+                "@fragiola/palette-rose",
+                "@fragiola/palette-surface",
+                "@fragiola/search-field",
+                "@fragiola/tags-input",
+                "@fragiola/toast",
+                "@fragiola/toggle",
+                "@fragiola/toggle-group",
+                "@fragiola/tooltip"
+            ],
+            "dependencies": ["@fragiola/dnd-react@^0.1.2", "lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/project-02/project-02.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-02/project-02.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-02/components/board-column.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-02/components/board-column.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-02/components/board-filters.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-02/components/board-filters.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-02/components/card-dialog.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-02/components/card-dialog.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-02/components/card-menu.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-02/components/card-menu.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-02/components/kanban-card.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-02/components/kanban-card.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/project-02/data.ts"
+                }
+            ]
+        },
+        {
             "name": "communication-01",
             "type": "registry:block",
             "title": "Communication 01",
