@@ -774,7 +774,7 @@ component behaves the same full-page, in an iframe or in any box it is put in.
 Fragiola publishes a registry in **shadcn's format**, consumed by their CLI:
 
 ```json
-{ "registries": { "@fragiola": { "url": "https://fragiola.dev/r/{name}.json" } } }
+{ "registries": { "@fragiola": { "url": "https://fragiola.com/r/{name}.json" } } }
 ```
 
 ```
@@ -811,7 +811,7 @@ so the base is the registry's only dimension.
   `registry/bases/<base>/<its path>` (`registry/bases/primitives/ui/dialog.tsx`).
   Families, styles, palettes, lib, hooks and the special components stay shared, so
   the "duplicated components" answer holds. shadcn copies every component, example
-  and block per base; here about 30 files are.
+  and block per base; here only the files that wrap a primitive are.
 - **One registry.json, every base.** Items name a file by its logical path
   (`registry/ui/dialog.tsx`). The build writes every item once per base, reading the
   base's copy and adding the base's package to the item's `dependencies`. The
