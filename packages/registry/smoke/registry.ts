@@ -25,8 +25,10 @@ const PACKAGE = path.resolve(import.meta.dirname, "..");
 const BUILT_R = path.join(PACKAGE, "dist", "r");
 const SHADCN_BIN = path.join(PACKAGE, "node_modules", ".bin", "shadcn");
 // `--keep` leaves the projects in place; `--base <name>` installs that base
-// only (CI runs one job per base), every base without it.
+// only (CI runs one job per base), every base without it. pnpm passes the
+// `--` of `pnpm registry:smoke -- --keep` through: it is not an argument.
 const { values: options } = parseArgs({
+    args: process.argv.slice(2).filter((arg) => arg !== "--"),
     options: {
         keep: { type: "boolean", default: false },
         base: { type: "string" },
