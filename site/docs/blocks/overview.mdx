@@ -25,27 +25,29 @@ sign up, verify, reset) live together, and so do those of a dashboard or a setti
   <Card title="Authentication" href="/blocks/authentication" description="Sign in, split sign in, sign up, verify an email with a code, and reset a password." />
   <Card title="Application shell" href="/blocks/application-shell" description="A sidebar that collapses to icons, an inset sidebar with command search, a top navigation, and an explorer." />
   <Card title="Dashboard" href="/blocks/dashboard" description="Analytics inside an application shell, and an operations overview." />
-  <Card title="Builders" href="/blocks/builder" description="A dashboard builder on Grid Layout, a form builder on Grid Layout and Splitter, and a workspace on Dockable and Tree." />
-  <Card title="Data" href="/blocks/data" description="Users management on a Data Grid, and a file manager on a Tree and a Splitter." />
+  <Card title="Builders" href="/blocks/builder" description="A dashboard builder on Grid Layout, a form builder on Grid Layout and Splitter, a workspace on Dockable and Tree, and a workflow editor on Flow." />
+  <Card title="Data" href="/blocks/data" description="Users management on a Data Grid, a file manager on a Tree and a Splitter, an audience segment on Query Builder, and a sales report on Pivot Table." />
+  <Card title="Projects" href="/blocks/project" description="A project roadmap on Gantt with its critical path, and a Kanban board on DnD." />
   <Card title="Communication" href="/blocks/communication" description="An inbox in three resizable panes, and a chat with attachments." />
   <Card title="Settings" href="/blocks/settings" description="An account's profile, notifications, security and danger zone, and its billing." />
   <Card title="Onboarding" href="/blocks/onboarding" description="A workspace setup wizard on Steps, with an invitation step and a plan." />
-  <Card title="Scheduling" href="/blocks/scheduling" description="A booking calendar with time slots in the guest's time zone." />
+  <Card title="Scheduling" href="/blocks/scheduling" description="A booking calendar with time slots in the guest's time zone, and a team calendar on Event Calendar." />
 </Cards>
 
-Nine categories, 22 blocks:
+Ten categories, 28 blocks:
 
 | category | blocks | scenario |
 |---|---|---|
 | [Authentication](/blocks/authentication) | [authentication-01](/blocks/authentication#authentication-01), [authentication-02](/blocks/authentication#authentication-02), [authentication-03](/blocks/authentication#authentication-03), [authentication-04](/blocks/authentication#authentication-04), [authentication-05](/blocks/authentication#authentication-05) | sign in, sign up, verify an email, reset a password |
 | [Application shell](/blocks/application-shell) | [application-shell-01](/blocks/application-shell#application-shell-01), [application-shell-02](/blocks/application-shell#application-shell-02), [application-shell-03](/blocks/application-shell#application-shell-03), [application-shell-04](/blocks/application-shell#application-shell-04) | a sidebar or a top navigation around the app's pages |
 | [Dashboard](/blocks/dashboard) | [dashboard-01](/blocks/dashboard#dashboard-01), [dashboard-02](/blocks/dashboard#dashboard-02) | stat cards, charts and tables in an application shell |
-| [Builders](/blocks/builder) | [builder-01](/blocks/builder#builder-01), [builder-02](/blocks/builder#builder-02), [builder-03](/blocks/builder#builder-03) | a dashboard, a form or a workspace the user assembles |
-| [Data](/blocks/data) | [data-01](/blocks/data#data-01), [data-02](/blocks/data#data-02) | managing records and files |
+| [Builders](/blocks/builder) | [builder-01](/blocks/builder#builder-01), [builder-02](/blocks/builder#builder-02), [builder-03](/blocks/builder#builder-03), [builder-04](/blocks/builder#builder-04) | a dashboard, a form, a workspace or a workflow the user assembles |
+| [Data](/blocks/data) | [data-01](/blocks/data#data-01), [data-02](/blocks/data#data-02), [data-03](/blocks/data#data-03), [data-04](/blocks/data#data-04) | managing records, files, segments and reports |
+| [Projects](/blocks/project) | [project-01](/blocks/project#project-01), [project-02](/blocks/project#project-02) | a roadmap and a board |
 | [Communication](/blocks/communication) | [communication-01](/blocks/communication#communication-01), [communication-02](/blocks/communication#communication-02) | an inbox and a chat |
 | [Settings](/blocks/settings) | [settings-01](/blocks/settings#settings-01), [settings-02](/blocks/settings#settings-02) | an account and its billing |
 | [Onboarding](/blocks/onboarding) | [onboarding-01](/blocks/onboarding#onboarding-01) | a setup wizard |
-| [Scheduling](/blocks/scheduling) | [scheduling-01](/blocks/scheduling#scheduling-01) | booking a time |
+| [Scheduling](/blocks/scheduling) | [scheduling-01](/blocks/scheduling#scheduling-01), [scheduling-02](/blocks/scheduling#scheduling-02) | booking a time, and a team's calendar |
 
 ## Featured
 
@@ -57,10 +59,11 @@ The [Blocks page](/blocks) opens on five of them:
   canvas, resized and removed, with an edit and a view mode.
 - [Workspace](/blocks#builder-03) (`builder-03`): a Dockable layout with a Tree explorer, editor
   tabs, a properties panel and a console.
-- [Split sign in](/blocks#authentication-02) (`authentication-02`): the form beside a tinted
-  cover panel, one column on a phone.
-- [Sidebar](/blocks#application-shell-01) (`application-shell-01`): a sidebar that collapses to
-  icons, a breadcrumb header and the user menu, a drawer on a phone.
+- [Team calendar](/blocks#scheduling-02) (`scheduling-02`): an Event Calendar with month, week,
+  day and list views, team calendars to show or hide, recurring events, and events created,
+  moved and resized by pointer and keyboard.
+- [Roadmap](/blocks#project-01) (`project-01`): a Gantt with summaries, milestones and
+  dependencies, a zoom and the critical path, and a drawer to edit the selected task.
 
 ## What you get
 
@@ -74,8 +77,8 @@ block is made of, then the block itself under `components/blocks/<block>/`:
 
 A block imports only the registry's components, so it is the same files on every
 [base](/docs/getting-started/installation#bases); the components under it are each base's, as
-everywhere else. A block on a special component (the explorer, the builders, the file manager)
-brings its package (`@fragiola/tree-react`, `@fragiola/dockable-react`…) at the range its item
+everywhere else. A block on a special component (the explorer, the builders, the file manager, the calendar, the roadmap, the board, the segment, the report)
+brings its package (`@fragiola/tree-react`, `@fragiola/dockable-react`, `@fragiola/calendar-react`, `@fragiola/gantt-react`…) at the range its item
 pins. It has no router and no network: links point at anchors and requests resolve after a short
 delay, so your app decides where they go.
 

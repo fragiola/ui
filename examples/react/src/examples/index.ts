@@ -2890,7 +2890,7 @@ export const examples: Example[] = [
         description:
             "A workflow automation editor on Flow: a searchable palette of steps to drag onto the canvas or add from the keyboard, steps as cards with a status badge and handles, connections to draw, move and delete, the minimap, the selected step's properties by its kind, and a toolbar to tidy, validate, run step by step and export the JSON. Three Splitter panes when wide; on a phone, one view at a time (the canvas, the steps, the properties) with a way back.",
         level: "blocks",
-        order: 23,
+        order: 15,
         features: ["Flow", "Splitter", "Toolbar", "Clipboard", "Toast"],
         docs: "/docs/blocks/overview",
         layout: "fill",
@@ -2903,7 +2903,7 @@ export const examples: Example[] = [
         description:
             "A Data Grid of users with a search and role and status filters, a check box per row and a bulk action bar, a row actions menu that edits in a drawer or deletes behind a confirmation, sorting and pages.",
         level: "blocks",
-        order: 15,
+        order: 16,
         features: [
             "DataGrid",
             "rowSelection",
@@ -2922,7 +2922,7 @@ export const examples: Example[] = [
         description:
             "Folders in a Tree, the folder's files as a list or a grid with a drop zone, a breadcrumb that follows the folder and the selected file's details, in three Splitter panes; on a phone, one pane at a time with a way back.",
         level: "blocks",
-        order: 16,
+        order: 17,
         features: ["Tree", "Splitter", "Breadcrumb", "DropZone", "ToggleGroup"],
         docs: "/docs/blocks/overview",
         layout: "fill",
@@ -2935,7 +2935,7 @@ export const examples: Example[] = [
         description:
             "A customer segment on the Query Builder (nested groups, NOT, drag to reorder) with a live count, the matching customers in a table with pages, the query as SQL and MongoDB to copy, a validated save that ends in a toast and saved segments that load back; narrower than 72rem the results go under the builder.",
         level: "blocks",
-        order: 27,
+        order: 18,
         features: [
             "QueryBuilder",
             "dragAndDrop",
@@ -2955,7 +2955,7 @@ export const examples: Example[] = [
         description:
             "A sales report on the Pivot Table: drag fields between rows, columns and values, preset views, the totals as a chart, a cell's orders in a drawer and a CSV export to copy; narrower than 56rem the field list folds behind a button.",
         level: "blocks",
-        order: 28,
+        order: 19,
         features: [
             "PivotTable",
             "dragAndDrop",
@@ -2975,7 +2975,7 @@ export const examples: Example[] = [
         description:
             "A project's roadmap on the Gantt chart: phases, tasks and milestones with owners, progress and links, bars to move, resize and link by pointer and keyboard, a zoom by day, week or month, the critical path on a toggle and a details drawer. Narrower than 40rem the list keeps only the task names.",
         level: "blocks",
-        order: 23,
+        order: 20,
         features: [
             "Gantt",
             "SegmentedControl",
@@ -2994,7 +2994,7 @@ export const examples: Example[] = [
         description:
             "A Kanban board on DnD: four columns with their counts and WIP limits, cards sorted and moved across columns by pointer and keyboard, a search and an assignee filter, a card menu, a card added at a column's foot and a dialog to edit one. Narrower than 64rem the columns scroll sideways inside the board, one at a time on a phone.",
         level: "blocks",
-        order: 24,
+        order: 21,
         features: ["Dnd", "DropdownMenu", "Dialog", "TagsInput", "ToggleGroup"],
         docs: "/docs/blocks/overview",
         layout: "fill",
@@ -3007,7 +3007,7 @@ export const examples: Example[] = [
         description:
             "Three Splitter panes: the mailboxes with their unread counts, the messages with a search and the All and Unread tabs, and the open message with its replies and a reply composer; on a phone, one pane at a time with a way back.",
         level: "blocks",
-        order: 17,
+        order: 22,
         features: ["Splitter", "SearchField", "Tabs", "Textarea", "Toast"],
         docs: "/docs/blocks/overview",
         layout: "fill",
@@ -3020,7 +3020,7 @@ export const examples: Example[] = [
         description:
             "The conversations beside a thread and a composer: Enter sends, Shift+Enter starts a new line, files attach as removable chips, and a typing indicator shows before the answer; on a phone, the list and the thread one at a time.",
         level: "blocks",
-        order: 18,
+        order: 23,
         features: ["TagGroup", "Textarea", "Avatar", "Badge", "live region"],
         docs: "/docs/blocks/overview",
         layout: "fill",
@@ -3033,7 +3033,7 @@ export const examples: Example[] = [
         description:
             "A section nav beside the sections it scrolls to: a profile with an avatar upload, notification switches, a password change, two-factor authentication through an OTP step, the sessions to revoke, and a danger zone behind a typed confirmation.",
         level: "blocks",
-        order: 19,
+        order: 24,
         features: [
             "FileUpload",
             "Switch",
@@ -3052,7 +3052,7 @@ export const examples: Example[] = [
         description:
             "The plans as radio cards, the usage against the plan as meters, the card on file with an edit dialog and the invoices in a table.",
         level: "blocks",
-        order: 20,
+        order: 25,
         features: ["Radio", "Meter", "Dialog", "Table", "Toast"],
         docs: "/docs/blocks/overview",
         layout: "fill",
@@ -3065,7 +3065,7 @@ export const examples: Example[] = [
         description:
             "A setup wizard on Steps: the details, the team to invite as tags, the plan, then a done view; a step moves on only when it is valid, and Back keeps every value.",
         level: "blocks",
-        order: 21,
+        order: 26,
         features: ["Steps", "TagsInput", "Select", "Radio", "Form"],
         docs: "/docs/blocks/overview",
         layout: "fill",
@@ -3078,7 +3078,7 @@ export const examples: Example[] = [
         description:
             "A calendar of open dates, the chosen date's time slots in the guest's time zone, a details form and a confirmation that sums the booking up.",
         level: "blocks",
-        order: 22,
+        order: 27,
         features: ["Calendar", "Listbox", "Select", "Form", "Avatar"],
         docs: "/docs/blocks/overview",
         layout: "fill",
@@ -3091,7 +3091,7 @@ export const examples: Example[] = [
         description:
             "A team calendar on the Event Calendar: a side panel with New event, a month and the team's calendars as check boxes, month, week, day and list views, events moved and resized by pointer and keyboard, and a dialog that creates, edits and deletes an event, recurring and multi-day ones too. Narrow, the side panel is a drawer and the calendar opens on the day, or the list on a phone.",
         level: "blocks",
-        order: 23,
+        order: 28,
         features: [
             "EventCalendar",
             "Calendar",
