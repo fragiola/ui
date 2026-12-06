@@ -1,24 +1,36 @@
-# CI: the same three jobs in every Fragiola project repo.
+# CI: the Fragiola project jobs, with the slow checks split over parallel jobs (Epic #255).
 #
-#   Checks            Biome, TypeScript, the unit tests and the build.
+#   Checks            Biome, TypeScript (each base), the unit tests and the build.
+#   Bases             The registry is authored per base (packages/registry/bases.ts): the
+#                     examples app and the playground build on each base (FRAGIOLA_BASE), and
+#                     `check:embeds` runs on each, in Playwright's image
+#                     (mcr.microsoft.com/playwright:v<version>-noble, the exact `playwright`
+#                     version of examples/react), which ships Chromium and its system packages,
+#                     so no job installs a browser. A matrix of base × shard: `check:embeds
+#                     --shard n/5` checks a round-robin fifth of the examples
+#                     (examples/react/scripts/shard.ts), one page at a time as before. Run alone,
+#                     a base took ~16 min; a shard takes about a fifth. Raise the count when the
+#                     slowest shard passes ~4 min (a shard costs ~30-45 s of container start and
+#                     install); the shard list and the `/N` change together.
+#   Registry smoke    one job per base: `pnpm registry:smoke --base <base>` installs every item
+#                     with the real shadcn CLI, offline, into its four scaffolds (Next and Vite,
+#                     with and without src/) at once.
 #   Site export       fragiola.com builds /ui from `pnpm site:export` (contract v1.2,
 #                     fragiola/www CONTRACT.md), so a pull request that breaks the export — a
 #                     broken link, an unknown MDX component, a missing example — fails here
-#                     instead of in the site's deploy. It runs in Playwright's image
-#                     (mcr.microsoft.com/playwright:v<version>-noble, the exact `playwright`
-#                     version of examples/react), which ships Chromium and its system packages,
-#                     so `check:embeds` installs no browser. Upgrading Playwright changes the
-#                     tag in the same PR; site/tests/ci-workflow.test.ts fails otherwise.
-#   Bases             The registry is authored per base (packages/registry/bases.ts): the
-#                     examples app and the playground build on each base (FRAGIOLA_BASE), and
-#                     `check:embeds` runs on each, in the same Playwright image. The matrix
-#                     lists every base; site/tests/ci-workflow.test.ts fails otherwise.
-#                     Checks covers the rest per base: `pnpm typecheck` checks each base,
-#                     `pnpm build` and `pnpm registry:smoke` build and install every base.
-#   Trigger www build after a push to main passes, asks fragiola/www to rebuild fragiola.com
-#                     (a repository_dispatch of type "project-updated"). It needs the
+#                     instead of in the site's deploy. Same Playwright image as Bases.
+#   Trigger www build on a push to main, asks fragiola/www to rebuild fragiola.com (a
+#                     repository_dispatch of type "project-updated"). It needs the
 #                     WWW_DISPATCH_TOKEN secret: a fine-grained token with Contents: read &
 #                     write on fragiola/www. Without the secret the step is skipped, not failed.
+#
+# Both matrices list every base, the Playwright tag follows the `playwright` version, the shard
+# list matches the count passed, and a push runs no test job: site/tests/ci-workflow.test.ts.
+#
+# Tests run only on pull requests (and on a manual run). A push to main runs nothing but the www
+# trigger: with one coordinator merging one PR at a time, main is what its PR tested. Revisit this
+# when PRs merge concurrently (or from out-of-date branches): then main can differ from every
+# tested head, and the checks should run again before the trigger (`needs`).
 
 name: CI
 
@@ -38,6 +50,7 @@ concurrency:
 jobs:
   checks:
     name: Checks
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -60,11 +73,33 @@ jobs:
 
       - run: pnpm build
 
-      # Every item of every base, installed with the real shadcn CLI offline.
-      - run: pnpm registry:smoke
+  # Every item of this base, installed with the real shadcn CLI offline into
+  # its four scaffolds at once.
+  registry-smoke:
+    name: Registry smoke (${{ matrix.base }})
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        base: [primitives, base]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm registry:smoke --base ${{ matrix.base }}
 
   bases:
-    name: Bases (${{ matrix.base }})
+    name: Bases (${{ matrix.base }} ${{ matrix.shard }}/5)
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble
@@ -73,6 +108,7 @@ jobs:
       fail-fast: false
       matrix:
         base: [primitives, base]
+        shard: [1, 2, 3, 4, 5]
     env:
       FRAGIOLA_BASE: ${{ matrix.base }}
     steps:
@@ -89,11 +125,12 @@ jobs:
 
       - run: pnpm --filter examples-react --filter playground build
 
-      # Every example in a real iframe, on this base.
-      - run: pnpm --filter examples-react check:embeds
+      # Every example in a real iframe, on this base: this job's fifth of them.
+      - run: pnpm --filter examples-react check:embeds --shard ${{ matrix.shard }}/5
 
   site-export:
     name: Site export
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble
@@ -117,7 +154,6 @@ jobs:
   trigger-www-build:
     name: Trigger www build
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [checks, bases, site-export]
     runs-on: ubuntu-latest
     env:
       WWW_DISPATCH_TOKEN: ${{ secrets.WWW_DISPATCH_TOKEN }}

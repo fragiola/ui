@@ -206,6 +206,30 @@ nor the examples know about it. Popups that are not modal (menus, popovers,
 selects, tooltips) still open inside the frame: their example's `height` floor
 gives them room. `check:embeds` checks both.
 
+## CI
+
+`.github/workflows/ci.yml` (its comment header describes every job) runs on pull requests and on
+a manual run: Checks (Biome, `typecheck`, `test`, `build`), Bases, Registry smoke and Site export.
+A push to `main` runs no tests, only the Trigger www build job (main is what its PR tested;
+`guidelines/repository.md#ci`). Until Epic #255 a run took ~16 min, almost all of it
+`check:embeds` (~16 min per base, one example at a time) and the smoke test (~5 min in Checks);
+both are now spread over jobs:
+
+- **Bases** is a matrix of base × shard: `check:embeds --shard n/5` checks a round-robin fifth
+  of the examples (`examples/react/scripts/shard.ts`). Run one shard locally with
+  `FRAGIOLA_BASE=base pnpm --filter examples-react check:embeds --shard 2/5`. Changing the
+  count changes the `shard:` list and the `/5` together; raise it when the slowest shard passes
+  about 4 min (a shard costs ~30–45 s of container start and install). Never run several pages
+  at once in one shard: the checks measure timing and layout.
+- **Registry smoke** is one job per base (`pnpm registry:smoke --base <base>`), the four
+  scaffolds installed at once.
+- The Playwright jobs run in `mcr.microsoft.com/playwright:v<version>-noble` (`--user 1001`),
+  its tag the `playwright` version of `examples/react`; no job runs `playwright install`.
+- `site/tests/ci-workflow.test.ts` pins all of it: the image tag, every base in both matrices,
+  the shard list against the count, no test job on a push.
+- Pushing a change under `.github/workflows/` needs a token with the `workflow` scope, or a
+  push over SSH.
+
 ## Verification commands
 
 | command | does |
@@ -218,7 +242,7 @@ gives them room. `check:embeds` checks both.
 | `pnpm test` | `pnpm -r test` (guard tests) |
 | `pnpm build` | `pnpm -r build` (production build) |
 | `pnpm registry:build` | build the registry JSON files of every base (`packages/registry/dist/r`, `dist/r/<base>`) |
-| `pnpm registry:smoke` | install every registry item of every base with the real shadcn CLI |
+| `pnpm registry:smoke [--base <base>]` | install every registry item of every base (or of one) with the real shadcn CLI |
 | `pnpm site:export --base /ui --out <dir>` | the export fragiola.com builds from, every base included, validated against its contract (v1.9, fragiola/www `CONTRACT.md`) |
 | `pnpm site:dev --base /ui --port <n>` | the examples app of every base with hot reload, for fragiola.com's dev server (a proxy on `<n>`, one Vite server per base on the next ports) |
-| `pnpm --filter examples-react check:embeds` | every example in a real iframe, as a v1.2 host shows it, and every modal example promoted by a v1.3 host (needs `playwright install chromium` locally; CI runs it in Playwright's image, see `.github/workflows/ci.yml`) |
+| `pnpm --filter examples-react check:embeds [--shard n/N]` | every example (or a shard of them) in a real iframe, as a v1.2 host shows it, and every modal example promoted by a v1.3 host (needs `playwright install chromium` locally; CI runs it in Playwright's image, see `.github/workflows/ci.yml`) |
