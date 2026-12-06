@@ -180,8 +180,13 @@ and the overview's table; a new category is declared in `examples/blocks.ts`.
 **Two examples are fragiola.com's home page.** `component-showcase` is the
 landing's showcase (`site/docs/index.mdx`, right after the Hero), and www's
 home slide for Fragiola UI is derived from it: real components in Create's
-first design, within a showcase's height at a landing's width (`check:embeds`
-holds it under 640px at 1152px). `palettes` is the landing's palette section
+first design, in three columns of cards that are taller than the live
+preview's stage on purpose: the stage is as tall as the tallest slide's
+manifest `height` (about 720px) and scrolls, so a shorter showcase ends above
+an empty band (`check:embeds` holds its content at 900px or more at 1152px,
+nothing wider than the frame). Its manifest `height` stays 556 and does not
+follow the content: a larger one would grow the stage for every project's
+slide. `palettes` is the landing's palette section
 and www embeds it by id: six preset colours on the "Invite your team" card,
 plus a hue that becomes `my-palette-1`, `my-palette-2`, … (and their surface
 twins) with the registry's generator (`lib/colour/palette`, the one Create
