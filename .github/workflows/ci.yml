@@ -64,7 +64,7 @@ jobs:
       - run: pnpm registry:smoke
 
   bases:
-    name: Bases (${{ matrix.base }})
+    name: Bases (${{ matrix.base }} ${{ matrix.shard }}/5)
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble
@@ -73,6 +73,7 @@ jobs:
       fail-fast: false
       matrix:
         base: [primitives, base]
+        shard: [1, 2, 3, 4, 5]
     env:
       FRAGIOLA_BASE: ${{ matrix.base }}
     steps:
@@ -89,8 +90,8 @@ jobs:
 
       - run: pnpm --filter examples-react --filter playground build
 
-      # Every example in a real iframe, on this base.
-      - run: pnpm --filter examples-react check:embeds
+      # Every example in a real iframe, on this base: this job's fifth of them.
+      - run: pnpm --filter examples-react check:embeds --shard ${{ matrix.shard }}/5
 
   site-export:
     name: Site export
