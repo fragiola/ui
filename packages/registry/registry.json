@@ -3724,17 +3724,19 @@
             "name": "dashboard-01",
             "type": "registry:block",
             "title": "Dashboard 01",
-            "description": "Analytics in Application Shell 01: stat cards with trend badges, daily visitors as an area chart with a 7, 30 or 90-day toggle, and the recent orders in a Data Grid that sorts. Stacks on a phone, the grid scrolling inside itself. A block, the same files on every base.",
+            "description": "Analytics in Application Shell 01: stat cards with trend badges, daily visitors as an area chart with a 7, 30 or 90-day toggle or a custom range from a Date Range Picker, and the recent orders in a Data Grid that sorts. Stacks on a phone, the grid scrolling inside itself. A block, the same files on every base.",
             "registryDependencies": [
                 "@fragiola/application-shell-01",
                 "@fragiola/badge",
                 "@fragiola/card",
                 "@fragiola/chart",
                 "@fragiola/data-grid",
+                "@fragiola/date-range-picker",
                 "@fragiola/palette-blue",
                 "@fragiola/palette-danger",
                 "@fragiola/palette-green",
                 "@fragiola/palette-orange",
+                "@fragiola/range-calendar",
                 "@fragiola/segmented-control"
             ],
             "dependencies": [

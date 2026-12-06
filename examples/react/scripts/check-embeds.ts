@@ -2800,13 +2800,29 @@ const BLOCK_USES: Record<
                 .count()) !== 4
         )
             found.push("the stat cards show no trend badges");
-        const summary = frame.getByText(/in the last \d+ days/);
+        const summary = frame.getByText(
+            /(in the last \d+ days|from \w+ \d+ to)/,
+        );
         const before = await summary.textContent();
         await frame.getByText("90 days", { exact: true }).click();
         await page.waitForTimeout(300);
         const after = (await summary.textContent()) ?? "";
         if (after === before || !after.includes("90 days"))
             found.push("the range toggle does not change the chart's data");
+        // A custom range: two days in the picker's calendar.
+        await frame.getByRole("button", { name: "Custom range" }).click();
+        const days = frame.locator(
+            '[data-slot="range-calendar-item"]:not([data-disabled]):not([data-outside-month])',
+        );
+        await days.nth(2).click();
+        await days.nth(9).click();
+        await page.waitForTimeout(300);
+        if (
+            !/^\d[\d,]* from \w+ \d+ to \w+ \d+$/.test(
+                (await summary.textContent())?.trim() ?? "",
+            )
+        )
+            found.push("a custom range does not change the chart's data");
         if ((await frame.locator("[_echarts_instance_] svg").count()) < 1)
             found.push("the chart is not drawn");
         const total = frame.getByRole("columnheader", { name: /Total/ });
