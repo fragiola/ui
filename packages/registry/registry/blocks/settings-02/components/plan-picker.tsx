@@ -9,6 +9,7 @@ import { foundation } from "#/families/foundation";
 import { cn } from "#/lib/cn";
 import { Card } from "#/ui/card";
 import { Radio, RadioGroup } from "#/ui/radio";
+import { Spinner } from "#/ui/spinner";
 import { Toast, type ToastData } from "#/ui/toast";
 
 // A plan card is a label around its radio: a press anywhere on it chooses
@@ -142,6 +143,7 @@ export function PlanPicker({
                         disabled={pending}
                         onClick={confirm}
                     >
+                        {pending && <Spinner aria-hidden />}
                         {pending ? "Switching…" : `Switch to ${next.name}`}
                     </Clickable.Button>
                 </Card.Footer>

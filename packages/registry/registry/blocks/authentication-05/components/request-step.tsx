@@ -9,6 +9,7 @@ import { Card } from "#/ui/card";
 import { Field } from "#/ui/field";
 import { Form } from "#/ui/form";
 import { Link } from "#/ui/link";
+import { Spinner } from "#/ui/spinner";
 
 // Step one: the email to send the reset link to. Checked on submit; a valid
 // one waits on `requestReset` and hands the address to `onSent`.
@@ -77,6 +78,7 @@ export function RequestStep({
                         className="palette-neutral w-full"
                         disabled={pending}
                     >
+                        {pending && <Spinner aria-hidden />}
                         {pending ? "Sending…" : "Send reset link"}
                     </Clickable.Button>
                 </Form>

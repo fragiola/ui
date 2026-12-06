@@ -16,6 +16,7 @@ import { Field } from "#/ui/field";
 import { Form } from "#/ui/form";
 import { Link } from "#/ui/link";
 import { PasswordInput } from "#/ui/password-input";
+import { Spinner } from "#/ui/spinner";
 import { Toast, type ToastData } from "#/ui/toast";
 
 // The form: email, password with its visibility toggle and the forgot link,
@@ -136,6 +137,7 @@ export function SignInForm({ labelledBy }: { labelledBy: string }) {
                     className="palette-neutral w-full"
                     disabled={pending}
                 >
+                    {pending && <Spinner aria-hidden />}
                     {pending ? "Signing in…" : "Sign in"}
                 </Clickable.Button>
             </Form>

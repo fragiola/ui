@@ -15,6 +15,7 @@ import { Drawer } from "#/ui/drawer";
 import { Field } from "#/ui/field";
 import { Form } from "#/ui/form";
 import { Select } from "#/ui/select";
+import { Spinner } from "#/ui/spinner";
 
 const EMPTY: UserDraft = { name: "", email: "", role: "Member" };
 const ROLE_ITEMS = Object.fromEntries(ROLES.map((role) => [role, role]));
@@ -225,6 +226,7 @@ export function UserDrawer({
                                         className="palette-neutral"
                                         disabled={pending}
                                     >
+                                        {pending && <Spinner aria-hidden />}
                                         {pending
                                             ? "Saving…"
                                             : user

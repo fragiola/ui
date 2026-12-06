@@ -3276,6 +3276,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/password-input",
                 "@fragiola/separator",
+                "@fragiola/spinner",
                 "@fragiola/toast"
             ],
             "dependencies": ["lucide-react"],
@@ -3322,6 +3323,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/password-input",
                 "@fragiola/separator",
+                "@fragiola/spinner",
                 "@fragiola/text",
                 "@fragiola/toast"
             ],
@@ -3374,6 +3376,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/password-input",
                 "@fragiola/separator",
+                "@fragiola/spinner",
                 "@fragiola/text",
                 "@fragiola/toast"
             ],
@@ -3429,6 +3432,7 @@
                 "@fragiola/palette-green",
                 "@fragiola/palette-neutral",
                 "@fragiola/palette-surface",
+                "@fragiola/spinner",
                 "@fragiola/text",
                 "@fragiola/toast"
             ],
@@ -3484,7 +3488,8 @@
                 "@fragiola/palette-green",
                 "@fragiola/palette-neutral",
                 "@fragiola/palette-surface",
-                "@fragiola/password-input"
+                "@fragiola/password-input",
+                "@fragiola/spinner"
             ],
             "dependencies": ["lucide-react"],
             "files": [
@@ -3893,6 +3898,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/radio",
                 "@fragiola/select",
+                "@fragiola/spinner",
                 "@fragiola/splitter",
                 "@fragiola/switch",
                 "@fragiola/tabs",
@@ -4029,6 +4035,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/search-field",
                 "@fragiola/select",
+                "@fragiola/spinner",
                 "@fragiola/text",
                 "@fragiola/toast",
                 "@fragiola/toolbar"
@@ -4162,6 +4169,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/search-field",
                 "@fragiola/separator",
+                "@fragiola/spinner",
                 "@fragiola/splitter",
                 "@fragiola/tabs",
                 "@fragiola/text",
@@ -4285,6 +4293,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/password-input",
                 "@fragiola/separator",
+                "@fragiola/spinner",
                 "@fragiola/switch",
                 "@fragiola/text",
                 "@fragiola/toast"
@@ -4369,6 +4378,7 @@
                 "@fragiola/palette-orange",
                 "@fragiola/palette-surface",
                 "@fragiola/radio",
+                "@fragiola/spinner",
                 "@fragiola/table",
                 "@fragiola/text",
                 "@fragiola/toast"
@@ -4426,6 +4436,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/radio",
                 "@fragiola/select",
+                "@fragiola/spinner",
                 "@fragiola/steps",
                 "@fragiola/tags-input",
                 "@fragiola/text"
@@ -4489,6 +4500,7 @@
                 "@fragiola/palette-neutral",
                 "@fragiola/palette-surface",
                 "@fragiola/select",
+                "@fragiola/spinner",
                 "@fragiola/text"
             ],
             "dependencies": ["lucide-react"],

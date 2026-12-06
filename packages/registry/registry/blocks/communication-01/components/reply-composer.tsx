@@ -6,6 +6,7 @@ import { Clickable } from "#/atoms/clickable";
 import { Textarea } from "#/atoms/fields";
 import { Field } from "#/ui/field";
 import { Form } from "#/ui/form";
+import { Spinner } from "#/ui/spinner";
 
 // The reply under a message: a text area and Send (Ctrl or ⌘+Enter sends
 // too). An empty reply says so under the field; a sent one clears it and
@@ -85,7 +86,11 @@ export function ReplyComposer({
                 className="palette-neutral self-end"
                 disabled={pending}
             >
-                <SendIcon className="rtl:-scale-x-100" />
+                {pending ? (
+                    <Spinner aria-hidden />
+                ) : (
+                    <SendIcon className="rtl:-scale-x-100" />
+                )}
                 {pending ? "Sending…" : "Send"}
             </Clickable.Button>
         </Form>

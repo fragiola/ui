@@ -6,6 +6,7 @@ import { CODE_LENGTH, verifyCode } from "#/blocks/authentication-04/data";
 import { Field } from "#/ui/field";
 import { Form } from "#/ui/form";
 import { OTPField } from "#/ui/otp-field";
+import { Spinner } from "#/ui/spinner";
 
 const SLOTS = Array.from({ length: CODE_LENGTH }, (_, index) => index);
 const HALF = Math.ceil(CODE_LENGTH / 2);
@@ -92,6 +93,7 @@ export function VerifyForm({
                 className="palette-neutral w-full"
                 disabled={pending}
             >
+                {pending && <Spinner aria-hidden />}
                 {pending ? "Verifying…" : "Verify email"}
             </Clickable.Button>
         </Form>

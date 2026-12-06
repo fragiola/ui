@@ -6,6 +6,7 @@ import { Badge } from "#/atoms/badge";
 import { Clickable } from "#/atoms/clickable";
 import { downloadInvoice, INVOICES, money } from "#/blocks/settings-02/data";
 import { Card } from "#/ui/card";
+import { Spinner } from "#/ui/spinner";
 import { Table } from "#/ui/table";
 import { Toast, type ToastData } from "#/ui/toast";
 
@@ -85,7 +86,11 @@ export function InvoicesTable() {
                                         disabled={pending === invoice.id}
                                         onClick={() => download(invoice.id)}
                                     >
-                                        <DownloadIcon />
+                                        {pending === invoice.id ? (
+                                            <Spinner aria-hidden />
+                                        ) : (
+                                            <DownloadIcon />
+                                        )}
                                     </Clickable.Button>
                                 </Table.Cell>
                             </Table.Row>

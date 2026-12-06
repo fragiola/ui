@@ -13,6 +13,7 @@ import { Card } from "#/ui/card";
 import { Field } from "#/ui/field";
 import { Form } from "#/ui/form";
 import { OTPField } from "#/ui/otp-field";
+import { Spinner } from "#/ui/spinner";
 import { Toast, type ToastData } from "#/ui/toast";
 
 const SLOTS = Array.from({ length: CODE_LENGTH }, (_, index) => index);
@@ -139,6 +140,7 @@ export function TwoFactorCard() {
                             className="palette-neutral"
                             disabled={pending}
                         >
+                            {pending && <Spinner aria-hidden />}
                             {pending ? "Verifying…" : "Verify and enable"}
                         </Clickable.Button>
                     </Card.Footer>
