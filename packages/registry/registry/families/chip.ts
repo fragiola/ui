@@ -61,7 +61,7 @@ const input = tv({
     base: `
         min-w-8 bg-transparent text-xs font-medium text-palette-contrast
         outline-none field-sizing-content
-        selection:bg-palette-base selection:text-palette-contrast
+        selection:bg-palette-ring selection:text-palette-base
     `,
 });
 

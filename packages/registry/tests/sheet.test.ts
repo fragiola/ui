@@ -152,7 +152,11 @@ describe("sheet family", () => {
         expect(table).toContain("font-medium text-palette-contrast");
         expect(classes(sheet.headerCell)).toContain("font-medium");
         expect(classes(sheet.headerCell)).toContain("text-palette-contrast");
-        expect(table).toContain("bg-palette-soft");
+        // On the header itself: the footer carries the class too, so a
+        // bare `toContain` would pass on a header with no fill.
+        expect(table).toMatch(
+            /data-slot="table-header"\s+className=\{cn\(\s*"bg-palette-soft /,
+        );
         expect(classes(sheet.header)).toContain("bg-palette-soft");
         expect(table).toContain("text-palette-accent/85");
         expect(classes(sheet.cell)).toContain("text-palette-accent/85");
