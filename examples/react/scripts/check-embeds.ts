@@ -4579,11 +4579,17 @@ type Sample = {
     content?: Box;
     popups: Box[];
 };
-const MODALS: Record<string, { width?: number; slot: string }> = {
+// `narrow` checks the example again at a phone's width: a responsive example
+// far taller there, whose trigger is below the fold, is where a height
+// reported while the frame is still promoted shows (#249).
+const MODALS: Record<
+    string,
+    { width?: number; narrow?: number; slot: string }
+> = {
     dialog: { slot: "dialog-trigger" },
     "alert-dialog": { slot: "alert-dialog-trigger" },
     drawer: { slot: "drawer-trigger" },
-    "component-showcase": { slot: "dialog-trigger" },
+    "component-showcase": { slot: "dialog-trigger", narrow: 375 },
     // The command palette in a dialog (Epic #166).
     command: { slot: "dialog-trigger" },
     sidebar: { width: 400, slot: "sidebar-trigger" },
@@ -4638,16 +4644,20 @@ const resetSamples = (page: Page) =>
         (window as unknown as { messages: Message[] }).messages = [];
     });
 
-const promotionChecked = selected.filter((e) => e.id in MODALS);
-for (const example of promotionChecked) {
+const promotionChecked = selected.flatMap((example) => {
     const modal = MODALS[example.id];
-    if (!modal) continue;
+    if (!modal) return [];
+    const wide = { example, modal, width: modal.width ?? WIDTH, name: "" };
+    return modal.narrow && modal.narrow !== wide.width
+        ? [wide, { ...wide, width: modal.narrow, name: ` ${modal.narrow}px` }]
+        : [wide];
+});
+for (const { example, modal, width, name } of promotionChecked) {
     const say = (problem: string) =>
-        problems.push(`${example.id} (promotion): ${problem}`);
+        problems.push(`${example.id} (promotion${name}): ${problem}`);
     const page = await browser.newPage({ viewport: PAGE });
     page.on("pageerror", (error) => say(`page error: ${error.message}`));
     try {
-        const width = modal.width ?? WIDTH;
         const frame = await openV13(page, example.id, example.height, width);
         const triggers = frame.locator(`main [data-slot="${modal.slot}"]`);
         const count = await triggers.count();
@@ -4797,7 +4807,7 @@ for (const example of promotionChecked) {
     }
     await page.close();
     console.log(
-        `${problems.some((p) => p.startsWith(`${example.id} (promotion):`)) ? "✗" : "✓"} ${example.id} (promotion)`,
+        `${problems.some((p) => p.startsWith(`${example.id} (promotion${name}):`)) ? "✗" : "✓"} ${example.id} (promotion${name})`,
     );
 }
 

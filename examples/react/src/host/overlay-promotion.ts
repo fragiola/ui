@@ -23,7 +23,11 @@ import { holdResize, post } from "../messages";
 //   promoted  release the held click. Sent again on a resize: re-arm.
 //   closed    the last modal portal has left the DOM. Base UI unmounts a
 //             portal only once its exit animation has ended, so the frame
-//             goes back only after the overlay has fully closed.
+//             goes back only after the overlay has fully closed. The height
+//             held back meanwhile is reported once the frame has left the
+//             promoted viewport, not at `closed`: until then a responsive
+//             example is laid out at the promoted viewport's breakpoints,
+//             and its height there is not the inline frame's.
 //
 // An overlay opened from code, with no trigger (none in these examples
 // today), is caught when its portal mounts and asks then: its first frames
@@ -47,6 +51,8 @@ const MODAL_PORTALS = ["dialog-portal", "alert-dialog-portal", "drawer-portal"]
 const HOLD_TIMEOUT_MS = 300;
 /** How long a played click may take to mount a modal portal. */
 const MOUNT_TIMEOUT_MS = 300;
+/** How long a closed overlay waits for the frame to leave the promoted viewport. */
+const DEMOTE_TIMEOUT_MS = 500;
 
 export interface PromotionGeometry {
     rect: { x: number; y: number; width: number; height: number };
@@ -134,6 +140,22 @@ export function promoteOverlays(id: string) {
 
     /** the viewport the rule was armed for */
     let armedFor: PromotionGeometry["viewport"] | undefined;
+    /** the overlay has closed and the frame is still at the promoted size */
+    let demoting = false;
+    let demotion: ReturnType<typeof setTimeout> | undefined;
+
+    const promotedSize = () =>
+        !!armedFor &&
+        window.innerWidth === armedFor.width &&
+        window.innerHeight === armedFor.height;
+
+    /** Back in place: the height held back while promoted goes out. */
+    const demoted = () => {
+        if (!demoting) return;
+        demoting = false;
+        clearTimeout(demotion);
+        holdResize(false);
+    };
 
     const arm = (geometry: PromotionGeometry) => {
         armed ??= document.head.appendChild(document.createElement("style"));
@@ -149,14 +171,10 @@ export function promoteOverlays(id: string) {
     // as the new size, after the media query stopped matching: invisible.
     window.addEventListener("resize", () => {
         if (!armed || !armedFor || asked) return;
-        if (
-            window.innerWidth === armedFor.width &&
-            window.innerHeight === armedFor.height
-        ) {
-            return;
-        }
+        if (promotedSize()) return;
         armed.textContent = "";
         armedFor = undefined;
+        demoted();
     });
 
     const close = () => {
@@ -164,12 +182,19 @@ export function promoteOverlays(id: string) {
         asked = false;
         held = null;
         post({ type: "fragiola:example:overlay", id, open: false });
-        holdResize(false);
+        // Never promoted (no answer in time), or already back: nothing to
+        // wait for. An inline frame of the promoted viewport's own size gets
+        // no resize event: its layout is the same, the timeout reports it.
+        if (!promotedSize()) return holdResize(false);
+        demoting = true;
+        demotion = setTimeout(demoted, DEMOTE_TIMEOUT_MS);
     };
 
     const ask = (release: () => void) => {
         asked = true;
         held = release;
+        demoting = false;
+        clearTimeout(demotion);
         holdResize(true);
         post({ type: "fragiola:example:overlay", id, open: true });
         setTimeout(() => {
