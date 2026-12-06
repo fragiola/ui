@@ -155,4 +155,30 @@ export type FrameworkIdiom = {
     reason: string;
 };
 
-export const IDIOMS: FrameworkIdiom[] = [];
+export const IDIOMS: FrameworkIdiom[] = [
+    {
+        framework: "vue",
+        item: "base",
+        omits: ["useRender"],
+        adds: ["renderPart", "asProp"],
+        reason: "Vue's `render` is the `as` prop and the `#render` scoped slot (decisions.md#np-idioms): a part that takes them without wrapping a primitive renders through Fragiola Primitives' renderPart, with its asProp, where React calls useRender.",
+    },
+    {
+        framework: "vue",
+        item: "primitives-backed",
+        omits: ["renderMarked"],
+        reason: "React's renderMarked threads a part's state into the consumer's `render` element or function. A Vue wrapper binds the attribute from the part's state in its own template (the `#default` slot's `state`, or the part's own `data-*`), with no render function to wrap.",
+    },
+    {
+        framework: "angular",
+        item: "base",
+        omits: ["injectRender"],
+        reason: "A part is a directive on the consumer's own element, which is Angular's `render` (decisions.md#np-idioms): there is no render hook to export.",
+    },
+    {
+        framework: "angular",
+        item: "primitives-backed",
+        omits: ["PrimitivesDirection", "renderMarked"],
+        reason: "Angular is served on Fragiola Primitives only, so every directive reads the one DirectionProvider, and a wrapper binds the foundation's attribute from the primitive's state on its own host, the consumer's element being the part: the bridge has nothing to do. The item stays, empty, so the items that depend on it are the same in every framework.",
+    },
+];

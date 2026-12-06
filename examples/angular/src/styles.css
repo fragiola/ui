@@ -22,3 +22,11 @@
    Without this line every class the components use compiles to nothing —
    silently, with no build error. tests/styles.test.ts fails if it goes. */
 @source "../../../packages/registry/registry";
+
+/* An example is a component, and Angular renders its host element
+   (`<example-card>`) around its template. The host is no box of its own:
+   the template's root is the stage's child, as in React and Vue, so the
+   three frameworks lay an example out alike. */
+main[data-stage] > div > * {
+    display: contents;
+}

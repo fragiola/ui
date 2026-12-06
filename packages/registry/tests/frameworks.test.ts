@@ -214,21 +214,45 @@ describe("frameworks", () => {
             for (const item of ported.get(framework.name) ?? []) {
                 const react = byName.get(item.name);
                 if (!react) continue;
+                // A shared file is the same file in both: what it exports
+                // is React's names as they are (an object of class strings
+                // is no namespace of parts). Only each framework's own
+                // files are compared.
+                const shared = new Set(
+                    (item.files ?? [])
+                        .filter(
+                            (file) =>
+                                resolveFrameworkFile(
+                                    ROOT,
+                                    framework,
+                                    file.path,
+                                ) === path.join(ROOT, file.path),
+                        )
+                        .map((file) => file.path),
+                );
                 const reactFiles: ItemFile[] = await Promise.all(
-                    (react.files ?? []).map(async (file) => ({
-                        path: file.path,
-                        source: await read(
-                            resolveBaseFile(ROOT, DEFAULT_BASE, file.path),
-                        ),
-                    })),
+                    (react.files ?? [])
+                        .filter((file) => !shared.has(file.path))
+                        .map(async (file) => ({
+                            path: file.path,
+                            source: await read(
+                                resolveBaseFile(ROOT, DEFAULT_BASE, file.path),
+                            ),
+                        })),
                 );
                 const otherFiles: ItemFile[] = await Promise.all(
-                    (item.files ?? []).map(async (file) => ({
-                        path: file.path,
-                        source: await read(
-                            resolveFrameworkFile(ROOT, framework, file.path),
-                        ),
-                    })),
+                    (item.files ?? [])
+                        .filter((file) => !shared.has(file.path))
+                        .map(async (file) => ({
+                            path: file.path,
+                            source: await read(
+                                resolveFrameworkFile(
+                                    ROOT,
+                                    framework,
+                                    file.path,
+                                ),
+                            ),
+                        })),
                 );
                 const idiom = IDIOMS.filter(
                     (entry) =>

@@ -78,7 +78,16 @@ function namespaceOf(init: unknown): Namespace | undefined {
     if (node.type === "ObjectExpression") {
         const members = new Map<string, string | undefined>();
         collect(node, members);
-        return { kind: "object", members };
+        // An object of parts holds identifiers (`{ Root: CardRoot }`); one of
+        // literals (`{ collisionPadding: 5 }`, a map of class strings) is a
+        // plain value, exported as it is in every framework.
+        const parts = (node.properties as Node[]).every(
+            (property) =>
+                property.type === "Property" &&
+                isNode(property.value) &&
+                property.value.type === "Identifier",
+        );
+        return parts ? { kind: "object", members } : undefined;
     }
     if (
         node.type === "CallExpression" &&
@@ -205,10 +214,16 @@ export function angularShape(reactFiles: ItemFile[]): string[] {
             );
             continue;
         }
-        const held = namespace?.members.get(member);
+        if (!namespace) {
+            // A member of a plain object (no namespace of parts): the object
+            // is the export.
+            shape.add(angularName(owner));
+            continue;
+        }
+        const held = namespace.members.get(member);
         const part = held && exported.has(held) ? held : `${owner}${member}`;
         shape.add(part);
-        if (namespace?.kind === "object") {
+        if (namespace.kind === "object") {
             shape.add(`${screamingSnake(owner)}[${part}]`);
         }
     }
@@ -223,6 +238,9 @@ export function angularExports(files: ItemFile[]): string[] {
     for (const { path, source } of files) {
         if (!SCRIPT.test(path)) continue;
         for (const [array, members] of exportedArrays(source, path)) {
+            // A namespace's array is SCREAMING_SNAKE (`CARD`); another
+            // exported array (`CollapsiblePrimitive`) is a plain value.
+            if (!/^[A-Z][A-Z0-9_]*$/.test(array)) continue;
             for (const member of members) shape.add(`${array}[${member}]`);
         }
     }

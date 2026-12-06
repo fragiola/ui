@@ -2,5 +2,409 @@
     "$schema": "https://shadcn-vue.com/schema/registry.json",
     "name": "fragiola",
     "homepage": "https://fragiola.com",
-    "items": []
+    "items": [
+        {
+            "name": "theme",
+            "type": "registry:theme",
+            "title": "Fragiola theme",
+            "description": "The global stylesheet: @theme inline with the six palette roles, the highlighted and field-focus custom variants, chart token axes, density, radius and --height-control. The chart categorical derivation block lives here (theme machinery, not a palette).",
+            "registryDependencies": [],
+            "dependencies": ["tw-animate-css"],
+            "files": [
+                {
+                    "path": "registry/styles/global.css",
+                    "type": "registry:theme",
+                    "target": "styles/global.css"
+                }
+            ]
+        },
+        {
+            "name": "palette-surface",
+            "type": "registry:file",
+            "title": "Surface palette",
+            "description": "The neutral floor palette. Both themes, all six roles.",
+            "registryDependencies": ["@fragiola/theme"],
+            "files": [
+                {
+                    "path": "registry/styles/palettes/surface.css",
+                    "type": "registry:file",
+                    "target": "styles/palettes/surface.css"
+                }
+            ]
+        },
+        {
+            "name": "palette-raised",
+            "type": "registry:file",
+            "title": "Raised palette",
+            "description": "Elevated surface (card, popover, dialog). Both themes, all six roles.",
+            "registryDependencies": ["@fragiola/theme"],
+            "files": [
+                {
+                    "path": "registry/styles/palettes/raised.css",
+                    "type": "registry:file",
+                    "target": "styles/palettes/raised.css"
+                }
+            ]
+        },
+        {
+            "name": "palette-neutral",
+            "type": "registry:file",
+            "title": "Neutral palette",
+            "description": "The default action palette: a near-black solid in light, near-white in dark, no hue. Both themes, all six roles.",
+            "registryDependencies": ["@fragiola/theme"],
+            "files": [
+                {
+                    "path": "registry/styles/palettes/neutral.css",
+                    "type": "registry:file",
+                    "target": "styles/palettes/neutral.css"
+                }
+            ]
+        },
+        {
+            "name": "palette-blue",
+            "type": "registry:file",
+            "title": "Blue palette",
+            "description": "Chromatic palette, hue ~250. The colour IS the element: CTA, badge, marked control. Both themes, all six roles.",
+            "registryDependencies": ["@fragiola/theme"],
+            "files": [
+                {
+                    "path": "registry/styles/palettes/blue.css",
+                    "type": "registry:file",
+                    "target": "styles/palettes/blue.css"
+                }
+            ]
+        },
+        {
+            "name": "palette-green",
+            "type": "registry:file",
+            "title": "Green palette",
+            "description": "Chromatic palette, hue ~150. Both themes, all six roles.",
+            "registryDependencies": ["@fragiola/theme"],
+            "files": [
+                {
+                    "path": "registry/styles/palettes/green.css",
+                    "type": "registry:file",
+                    "target": "styles/palettes/green.css"
+                }
+            ]
+        },
+        {
+            "name": "palette-orange",
+            "type": "registry:file",
+            "title": "Orange palette",
+            "description": "Chromatic palette, hue ~55. Distinct from danger (hue ~25). Both themes, all six roles.",
+            "registryDependencies": ["@fragiola/theme"],
+            "files": [
+                {
+                    "path": "registry/styles/palettes/orange.css",
+                    "type": "registry:file",
+                    "target": "styles/palettes/orange.css"
+                }
+            ]
+        },
+        {
+            "name": "palette-purple",
+            "type": "registry:file",
+            "title": "Purple palette",
+            "description": "Chromatic palette, hue ~300. Both themes, all six roles.",
+            "registryDependencies": ["@fragiola/theme"],
+            "files": [
+                {
+                    "path": "registry/styles/palettes/purple.css",
+                    "type": "registry:file",
+                    "target": "styles/palettes/purple.css"
+                }
+            ]
+        },
+        {
+            "name": "palette-rose",
+            "type": "registry:file",
+            "title": "Rose palette",
+            "description": "Chromatic palette, hue ~345. Distinct from danger (hue ~25) — reads as pink, not as an error state. Both themes, all six roles.",
+            "registryDependencies": ["@fragiola/theme"],
+            "files": [
+                {
+                    "path": "registry/styles/palettes/rose.css",
+                    "type": "registry:file",
+                    "target": "styles/palettes/rose.css"
+                }
+            ]
+        },
+        {
+            "name": "palette-surface-blue",
+            "type": "registry:file",
+            "title": "Surface-blue palette",
+            "description": "Neutral surface with a blue focus ring (~250). Neutrals identical to surface; only --palette-ring is chromatic. Both themes, all six roles.",
+            "registryDependencies": ["@fragiola/theme"],
+            "files": [
+                {
+                    "path": "registry/styles/palettes/surface-blue.css",
+                    "type": "registry:file",
+                    "target": "styles/palettes/surface-blue.css"
+                }
+            ]
+        },
+        {
+            "name": "palette-surface-purple",
+            "type": "registry:file",
+            "title": "Surface-purple palette",
+            "description": "Neutral surface with a purple focus ring (~300). Neutrals identical to surface; only --palette-ring is chromatic. Both themes, all six roles.",
+            "registryDependencies": ["@fragiola/theme"],
+            "files": [
+                {
+                    "path": "registry/styles/palettes/surface-purple.css",
+                    "type": "registry:file",
+                    "target": "styles/palettes/surface-purple.css"
+                }
+            ]
+        },
+        {
+            "name": "palette-surface-green",
+            "type": "registry:file",
+            "title": "Surface-green palette",
+            "description": "Neutral surface with a green focus ring (~150). Neutrals identical to surface; only --palette-ring is chromatic. Both themes, all six roles.",
+            "registryDependencies": ["@fragiola/theme"],
+            "files": [
+                {
+                    "path": "registry/styles/palettes/surface-green.css",
+                    "type": "registry:file",
+                    "target": "styles/palettes/surface-green.css"
+                }
+            ]
+        },
+        {
+            "name": "palette-surface-orange",
+            "type": "registry:file",
+            "title": "Surface-orange palette",
+            "description": "Neutral surface with an orange focus ring (~55). Neutrals identical to surface; only --palette-ring is chromatic. Both themes, all six roles.",
+            "registryDependencies": ["@fragiola/theme"],
+            "files": [
+                {
+                    "path": "registry/styles/palettes/surface-orange.css",
+                    "type": "registry:file",
+                    "target": "styles/palettes/surface-orange.css"
+                }
+            ]
+        },
+        {
+            "name": "palette-surface-rose",
+            "type": "registry:file",
+            "title": "Surface-rose palette",
+            "description": "Neutral surface with a rose focus ring (~345). Neutrals identical to surface; only --palette-ring is chromatic. Both themes, all six roles.",
+            "registryDependencies": ["@fragiola/theme"],
+            "files": [
+                {
+                    "path": "registry/styles/palettes/surface-rose.css",
+                    "type": "registry:file",
+                    "target": "styles/palettes/surface-rose.css"
+                }
+            ]
+        },
+        {
+            "name": "palette-danger",
+            "type": "registry:file",
+            "title": "Danger palette",
+            "description": "Error, destructive action. Hue ~25. Applied automatically by [data-invalid]. Both themes, all six roles.",
+            "registryDependencies": ["@fragiola/theme"],
+            "files": [
+                {
+                    "path": "registry/styles/palettes/danger.css",
+                    "type": "registry:file",
+                    "target": "styles/palettes/danger.css"
+                }
+            ]
+        },
+        {
+            "name": "base",
+            "type": "registry:lib",
+            "title": "Base primitives",
+            "description": "The base's unstyled primitives the registry does not wrap: DirectionProvider (the direction the primitives read in RTL), useProvidedDirection (that direction, for the primitives-backed components) and CollapsiblePrimitive (for compositions such as a collapsible sidebar menu). The same names on every base.",
+            "registryDependencies": [],
+            "files": [
+                {
+                    "path": "registry/lib/base.ts",
+                    "type": "registry:lib",
+                    "target": "lib/base.ts"
+                }
+            ]
+        },
+        {
+            "name": "primitives-backed",
+            "type": "registry:lib",
+            "title": "Primitives-backed bridge",
+            "description": "What a component only Fragiola Primitives has needs on every base: PrimitivesDirection, which hands the base's DirectionProvider direction to the Fragiola Primitives component inside it (on the Base UI base too), and PrimitivesProps, its wrapper's props typed alike on every base. Depends on @fragiola/primitives-react on every base.",
+            "registryDependencies": ["@fragiola/base"],
+            "files": [
+                {
+                    "path": "registry/lib/primitives-backed.ts",
+                    "type": "registry:lib",
+                    "target": "lib/primitives-backed.ts"
+                }
+            ]
+        },
+        {
+            "name": "cn",
+            "type": "registry:lib",
+            "title": "cn helper",
+            "description": "clsx + extendTailwindMerge with a palette class group so cn(\"palette-blue\", \"palette-danger\") resolves to one.",
+            "registryDependencies": [],
+            "dependencies": ["clsx", "tailwind-merge"],
+            "files": [
+                {
+                    "path": "registry/lib/cn.ts",
+                    "type": "registry:lib",
+                    "target": "lib/cn.ts"
+                }
+            ]
+        },
+        {
+            "name": "text",
+            "type": "registry:ui",
+            "title": "Text atom",
+            "description": "Heading, Paragraph, Link, Small, Label, Error, Strong, Highlight, Clickable. No react-twc, no router coupling. Text.Link is a plain <a>; consumers wire Next's or TanStack's Link through render.",
+            "registryDependencies": ["@fragiola/cn", "@fragiola/foundation"],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/atoms/text/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/atoms/text/index.ts"
+                },
+                {
+                    "path": "registry/atoms/text/classes.ts",
+                    "type": "registry:ui",
+                    "target": "components/atoms/text/classes.ts"
+                },
+                {
+                    "path": "registry/atoms/text/text-clickable.vue",
+                    "type": "registry:ui",
+                    "target": "components/atoms/text/text-clickable.vue"
+                },
+                {
+                    "path": "registry/atoms/text/text-error.vue",
+                    "type": "registry:ui",
+                    "target": "components/atoms/text/text-error.vue"
+                },
+                {
+                    "path": "registry/atoms/text/text-heading.vue",
+                    "type": "registry:ui",
+                    "target": "components/atoms/text/text-heading.vue"
+                },
+                {
+                    "path": "registry/atoms/text/text-highlight.vue",
+                    "type": "registry:ui",
+                    "target": "components/atoms/text/text-highlight.vue"
+                },
+                {
+                    "path": "registry/atoms/text/text-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/atoms/text/text-label.vue"
+                },
+                {
+                    "path": "registry/atoms/text/text-link.vue",
+                    "type": "registry:ui",
+                    "target": "components/atoms/text/text-link.vue"
+                },
+                {
+                    "path": "registry/atoms/text/text-paragraph.vue",
+                    "type": "registry:ui",
+                    "target": "components/atoms/text/text-paragraph.vue"
+                },
+                {
+                    "path": "registry/atoms/text/text-small.vue",
+                    "type": "registry:ui",
+                    "target": "components/atoms/text/text-small.vue"
+                },
+                {
+                    "path": "registry/atoms/text/text-strong.vue",
+                    "type": "registry:ui",
+                    "target": "components/atoms/text/text-strong.vue"
+                }
+            ]
+        },
+        {
+            "name": "clickable",
+            "type": "registry:ui",
+            "title": "Clickable",
+            "description": "The button surface — Button, Link and ExternalLink under one namespace. Three orthogonal axes (variant: solid/ghost/outline/icon, size: sm/md, shape: auto/square), none of which is colour. Tone arrives as a palette class. Link is a plain <a>; consumers stitch a router link through render. ExternalLink is a separate export for its outbound defaults.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/base"
+            ],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/atoms/clickable/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/atoms/clickable/index.ts"
+                },
+                {
+                    "path": "registry/atoms/clickable/variants.ts",
+                    "type": "registry:ui",
+                    "target": "components/atoms/clickable/variants.ts"
+                },
+                {
+                    "path": "registry/atoms/clickable/clickable-button.vue",
+                    "type": "registry:ui",
+                    "target": "components/atoms/clickable/clickable-button.vue"
+                },
+                {
+                    "path": "registry/atoms/clickable/clickable-link.vue",
+                    "type": "registry:ui",
+                    "target": "components/atoms/clickable/clickable-link.vue"
+                },
+                {
+                    "path": "registry/atoms/clickable/clickable-external-link.vue",
+                    "type": "registry:ui",
+                    "target": "components/atoms/clickable/clickable-external-link.vue"
+                }
+            ]
+        },
+        {
+            "name": "icon-size",
+            "type": "registry:ui",
+            "title": "iconSize table",
+            "description": "Icon sizes by context as Tailwind classes. The documented escape from 'which size does an icon use here'.",
+            "registryDependencies": [],
+            "files": [
+                {
+                    "path": "registry/atoms/icon/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/atoms/icon/index.ts"
+                }
+            ]
+        },
+        {
+            "name": "foundation",
+            "type": "registry:lib",
+            "title": "foundation family",
+            "description": "The visual language every family composes: focus (outside, inset, field, nested), the control box, the panel, raised and overlay tiers, hover, highlighted, checked, rail, knob, disabled, secondary text and the drag handle's grip. One member per idea, zero variants.",
+            "registryDependencies": ["@fragiola/theme"],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/foundation.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/foundation.ts"
+                }
+            ]
+        },
+        {
+            "name": "track",
+            "type": "registry:lib",
+            "title": "track family",
+            "description": "A rail with a filled portion — the two things slider and progress genuinely share. Two members (rail, fill), zero variants. Orientation is data-orientation from the primitive, not a style axis. The fill's geometry comes from the primitive's inline styles (logical properties, so RTL inverts automatically); the family carries only the visual treatment. Installing slider after progress writes exactly one file.",
+            "registryDependencies": ["@fragiola/theme", "@fragiola/foundation"],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/track.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/track.ts"
+                }
+            ]
+        }
+    ]
 }

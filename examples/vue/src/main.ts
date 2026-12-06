@@ -3,6 +3,7 @@ import {
     createApp,
     defineAsyncComponent,
     defineComponent,
+    Fragment,
     h,
     onMounted,
     ref,
@@ -87,7 +88,7 @@ const Stage = defineComponent({
                         // Suspense: once the async example has resolved.
                         [
                             h(Suspense, null, {
-                                default: () => [h(Demo), h(Ready)],
+                                default: () => h(Fragment, [h(Demo), h(Ready)]),
                             }),
                         ],
                     ),
