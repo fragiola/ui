@@ -258,6 +258,39 @@
             ]
         },
         {
+            "name": "get-token",
+            "type": "registry:lib",
+            "title": "getToken helper",
+            "description": "Reads a CSS custom property from the document, with px/rem formatting and a fallback.",
+            "registryDependencies": [],
+            "files": [
+                {
+                    "path": "registry/lib/get-token/index.ts",
+                    "type": "registry:lib",
+                    "target": "lib/get-token/index.ts"
+                }
+            ]
+        },
+        {
+            "name": "colour",
+            "type": "registry:lib",
+            "title": "colour helpers",
+            "description": "generatePalette: a complete Fragiola palette pair (palette-<name> and palette-surface-<name>, both themes, six roles) from one hue, contrast-checked with the registry guard's own OKLCH → WCAG maths; serializePalette writes it in the palette files' shape. No colour library.",
+            "registryDependencies": [],
+            "files": [
+                {
+                    "path": "registry/lib/colour/contrast.ts",
+                    "type": "registry:lib",
+                    "target": "lib/colour/contrast.ts"
+                },
+                {
+                    "path": "registry/lib/colour/palette.ts",
+                    "type": "registry:lib",
+                    "target": "lib/colour/palette.ts"
+                }
+            ]
+        },
+        {
             "name": "text",
             "type": "registry:ui",
             "title": "Text atom",
@@ -392,6 +425,96 @@
             ]
         },
         {
+            "name": "handle",
+            "type": "registry:lib",
+            "title": "handle family",
+            "description": "The resize handle Splitter, Dockable and Grid Layout share: the target a pointer grabs (cursors, stacking, a ring rule on hover, drag and focus) and its mark, drawn by the data-handle axis (line, grip, dots, ide: a 1px seam with no gap and no mark, brightening on hover, a 3px ring bar while dragged). Zero variants.",
+            "registryDependencies": ["@fragiola/theme"],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/handle.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/handle.ts"
+                }
+            ]
+        },
+        {
+            "name": "popup",
+            "type": "registry:lib",
+            "title": "popup family",
+            "description": "The floating box family — one member, content. Zero variants. Carries the box (raised palette, border, radius, shadow), sizing from Base UI's positioner, open/close animations and per-side slide-in including logical inline-start/inline-end with rtl counterparts. Shared by dropdown-menu, context-menu, select and combobox.",
+            "registryDependencies": ["@fragiola/theme", "@fragiola/foundation"],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/popup.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/popup.ts"
+                }
+            ]
+        },
+        {
+            "name": "menu",
+            "type": "registry:lib",
+            "title": "menu family + parts factory",
+            "description": "The option list family — item, selectableItem, label, separator, shortcut, subTrigger, itemIndicator, a menubar's barItem, a standing list's list and option, and the navigation members navItem and navSubItem (lit by hover, data-active and a focus-visible ring instead of focus). Zero variants. Plus createMenuParts(P): a factory that takes a Base UI menu namespace and returns the styled wrappers (Item, SelectableItem, Label, Separator, Group, Shortcut, CheckboxItem, RadioGroup, RadioItem, SubTrigger, SubContent, Content, Sub). Shared by dropdown-menu, context-menu, menubar, select, combobox and sidebar.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/popup",
+                "@fragiola/foundation",
+                "@fragiola/base"
+            ],
+            "dependencies": ["tailwind-variants", "@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/families/menu.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/menu.ts"
+                },
+                {
+                    "path": "registry/families/menu/parts.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/menu/parts.ts"
+                }
+            ]
+        },
+        {
+            "name": "dropdown-menu",
+            "type": "registry:ui",
+            "title": "Dropdown Menu",
+            "description": "A menu of actions triggered by a button. Declares only Root, Trigger, Content and SubContent with its own positioning defaults — everything else comes from the menu parts factory. No tone/variant/destructive prop; tone arrives as a palette class.",
+            "registryDependencies": ["@fragiola/menu", "@fragiola/base"],
+            "files": [
+                {
+                    "path": "registry/ui/dropdown-menu/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dropdown-menu/index.ts"
+                },
+                {
+                    "path": "registry/ui/dropdown-menu/dropdown-menu-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dropdown-menu/dropdown-menu-content.vue"
+                },
+                {
+                    "path": "registry/ui/dropdown-menu/dropdown-menu-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dropdown-menu/dropdown-menu-root.vue"
+                },
+                {
+                    "path": "registry/ui/dropdown-menu/dropdown-menu-sub-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dropdown-menu/dropdown-menu-sub-content.vue"
+                },
+                {
+                    "path": "registry/ui/dropdown-menu/dropdown-menu-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dropdown-menu/dropdown-menu-trigger.vue"
+                }
+            ]
+        },
+        {
             "name": "field",
             "type": "registry:ui",
             "title": "Field",
@@ -498,6 +621,97 @@
                     "path": "registry/atoms/fields/templates/template-simple.vue",
                     "type": "registry:ui",
                     "target": "components/atoms/fields/templates/template-simple.vue"
+                }
+            ]
+        },
+        {
+            "name": "choice",
+            "type": "registry:lib",
+            "title": "choice family",
+            "description": "The checkable controls family. Zero variants. Shared by Checkbox, Radio and Switch: mark (box or circle), indicator, track and thumb (the switch), label, description. Composes the foundation: a control box unchecked, filled with ring when checked.",
+            "registryDependencies": ["@fragiola/theme", "@fragiola/foundation"],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/choice.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/choice.ts"
+                }
+            ]
+        },
+        {
+            "name": "layer",
+            "type": "registry:lib",
+            "title": "layer family + parts factory",
+            "description": "The backdrop + panel family — backdrop, panel, header, body, footer, title, description. Zero variants. The backdrop uses bg-scrim (outside the palette contract — a scrim is not a role). title/description carry no typography (Text through render). Plus createLayerParts(P): a factory that takes a Base UI overlay namespace (Dialog or AlertDialog) and returns the styled wrappers. Shared by dialog, alert-dialog and drawer.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/text",
+                "@fragiola/clickable",
+                "@fragiola/foundation",
+                "@fragiola/base"
+            ],
+            "dependencies": ["tailwind-variants", "@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/families/layer.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/layer.ts"
+                },
+                {
+                    "path": "registry/families/layer/parts.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/layer/parts.ts"
+                }
+            ]
+        },
+        {
+            "name": "dialog",
+            "type": "registry:ui",
+            "title": "Dialog",
+            "description": "A modal layer — a centred panel over a scrim. Consumes the layer family through createLayerParts; declares only Root, Trigger, Portal and the centring transform. Title renders Text.Heading as=\"h2\" through render; Description renders Text.Paragraph. The close affordance is Clickable.Button variant=\"icon\" shape=\"square\" size=\"sm\" with an sr-only label, positioned with logical properties.",
+            "registryDependencies": ["@fragiola/layer", "@fragiola/base"],
+            "files": [
+                {
+                    "path": "registry/ui/dialog/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dialog/index.ts"
+                },
+                {
+                    "path": "registry/ui/dialog/dialog-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dialog/dialog-content.vue"
+                },
+                {
+                    "path": "registry/ui/dialog/dialog-portal.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dialog/dialog-portal.vue"
+                },
+                {
+                    "path": "registry/ui/dialog/dialog-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dialog/dialog-root.vue"
+                },
+                {
+                    "path": "registry/ui/dialog/dialog-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dialog/dialog-trigger.vue"
+                }
+            ]
+        },
+        {
+            "name": "disclosure",
+            "type": "registry:lib",
+            "title": "disclosure family",
+            "description": "The expand/collapse family — trigger, panel, content. Zero variants. trigger is the toggle button (group for chevron rotation, w-full, justify-between, logical padding, hover on soft, focus ring). panel is the animated container (overflow-hidden, data-starting-style/data-ending-style fade). content is the inner padded content (p-4 pt-0). Shared by accordion and collapsible.",
+            "registryDependencies": ["@fragiola/theme", "@fragiola/foundation"],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/disclosure.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/disclosure.ts"
                 }
             ]
         },
@@ -612,6 +826,21 @@
             ]
         },
         {
+            "name": "file",
+            "type": "registry:lib",
+            "title": "file family",
+            "description": "Dropping and listing files, after Untitled UI's file upload: the drop target (a dashed line box, the hover fill and focus ring; while files are dragged over it the libraries' drop outline, a dashed ring stroke over a ring/15 fill), its featured icon, the list, a file's row (a control box, so a rejected file under palette-danger is a red stroke with red text), the rejected member the wrapper adds from state, the preview square and image, and the name, size and error text. Zero variants.",
+            "registryDependencies": ["@fragiola/theme", "@fragiola/foundation"],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/file.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/file.ts"
+                }
+            ]
+        },
+        {
             "name": "button-group",
             "type": "registry:ui",
             "title": "Button Group",
@@ -632,6 +861,36 @@
                     "path": "registry/ui/button-group/button-group-separator.vue",
                     "type": "registry:ui",
                     "target": "components/ui/button-group/button-group-separator.vue"
+                }
+            ]
+        },
+        {
+            "name": "color",
+            "type": "registry:lib",
+            "title": "color family",
+            "description": "The colour controls: the 2D area and its thumb, the hue wheel's ring, a channel slider's gradient track and thumb, a swatch over its transparency checkerboard and a swatch picker's option. The grounds are the colour being picked, read from the CSS variables each Fragiola Primitives part sets, never a palette role. Thumbs are the foundation's knob with the colour inside and a contrast hairline, readable over white, black and saturated colours; the area's thumb takes focusNested, the slider's and the wheel's focus. Zero variants.",
+            "registryDependencies": ["@fragiola/theme", "@fragiola/foundation"],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/color.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/color.ts"
+                }
+            ]
+        },
+        {
+            "name": "chip",
+            "type": "registry:lib",
+            "title": "chip family",
+            "description": "A value shown as a small tag: a Combobox's chosen items, a Tags Input's tags, a Tag Group's tags. Five members, zero variants: group (the wrapping row), item (a soft badge with the badge's type, the standalone focus ring, and the nested ring while a Tags Input edits it in place), tag (an item a Tag Group selects: checked when chosen, disabled), remove (what a chip's remove button adds to the ghost square Clickable: the inline end, the chip's text colour) and input (the in-place edit).",
+            "registryDependencies": ["@fragiola/theme", "@fragiola/foundation"],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/chip.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/chip.ts"
                 }
             ]
         },
