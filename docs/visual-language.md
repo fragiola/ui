@@ -67,6 +67,50 @@ for the field) and inner padding `px-3`.
 - **Placeholders are secondary text**, `accent/85`, like every other secondary text
   (AGENTS.md).
 
+## Shape
+
+The radius axis (`data-radius`) changes **what you press and what floats**. What builds
+the layout stays straight at every level, so a rounder theme never turns a tool into a
+set of pills. Every corner has one role (architecture.md §4, "Radius roles";
+`tests/shape.test.ts` enforces it):
+
+| role | what | radius | follows the axis |
+|---|---|---|---|
+| **control** | something you press or type in, standing on its own: Button / Clickable, the field box, select and combobox triggers, a toggle, a navigation trigger, an OTP slot, a pagination button | `rounded-control` | yes (a pill at `full`) |
+| **pill** | a pill by style: Badge, a chip, Switch and its thumb, the drawer handle, a track (slider, progress, meter), a resize grip | `rounded-pill` | yes (square at `flat`) |
+| **circle** | an intrinsic circle: avatar, radio, a slider's thumb, a port, a status dot | `rounded-full` | never |
+| **container** | something that stands on the floor or floats over it: Card, a raised tile, an overlay (popover, menu, dialog, drawer, toast), a standalone accordion or collapsible, the frame of a special component | `rounded-lg` | yes |
+| **item** | an item inside a container that packs it: a menu item, a listbox option, a command row, a calendar day, a tree row, a tooltip, the grip | `rounded-md`, or `rounded-sm` on a grid (an event, a Gantt bar); floor 0 | yes, nested |
+| **small mark** | a checkbox's box, a text link's focus box, `kbd`, a tab's close button | `rounded-sm` | yes |
+| **structure** | a part of a layout that meets another part or the frame edge to edge, or that tiles: Dockable's tabsets, their header and tabs, its border bars and panels; Splitter's panes; the cells, rows, headers and time axis of Data Grid, Pivot Table, Gantt and Event Calendar; Grid Layout's grid; a block's shell regions (header bar, docked sidebar, footer bar) | **square**: no radius class, or `rounded-none` over a component's own | **never** |
+
+A special component is a framed tool: its frame is a container, its inside is structure.
+
+- **Dockable.** Tabsets, the tab strip, each tab, the active-tab marker, border bars,
+  panels, popout chrome, the drop indicator and the edge indicator are structure: square
+  at every level, with flat tabs (state by fill and the marker's underline, never by a
+  rounded chip). The root draws no frame (no border; the gutter separates the tabsets),
+  so it takes no radius or clip of its own: rounding a frameless box would only cut the
+  square tabsets' corners. A host that frames the dock is the container.
+- **Tabs.** A standalone tab list is a control group and its tabs keep `rounded-md`, also
+  when it switches views inside a bar. An editor's tab strip is structure: the app writes
+  `rounded-none` on its tabs. Dockable's tab shares `tabs`' other values, not the radius.
+- **Grids** (Data Grid, Pivot Table, Gantt, Event Calendar). The frame is a container;
+  header, cells, rows and pinned columns are square. A Gantt bar and a calendar event are
+  items on the grid: `rounded-sm`, capped by the cell. A date picker's day is an item
+  (`rounded-md`), never a circle.
+- **Grid Layout.** The grid is structure; each card on it is a container.
+- **Splitter.** Panes are structure; the handle keeps the `handle` family's pill mark.
+- **Flow.** The canvas is structure; a node is a container, a port a circle, an edge
+  label a pill.
+- **Tree.** Rows are items, also when the tree fills a docked pane.
+- **Blocks.** Shell regions (a header bar, a sidebar docked against the edge, a footer
+  bar) are structure; an inset sidebar or content area that stands apart from the frame
+  is a container; cards and controls keep their own roles.
+- **The focus ring and the drop box** take the radius of what they surround: a
+  structural tab gets a square ring, a drop on a tabset a square box.
+- **A slider's thumb** stays a circle on a pill rail.
+
 ## Focus
 
 One ring: `outline-2` in `palette-ring`.

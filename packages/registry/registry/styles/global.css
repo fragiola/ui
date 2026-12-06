@@ -259,15 +259,20 @@
    The guard in tests/design-axes.test.ts compiles the CSS and checks both. */
 
 /* Radius. Not `inline`: `rounded-*` compiles to `var(--radius-*)`.
-   Roles (a usage picks the member for its role, never a variant):
+   Roles (a usage picks the member for its role, never a variant; the shape
+   policy, docs/architecture.md §4 "Radius roles", tests/shape.test.ts):
    - `rounded-sm` / `rounded-md` / `rounded-lg` — the scale: small marks
-     (checkbox, close button), items and blocks, containers (popup, dialog);
+     (checkbox, close button) and items on a grid (an event, a Gantt bar),
+     items in a container (menu item, calendar day, tree row), containers
+     (card, popup, dialog, a special component's frame);
    - `rounded-control` — a standalone control: button, field frame, a nav
      trigger. It becomes a pill at `full`;
-   - `rounded-pill` — a shape that is a pill by style (badge, switch, drawer
-     handle). It follows the axis: square at `flat`;
-   - `rounded-full` — an intrinsic circle (avatar, radio, slider thumb, track).
-     It never changes. */
+   - `rounded-pill` — a shape that is a pill by style (badge, chip, switch,
+     drawer handle, a track). It follows the axis: square at `flat`;
+   - `rounded-full` — an intrinsic circle (avatar, radio, slider thumb, a
+     status dot). It never changes;
+   - structure — what builds the layout (a dock tabset and its tabs, grid
+     cells, shell bars) takes none: square at every level. */
 @theme {
     --radius-*: initial;
     --radius-sm: 4px;
