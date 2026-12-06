@@ -515,6 +515,187 @@
             ]
         },
         {
+            "name": "context-menu",
+            "type": "registry:ui",
+            "title": "Context Menu",
+            "description": "A menu of actions triggered by right-click. Declares only Root, Trigger (with select-none — behavioural, not visual), Content and SubContent. Installing after dropdown-menu writes exactly one file — the shared families are already on disk.",
+            "registryDependencies": ["@fragiola/menu", "@fragiola/base"],
+            "files": [
+                {
+                    "path": "registry/ui/context-menu/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/context-menu/index.ts"
+                },
+                {
+                    "path": "registry/ui/context-menu/context-menu-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/context-menu/context-menu-content.vue"
+                },
+                {
+                    "path": "registry/ui/context-menu/context-menu-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/context-menu/context-menu-root.vue"
+                },
+                {
+                    "path": "registry/ui/context-menu/context-menu-sub-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/context-menu/context-menu-sub-content.vue"
+                },
+                {
+                    "path": "registry/ui/context-menu/context-menu-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/context-menu/context-menu-trigger.vue"
+                }
+            ]
+        },
+        {
+            "name": "menubar",
+            "type": "registry:ui",
+            "title": "Menubar",
+            "description": "An application's bar of menus (File, Edit, View), the APG menubar: one tab stop, the arrows move along the bar and from one open menu to the next, hovering switches the open menu. Its menus come from the menu parts factory injected with the Menu namespace, as Dropdown Menu's; Root is a foundation panel, Trigger the menu family's barItem (lit by hover and its open menu). Installing after dropdown-menu writes one file.",
+            "registryDependencies": [
+                "@fragiola/foundation",
+                "@fragiola/menu",
+                "@fragiola/cn",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/menubar/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/menubar/index.ts"
+                },
+                {
+                    "path": "registry/ui/menubar/menubar-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/menubar/menubar-content.vue"
+                },
+                {
+                    "path": "registry/ui/menubar/menubar-menu.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/menubar/menubar-menu.vue"
+                },
+                {
+                    "path": "registry/ui/menubar/menubar-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/menubar/menubar-root.vue"
+                },
+                {
+                    "path": "registry/ui/menubar/menubar-sub-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/menubar/menubar-sub-content.vue"
+                },
+                {
+                    "path": "registry/ui/menubar/menubar-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/menubar/menubar-trigger.vue"
+                }
+            ]
+        },
+        {
+            "name": "command",
+            "type": "registry:ui",
+            "title": "Command",
+            "description": "A command palette: a text field filtering a list of actions, always shown; the arrows move the highlight, typing highlights the best match, Enter runs it, Backspace goes back a page. Primitives-backed: Base UI has no command palette, so one shared file wraps Fragiola Primitives' on every base. Root a foundation panel, Item menu.item, Shortcut menu.shortcut, GroupLabel menu.label; in a Dialog it is a composition. Command.Template.Simple is the palette from groups of actions.",
+            "registryDependencies": [
+                "@fragiola/foundation",
+                "@fragiola/menu",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/command/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/command/index.ts"
+                },
+                {
+                    "path": "registry/ui/command/command-empty.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/command/command-empty.vue"
+                },
+                {
+                    "path": "registry/ui/command/command-group-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/command/command-group-label.vue"
+                },
+                {
+                    "path": "registry/ui/command/command-group.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/command/command-group.vue"
+                },
+                {
+                    "path": "registry/ui/command/command-input.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/command/command-input.vue"
+                },
+                {
+                    "path": "registry/ui/command/command-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/command/command-item.vue"
+                },
+                {
+                    "path": "registry/ui/command/command-list.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/command/command-list.vue"
+                },
+                {
+                    "path": "registry/ui/command/command-loading.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/command/command-loading.vue"
+                },
+                {
+                    "path": "registry/ui/command/command-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/command/command-root.vue"
+                },
+                {
+                    "path": "registry/ui/command/command-separator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/command/command-separator.vue"
+                },
+                {
+                    "path": "registry/ui/command/command-shortcut.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/command/command-shortcut.vue"
+                },
+                {
+                    "path": "registry/ui/command/command-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/command/command-template-simple.vue"
+                },
+                {
+                    "path": "registry/ui/command/command-types.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/command/command-types.ts"
+                }
+            ]
+        },
+        {
+            "name": "command-virtual",
+            "type": "registry:ui",
+            "title": "Command Virtual",
+            "description": "A Command palette over thousands of actions that renders only the matches in view; the highlighted one, its neighbours, the best match and the ends stay rendered. Primitives-backed, Command's twin: every part is Command's but the List, which filters items and calls a function for each match in view.",
+            "registryDependencies": [
+                "@fragiola/command",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/command-virtual/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/command-virtual/index.ts"
+                },
+                {
+                    "path": "registry/ui/command-virtual/command-virtual-list.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/command-virtual/command-virtual-list.vue"
+                }
+            ]
+        },
+        {
             "name": "field",
             "type": "registry:ui",
             "title": "Field",
@@ -1028,6 +1209,385 @@
             ]
         },
         {
+            "name": "alert-dialog",
+            "type": "registry:ui",
+            "title": "Alert Dialog",
+            "description": "A modal layer that requires an explicit action to dismiss — no backdrop click, no close button. This file is the proof that layer is a family: it declares only what genuinely differs from dialog (the namespace, showClose={false}, the action/cancel pair). Installing after dialog writes exactly one file. A destructive confirmation is className=\"palette-danger\" on the action button.",
+            "registryDependencies": ["@fragiola/layer", "@fragiola/base"],
+            "files": [
+                {
+                    "path": "registry/ui/alert-dialog/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/alert-dialog/index.ts"
+                },
+                {
+                    "path": "registry/ui/alert-dialog/alert-dialog-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/alert-dialog/alert-dialog-content.vue"
+                },
+                {
+                    "path": "registry/ui/alert-dialog/alert-dialog-portal.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/alert-dialog/alert-dialog-portal.vue"
+                },
+                {
+                    "path": "registry/ui/alert-dialog/alert-dialog-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/alert-dialog/alert-dialog-root.vue"
+                },
+                {
+                    "path": "registry/ui/alert-dialog/alert-dialog-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/alert-dialog/alert-dialog-trigger.vue"
+                }
+            ]
+        },
+        {
+            "name": "drawer",
+            "type": "registry:ui",
+            "title": "Drawer",
+            "description": "An edge-anchored layer with real swipe and snap-point support, built on Base UI's Drawer primitive. Consumes the layer family directly (panel, header, body, footer, title, description) but is not built from createLayerParts — it has its own Viewport, Handle and a transform-based positioning model. The inline edges invert under RTL. This is why sheet does not exist: an edge-anchored dialog and a drawer are the same component.",
+            "registryDependencies": [
+                "@fragiola/layer",
+                "@fragiola/text",
+                "@fragiola/clickable",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/drawer/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/drawer/index.ts"
+                },
+                {
+                    "path": "registry/ui/drawer/drawer-backdrop.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/drawer/drawer-backdrop.vue"
+                },
+                {
+                    "path": "registry/ui/drawer/drawer-body.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/drawer/drawer-body.vue"
+                },
+                {
+                    "path": "registry/ui/drawer/drawer-close.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/drawer/drawer-close.vue"
+                },
+                {
+                    "path": "registry/ui/drawer/drawer-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/drawer/drawer-content.vue"
+                },
+                {
+                    "path": "registry/ui/drawer/drawer-description.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/drawer/drawer-description.vue"
+                },
+                {
+                    "path": "registry/ui/drawer/drawer-footer.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/drawer/drawer-footer.vue"
+                },
+                {
+                    "path": "registry/ui/drawer/drawer-handle.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/drawer/drawer-handle.vue"
+                },
+                {
+                    "path": "registry/ui/drawer/drawer-header.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/drawer/drawer-header.vue"
+                },
+                {
+                    "path": "registry/ui/drawer/drawer-popup.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/drawer/drawer-popup.vue"
+                },
+                {
+                    "path": "registry/ui/drawer/drawer-portal.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/drawer/drawer-portal.vue"
+                },
+                {
+                    "path": "registry/ui/drawer/drawer-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/drawer/drawer-root.vue"
+                },
+                {
+                    "path": "registry/ui/drawer/drawer-title.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/drawer/drawer-title.vue"
+                },
+                {
+                    "path": "registry/ui/drawer/drawer-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/drawer/drawer-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/drawer/drawer-viewport.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/drawer/drawer-viewport.vue"
+                }
+            ]
+        },
+        {
+            "name": "tooltip",
+            "type": "registry:ui",
+            "title": "Tooltip",
+            "description": "A transient text label that appears on hover or focus. Composes popup.tooltip — a new member of the popup family, not a variant of popup.content. Inverted palette (accent as background, base as text), no border, no shadow, compact padding, fade-only animation. Provider coordinates delay between siblings.",
+            "registryDependencies": [
+                "@fragiola/popup",
+                "@fragiola/cn",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/tooltip/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/tooltip/index.ts"
+                },
+                {
+                    "path": "registry/ui/tooltip/tooltip-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tooltip/tooltip-content.vue"
+                },
+                {
+                    "path": "registry/ui/tooltip/tooltip-provider.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tooltip/tooltip-provider.vue"
+                },
+                {
+                    "path": "registry/ui/tooltip/tooltip-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tooltip/tooltip-root.vue"
+                },
+                {
+                    "path": "registry/ui/tooltip/tooltip-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tooltip/tooltip-trigger.vue"
+                }
+            ]
+        },
+        {
+            "name": "popover",
+            "type": "registry:ui",
+            "title": "Popover",
+            "description": "A floating surface positioned against a trigger. Composes popup.content (the same floating box dropdown-menu uses) and adds Title, Description and Close through render. Title renders Text.Heading as=\"h2\"; Description renders Text.Paragraph. The close affordance is Clickable.Button variant=\"icon\" positioned with logical properties.",
+            "registryDependencies": [
+                "@fragiola/popup",
+                "@fragiola/text",
+                "@fragiola/clickable",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/popover/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/popover/index.ts"
+                },
+                {
+                    "path": "registry/ui/popover/popover-close.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/popover/popover-close.vue"
+                },
+                {
+                    "path": "registry/ui/popover/popover-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/popover/popover-content.vue"
+                },
+                {
+                    "path": "registry/ui/popover/popover-description.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/popover/popover-description.vue"
+                },
+                {
+                    "path": "registry/ui/popover/popover-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/popover/popover-root.vue"
+                },
+                {
+                    "path": "registry/ui/popover/popover-title.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/popover/popover-title.vue"
+                },
+                {
+                    "path": "registry/ui/popover/popover-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/popover/popover-trigger.vue"
+                }
+            ]
+        },
+        {
+            "name": "hover-card",
+            "type": "registry:ui",
+            "title": "Hover Card",
+            "description": "A preview of what is behind a link, shown while the link is hovered or keyboard-focused (Base UI's Preview Card): not modal, never takes the focus, stays open while hovered. Composes popup.content with a card's width and padding; delay and closeDelay are the Root's on every base.",
+            "registryDependencies": [
+                "@fragiola/popup",
+                "@fragiola/cn",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/hover-card/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/hover-card/index.ts"
+                },
+                {
+                    "path": "registry/ui/hover-card/hover-card-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/hover-card/hover-card-content.vue"
+                },
+                {
+                    "path": "registry/ui/hover-card/hover-card-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/hover-card/hover-card-root.vue"
+                },
+                {
+                    "path": "registry/ui/hover-card/hover-card-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/hover-card/hover-card-trigger.vue"
+                }
+            ]
+        },
+        {
+            "name": "toast",
+            "type": "registry:ui",
+            "title": "Toast",
+            "description": "Brief notifications in a stack at the page's corner: announced in live regions, closed by their timer, a swipe, Escape or Close, reached with F6; the queue lives outside React (createToastManager) or in the Provider (useToastManager). Ships the toast family: a neutral overlay card, collapsed into a pile and spread while hovered or focused, its status the palette class on its Icon, Title in the label type, Description secondary, Actions and a Close. Toast.Template.Simple renders the whole stack from the queue. No variants.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/vue", "tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/toast.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/toast.ts"
+                },
+                {
+                    "path": "registry/ui/toast/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/toast/index.ts"
+                },
+                {
+                    "path": "registry/ui/toast/toast-action.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/toast/toast-action.vue"
+                },
+                {
+                    "path": "registry/ui/toast/toast-actions.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/toast/toast-actions.vue"
+                },
+                {
+                    "path": "registry/ui/toast/toast-body.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/toast/toast-body.vue"
+                },
+                {
+                    "path": "registry/ui/toast/toast-close.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/toast/toast-close.vue"
+                },
+                {
+                    "path": "registry/ui/toast/toast-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/toast/toast-content.vue"
+                },
+                {
+                    "path": "registry/ui/toast/toast-description.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/toast/toast-description.vue"
+                },
+                {
+                    "path": "registry/ui/toast/toast-icon.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/toast/toast-icon.vue"
+                },
+                {
+                    "path": "registry/ui/toast/toast-provider.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/toast/toast-provider.vue"
+                },
+                {
+                    "path": "registry/ui/toast/toast-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/toast/toast-root.vue"
+                },
+                {
+                    "path": "registry/ui/toast/toast-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/toast/toast-template-simple.vue"
+                },
+                {
+                    "path": "registry/ui/toast/toast-title.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/toast/toast-title.vue"
+                },
+                {
+                    "path": "registry/ui/toast/toast-viewport.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/toast/toast-viewport.vue"
+                }
+            ]
+        },
+        {
+            "name": "scroll-area",
+            "type": "registry:ui",
+            "title": "Scroll Area",
+            "description": "A box that scrolls natively (keyboard, wheel, touch, find in page) with thin scrollbars of its own: a transparent track shown while hovered or scrolling, a pill thumb in the foundation's rail; the viewport's ring is focusInset when it is a tab stop. ScrollArea.Template.Simple is the viewport, its content and both scrollbars.",
+            "registryDependencies": [
+                "@fragiola/foundation",
+                "@fragiola/cn",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/scroll-area/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/scroll-area/index.ts"
+                },
+                {
+                    "path": "registry/ui/scroll-area/scroll-area-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/scroll-area/scroll-area-content.vue"
+                },
+                {
+                    "path": "registry/ui/scroll-area/scroll-area-corner.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/scroll-area/scroll-area-corner.vue"
+                },
+                {
+                    "path": "registry/ui/scroll-area/scroll-area-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/scroll-area/scroll-area-root.vue"
+                },
+                {
+                    "path": "registry/ui/scroll-area/scroll-area-scrollbar.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/scroll-area/scroll-area-scrollbar.vue"
+                },
+                {
+                    "path": "registry/ui/scroll-area/scroll-area-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/scroll-area/scroll-area-template-simple.vue"
+                },
+                {
+                    "path": "registry/ui/scroll-area/scroll-area-viewport.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/scroll-area/scroll-area-viewport.vue"
+                }
+            ]
+        },
+        {
             "name": "disclosure",
             "type": "registry:lib",
             "title": "disclosure family",
@@ -1039,6 +1599,94 @@
                     "path": "registry/families/disclosure.ts",
                     "type": "registry:lib",
                     "target": "components/families/disclosure.ts"
+                }
+            ]
+        },
+        {
+            "name": "accordion",
+            "type": "registry:ui",
+            "title": "Accordion",
+            "description": "A group of expand/collapse items with coordination. Composes the disclosure family (trigger, panel, content). Declares only Root, Item and Header — the coordination points. openMultiple controls whether one or many items can be open. The trigger is a group; put a chevron inside with group-data-[panel-open]:rotate-180.",
+            "registryDependencies": [
+                "@fragiola/disclosure",
+                "@fragiola/foundation",
+                "@fragiola/cn",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/accordion/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/accordion/index.ts"
+                },
+                {
+                    "path": "registry/ui/accordion/accordion-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/accordion/accordion-content.vue"
+                },
+                {
+                    "path": "registry/ui/accordion/accordion-header.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/accordion/accordion-header.vue"
+                },
+                {
+                    "path": "registry/ui/accordion/accordion-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/accordion/accordion-item.vue"
+                },
+                {
+                    "path": "registry/ui/accordion/accordion-panel.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/accordion/accordion-panel.vue"
+                },
+                {
+                    "path": "registry/ui/accordion/accordion-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/accordion/accordion-root.vue"
+                },
+                {
+                    "path": "registry/ui/accordion/accordion-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/accordion/accordion-trigger.vue"
+                }
+            ]
+        },
+        {
+            "name": "collapsible",
+            "type": "registry:ui",
+            "title": "Collapsible",
+            "description": "A single expand/collapse section. Composes the disclosure family (trigger, panel, content). An accordion is a group of collapsibles with coordination; a collapsible is one section on its own. Both share the same trigger, panel and content — the zero-variant rule is preserved.",
+            "registryDependencies": [
+                "@fragiola/disclosure",
+                "@fragiola/foundation",
+                "@fragiola/cn",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/collapsible/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/collapsible/index.ts"
+                },
+                {
+                    "path": "registry/ui/collapsible/collapsible-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/collapsible/collapsible-content.vue"
+                },
+                {
+                    "path": "registry/ui/collapsible/collapsible-panel.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/collapsible/collapsible-panel.vue"
+                },
+                {
+                    "path": "registry/ui/collapsible/collapsible-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/collapsible/collapsible-root.vue"
+                },
+                {
+                    "path": "registry/ui/collapsible/collapsible-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/collapsible/collapsible-trigger.vue"
                 }
             ]
         },
@@ -1064,6 +1712,60 @@
                     "path": "registry/atoms/badge/badge-root.vue",
                     "type": "registry:ui",
                     "target": "components/atoms/badge/badge-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "breadcrumb",
+            "type": "registry:ui",
+            "title": "Breadcrumb",
+            "description": "A navigation trail. Uses a semantic nav with an ordered list. The last item is the current page (aria-current), not a link. Separators are chevrons on the inline axis, RTL-aware. No variants — visual differences (separator type, truncation) are composition. Breadcrumb.Ellipsis for collapsed items.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/breadcrumb/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/breadcrumb/index.ts"
+                },
+                {
+                    "path": "registry/ui/breadcrumb/breadcrumb-ellipsis.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/breadcrumb/breadcrumb-ellipsis.vue"
+                },
+                {
+                    "path": "registry/ui/breadcrumb/breadcrumb-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/breadcrumb/breadcrumb-item.vue"
+                },
+                {
+                    "path": "registry/ui/breadcrumb/breadcrumb-link.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/breadcrumb/breadcrumb-link.vue"
+                },
+                {
+                    "path": "registry/ui/breadcrumb/breadcrumb-list.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/breadcrumb/breadcrumb-list.vue"
+                },
+                {
+                    "path": "registry/ui/breadcrumb/breadcrumb-page.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/breadcrumb/breadcrumb-page.vue"
+                },
+                {
+                    "path": "registry/ui/breadcrumb/breadcrumb-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/breadcrumb/breadcrumb-root.vue"
+                },
+                {
+                    "path": "registry/ui/breadcrumb/breadcrumb-separator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/breadcrumb/breadcrumb-separator.vue"
                 }
             ]
         },
@@ -1210,6 +1912,50 @@
             ]
         },
         {
+            "name": "tabs",
+            "type": "registry:ui",
+            "title": "Tabs",
+            "description": "A strip of triggers where one is current, with an animated indicator. The indicator uses the primitive's CSS variables (--active-tab-*), not React measurement — it tracks on resize and under RTL automatically. Orientation is behaviour from the primitive. Focus ring is palette-ring; the active state is a role (bg-palette-soft), not a colour. No navigation family — tabs and navigation-menu share state normalisation (highlighted) but not enough structural style. The negative result is in the port report.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/tabs/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/tabs/index.ts"
+                },
+                {
+                    "path": "registry/ui/tabs/tabs-indicator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tabs/tabs-indicator.vue"
+                },
+                {
+                    "path": "registry/ui/tabs/tabs-list.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tabs/tabs-list.vue"
+                },
+                {
+                    "path": "registry/ui/tabs/tabs-panel.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tabs/tabs-panel.vue"
+                },
+                {
+                    "path": "registry/ui/tabs/tabs-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tabs/tabs-root.vue"
+                },
+                {
+                    "path": "registry/ui/tabs/tabs-tab.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tabs/tabs-tab.vue"
+                }
+            ]
+        },
+        {
             "name": "segmented-control",
             "type": "registry:ui",
             "title": "Segmented Control",
@@ -1289,6 +2035,63 @@
                     "path": "registry/ui/toggle-group/toggle-group-root.vue",
                     "type": "registry:ui",
                     "target": "components/ui/toggle-group/toggle-group-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "toolbar",
+            "type": "registry:ui",
+            "title": "Toolbar",
+            "description": "A row or column of controls with one tab stop: buttons, toggles, links, inputs, groups and separators, the arrows moving between them (the APG toolbar, RTL included). The root is the foundation's panel; buttons and links are small ghost Clickables; Toolbar.Toggle is a small Toggle that is one of the toolbar's items on both bases (alone or in a ToggleGroup); the input is a bare field control; the separator a line rule. No family of its own.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/toggle",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/toolbar/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/toolbar/index.ts"
+                },
+                {
+                    "path": "registry/ui/toolbar/toolbar-button.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/toolbar/toolbar-button.vue"
+                },
+                {
+                    "path": "registry/ui/toolbar/toolbar-group.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/toolbar/toolbar-group.vue"
+                },
+                {
+                    "path": "registry/ui/toolbar/toolbar-input.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/toolbar/toolbar-input.vue"
+                },
+                {
+                    "path": "registry/ui/toolbar/toolbar-link.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/toolbar/toolbar-link.vue"
+                },
+                {
+                    "path": "registry/ui/toolbar/toolbar-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/toolbar/toolbar-root.vue"
+                },
+                {
+                    "path": "registry/ui/toolbar/toolbar-separator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/toolbar/toolbar-separator.vue"
+                },
+                {
+                    "path": "registry/ui/toolbar/toolbar-toggle.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/toolbar/toolbar-toggle.vue"
                 }
             ]
         },
@@ -2179,6 +2982,236 @@
             ]
         },
         {
+            "name": "navigation-menu",
+            "type": "registry:ui",
+            "title": "Navigation Menu",
+            "description": "A strip of triggers where each opens a morphing popup with a viewport that resizes between items. The popup is popup.content (the second consumer outside menus). The viewport morphs via the primitive's --popup-width/--popup-height CSS variables — no new popup member, no !important. Link renders Text.Link through render. The trigger's chevron rotates on open and sits on the inline end (ms-auto).",
+            "registryDependencies": [
+                "@fragiola/popup",
+                "@fragiola/text",
+                "@fragiola/foundation",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/navigation-menu/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/navigation-menu/index.ts"
+                },
+                {
+                    "path": "registry/ui/navigation-menu/navigation-menu-arrow.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/navigation-menu/navigation-menu-arrow.vue"
+                },
+                {
+                    "path": "registry/ui/navigation-menu/navigation-menu-backdrop.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/navigation-menu/navigation-menu-backdrop.vue"
+                },
+                {
+                    "path": "registry/ui/navigation-menu/navigation-menu-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/navigation-menu/navigation-menu-content.vue"
+                },
+                {
+                    "path": "registry/ui/navigation-menu/navigation-menu-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/navigation-menu/navigation-menu-item.vue"
+                },
+                {
+                    "path": "registry/ui/navigation-menu/navigation-menu-link.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/navigation-menu/navigation-menu-link.vue"
+                },
+                {
+                    "path": "registry/ui/navigation-menu/navigation-menu-list.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/navigation-menu/navigation-menu-list.vue"
+                },
+                {
+                    "path": "registry/ui/navigation-menu/navigation-menu-popup.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/navigation-menu/navigation-menu-popup.vue"
+                },
+                {
+                    "path": "registry/ui/navigation-menu/navigation-menu-portal.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/navigation-menu/navigation-menu-portal.vue"
+                },
+                {
+                    "path": "registry/ui/navigation-menu/navigation-menu-positioner.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/navigation-menu/navigation-menu-positioner.vue"
+                },
+                {
+                    "path": "registry/ui/navigation-menu/navigation-menu-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/navigation-menu/navigation-menu-root.vue"
+                },
+                {
+                    "path": "registry/ui/navigation-menu/navigation-menu-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/navigation-menu/navigation-menu-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/navigation-menu/navigation-menu-viewport.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/navigation-menu/navigation-menu-viewport.vue"
+                }
+            ]
+        },
+        {
+            "name": "pagination",
+            "type": "registry:ui",
+            "title": "Pagination",
+            "description": "A strip of links where one is the current page. Every clickable part is Clickable — Link for pages, Previous/Next as Clickable.Link with an icon. No button style in this file. Every page is a ghost link; the current one carries aria-current=page and takes the foundation's current member through it, never a colour of its own. Previous/next chevrons invert under RTL via rtl:rotate-180. Ships no page-computation logic.",
+            "registryDependencies": [
+                "@fragiola/clickable",
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/pagination/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/pagination/index.ts"
+                },
+                {
+                    "path": "registry/ui/pagination/pagination-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pagination/pagination-content.vue"
+                },
+                {
+                    "path": "registry/ui/pagination/pagination-ellipsis.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pagination/pagination-ellipsis.vue"
+                },
+                {
+                    "path": "registry/ui/pagination/pagination-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pagination/pagination-item.vue"
+                },
+                {
+                    "path": "registry/ui/pagination/pagination-link.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pagination/pagination-link.vue"
+                },
+                {
+                    "path": "registry/ui/pagination/pagination-next.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pagination/pagination-next.vue"
+                },
+                {
+                    "path": "registry/ui/pagination/pagination-previous.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pagination/pagination-previous.vue"
+                },
+                {
+                    "path": "registry/ui/pagination/pagination-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pagination/pagination-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "steps",
+            "type": "registry:ui",
+            "title": "Steps",
+            "description": "A process in a fixed number of steps: an ordered list whose current step is aria-current=step, the current step's content, Back and Next, and the completed content; linear makes a step reachable only once the ones before are valid. Primitives-backed: Base UI has no steps. A completed step's indicator is checked (the ring disc with a check), the current one current, one to come the control box; horizontal or vertical by orientation. Steps.Template.Simple is the whole process.",
+            "registryDependencies": [
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/steps/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/steps/index.ts"
+                },
+                {
+                    "path": "registry/ui/steps/steps-actions.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/steps/steps-actions.vue"
+                },
+                {
+                    "path": "registry/ui/steps/steps-completed-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/steps/steps-completed-content.vue"
+                },
+                {
+                    "path": "registry/ui/steps/steps-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/steps/steps-content.vue"
+                },
+                {
+                    "path": "registry/ui/steps/steps-description.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/steps/steps-description.vue"
+                },
+                {
+                    "path": "registry/ui/steps/steps-indicator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/steps/steps-indicator.vue"
+                },
+                {
+                    "path": "registry/ui/steps/steps-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/steps/steps-item.vue"
+                },
+                {
+                    "path": "registry/ui/steps/steps-list.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/steps/steps-list.vue"
+                },
+                {
+                    "path": "registry/ui/steps/steps-next-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/steps/steps-next-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/steps/steps-prev-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/steps/steps-prev-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/steps/steps-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/steps/steps-root.vue"
+                },
+                {
+                    "path": "registry/ui/steps/steps-separator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/steps/steps-separator.vue"
+                },
+                {
+                    "path": "registry/ui/steps/steps-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/steps/steps-template-simple.vue"
+                },
+                {
+                    "path": "registry/ui/steps/steps-text.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/steps/steps-text.vue"
+                },
+                {
+                    "path": "registry/ui/steps/steps-title.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/steps/steps-title.vue"
+                },
+                {
+                    "path": "registry/ui/steps/steps-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/steps/steps-trigger.vue"
+                }
+            ]
+        },
+        {
             "name": "chip",
             "type": "registry:lib",
             "title": "chip family",
@@ -2407,6 +3440,39 @@
             ]
         },
         {
+            "name": "avatar",
+            "type": "registry:ui",
+            "title": "Avatar",
+            "description": "A profile picture with a fallback. Uses Base UI primitive for the loading-status state machine. No family — just palette roles and layout. Size is controlled by the consumer via className (default size-10).",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/avatar/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/avatar/index.ts"
+                },
+                {
+                    "path": "registry/ui/avatar/avatar-fallback.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/avatar/avatar-fallback.vue"
+                },
+                {
+                    "path": "registry/ui/avatar/avatar-image.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/avatar/avatar-image.vue"
+                },
+                {
+                    "path": "registry/ui/avatar/avatar-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/avatar/avatar-root.vue"
+                }
+            ]
+        },
+        {
             "name": "skeleton",
             "type": "registry:ui",
             "title": "Skeleton",
@@ -2544,6 +3610,152 @@
                     "path": "registry/ui/separator/separator-rule.vue",
                     "type": "registry:ui",
                     "target": "components/ui/separator/separator-rule.vue"
+                }
+            ]
+        },
+        {
+            "name": "sidebar",
+            "type": "registry:ui",
+            "title": "Sidebar",
+            "description": "The app shell's navigation column, recombined rather than rebuilt: menu items and labels from the menu family's navigation members, Clickable for the trigger and actions, Badge, Skeleton, Separator, a Field + Input for search, Tooltips in icon mode and a Drawer on mobile. Layout is relative to the Provider's wrapper (a size container), not the viewport — sticky, with a 42rem mobile threshold — so it behaves the same full-page, in an iframe or in a stage. palette-raised by default; any surface-tier palette class swaps it. No built-in persistence: defaultOpen + controlled open/onOpenChange.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-raised",
+                "@fragiola/palette-surface",
+                "@fragiola/clickable",
+                "@fragiola/drawer",
+                "@fragiola/tooltip",
+                "@fragiola/menu",
+                "@fragiola/badge",
+                "@fragiola/field",
+                "@fragiola/input",
+                "@fragiola/separator",
+                "@fragiola/skeleton",
+                "@fragiola/foundation",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/vue", "tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/ui/sidebar/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/index.ts"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-content.vue"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-footer.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-footer.vue"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-group-action.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-group-action.vue"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-group-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-group-content.vue"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-group-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-group-label.vue"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-group.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-group.vue"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-header.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-header.vue"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-input.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-input.vue"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-inset.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-inset.vue"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-menu-action.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-menu-action.vue"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-menu-badge.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-menu-badge.vue"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-menu-button.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-menu-button.vue"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-menu-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-menu-item.vue"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-menu-skeleton.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-menu-skeleton.vue"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-menu-sub-button.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-menu-sub-button.vue"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-menu-sub-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-menu-sub-item.vue"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-menu-sub.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-menu-sub.vue"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-menu.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-menu.vue"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-provider.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-provider.vue"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-rail.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-rail.vue"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-root.vue"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-separator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-separator.vue"
+                },
+                {
+                    "path": "registry/ui/sidebar/sidebar-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar/sidebar-trigger.vue"
                 }
             ]
         }

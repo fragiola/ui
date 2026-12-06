@@ -1,15 +1,33 @@
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { everyBase } from "./base-sources";
 
 // ─── The sidebar's mobile threshold ─────────────────────────────────────────
-// ui/sidebar.tsx decides desktop vs mobile twice: in CSS, with the
+// ui/sidebar.tsx (and its Vue port) decides desktop vs mobile twice: in CSS, with the
 // `@2xl/sidebar:` container variant (first paint, no JS), and in JS, with a
 // ResizeObserver that decides whether the Drawer mounts. They are one
 // decision in two languages; if they drift, a band of widths shows neither
 // the desktop sidebar nor a way to open the Drawer.
+
+// Vue's sidebar is one SFC per part: its sources read as one, beside each
+// base's ui/sidebar.tsx.
+async function vueSidebar(): Promise<{ source: string }> {
+    const dir = path.resolve(
+        import.meta.dirname,
+        "../registry/frameworks/vue/ui/sidebar",
+    );
+    const files = (await readdir(dir)).sort();
+    const sources = await Promise.all(
+        files.map((file) => readFile(path.join(dir, file), "utf-8")),
+    );
+    return { source: sources.join("\n") };
+}
+
+async function sidebarSources(): Promise<{ source: string }[]> {
+    return [...(await everyBase("ui/sidebar.tsx")), await vueSidebar()];
+}
 
 async function tailwindContainer(size: string): Promise<string> {
     const require = createRequire(import.meta.url);
@@ -28,7 +46,7 @@ async function tailwindContainer(size: string): Promise<string> {
 
 describe("sidebar mobile threshold", () => {
     it("the JS threshold equals the container variant the classes use", async () => {
-        for (const { source } of await everyBase("ui/sidebar.tsx")) {
+        for (const { source } of await sidebarSources()) {
             const constant = source.match(
                 /const SIDEBAR_MOBILE_THRESHOLD_REM = (\d+(?:\.\d+)?);/,
             );
@@ -55,7 +73,7 @@ describe("sidebar mobile threshold", () => {
 // roles there and swallow the swap on desktop only.
 describe("sidebar palette", () => {
     it("the floating card composes the frame without a palette", async () => {
-        for (const { source } of await everyBase("ui/sidebar.tsx")) {
+        for (const { source } of await sidebarSources()) {
             expect(source).toMatch(
                 /variant === "floating" &&\s*foundation\.panel\(\{ class: "shadow-sm" \}\)/,
             );
