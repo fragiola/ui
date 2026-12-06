@@ -55,6 +55,26 @@ describe("the CI workflow", () => {
         },
     );
 
+    // A push to main runs only the www trigger (guidelines/repository.md#ci):
+    // main is what its pull request tested.
+    it("runs no test job on a push, and triggers www right away", () => {
+        const { on, jobs } = workflow();
+        expect(Object.keys(on).sort()).toEqual(
+            ["pull_request", "push", "workflow_dispatch"].sort(),
+        );
+        for (const [name, job] of Object.entries(jobs)) {
+            if (name === "trigger-www-build") continue;
+            expect(job.if, `${name} on a push`).toBe(
+                "github.event_name != 'push'",
+            );
+        }
+        const trigger = jobs["trigger-www-build"];
+        expect(trigger?.if).toBe(
+            "github.event_name == 'push' && github.ref == 'refs/heads/main'",
+        );
+        expect(trigger?.needs).toBeUndefined();
+    });
+
     it("installs one base per registry smoke job", () => {
         const smoke = runs(workflow().jobs["registry-smoke"] ?? {});
         expect(
