@@ -61,6 +61,25 @@ function code(source: string): string {
     return source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
 }
 
+/** The text of the call whose opening parenthesis is at `open`. */
+function block(text: string, open: number): string {
+    let depth = 0;
+    for (let i = open; i < text.length; i++) {
+        if (text[i] === "(") depth++;
+        else if (text[i] === ")" && --depth === 0) {
+            return text.slice(open, i + 1);
+        }
+    }
+    return text.slice(open);
+}
+
+/** Every `cn(…)` and `tv(…)` call of a source: one element's class list. */
+function classLists(text: string): string[] {
+    return [...text.matchAll(/(?<![\w.])(?:cn|tv)\(/g)].map((match) =>
+        block(text, match.index + match[0].length - 1),
+    );
+}
+
 describe("foundation", () => {
     it("is the only file that spells the visual language's ideas", async () => {
         const offenders: string[] = [];
@@ -72,6 +91,49 @@ describe("foundation", () => {
             const text = code(await readFile(file, "utf-8"));
             for (const { idea, pattern } of RESTATED) {
                 if (pattern.test(text)) offenders.push(`${name}: ${idea}`);
+            }
+        }
+        expect(offenders).toEqual([]);
+    });
+
+    it("never resets the outline beside a focus ring", async () => {
+        // `outline-none` sets the outline STYLE to none in Tailwind 4, and
+        // the `outline-2` of a focus member inherits it: the ring never
+        // draws, with no error anywhere (families/foundation.ts). So one
+        // class list never holds both. This was the navigation trigger's
+        // and the OTP slot's bug.
+        const RING =
+            /foundation\.(?:focus|focusInset|fieldFocus|focusNested)\(|field\.row\(|LINK_TEXT/;
+        const offenders: string[] = [];
+        for (const file of await sources(REGISTRY)) {
+            const text = code(await readFile(file, "utf-8"));
+            for (const list of classLists(text)) {
+                if (/(?<![\w:-])outline-none/.test(list) && RING.test(list)) {
+                    offenders.push(path.relative(REGISTRY, file));
+                    break;
+                }
+            }
+        }
+        expect(offenders).toEqual([]);
+    });
+
+    it("marks a field row that is itself the control", async () => {
+        // `fieldFocus` fires on the `.field-control` marker (global.css,
+        // `field-focus`). A trigger or a slot that is drawn as `field.row()`
+        // and takes the focus itself must carry the marker, or it shows the
+        // browser's ring instead of the registry's. This was Select's.
+        const offenders: string[] = [];
+        for (const file of await sources(REGISTRY)) {
+            const text = code(await readFile(file, "utf-8"));
+            for (const match of text.matchAll(
+                /data-slot="[\w-]*(?:trigger|otp-field-input)"\s+className=\{cn\(/g,
+            )) {
+                const list = block(text, match.index + match[0].length - 1);
+                if (/field\.row\(/.test(list) && !/field-control/.test(list)) {
+                    offenders.push(
+                        `${path.relative(REGISTRY, file)}: ${match[0].split('"')[1]}`,
+                    );
+                }
             }
         }
         expect(offenders).toEqual([]);

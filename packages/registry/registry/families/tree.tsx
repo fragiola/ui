@@ -114,7 +114,8 @@ const row = tv({
         data-drop-target:text-palette-contrast
         data-disabled:opacity-50 data-dragging:opacity-50
         group-data-dragging/tree:cursor-grabbing
-        [:focus-visible>&]:outline-2 [:focus-visible>&]:outline-palette-ring
+        [:focus-visible>&]:outline-2 [:focus-visible>&]:-outline-offset-2
+        [:focus-visible>&]:outline-palette-ring
     `,
     ],
 });

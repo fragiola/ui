@@ -57,7 +57,7 @@ function SelectValue({
         <SelectPrimitive.Value
             data-slot="select-value"
             className={cn(
-                "text-sm text-palette-accent/85",
+                "text-sm text-palette-accent data-placeholder:text-palette-accent/85",
                 className as string,
             )}
             {...props}
@@ -78,7 +78,7 @@ function SelectTrigger({
             // is the trigger's own. No new style classes.
             className={cn(
                 field.row(),
-                "flex-row items-center justify-between px-3 py-2",
+                "field-control flex-row items-center justify-between px-3 py-2",
                 className as string,
             )}
             {...props}

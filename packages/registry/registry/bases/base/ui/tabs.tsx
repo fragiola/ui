@@ -75,7 +75,7 @@ function TabsTab({
                 foundation.hover(),
                 foundation.current(),
                 foundation.focusInset(),
-                "relative cursor-pointer items-center gap-2 whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium text-palette-accent/85 select-none transition-colors duration-150",
+                "relative inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium text-palette-accent/85 select-none transition-colors duration-150",
                 "data-disabled:pointer-events-none data-disabled:opacity-50",
                 "data-[orientation=horizontal]:-mb-px data-[orientation=horizontal]:rounded-b-none",
                 "data-[orientation=vertical]:-ms-px data-[orientation=vertical]:rounded-e-none",
@@ -131,7 +131,10 @@ function TabsPanel({
             // frame. `data-starting-style` lives one frame, so this is a
             // transition, not a keyframe class (see families/layer.ts).
             className={cn(
-                "flex flex-col gap-2 outline-none",
+                // A panel is a tab stop: the ring is drawn inside it, as a
+                // scroll area's viewport draws it.
+                foundation.focusInset(),
+                "flex flex-col gap-2",
                 "transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none",
                 "data-starting-style:opacity-0",
                 "data-starting-style:data-[activation-direction=left]:-translate-x-2",
