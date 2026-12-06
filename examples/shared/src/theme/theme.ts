@@ -1,4 +1,4 @@
-import { resolveTheme, type Theme } from "../../gallery.ts";
+import { resolveTheme, type Theme } from "../meta/gallery.ts";
 
 // The example theme, as the host passes it (contract §5.1–5.2). The host
 // resolves the site theme — `system` included — and always hands over an

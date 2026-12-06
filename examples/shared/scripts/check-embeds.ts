@@ -10,14 +10,18 @@ import {
     baseFromEnv,
     baseOutputDir,
 } from "../../../packages/registry/bases.ts";
-import { THEMES } from "../../gallery.ts";
+import { THEMES } from "../src/meta/gallery.ts";
+import { currentFramework, exampleApp } from "./example-apps.ts";
 import { inShard, parseShard } from "./shard.ts";
 
 // `pnpm check:embeds [--width <px>] [--floors] [--screenshots <dir>] [--shard <n>/<N>] [id…]`
 //
-// Builds the embed app under a real base (/ui/embed/react/), hosts every
-// example in an iframe the way the site does, and checks what the contract
-// asks of it (§5):
+// Builds a framework's embed app under a real base (/ui/embed/<framework>/),
+// hosts every example it renders in an iframe the way the site does, and
+// checks what the contract asks of it (§5). The framework is the app it runs
+// in (`pnpm --filter examples-vue check:embeds`) or FRAGIOLA_FRAMEWORK
+// (scripts/example-apps.ts); every check below is keyed on an example's id
+// and the DOM, so Vue and Angular are held to React's checks at the same ids:
 //
 //   - `ready` exactly once, before any `resize`; at least one `resize` for a
 //     `flow` example (and a content height from it), none for `fill`
@@ -46,11 +50,16 @@ import { inShard, parseShard } from "./shard.ts";
 //               selected (scripts/shard.ts); CI runs one shard per job
 //
 // Needs a Chromium: `pnpm exec playwright install chromium`.
-const APP = path.resolve(import.meta.dirname, "..");
+const FRAMEWORK = currentFramework();
+const APP = exampleApp(FRAMEWORK).dir;
 // The selected base's app where a v1.8 host serves it (contract §5.6): the
-// default base at /ui/embed/react/, another at /ui/embed/react/<base>/.
-const BASE_DIR = baseOutputDir(baseFromEnv(process.env));
-const BASE = `/ui/embed/react/${BASE_DIR ? `${BASE_DIR}/` : ""}`;
+// default base at /ui/embed/react/, another at /ui/embed/react/<base>/. Vue
+// and Angular are on Fragiola Primitives only (frameworks.ts): at
+// /ui/embed/<framework>/.
+const BASE_DIR = FRAMEWORK.default
+    ? baseOutputDir(baseFromEnv(process.env))
+    : "";
+const BASE = `/ui/embed/${FRAMEWORK.name}/${BASE_DIR ? `${BASE_DIR}/` : ""}`;
 const { values, positionals } = parseArgs({
     allowPositionals: true,
     options: {
@@ -1585,13 +1594,18 @@ type ManifestExample = {
 // ─── Build and serve ────────────────────────────────────────────────────────
 
 const out = await mkdtemp(path.join(tmpdir(), "fragiola-embeds-"));
-const env = { ...process.env, EMBED_BASE: BASE, EMBED_OUT_DIR: out };
+const env = {
+    ...process.env,
+    FRAGIOLA_FRAMEWORK: FRAMEWORK.name,
+    EMBED_BASE: BASE,
+    EMBED_OUT_DIR: out,
+};
 execFileSync("pnpm", ["exec", "vite", "build", "--logLevel", "warn"], {
     cwd: APP,
     env,
     stdio: "inherit",
 });
-execFileSync("node", ["scripts/build-manifest.ts"], {
+execFileSync("node", [path.join(import.meta.dirname, "build-manifest.ts")], {
     cwd: APP,
     env,
     stdio: "inherit",
@@ -4834,5 +4848,5 @@ if (problems.length) {
     process.exit(1);
 }
 console.log(
-    `\n${selected.length} examples pass in the frame${SHARD ? ` (shard ${SHARD.index}/${SHARD.total})` : ""}.`,
+    `\n${selected.length} ${FRAMEWORK.title} examples pass in the frame${SHARD ? ` (shard ${SHARD.index}/${SHARD.total})` : ""}.`,
 );

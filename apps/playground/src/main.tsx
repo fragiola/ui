@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { keepNavigationInPlace } from "../../../examples/react/src/navigation.ts";
+import { keepNavigationInPlace } from "../../../examples/shared/src/embed/navigation.ts";
 import { App } from "./app";
 import "./styles.css";
 

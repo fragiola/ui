@@ -1,4 +1,4 @@
-import { BLOCKS } from "../../examples/blocks.ts";
+import { BLOCKS } from "../../examples/shared/src/meta/blocks.ts";
 import { BASES } from "../../packages/registry/bases.ts";
 import { CONTRACT, type ProjectJson } from "./validate.ts";
 

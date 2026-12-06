@@ -1,6 +1,6 @@
 import { StrictMode, useEffect } from "react";
 import { createRoot } from "react-dom/client";
-import { syncTheme } from "../theme";
+import { syncTheme } from "../../../shared/src/theme/theme.ts";
 import { CreateShell } from "./shell/create-shell";
 import "../styles.css";
 

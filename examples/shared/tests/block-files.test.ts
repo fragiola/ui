@@ -10,7 +10,7 @@ import {
     SHOWN_ALIASES,
     shownSource,
 } from "../scripts/block-files.ts";
-import { examples } from "../src/examples/index.ts";
+import { EXAMPLES as examples } from "../src/meta/examples.ts";
 
 // A block example shows its own file, then every file of the block and of
 // the blocks it depends on, as installed (scripts/block-files.ts).
@@ -131,7 +131,7 @@ describe("the block examples", () => {
             const source = await readFile(
                 path.join(
                     import.meta.dirname,
-                    "../src/examples",
+                    "../../react/src/examples",
                     `${example.id}.tsx`,
                 ),
                 "utf-8",

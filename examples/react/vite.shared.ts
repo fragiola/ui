@@ -5,7 +5,6 @@ import {
     type Base,
     baseFromEnv,
 } from "../../packages/registry/bases.ts";
-import { THEMES } from "../gallery.ts";
 
 // How an app renders the registry in place — shared by this app's Vite
 // config and apps/playground's, so the two cannot drift.
@@ -92,13 +91,5 @@ export const registryResolve = {
     dedupe: ["react", "react-dom"],
 } satisfies UserConfig["resolve"];
 
-// The pre-paint script in index.html needs the theme list before any module
-// runs; it is written into the page instead of kept in a second copy.
-export function exampleThemes(): Plugin {
-    const themes = THEMES.map(({ name, scheme }) => ({ name, scheme }));
-    return {
-        name: "example-themes",
-        transformIndexHtml: (html) =>
-            html.replace("__EXAMPLE_THEMES__", JSON.stringify(themes)),
-    };
-}
+// The pre-paint script in index.html: the same in every framework's app.
+export { exampleThemes } from "../shared/src/vite/framework-registry.ts";

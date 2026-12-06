@@ -1,5 +1,5 @@
-import { resolveTheme } from "../../../examples/gallery.ts";
-import { applyTheme } from "../../../examples/react/src/theme.ts";
+import { resolveTheme } from "../../../examples/shared/src/meta/gallery.ts";
+import { applyTheme } from "../../../examples/shared/src/theme/theme.ts";
 import { AXES, AXIS_NAMES, type Axes } from "./axes.ts";
 
 // What the playground shows, entirely in the URL: a reload restores it and

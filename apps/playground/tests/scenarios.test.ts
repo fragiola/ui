@@ -1,7 +1,7 @@
 import { readdir } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { LEVELS } from "../../../examples/gallery.ts";
+import { LEVELS } from "../../../examples/shared/src/meta/gallery.ts";
 import { entries, scenarioPath, scenarioTitle } from "../src/catalog.ts";
 
 // ─── The scenario convention ────────────────────────────────────────────────

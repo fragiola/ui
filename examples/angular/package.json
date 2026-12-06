@@ -1,0 +1,31 @@
+{
+    "name": "examples-angular",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build && node ../shared/scripts/build-manifest.ts",
+        "typecheck": "node ../../packages/registry/scripts/typecheck-frameworks.ts",
+        "check:embeds": "node ../shared/scripts/check-embeds.ts"
+    },
+    "dependencies": {
+        "@angular/common": "22.3.2",
+        "@angular/compiler": "22.3.2",
+        "@angular/core": "22.3.2",
+        "@angular/platform-browser": "22.3.2",
+        "@lucide/angular": "^1.88.0",
+        "registry": "workspace:*",
+        "rxjs": "7.8.2"
+    },
+    "devDependencies": {
+        "@analogjs/vite-plugin-angular": "3.0.1",
+        "@angular/build": "22.3.0",
+        "@angular/compiler-cli": "22.3.2",
+        "@tailwindcss/vite": "^4.3.3",
+        "@types/node": "^26.3.0",
+        "tailwindcss": "^4.3.3",
+        "typescript": "6.0.3",
+        "vite": "^8.2.2"
+    }
+}

@@ -3,7 +3,11 @@ import { existsSync } from "node:fs";
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { LEVELS, type Scheme, THEMES } from "../../examples/gallery.ts";
+import {
+    LEVELS,
+    type Scheme,
+    THEMES,
+} from "../../examples/shared/src/meta/gallery.ts";
 import { BASES, baseOutputDir } from "../../packages/registry/bases.ts";
 import { PROJECT } from "./project.ts";
 import {

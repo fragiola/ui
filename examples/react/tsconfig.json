@@ -17,7 +17,6 @@
         "src",
         "scripts",
         "tests",
-        "../gallery.ts",
         "vite.config.ts",
         "vite.shared.ts",
         "vitest.config.ts"

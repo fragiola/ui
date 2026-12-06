@@ -1,4 +1,4 @@
-import { holdResize, post } from "../messages";
+import { holdResize, post } from "../embed/messages.ts";
 
 // Overlay promotion, the embed's half (contract v1.3 §5.4). A modal overlay
 // — a dialog, an alert dialog, a drawer, the sidebar's mobile drawer —

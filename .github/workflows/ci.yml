@@ -12,9 +12,15 @@
 #                     a base took ~16 min; a shard takes about a fifth. Raise the count when the
 #                     slowest shard passes ~4 min (a shard costs ~30-45 s of container start and
 #                     install); the shard list and the `/N` change together.
+#   Frameworks        The registry's other frameworks (packages/registry/frameworks.ts: Vue,
+#                     Angular), on Fragiola Primitives only: each one's embed app
+#                     (examples/<framework>) builds and `check:embeds` runs every example it has,
+#                     in the same Playwright image. Its typecheck (vue-tsc, ngc) runs in Checks.
 #   Registry smoke    one job per base: `pnpm registry:smoke --base <base>` installs every item
 #                     with the real shadcn CLI, offline, into its four scaffolds (Next and Vite,
-#                     with and without src/) at once.
+#                     with and without src/) at once. Vue's job (`--framework vue`) installs every
+#                     Vue item with the real shadcn-vue CLI, offline, into a Vite + Vue project
+#                     and builds it.
 #   Site export       fragiola.com builds /ui from `pnpm site:export` (contract v1.2,
 #                     fragiola/www CONTRACT.md), so a pull request that breaks the export — a
 #                     broken link, an unknown MDX component, a missing example — fails here
@@ -24,7 +30,7 @@
 #                     WWW_DISPATCH_TOKEN secret: a fine-grained token with Contents: read &
 #                     write on fragiola/www. Without the secret the step is skipped, not failed.
 #
-# Both matrices list every base, the Playwright tag follows the `playwright` version, the shard
+# Both matrices list every base, the Frameworks matrix every other framework, the Playwright tag follows the `playwright` version, the shard
 # list matches the count passed, and a push runs no test job: site/tests/ci-workflow.test.ts.
 #
 # Tests run only on pull requests (and on a manual run). A push to main runs nothing but the www
@@ -97,6 +103,26 @@ jobs:
 
       - run: pnpm registry:smoke --base ${{ matrix.base }}
 
+  # Every Vue item, installed with the real shadcn-vue CLI offline into a
+  # Vite + Vue project, which then builds and typechecks.
+  registry-smoke-vue:
+    name: Registry smoke (vue)
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm registry:smoke --framework vue
+
   bases:
     name: Bases (${{ matrix.base }} ${{ matrix.shard }}/5)
     if: github.event_name != 'push'
@@ -127,6 +153,34 @@ jobs:
 
       # Every example in a real iframe, on this base: this job's fifth of them.
       - run: pnpm --filter examples-react check:embeds --shard ${{ matrix.shard }}/5
+
+  frameworks:
+    name: Frameworks (${{ matrix.framework }})
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        framework: [vue, angular]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm --filter examples-${{ matrix.framework }} build
+
+      # Every example this framework has, in a real iframe.
+      - run: pnpm --filter examples-${{ matrix.framework }} check:embeds
 
   site-export:
     name: Site export
