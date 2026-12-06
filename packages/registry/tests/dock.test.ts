@@ -137,7 +137,6 @@ describe("dock family", () => {
             .join("\n");
         const tab = classes(dock.tab);
         for (const shared of [
-            "rounded-md",
             "text-sm",
             "font-medium",
             "text-palette-accent/85",
@@ -145,6 +144,11 @@ describe("dock family", () => {
             expect(tab, shared).toContain(shared);
             expect(tabs, shared).toContain(shared);
         }
+        // Not the radius: a standalone tab list is a control group
+        // (`rounded-md`), a dock tab is structure and stays square
+        // (architecture §4, "Radius roles"; tests/shape.test.ts).
+        expect(tabs).toContain("rounded-md");
+        expect(tab.filter((c) => /(?:^|:)rounded/.test(c))).toEqual([]);
         for (const shared of classes(foundation.focusInset)) {
             expect(tab, shared).toContain(shared);
         }

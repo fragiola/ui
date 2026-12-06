@@ -206,11 +206,7 @@ describe("tree family", () => {
         expect(own).toContain("pointer-events-none");
         // The inside box is dock.dropIndicator's frame (S4).
         const docked = classes(dock.dropIndicator);
-        for (const shared of [
-            "rounded-md",
-            "border-2",
-            "border-palette-ring",
-        ]) {
+        for (const shared of ["border-2", "border-palette-ring"]) {
             expect(docked, shared).toContain(shared);
         }
         expect(own).toContain("data-[drop-position=inside]:rounded-md");

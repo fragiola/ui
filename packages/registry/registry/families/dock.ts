@@ -34,9 +34,11 @@
 // The root has no size of its own either — the consumer gives it one.
 //
 // ─── TABS ───────────────────────────────────────────────────────────────────
-// `tab` takes the values of ui/tabs.tsx's tab — rounded-md, text-sm,
+// `tab` takes the values of ui/tabs.tsx's tab — text-sm,
 // font-medium, secondary text at rest, a soft fill and contrast text when
-// current, the ring outline on focus-visible — at least `h-8`, the height of a
+// current, the ring outline on focus-visible — but not its radius: a dock tab
+// is structure (architecture §4, "Radius roles"), square at every radius
+// level, lit by its fill and the marker's underline. It is at least `h-8`, the height of a
 // `size="sm"` Clickable, so a tab and the header's buttons line up. It is not
 // extracted into a shared member: the two read different state (`data-active`
 // there, `data-selected` here, plus a drag), and tabs.tsx is not a family.
@@ -97,14 +99,14 @@ const row = tv({
     base: "data-root:m-[calc(var(--spacing)_*_1.5_*_(1_-_var(--handle-seam,0)))]",
 });
 
-// A tabset: the line and the radius set it apart from the floor. Under
-// `data-handle="ide"` it has neither (both scale by `1 - --handle-seam`):
+// A tabset: the line sets it apart from the floor. It is structure, so it
+// is square at every radius level (architecture §4, "Radius roles"). Under
+// `data-handle="ide"` it has no line either (it scales by `1 - --handle-seam`):
 // tabsets meet, and the 1px splitter between them is their one shared
 // edge, never a doubled border. Empty, it keeps a dashed outline where tabs
 // can be dropped, at every level.
 const tabset = tv({
     base: `
-        rounded-[calc(var(--radius-md)_*_(1_-_var(--handle-seam,0)))]
         border-[length:calc((1_-_var(--handle-seam,0))_*_1px)]
         border-palette-line bg-palette-base
         data-empty:border data-empty:border-dashed
@@ -157,7 +159,7 @@ const tab = tv({
         foundation.selected(),
         `
         group/tab relative flex min-h-8 max-w-60 shrink-0 self-stretch cursor-pointer select-none
-        items-center gap-1.5 rounded-md px-2.5 text-sm font-medium
+        items-center gap-1.5 px-2.5 text-sm font-medium
         text-palette-accent/85 transition-colors hover:text-palette-contrast
         data-dragging:opacity-50
         [&_svg:not([class*='size-'])]:size-icon-sm
@@ -179,7 +181,7 @@ const tabLabel = tv({ base: "truncate" });
 const tabMarker = tv({
     base: `
         pointer-events-none absolute inset-x-2 -bottom-0.5 hidden h-0.5
-        rounded-full bg-palette-ring
+        bg-palette-ring
         group-data-tabset-active/tab:group-data-selected/tab:block
     `,
 });
@@ -212,12 +214,11 @@ const actions = tv({
 });
 
 // A tab's content. The engine positions it over the tabset's content area,
-// inside the tabset's border: it repeats the tabset's inner bottom radius. A
+// inside the tabset's border, square like the tabset. A
 // border's panel (its layout path starts `/border/`, the package's stable
 // selector) stacks above the splitters (see the header).
 const panel = tv({
     base: `
-        rounded-b-[max(0px,calc(var(--radius-md)_*_(1_-_var(--handle-seam,0))_-_1px))]
         bg-palette-base
         text-palette-contrast
         data-[layout-path^='/border/']:z-15
@@ -270,10 +271,11 @@ const splitterMark = handle.mark;
 
 // Where a dragged tab would land. Solid inside or beside a tabset, dashed at
 // the layout's outer edge (`data-drop-kind=edge`). The core hides it when a
-// drop rule refuses the target.
+// drop rule refuses the target. Square: a drop box takes the radius of what
+// it frames, and a tabset is structure.
 const dropIndicator = tv({
     base: `
-        z-20 rounded-md border-2 border-palette-ring bg-palette-ring/15
+        z-20 border-2 border-palette-ring bg-palette-ring/15
         transition-[left,top,width,height] duration-150
         data-[drop-kind=edge]:border-dashed
         motion-reduce:transition-none
@@ -283,7 +285,7 @@ const dropIndicator = tv({
 // The band along a layout edge where a drop docks to that edge.
 const edgeIndicator = tv({
     base: `
-        z-20 rounded-full bg-palette-ring/30
+        z-20 bg-palette-ring/30
         data-drop-target:bg-palette-ring
     `,
 });

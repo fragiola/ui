@@ -79,7 +79,7 @@ The package's primitives emit their state as `data-*` attributes (`data-selected
 
 ## Palette
 
-The whole layout paints from one palette, the root's: `palette-surface` by default. A palette class on the root re-tints every part. Tabsets stand apart from the floor by their line and their radius, not by a second palette, so a surface-ring palette on the root also colours the marker under the active tabset's selected tab, the focus rings, the splitters' highlight and the drop outline:
+The whole layout paints from one palette, the root's: `palette-surface` by default. A palette class on the root re-tints every part. Tabsets stand apart from the floor by their line, not by a second palette (they are structure: square at every `data-radius` level, with flat tabs, so a rounder theme never turns the layout into pills), so a surface-ring palette on the root also colours the marker under the active tabset's selected tab, the focus rings, the splitters' highlight and the drop outline:
 
 ```tsx
 <Dockable.Template.Simple model={model} className="h-full palette-surface-blue">
