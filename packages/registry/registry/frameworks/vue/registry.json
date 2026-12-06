@@ -640,6 +640,333 @@
             ]
         },
         {
+            "name": "checkbox",
+            "type": "registry:ui",
+            "title": "Checkbox",
+            "description": "A checkable box. Uses the choice family's root (the box) and indicator (the check icon). Base UI's Checkbox provides checked/unchecked/indeterminate states, keyboard and aria.",
+            "registryDependencies": [
+                "@fragiola/choice",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/checkbox/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/checkbox/index.ts"
+                },
+                {
+                    "path": "registry/ui/checkbox/checkbox-indicator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/checkbox/checkbox-indicator.vue"
+                },
+                {
+                    "path": "registry/ui/checkbox/checkbox-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/checkbox/checkbox-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "radio",
+            "type": "registry:ui",
+            "title": "Radio + RadioGroup",
+            "description": "A checkable circle. Uses the choice family's root (the circle, rounded-full) and indicator (a filled dot). RadioGroup provides the group behaviour and keyboard navigation.",
+            "registryDependencies": [
+                "@fragiola/choice",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/radio/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/radio/index.ts"
+                },
+                {
+                    "path": "registry/ui/radio/radio-group-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/radio/radio-group-root.vue"
+                },
+                {
+                    "path": "registry/ui/radio/radio-indicator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/radio/radio-indicator.vue"
+                },
+                {
+                    "path": "registry/ui/radio/radio-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/radio/radio-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "switch",
+            "type": "registry:ui",
+            "title": "Switch",
+            "description": "A toggle. Uses the choice family's root (the track, w-9 h-5 rounded-full) and control (the thumb that slides). data-checked fills the track with palette-base.",
+            "registryDependencies": [
+                "@fragiola/choice",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/switch/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/switch/index.ts"
+                },
+                {
+                    "path": "registry/ui/switch/switch-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/switch/switch-root.vue"
+                },
+                {
+                    "path": "registry/ui/switch/switch-thumb.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/switch/switch-thumb.vue"
+                }
+            ]
+        },
+        {
+            "name": "select",
+            "type": "registry:ui",
+            "title": "Select",
+            "description": "The recombination test: field + popup + menu, declaring no new style. Trigger uses field.row + field.control; Content uses popup.content; Item uses menu.selectableItem; Indicator uses menu.itemIndicator. Installing after dropdown-menu and field writes exactly one file.",
+            "registryDependencies": [
+                "@fragiola/field",
+                "@fragiola/popup",
+                "@fragiola/menu",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/select/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/select/index.ts"
+                },
+                {
+                    "path": "registry/ui/select/select-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/select/select-content.vue"
+                },
+                {
+                    "path": "registry/ui/select/select-group.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/select/select-group.vue"
+                },
+                {
+                    "path": "registry/ui/select/select-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/select/select-item.vue"
+                },
+                {
+                    "path": "registry/ui/select/select-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/select/select-label.vue"
+                },
+                {
+                    "path": "registry/ui/select/select-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/select/select-root.vue"
+                },
+                {
+                    "path": "registry/ui/select/select-separator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/select/select-separator.vue"
+                },
+                {
+                    "path": "registry/ui/select/select-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/select/select-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/select/select-value.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/select/select-value.vue"
+                }
+            ]
+        },
+        {
+            "name": "select-virtual",
+            "type": "registry:ui",
+            "title": "Select Virtual",
+            "description": "A Select over thousands of items that renders only the options in view; the keys and typeahead reach every item and the highlighted option scrolls into view. Primitives-backed: Fragiola Primitives' Select on every base, beside the base's own, and its twin: field.row trigger, popup.content, menu.selectableItem options.",
+            "registryDependencies": [
+                "@fragiola/field",
+                "@fragiola/popup",
+                "@fragiola/menu",
+                "@fragiola/cn",
+                "@fragiola/base",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/select-virtual/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/select-virtual/index.ts"
+                },
+                {
+                    "path": "registry/ui/select-virtual/select-virtual-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/select-virtual/select-virtual-content.vue"
+                },
+                {
+                    "path": "registry/ui/select-virtual/select-virtual-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/select-virtual/select-virtual-item.vue"
+                },
+                {
+                    "path": "registry/ui/select-virtual/select-virtual-list.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/select-virtual/select-virtual-list.vue"
+                },
+                {
+                    "path": "registry/ui/select-virtual/select-virtual-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/select-virtual/select-virtual-root.vue"
+                },
+                {
+                    "path": "registry/ui/select-virtual/select-virtual-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/select-virtual/select-virtual-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/select-virtual/select-virtual-value.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/select-virtual/select-virtual-value.vue"
+                }
+            ]
+        },
+        {
+            "name": "listbox",
+            "type": "registry:ui",
+            "title": "Listbox",
+            "description": "A list of options that stays on the page, for one value or several (the APG listbox): roving focus, typeahead, Shift ranges and Ctrl+A with multiple; it submits in a form. Primitives-backed: Base UI has no listbox. Root menu.list (the control box), Item menu.option (selected soft with a check, half-soft hover, the ring inside), GroupLabel menu.label.",
+            "registryDependencies": [
+                "@fragiola/menu",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/listbox/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/listbox/index.ts"
+                },
+                {
+                    "path": "registry/ui/listbox/listbox-group-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/listbox/listbox-group-label.vue"
+                },
+                {
+                    "path": "registry/ui/listbox/listbox-group.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/listbox/listbox-group.vue"
+                },
+                {
+                    "path": "registry/ui/listbox/listbox-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/listbox/listbox-item.vue"
+                },
+                {
+                    "path": "registry/ui/listbox/listbox-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/listbox/listbox-root.vue"
+                },
+                {
+                    "path": "registry/ui/listbox/listbox-separator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/listbox/listbox-separator.vue"
+                }
+            ]
+        },
+        {
+            "name": "listbox-virtual",
+            "type": "registry:ui",
+            "title": "Listbox Virtual",
+            "description": "A Listbox of thousands of options that renders only the ones in view: the keys, typeahead, ranges and form value reach every option, each with its place in the set. Primitives-backed, Listbox's twin: the same menu.list Root and Listbox.Item rows.",
+            "registryDependencies": [
+                "@fragiola/listbox",
+                "@fragiola/menu",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/listbox-virtual/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/listbox-virtual/index.ts"
+                },
+                {
+                    "path": "registry/ui/listbox-virtual/listbox-virtual-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/listbox-virtual/listbox-virtual-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "cascade-select",
+            "type": "registry:ui",
+            "title": "Cascade Select",
+            "description": "One path through a tree of options from a button whose popup shows a list per level, side by side (the APG select-only combobox): Right opens a parent's level, Left goes back, mirrored in RTL; it submits the path. Primitives-backed: Base UI has no cascader. Select's recombination: field.row trigger, popup.content, menu.selectableItem items with a chevron on parents. CascadeSelect.Template.Simple renders every level.",
+            "registryDependencies": [
+                "@fragiola/field",
+                "@fragiola/popup",
+                "@fragiola/menu",
+                "@fragiola/cn",
+                "@fragiola/base",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/cascade-select/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/cascade-select/index.ts"
+                },
+                {
+                    "path": "registry/ui/cascade-select/cascade-select-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/cascade-select/cascade-select-content.vue"
+                },
+                {
+                    "path": "registry/ui/cascade-select/cascade-select-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/cascade-select/cascade-select-item.vue"
+                },
+                {
+                    "path": "registry/ui/cascade-select/cascade-select-level.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/cascade-select/cascade-select-level.vue"
+                },
+                {
+                    "path": "registry/ui/cascade-select/cascade-select-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/cascade-select/cascade-select-root.vue"
+                },
+                {
+                    "path": "registry/ui/cascade-select/cascade-select-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/cascade-select/cascade-select-template-simple.vue"
+                },
+                {
+                    "path": "registry/ui/cascade-select/cascade-select-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/cascade-select/cascade-select-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/cascade-select/cascade-select-value.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/cascade-select/cascade-select-value.vue"
+                }
+            ]
+        },
+        {
             "name": "layer",
             "type": "registry:lib",
             "title": "layer family + parts factory",
@@ -826,6 +1153,616 @@
             ]
         },
         {
+            "name": "slider",
+            "type": "registry:ui",
+            "title": "Slider",
+            "description": "A field control — the thesis test of the control/body rule for a non-text control. Carries no border, background, height, focus ring or invalid state of its own; all of that arrives from field.row. The Control carries the field-control marker so the row's outline fires on focus. The thumb's own focus ring uses palette-ring. Range sliders work with the same component. Uses the track family (rail + fill). Installing after progress writes exactly one file.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/track",
+                "@fragiola/text",
+                "@fragiola/field",
+                "@fragiola/foundation",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/slider/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/slider/index.ts"
+                },
+                {
+                    "path": "registry/ui/slider/slider-control.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/slider/slider-control.vue"
+                },
+                {
+                    "path": "registry/ui/slider/slider-indicator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/slider/slider-indicator.vue"
+                },
+                {
+                    "path": "registry/ui/slider/slider-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/slider/slider-label.vue"
+                },
+                {
+                    "path": "registry/ui/slider/slider-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/slider/slider-root.vue"
+                },
+                {
+                    "path": "registry/ui/slider/slider-thumb.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/slider/slider-thumb.vue"
+                },
+                {
+                    "path": "registry/ui/slider/slider-track.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/slider/slider-track.vue"
+                },
+                {
+                    "path": "registry/ui/slider/slider-value.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/slider/slider-value.vue"
+                }
+            ]
+        },
+        {
+            "name": "segmented-control",
+            "type": "registry:ui",
+            "title": "Segmented Control",
+            "description": "One value of a few, side by side, with a mark that slides to the checked segment: a radio group (APG) whose arrows move and check, RTL included. Primitives-backed: Base UI has no segmented control, so one shared file wraps Fragiola Primitives' on every base. The root is the foundation's control box, the checked segment is current (soft, contrast, font-medium) and the sliding fill is the same current fill. No variants; colour is the palette in scope.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/segmented-control/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/segmented-control/index.ts"
+                },
+                {
+                    "path": "registry/ui/segmented-control/segmented-control-item-text.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/segmented-control/segmented-control-item-text.vue"
+                },
+                {
+                    "path": "registry/ui/segmented-control/segmented-control-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/segmented-control/segmented-control-item.vue"
+                },
+                {
+                    "path": "registry/ui/segmented-control/segmented-control-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/segmented-control/segmented-control-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "toggle",
+            "type": "registry:ui",
+            "title": "Toggle",
+            "description": "A two-state button (aria-pressed). A Clickable (ghost by default, outline or icon; size and shape) whose pressed state is the foundation's current mark — soft, contrast text, font-medium — read from aria-pressed by the current variant. No colour variant: colour is the palette class. Inside a ToggleGroup it joins the group's value.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/base"
+            ],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/ui/toggle/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/toggle/index.ts"
+                },
+                {
+                    "path": "registry/ui/toggle/toggle-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/toggle/toggle-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "toggle-group",
+            "type": "registry:ui",
+            "title": "Toggle Group",
+            "description": "Toggles sharing one value — one pressed at most, or several with multiple — with one tab stop and the arrows between them (roving focus, RTL included). The group draws nothing: its items are Toggle, a gap apart.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/toggle",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/toggle-group/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/toggle-group/index.ts"
+                },
+                {
+                    "path": "registry/ui/toggle-group/toggle-group-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/toggle-group/toggle-group-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "checkbox-group",
+            "type": "registry:ui",
+            "title": "Checkbox Group",
+            "description": "Checkboxes sharing one value, the list of the checked ones. With allValues, a parent Checkbox checks or clears them all and shows the mixed mark while some are checked. The group draws nothing: a column of Checkboxes in Field.ChoiceRoot.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/checkbox",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/checkbox-group/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/checkbox-group/index.ts"
+                },
+                {
+                    "path": "registry/ui/checkbox-group/checkbox-group-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/checkbox-group/checkbox-group-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "fieldset",
+            "type": "registry:ui",
+            "title": "Fieldset",
+            "description": "A group of fields under one name: a native fieldset named by its Legend, disabling every field inside when disabled. The legend is a label (field.label); the root draws no box, only a column of fields.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/fieldset/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/fieldset/index.ts"
+                },
+                {
+                    "path": "registry/ui/fieldset/fieldset-legend.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/fieldset/fieldset-legend.vue"
+                },
+                {
+                    "path": "registry/ui/fieldset/fieldset-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/fieldset/fieldset-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "form",
+            "type": "registry:ui",
+            "title": "Form",
+            "description": "A native form its Fields validate together: validationMode for every Field, and errors (a server's answer, by Field name) shown on those Fields until their value changes. The Fields show them — data-invalid applies palette-danger by inheritance and Field.Error the message — the form only lays them out.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/form/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/form/index.ts"
+                },
+                {
+                    "path": "registry/ui/form/form-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/form/form-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "number-field",
+            "type": "registry:ui",
+            "title": "Number Field",
+            "description": "A number typed, stepped or scrubbed: the arrows (Shift and Alt for the large and small steps), Page Up/Down, Home/End, the Increment and Decrement buttons (held to repeat), the wheel with allowWheelScrub, a ScrubArea's drag, and the locale's format. The control is only its middle: the Group is the field's box (field.row), the Input a bare field control, the steppers field addons on the inline start and end. No style of its own.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/foundation",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/number-field/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/number-field/index.ts"
+                },
+                {
+                    "path": "registry/ui/number-field/number-field-decrement.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/number-field/number-field-decrement.vue"
+                },
+                {
+                    "path": "registry/ui/number-field/number-field-group.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/number-field/number-field-group.vue"
+                },
+                {
+                    "path": "registry/ui/number-field/number-field-increment.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/number-field/number-field-increment.vue"
+                },
+                {
+                    "path": "registry/ui/number-field/number-field-input.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/number-field/number-field-input.vue"
+                },
+                {
+                    "path": "registry/ui/number-field/number-field-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/number-field/number-field-root.vue"
+                },
+                {
+                    "path": "registry/ui/number-field/number-field-scrub-area-cursor.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/number-field/number-field-scrub-area-cursor.vue"
+                },
+                {
+                    "path": "registry/ui/number-field/number-field-scrub-area.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/number-field/number-field-scrub-area.vue"
+                }
+            ]
+        },
+        {
+            "name": "otp-field",
+            "type": "registry:ui",
+            "title": "OTP Field",
+            "description": "A one-time code, one character per slot: typing moves to the next slot, Backspace back, a pasted code fills them all, validationType refuses other characters, onValueComplete fires on a whole code. Each slot is the field's box around one centred character; Separator a short line dash between groups.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/otp-field/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/otp-field/index.ts"
+                },
+                {
+                    "path": "registry/ui/otp-field/otp-field-input.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/otp-field/otp-field-input.vue"
+                },
+                {
+                    "path": "registry/ui/otp-field/otp-field-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/otp-field/otp-field-root.vue"
+                },
+                {
+                    "path": "registry/ui/otp-field/otp-field-separator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/otp-field/otp-field-separator.vue"
+                }
+            ]
+        },
+        {
+            "name": "password-input",
+            "type": "registry:ui",
+            "title": "Password Input",
+            "description": "A password with a button that shows and hides it (a toggle button the app names), hidden again on submit and reset. Primitives-backed: Base UI has no password input, so one shared file wraps Fragiola Primitives' on every base. The control is only its middle: Root is field.body, Input a bare field control, the trigger a small ghost Clickable with the eye icons; it goes in a Field.Row.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/clickable",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/password-input/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/password-input/index.ts"
+                },
+                {
+                    "path": "registry/ui/password-input/password-input-input.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/password-input/password-input-input.vue"
+                },
+                {
+                    "path": "registry/ui/password-input/password-input-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/password-input/password-input-root.vue"
+                },
+                {
+                    "path": "registry/ui/password-input/password-input-visibility-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/password-input/password-input-visibility-trigger.vue"
+                }
+            ]
+        },
+        {
+            "name": "search-field",
+            "type": "registry:ui",
+            "title": "Search Field",
+            "description": "A search box: Escape clears it, Enter submits the query, the clear button empties it and returns the focus. Primitives-backed: Base UI has no search field, so one shared file wraps Fragiola Primitives' on every base. The control is only its middle: Root is field.body, Icon a field inset with the glass, Input a bare field control, ClearButton a small ghost Clickable hidden while empty; it goes in a Field.Row.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/clickable",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/search-field/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/search-field/index.ts"
+                },
+                {
+                    "path": "registry/ui/search-field/search-field-clear-button.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/search-field/search-field-clear-button.vue"
+                },
+                {
+                    "path": "registry/ui/search-field/search-field-icon.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/search-field/search-field-icon.vue"
+                },
+                {
+                    "path": "registry/ui/search-field/search-field-input.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/search-field/search-field-input.vue"
+                },
+                {
+                    "path": "registry/ui/search-field/search-field-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/search-field/search-field-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "tags-input",
+            "type": "registry:ui",
+            "title": "Tags Input",
+            "description": "A text input that turns what is typed into tags: Enter, the delimiter or a paste adds them, Backspace at the start and the arrows move the focus onto the tags, Backspace or Delete removes one, and with editable Enter or a double press edits a tag in place; max, duplicates, validate and blurBehavior decide what is kept, and one hidden input per tag submits them. Primitives-backed: Base UI has no tags input, so one shared file wraps Fragiola Primitives' on every base. Root is the field's box (field.row), Control its wrapping area of chips and the bare Input; a tag is the chip family's item, the same chip as a Combobox's. TagsInput.Template.Simple is every tag with its remove button, the Input and a clear button.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/chip",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/tags-input/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/tags-input/index.ts"
+                },
+                {
+                    "path": "registry/ui/tags-input/tags-input-clear-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tags-input/tags-input-clear-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/tags-input/tags-input-control.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tags-input/tags-input-control.vue"
+                },
+                {
+                    "path": "registry/ui/tags-input/tags-input-input.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tags-input/tags-input-input.vue"
+                },
+                {
+                    "path": "registry/ui/tags-input/tags-input-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tags-input/tags-input-root.vue"
+                },
+                {
+                    "path": "registry/ui/tags-input/tags-input-tag-input.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tags-input/tags-input-tag-input.vue"
+                },
+                {
+                    "path": "registry/ui/tags-input/tags-input-tag-remove.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tags-input/tags-input-tag-remove.vue"
+                },
+                {
+                    "path": "registry/ui/tags-input/tags-input-tag-text.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tags-input/tags-input-tag-text.vue"
+                },
+                {
+                    "path": "registry/ui/tags-input/tags-input-tag.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tags-input/tags-input-tag.vue"
+                },
+                {
+                    "path": "registry/ui/tags-input/tags-input-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tags-input/tags-input-template-simple.vue"
+                }
+            ]
+        },
+        {
+            "name": "tag-group",
+            "type": "registry:ui",
+            "title": "Tag Group",
+            "description": "A focusable group of tags that stays on the page (labels, categories, filters): one tab stop, the arrows, Home and End move through them, Space, Enter or a press selects one or several, and Delete, Backspace or a tag's remove button asks the app to remove it. Primitives-backed: Base UI has no tag group, so one shared file wraps Fragiola Primitives' on every base. A tag is the chip family's tag: the soft chip, checked (ring) when chosen. TagGroup.Template.Simple is a label and a tag per entry, removable with onRemove.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/chip",
+                "@fragiola/clickable",
+                "@fragiola/foundation",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/tag-group/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/tag-group/index.ts"
+                },
+                {
+                    "path": "registry/ui/tag-group/tag-group-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tag-group/tag-group-label.vue"
+                },
+                {
+                    "path": "registry/ui/tag-group/tag-group-list.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tag-group/tag-group-list.vue"
+                },
+                {
+                    "path": "registry/ui/tag-group/tag-group-remove-button.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tag-group/tag-group-remove-button.vue"
+                },
+                {
+                    "path": "registry/ui/tag-group/tag-group-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tag-group/tag-group-root.vue"
+                },
+                {
+                    "path": "registry/ui/tag-group/tag-group-tag-cell.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tag-group/tag-group-tag-cell.vue"
+                },
+                {
+                    "path": "registry/ui/tag-group/tag-group-tag.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tag-group/tag-group-tag.vue"
+                },
+                {
+                    "path": "registry/ui/tag-group/tag-group-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/tag-group/tag-group-template-simple.vue"
+                }
+            ]
+        },
+        {
+            "name": "editable",
+            "type": "registry:ui",
+            "title": "Editable",
+            "description": "A text edited in place: a focus, a press or a double press on the preview (activationMode), or the edit button, shows the field with the text selected; Enter, leaving it or the save button commits (submitMode), Escape or the cancel button reverts, and the focus returns where the edit started. The Input is the form control. Primitives-backed: Base UI has no editable, so one shared file wraps Fragiola Primitives' on every base. The Area is the field's box (field.row), stroked only while editing, so the text does not move; the Preview takes the hover fill, the Input is the bare field control, the triggers are ghost square Clickables. Editable.Template.Simple is the area and its three buttons.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/clickable",
+                "@fragiola/foundation",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/editable/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/editable/index.ts"
+                },
+                {
+                    "path": "registry/ui/editable/editable-area.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/editable/editable-area.vue"
+                },
+                {
+                    "path": "registry/ui/editable/editable-cancel-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/editable/editable-cancel-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/editable/editable-edit-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/editable/editable-edit-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/editable/editable-input.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/editable/editable-input.vue"
+                },
+                {
+                    "path": "registry/ui/editable/editable-preview.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/editable/editable-preview.vue"
+                },
+                {
+                    "path": "registry/ui/editable/editable-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/editable/editable-root.vue"
+                },
+                {
+                    "path": "registry/ui/editable/editable-submit-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/editable/editable-submit-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/editable/editable-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/editable/editable-template-simple.vue"
+                }
+            ]
+        },
+        {
+            "name": "rating",
+            "type": "registry:ui",
+            "title": "Rating",
+            "description": "A score chosen among stars, the APG's rating radio group: one tab stop, the arrows (swapped in RTL), Home and End move the value; a mouse previews the value under it, a press chooses it; allowHalf steps by halves, allowClear clears on a second press, readOnly shows a score that stays focusable; the hidden input submits it. Primitives-backed: Base UI has no rating, so one shared file wraps Fragiola Primitives' on every base. A filled star is ring (on), an empty one line, a half star both; the colour is the palette in scope. Rating.Template.Simple names each star by its score.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/rating/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/rating/index.ts"
+                },
+                {
+                    "path": "registry/ui/rating/rating-hidden-input.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/rating/rating-hidden-input.vue"
+                },
+                {
+                    "path": "registry/ui/rating/rating-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/rating/rating-item.vue"
+                },
+                {
+                    "path": "registry/ui/rating/rating-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/rating/rating-root.vue"
+                },
+                {
+                    "path": "registry/ui/rating/rating-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/rating/rating-template-simple.vue"
+                }
+            ]
+        },
+        {
             "name": "file",
             "type": "registry:lib",
             "title": "file family",
@@ -837,6 +1774,209 @@
                     "path": "registry/families/file.ts",
                     "type": "registry:lib",
                     "target": "components/families/file.ts"
+                }
+            ]
+        },
+        {
+            "name": "drop-zone",
+            "type": "registry:ui",
+            "title": "Drop Zone",
+            "description": "A target files are dropped on, pasted on (Ctrl or Cmd+V) or picked for in the browser's dialog, which a press opens: an APG button that reports the accepted (accept) and rejected files and writes the app's announcement into a polite live region; it keeps no files. Primitives-backed: Base UI has no drop zone, so one shared file wraps Fragiola Primitives' on every base. The target is the file family's dropZone: a dashed line box, and the dashed ring drop outline while files are dragged over it. DropZone.Template.Simple is the icon, a line of copy and a hint.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/file",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/drop-zone/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/drop-zone/index.ts"
+                },
+                {
+                    "path": "registry/ui/drop-zone/drop-zone-icon.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/drop-zone/drop-zone-icon.vue"
+                },
+                {
+                    "path": "registry/ui/drop-zone/drop-zone-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/drop-zone/drop-zone-root.vue"
+                },
+                {
+                    "path": "registry/ui/drop-zone/drop-zone-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/drop-zone/drop-zone-template-simple.vue"
+                }
+            ]
+        },
+        {
+            "name": "file-upload",
+            "type": "registry:ui",
+            "title": "File Upload",
+            "description": "A form control holding a list of files: picked in the dialog (the Trigger, the Label, the Dropzone), dropped or pasted; each file checked by accept, maxFiles, minFileSize, maxFileSize and validate into the value or the rejected list with its reasons; the hidden file input submits them. It does not upload: the app sends the files and shows their progress. Primitives-backed: Base UI has no file upload, so one shared file wraps Fragiola Primitives' on every base. The file family dresses it after Untitled UI's: the Dropzone with the dashed ring drop outline, each file a row with its preview, name, size or error (palette-danger) and delete button. FileUpload.Template.Simple is the label, the dropzone with a hint and every file.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/file",
+                "@fragiola/clickable",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/file-upload/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/file-upload/index.ts"
+                },
+                {
+                    "path": "registry/ui/file-upload/file-upload-clear-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/file-upload/file-upload-clear-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/file-upload/file-upload-dropzone-icon.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/file-upload/file-upload-dropzone-icon.vue"
+                },
+                {
+                    "path": "registry/ui/file-upload/file-upload-dropzone.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/file-upload/file-upload-dropzone.vue"
+                },
+                {
+                    "path": "registry/ui/file-upload/file-upload-hidden-input.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/file-upload/file-upload-hidden-input.vue"
+                },
+                {
+                    "path": "registry/ui/file-upload/file-upload-item-delete-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/file-upload/file-upload-item-delete-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/file-upload/file-upload-item-error.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/file-upload/file-upload-item-error.vue"
+                },
+                {
+                    "path": "registry/ui/file-upload/file-upload-item-group.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/file-upload/file-upload-item-group.vue"
+                },
+                {
+                    "path": "registry/ui/file-upload/file-upload-item-icon.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/file-upload/file-upload-item-icon.vue"
+                },
+                {
+                    "path": "registry/ui/file-upload/file-upload-item-name.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/file-upload/file-upload-item-name.vue"
+                },
+                {
+                    "path": "registry/ui/file-upload/file-upload-item-preview-image.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/file-upload/file-upload-item-preview-image.vue"
+                },
+                {
+                    "path": "registry/ui/file-upload/file-upload-item-preview.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/file-upload/file-upload-item-preview.vue"
+                },
+                {
+                    "path": "registry/ui/file-upload/file-upload-item-size-text.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/file-upload/file-upload-item-size-text.vue"
+                },
+                {
+                    "path": "registry/ui/file-upload/file-upload-item-text.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/file-upload/file-upload-item-text.vue"
+                },
+                {
+                    "path": "registry/ui/file-upload/file-upload-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/file-upload/file-upload-item.vue"
+                },
+                {
+                    "path": "registry/ui/file-upload/file-upload-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/file-upload/file-upload-label.vue"
+                },
+                {
+                    "path": "registry/ui/file-upload/file-upload-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/file-upload/file-upload-root.vue"
+                },
+                {
+                    "path": "registry/ui/file-upload/file-upload-template-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/file-upload/file-upload-template-item.vue"
+                },
+                {
+                    "path": "registry/ui/file-upload/file-upload-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/file-upload/file-upload-template-simple.vue"
+                },
+                {
+                    "path": "registry/ui/file-upload/file-upload-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/file-upload/file-upload-trigger.vue"
+                }
+            ]
+        },
+        {
+            "name": "clipboard",
+            "type": "registry:ui",
+            "title": "Clipboard",
+            "description": "A button that copies a text and shows for a while that it did: every part carries data-copied, the Indicator turns its copy icon into a check, the trigger turns ring, and the app's announcement is written into a polite live region; a failed copy focuses the read-only Input with its text selected. Primitives-backed: Base UI has no clipboard, so one shared file wraps Fragiola Primitives' on every base. Control is the field's box around the Input and the Trigger, a ghost square Clickable. Clipboard.Template.Simple is the value with its copy button, announcing Copied to clipboard.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/clickable",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/clipboard/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/clipboard/index.ts"
+                },
+                {
+                    "path": "registry/ui/clipboard/clipboard-control.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/clipboard/clipboard-control.vue"
+                },
+                {
+                    "path": "registry/ui/clipboard/clipboard-indicator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/clipboard/clipboard-indicator.vue"
+                },
+                {
+                    "path": "registry/ui/clipboard/clipboard-input.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/clipboard/clipboard-input.vue"
+                },
+                {
+                    "path": "registry/ui/clipboard/clipboard-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/clipboard/clipboard-root.vue"
+                },
+                {
+                    "path": "registry/ui/clipboard/clipboard-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/clipboard/clipboard-template-simple.vue"
+                },
+                {
+                    "path": "registry/ui/clipboard/clipboard-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/clipboard/clipboard-trigger.vue"
                 }
             ]
         },
@@ -880,6 +2020,165 @@
             ]
         },
         {
+            "name": "autocomplete",
+            "type": "registry:ui",
+            "title": "Autocomplete",
+            "description": "A text input that suggests completions: the value is the text, and picking an item fills it (unlike a Combobox, nothing is selected). Filtering, limit, mode (list, inline or both), the arrows and Enter. Combobox's recombination — field + popup + menu — with no style of its own: the input group is field.row, the content popup.content, items menu.item.",
+            "registryDependencies": [
+                "@fragiola/field",
+                "@fragiola/popup",
+                "@fragiola/menu",
+                "@fragiola/clickable",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/autocomplete/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete/index.ts"
+                },
+                {
+                    "path": "registry/ui/autocomplete/autocomplete-clear.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete/autocomplete-clear.vue"
+                },
+                {
+                    "path": "registry/ui/autocomplete/autocomplete-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete/autocomplete-content.vue"
+                },
+                {
+                    "path": "registry/ui/autocomplete/autocomplete-empty.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete/autocomplete-empty.vue"
+                },
+                {
+                    "path": "registry/ui/autocomplete/autocomplete-group-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete/autocomplete-group-label.vue"
+                },
+                {
+                    "path": "registry/ui/autocomplete/autocomplete-group.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete/autocomplete-group.vue"
+                },
+                {
+                    "path": "registry/ui/autocomplete/autocomplete-input-group.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete/autocomplete-input-group.vue"
+                },
+                {
+                    "path": "registry/ui/autocomplete/autocomplete-input.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete/autocomplete-input.vue"
+                },
+                {
+                    "path": "registry/ui/autocomplete/autocomplete-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete/autocomplete-item.vue"
+                },
+                {
+                    "path": "registry/ui/autocomplete/autocomplete-list.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete/autocomplete-list.vue"
+                },
+                {
+                    "path": "registry/ui/autocomplete/autocomplete-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete/autocomplete-root.vue"
+                },
+                {
+                    "path": "registry/ui/autocomplete/autocomplete-separator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete/autocomplete-separator.vue"
+                },
+                {
+                    "path": "registry/ui/autocomplete/autocomplete-status.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete/autocomplete-status.vue"
+                },
+                {
+                    "path": "registry/ui/autocomplete/autocomplete-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete/autocomplete-trigger.vue"
+                }
+            ]
+        },
+        {
+            "name": "autocomplete-virtual",
+            "type": "registry:ui",
+            "title": "Autocomplete Virtual",
+            "description": "An Autocomplete over thousands of suggestions that renders only the matches in view, the ends and the highlighted one pinned. Primitives-backed: Fragiola Primitives' Autocomplete on every base, beside the base's own, and its twin part for part (field + popup + menu).",
+            "registryDependencies": [
+                "@fragiola/field",
+                "@fragiola/popup",
+                "@fragiola/menu",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/base",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/autocomplete-virtual/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete-virtual/index.ts"
+                },
+                {
+                    "path": "registry/ui/autocomplete-virtual/autocomplete-virtual-clear.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete-virtual/autocomplete-virtual-clear.vue"
+                },
+                {
+                    "path": "registry/ui/autocomplete-virtual/autocomplete-virtual-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete-virtual/autocomplete-virtual-content.vue"
+                },
+                {
+                    "path": "registry/ui/autocomplete-virtual/autocomplete-virtual-empty.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete-virtual/autocomplete-virtual-empty.vue"
+                },
+                {
+                    "path": "registry/ui/autocomplete-virtual/autocomplete-virtual-input-group.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete-virtual/autocomplete-virtual-input-group.vue"
+                },
+                {
+                    "path": "registry/ui/autocomplete-virtual/autocomplete-virtual-input.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete-virtual/autocomplete-virtual-input.vue"
+                },
+                {
+                    "path": "registry/ui/autocomplete-virtual/autocomplete-virtual-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete-virtual/autocomplete-virtual-item.vue"
+                },
+                {
+                    "path": "registry/ui/autocomplete-virtual/autocomplete-virtual-list.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete-virtual/autocomplete-virtual-list.vue"
+                },
+                {
+                    "path": "registry/ui/autocomplete-virtual/autocomplete-virtual-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete-virtual/autocomplete-virtual-root.vue"
+                },
+                {
+                    "path": "registry/ui/autocomplete-virtual/autocomplete-virtual-status.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete-virtual/autocomplete-virtual-status.vue"
+                },
+                {
+                    "path": "registry/ui/autocomplete-virtual/autocomplete-virtual-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete-virtual/autocomplete-virtual-trigger.vue"
+                }
+            ]
+        },
+        {
             "name": "chip",
             "type": "registry:lib",
             "title": "chip family",
@@ -891,6 +2190,219 @@
                     "path": "registry/families/chip.ts",
                     "type": "registry:lib",
                     "target": "components/families/chip.ts"
+                }
+            ]
+        },
+        {
+            "name": "combobox",
+            "type": "registry:ui",
+            "title": "Combobox",
+            "description": "The second recombination test. This component is field + popup + menu, and it declares no new style. The input is a field control (field.row + field-control marker); the trigger and clear buttons are Clickable.Button; the content is popup.content; items are menu.selectableItem; the item indicator is menu.itemIndicator; group labels are menu.label; separators are menu.separator. If this file contains a class that does not come from a family, the recombination claim is wrong. It does not. Supports single and multiple selection (with chips: the chip family's group, item and remove, the same chip as a Tags Input's tag).",
+            "registryDependencies": [
+                "@fragiola/field",
+                "@fragiola/chip",
+                "@fragiola/popup",
+                "@fragiola/menu",
+                "@fragiola/clickable",
+                "@fragiola/text",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/combobox/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox/index.ts"
+                },
+                {
+                    "path": "registry/ui/combobox/combobox-chip-remove.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox/combobox-chip-remove.vue"
+                },
+                {
+                    "path": "registry/ui/combobox/combobox-chip.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox/combobox-chip.vue"
+                },
+                {
+                    "path": "registry/ui/combobox/combobox-chips.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox/combobox-chips.vue"
+                },
+                {
+                    "path": "registry/ui/combobox/combobox-clear.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox/combobox-clear.vue"
+                },
+                {
+                    "path": "registry/ui/combobox/combobox-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox/combobox-content.vue"
+                },
+                {
+                    "path": "registry/ui/combobox/combobox-empty.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox/combobox-empty.vue"
+                },
+                {
+                    "path": "registry/ui/combobox/combobox-group-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox/combobox-group-label.vue"
+                },
+                {
+                    "path": "registry/ui/combobox/combobox-group.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox/combobox-group.vue"
+                },
+                {
+                    "path": "registry/ui/combobox/combobox-input-group.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox/combobox-input-group.vue"
+                },
+                {
+                    "path": "registry/ui/combobox/combobox-input.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox/combobox-input.vue"
+                },
+                {
+                    "path": "registry/ui/combobox/combobox-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox/combobox-item.vue"
+                },
+                {
+                    "path": "registry/ui/combobox/combobox-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox/combobox-label.vue"
+                },
+                {
+                    "path": "registry/ui/combobox/combobox-list.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox/combobox-list.vue"
+                },
+                {
+                    "path": "registry/ui/combobox/combobox-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox/combobox-root.vue"
+                },
+                {
+                    "path": "registry/ui/combobox/combobox-separator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox/combobox-separator.vue"
+                },
+                {
+                    "path": "registry/ui/combobox/combobox-status.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox/combobox-status.vue"
+                },
+                {
+                    "path": "registry/ui/combobox/combobox-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox/combobox-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/combobox/combobox-value.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox/combobox-value.vue"
+                }
+            ]
+        },
+        {
+            "name": "combobox-virtual",
+            "type": "registry:ui",
+            "title": "Combobox Virtual",
+            "description": "A Combobox over thousands of items that renders only the matching options in view, the ends, the highlighted and the selected one pinned. Primitives-backed: Fragiola Primitives' Combobox on every base, beside the base's own, and its twin part for part (field + popup + menu).",
+            "registryDependencies": [
+                "@fragiola/chip",
+                "@fragiola/field",
+                "@fragiola/popup",
+                "@fragiola/menu",
+                "@fragiola/clickable",
+                "@fragiola/text",
+                "@fragiola/cn",
+                "@fragiola/base",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/combobox-virtual/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox-virtual/index.ts"
+                },
+                {
+                    "path": "registry/ui/combobox-virtual/combobox-virtual-chip-remove.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox-virtual/combobox-virtual-chip-remove.vue"
+                },
+                {
+                    "path": "registry/ui/combobox-virtual/combobox-virtual-chip.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox-virtual/combobox-virtual-chip.vue"
+                },
+                {
+                    "path": "registry/ui/combobox-virtual/combobox-virtual-chips.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox-virtual/combobox-virtual-chips.vue"
+                },
+                {
+                    "path": "registry/ui/combobox-virtual/combobox-virtual-clear.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox-virtual/combobox-virtual-clear.vue"
+                },
+                {
+                    "path": "registry/ui/combobox-virtual/combobox-virtual-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox-virtual/combobox-virtual-content.vue"
+                },
+                {
+                    "path": "registry/ui/combobox-virtual/combobox-virtual-empty.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox-virtual/combobox-virtual-empty.vue"
+                },
+                {
+                    "path": "registry/ui/combobox-virtual/combobox-virtual-input-group.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox-virtual/combobox-virtual-input-group.vue"
+                },
+                {
+                    "path": "registry/ui/combobox-virtual/combobox-virtual-input.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox-virtual/combobox-virtual-input.vue"
+                },
+                {
+                    "path": "registry/ui/combobox-virtual/combobox-virtual-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox-virtual/combobox-virtual-item.vue"
+                },
+                {
+                    "path": "registry/ui/combobox-virtual/combobox-virtual-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox-virtual/combobox-virtual-label.vue"
+                },
+                {
+                    "path": "registry/ui/combobox-virtual/combobox-virtual-list.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox-virtual/combobox-virtual-list.vue"
+                },
+                {
+                    "path": "registry/ui/combobox-virtual/combobox-virtual-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox-virtual/combobox-virtual-root.vue"
+                },
+                {
+                    "path": "registry/ui/combobox-virtual/combobox-virtual-status.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox-virtual/combobox-virtual-status.vue"
+                },
+                {
+                    "path": "registry/ui/combobox-virtual/combobox-virtual-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox-virtual/combobox-virtual-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/combobox-virtual/combobox-virtual-value.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox-virtual/combobox-virtual-value.vue"
                 }
             ]
         },
