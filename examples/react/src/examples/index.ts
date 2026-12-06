@@ -3013,4 +3013,23 @@ export const examples: Example[] = [
         height: 820,
         load: () => import("./scheduling-01.tsx"),
     },
+    {
+        id: "scheduling-02",
+        title: "Scheduling 02: team calendar",
+        description:
+            "A team calendar on the Event Calendar: a side panel with New event, a month and the team's calendars as check boxes, month, week, day and list views, events moved and resized by pointer and keyboard, and a dialog that creates, edits and deletes an event, recurring and multi-day ones too. Narrow, the side panel is a drawer and the calendar opens on the day, or the list on a phone.",
+        level: "blocks",
+        order: 23,
+        features: [
+            "EventCalendar",
+            "Calendar",
+            "DateRangePicker",
+            "TimeRangeField",
+            "Drawer",
+        ],
+        docs: "/docs/blocks/overview",
+        layout: "fill",
+        height: 820,
+        load: () => import("./scheduling-02.tsx"),
+    },
 ];
