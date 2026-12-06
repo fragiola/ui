@@ -15,14 +15,14 @@ const props = defineProps<{ value: string; class?: HTMLAttributes["class"] }>();
 <template>
     <ListboxPrimitive.Item data-slot="listbox-item"
         :value="props.value" :class="cn(menu.option(), props.class)">
-        <template v-for="(_, name) in $slots" #[name]="scope">
-            <template v-if="name === 'default'">
-                <ListboxPrimitive.ItemIndicator data-slot="listbox-item-indicator" :class="menu.itemIndicator()">
-                    <CheckIcon />
-                </ListboxPrimitive.ItemIndicator>
-                <slot :name="name" v-bind="scope ?? {}" />
-            </template>
-            <slot v-else :name="name" v-bind="scope ?? {}" />
+        <template v-if="$slots.render" #render="scope">
+            <slot name="render" v-bind="scope" />
+        </template>
+        <template #default="scope">
+            <ListboxPrimitive.ItemIndicator data-slot="listbox-item-indicator" :class="menu.itemIndicator()">
+                <CheckIcon />
+            </ListboxPrimitive.ItemIndicator>
+            <slot v-bind="scope ?? {}" />
         </template>
     </ListboxPrimitive.Item>
 </template>

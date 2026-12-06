@@ -17,7 +17,14 @@ const { toggleSidebar } = useSidebar();
         size="sm"
         @click="toggleSidebar"
     >
-        <PanelLeftIcon class="rtl:-scale-x-100" />
-        <span class="sr-only">Toggle Sidebar</span>
+        <template v-if="$slots.render" #render="scope">
+            <slot name="render" v-bind="scope" />
+        </template>
+        <template #default="scope">
+            <slot v-bind="scope ?? {}">
+                <PanelLeftIcon class="rtl:-scale-x-100" />
+                <span class="sr-only">Toggle Sidebar</span>
+            </slot>
+        </template>
     </Clickable.Button>
 </template>

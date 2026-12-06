@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, type HTMLAttributes, provide } from "vue";
+import { computed, type HTMLAttributes, normalizeClass, provide } from "vue";
 import { foundation } from "#/families/foundation";
 import { useDirection } from "#/lib/base";
 import { cn } from "#/lib/cn";
@@ -38,9 +38,9 @@ const edge = computed(() =>
 // Only the palette crosses into the portalled popup. The rest of `class`
 // places the desktop column and would misplace the Drawer.
 const palette = computed(() =>
-    typeof props.class === "string"
-        ? props.class.split(/\s+/).filter((name) => name.startsWith("palette-"))
-        : [],
+    normalizeClass(props.class)
+        .split(/\s+/)
+        .filter((name) => name.startsWith("palette-")),
 );
 
 const rootClass = computed(() =>

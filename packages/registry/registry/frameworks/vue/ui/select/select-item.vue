@@ -12,9 +12,14 @@ const props = defineProps<{ value: string; class?: HTMLAttributes["class"] }>();
 
 <template>
     <SelectPrimitive.Item data-slot="select-item" :value="props.value" :class="cn(menu.selectableItem(), props.class)">
-        <SelectPrimitive.ItemIndicator :class="menu.itemIndicator()" data-slot="select-item-indicator">
-            <CheckIcon />
-        </SelectPrimitive.ItemIndicator>
-        <SelectPrimitive.ItemText><slot /></SelectPrimitive.ItemText>
+        <template v-if="$slots.render" #render="scope">
+            <slot name="render" v-bind="scope" />
+        </template>
+        <template #default="scope">
+            <SelectPrimitive.ItemIndicator :class="menu.itemIndicator()" data-slot="select-item-indicator">
+                <CheckIcon />
+            </SelectPrimitive.ItemIndicator>
+            <SelectPrimitive.ItemText><slot v-bind="scope ?? {}" /></SelectPrimitive.ItemText>
+        </template>
     </SelectPrimitive.Item>
 </template>

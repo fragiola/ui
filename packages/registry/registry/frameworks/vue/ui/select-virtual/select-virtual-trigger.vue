@@ -15,7 +15,12 @@ const props = defineProps<{ class?: HTMLAttributes["class"] }>();
         data-slot="select-trigger"
         :class="cn(field.row(), 'field-control flex-row items-center justify-between px-3 py-2', props.class)"
     >
-        <slot />
-        <ChevronDownIcon class="size-icon text-palette-accent/85" />
+        <template v-if="$slots.render" #render="scope">
+            <slot name="render" v-bind="scope" />
+        </template>
+        <template #default="scope">
+            <slot v-bind="scope ?? {}" />
+            <ChevronDownIcon class="size-icon text-palette-accent/85" />
+        </template>
     </SelectPrimitive.Trigger>
 </template>
