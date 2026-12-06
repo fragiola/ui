@@ -5,7 +5,9 @@
 //            mounted — the host keeps the iframe hidden until then
 //   resize   after ready, whenever the content height changes; never for
 //            `layout: "fill"`, whose height is fixed by the manifest; held
-//            back while the frame is promoted, sent once it is back
+//            back while the frame is promoted, sent once it is back in
+//            place (not when the overlay closes: the frame is still at the
+//            promoted viewport then, src/host/overlay-promotion.ts)
 //   overlay  a modal overlay is about to open / has finished closing, and
 //   armed    the stage is pinned for the promoted viewport: overlay
 //            promotion (v1.3 §5.4), driven by src/host/overlay-promotion.ts
