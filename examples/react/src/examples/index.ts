@@ -2936,6 +2936,19 @@ export const examples: Example[] = [
         load: () => import("./project-01.tsx"),
     },
     {
+        id: "project-02",
+        title: "Project 02: Kanban board",
+        description:
+            "A Kanban board on DnD: four columns with their counts and WIP limits, cards sorted and moved across columns by pointer and keyboard, a search and an assignee filter, a card menu, a card added at a column's foot and a dialog to edit one. Narrower than 64rem the columns scroll sideways inside the board, one at a time on a phone.",
+        level: "blocks",
+        order: 24,
+        features: ["Dnd", "DropdownMenu", "Dialog", "TagsInput", "ToggleGroup"],
+        docs: "/docs/blocks/overview",
+        layout: "fill",
+        height: 760,
+        load: () => import("./project-02.tsx"),
+    },
+    {
         id: "communication-01",
         title: "Communication 01: inbox",
         description:

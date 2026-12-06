@@ -4210,6 +4210,78 @@
             ]
         },
         {
+            "name": "project-02",
+            "type": "registry:block",
+            "title": "Project 02",
+            "description": "A sprint's Kanban board on DnD: Backlog, In progress, Review and Done with their counts and work-in-progress limits; cards sorted within a column and moved across columns by pointer and keyboard, every step announced; a card's labels, people (names in tooltips), due date and menu (move to, duplicate, delete with an undo); a search and a people filter; a card added at a column's foot and a dialog to edit one. Narrow, the columns scroll sideways inside the board. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/date-picker",
+                "@fragiola/dialog",
+                "@fragiola/dnd",
+                "@fragiola/dropdown-menu",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-purple",
+                "@fragiola/palette-rose",
+                "@fragiola/palette-surface",
+                "@fragiola/search-field",
+                "@fragiola/tags-input",
+                "@fragiola/toast",
+                "@fragiola/toggle",
+                "@fragiola/toggle-group",
+                "@fragiola/tooltip"
+            ],
+            "dependencies": ["@fragiola/dnd-react@^0.1.2", "lucide-react"],
+            "files": [
+                {
+                    "path": "registry/blocks/project-02/project-02.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-02/project-02.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-02/components/board-column.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-02/components/board-column.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-02/components/board-filters.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-02/components/board-filters.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-02/components/card-dialog.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-02/components/card-dialog.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-02/components/card-menu.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-02/components/card-menu.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-02/components/kanban-card.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/project-02/components/kanban-card.tsx"
+                },
+                {
+                    "path": "registry/blocks/project-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/project-02/data.ts"
+                }
+            ]
+        },
+        {
             "name": "communication-01",
             "type": "registry:block",
             "title": "Communication 01",

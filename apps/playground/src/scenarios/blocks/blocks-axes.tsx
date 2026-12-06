@@ -19,6 +19,7 @@ import { Data01 } from "#/components/blocks/data-01/data-01";
 import { Data02 } from "#/components/blocks/data-02/data-02";
 import { Onboarding01 } from "#/components/blocks/onboarding-01/onboarding-01";
 import { Project01 } from "#/components/blocks/project-01/project-01";
+import { Project02 } from "#/components/blocks/project-02/project-02";
 import { Scheduling01 } from "#/components/blocks/scheduling-01/scheduling-01";
 import { Settings01 } from "#/components/blocks/settings-01/settings-01";
 import { Settings02 } from "#/components/blocks/settings-02/settings-02";
@@ -49,6 +50,7 @@ const BLOCKS: { name: string; Block: ComponentType<{ className?: string }> }[] =
         { name: "data-01", Block: Data01 },
         { name: "data-02", Block: Data02 },
         { name: "project-01", Block: Project01 },
+        { name: "project-02", Block: Project02 },
         { name: "communication-01", Block: Communication01 },
         { name: "communication-02", Block: Communication02 },
         { name: "settings-01", Block: Settings01 },
