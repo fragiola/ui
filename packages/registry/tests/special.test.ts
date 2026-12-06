@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { dock } from "../registry/families/dock";
 import { drag } from "../registry/families/drag";
+import { file } from "../registry/families/file";
 import { foundation } from "../registry/families/foundation";
 import { graph } from "../registry/families/graph";
 import { pivot } from "../registry/families/pivot";
@@ -344,12 +345,66 @@ describe("one design across Special", () => {
             ).toEqual([]);
         }
         // A drop target that owns its geometry: the same box as an outline.
+        for (const [name, member] of Object.entries({
+            "drag.droppable": drag.droppable,
+            "drag.swappable": drag.swappable,
+            "pivot.area": pivot.area,
+            "file.dropZone": file.dropZone,
+        })) {
+            expect(
+                has(
+                    member,
+                    "outline-2",
+                    "-outline-offset-2",
+                    "outline-palette-ring",
+                    "bg-palette-ring/15",
+                ),
+                name,
+            ).toEqual([]);
+        }
+        // The tree that is the target (a drag from another tree, a
+        // keyboard drag) frames itself with the same 2px stroke; it has no
+        // fill, since its rows keep their own.
         expect(
             has(
-                drag.droppable,
+                tree.root,
                 "outline-2",
+                "-outline-offset-2",
                 "outline-palette-ring",
-                "bg-palette-ring/15",
+            ),
+        ).toEqual([]);
+        expect(values(tree.root).has("outline-1")).toBe(false);
+    });
+
+    it("draws the empty drop area as one box: a 1px dashed line, rounded-lg", () => {
+        // Where an item can be dropped into a list with none. A border
+        // where the box is the family's own element, an outline where it is
+        // the app's (`drag.sortableGroup`).
+        expect(
+            has(
+                query.empty,
+                "rounded-lg",
+                "border",
+                "border-dashed",
+                "border-palette-line",
+            ),
+        ).toEqual([]);
+        expect(
+            has(
+                pivot.area,
+                "rounded-lg",
+                "border",
+                "border-dashed",
+                "border-palette-line",
+            ),
+        ).toEqual([]);
+        expect(
+            has(
+                drag.sortableGroup,
+                "rounded-lg",
+                "outline-1",
+                "outline-dashed",
+                "outline-palette-line",
             ),
         ).toEqual([]);
     });
@@ -412,9 +467,12 @@ describe("one design across Special", () => {
             "tree.row": tree.row,
             "schedule.segment": schedule.segment,
             "schedule.timeEvent": schedule.timeEvent,
+            "graph.edgePath": graph.edgePath,
+            "tile.item": tile.item,
         })) {
             expect(has(member, "opacity-50"), name).toEqual([]);
             expect(values(member).has("opacity-60"), name).toBe(false);
+            expect(values(member).has("opacity-40"), name).toBe(false);
         }
     });
 

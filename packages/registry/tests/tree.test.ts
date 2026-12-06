@@ -56,7 +56,6 @@ describe("tree family", () => {
             "expanded",
             "selected",
             "focused",
-            "indeterminate",
             "renaming",
             "loading",
             "load-error",
@@ -77,17 +76,24 @@ describe("tree family", () => {
             ).toBe(true);
         }
         expect(written).toContain("var(--tree-depth)");
-        // A checked box's fill is the foundation's `checked`; a mixed one
-        // takes the same fill.
+        // A checked box's fill and a mixed one's are the foundation's
+        // `checked`, painted by the registry's Checkbox, whose indicator
+        // draws the check and the dash: the family restates neither, and
+        // the part renders the indicator alone.
         const foundation = await readFile(
             path.join(REGISTRY, "families/foundation.ts"),
             "utf-8",
         );
         expect(foundation).toContain("data-checked:bg-palette-ring");
-        expect(classes(tree.checkbox)).toContain(
-            "data-indeterminate:bg-palette-ring",
+        expect(foundation).toContain("data-indeterminate:bg-palette-ring");
+        expect(source).not.toMatch(/data-indeterminate:(?:bg|border|text)-/);
+        expect(Object.keys(tree)).not.toContain("checkbox");
+        const parts = await readFile(
+            path.join(REGISTRY, "ui/tree/parts.tsx"),
+            "utf-8",
         );
-        expect(source).toContain("data-indeterminate");
+        expect(parts).toContain("<CheckboxBox.Indicator />");
+        expect(parts).not.toContain("MinusIcon");
     });
 
     it("shares the Sidebar menu button's row values (S4)", () => {

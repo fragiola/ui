@@ -234,22 +234,11 @@ const columnResizer = tv({
     `,
 });
 
-// The selection check boxes (rowSelection()): the registry's Checkbox,
-// plus the mixed state of "select all" it does not paint — `tree.checkbox`'s
-// values: the `ring` fill and `base` mark of a checked box, a dash for a
-// check. Inline in its cell's line (Checkbox sets no display: a flex row
-// gives it one in a form, a cell's line does not).
-const checkbox = tv({
-    base: `
-        inline-flex align-middle
-        data-indeterminate:border-palette-ring
-        data-indeterminate:bg-palette-ring
-        data-indeterminate:text-palette-base
-    `,
-});
-
-// The mixed box's dash: Checkbox.Indicator's own layout.
-const checkboxDash = tv({ base: "grid place-content-center text-current" });
+// The selection check boxes (rowSelection()): the registry's Checkbox as it
+// is, the mixed state of "select all" included (`foundation.checked` paints
+// it, Checkbox.Indicator draws its dash). Inline in its cell's line (Checkbox
+// sets no display: a flex row gives it one in a form, a cell's line does not).
+const checkbox = tv({ base: "inline-flex align-middle" });
 
 // The header filter (filtering()): the registry's Field frame with Input
 // (rule 3), or the registry's Select trigger, under the column's name. A
@@ -290,7 +279,6 @@ export const sheet = {
     sortPriority,
     columnResizer,
     checkbox,
-    checkboxDash,
     filter,
     filterFrame,
     filterControl,

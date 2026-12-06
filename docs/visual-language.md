@@ -235,11 +235,12 @@ The eleven special components answer the same questions with one value each
 | idea | treatment | where |
 |---|---|---|
 | the grip (a drag handle) | a `size-6` square, the icon secondary, lit `soft` + `contrast` on hover and while held, dimmed while it cannot drag | `foundation.grip`: Grid Layout, DnD, Query Builder |
-| can drag / dragging | the `grab` cursor at rest where it drags, `grabbing` while held | every family that drags |
+| can drag / dragging | the `grab` cursor at rest where it drags, `grabbing` while held; not where a press selects first (an event, a bar, a tree row, a dock tab: architecture §2) | the families that drag |
 | a held item | `shadow-lg`; `scale-102` where its size is no one's geometry (a card, a source, a floating copy) | tile, drag, graph, schedule, timeline, pivot |
-| what it leaves behind | `opacity-50` | DnD's placeholder, a tree row, a calendar event |
+| what it leaves behind | `opacity-50` | DnD's placeholder, a tree row, a calendar event, a Flow edge being reconnected, a card held off its grid |
 | a floating copy | the overlay tier (`foundation.overlay`), or the chip it copies, lifted | Grid Layout, DnD, Pivot Table |
-| the drop box (where it lands, or what it drops into) | a 2px `ring` stroke over `ring/15`, at the radius of what it frames; dashed or solid as each package tells two drops apart (architecture §2) | every family that drops |
+| the drop box (where it lands, or what it drops into) | a 2px `ring` stroke over `ring/15`, at the radius of what it frames; dashed or solid as each package tells two drops apart (architecture §2) | every family that drops, and the file drop zone |
+| the empty drop area (a list with no item) | `rounded-lg`, a 1px dashed `line` | DnD, Query Builder, Pivot Table |
 | the drop line (between two items) | 2px of `ring`, under the pointer | Tree, Query Builder, Pivot Table, Gantt |
 | a selection box | a 1px `ring` stroke over `ring/15` | Flow, Event Calendar |
 | a refused drop | `palette-danger`, a plain class | Grid Layout, DnD, Flow, Gantt |

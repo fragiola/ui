@@ -175,7 +175,7 @@ const ROLES: Record<string, Record<string, Role | readonly Role[]>> = {
         group: "container",
         rules: "item",
         handle: "item",
-        empty: ["item", "container"],
+        empty: "container",
         dropIndicator: "container",
     },
     schedule: {

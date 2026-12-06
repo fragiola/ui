@@ -565,9 +565,19 @@ Differences that remain, each with its reason:
 - **The toggle.** Tree's and Gantt's chevron is `size-4` decoration inside the focused
   row; Pivot Table's is a `size-5` Clickable, since a pivot's row header is a cell whose
   toggle takes the press.
-- **The cursor of an event or a bar.** Calendar events and Gantt bars keep the default
-  cursor: a press selects them first, the drag starts past a threshold, and their resize
-  edges carry their own cursors.
+- **The cursor of an event, a bar, a tree row or a dock tab.** Calendar events and Gantt
+  bars keep the default cursor: a press selects them first, the drag starts past a
+  threshold, and their resize edges carry their own cursors. A tree row (the default
+  cursor) and a dock tab (the pointer of a tab) are the same case: a press selects, so
+  neither shows the grab hand at rest; the tree shows `grabbing` while a row is held.
+- **A drop target that is not a box.** The tree that is the target of a drag (from
+  another tree, or by the keyboard) frames itself with the 2px dashed `ring` outline and
+  no fill, since its rows keep their own. Dockable's border strip lights `soft` while a
+  tab is over it: it is a bar, and the drop indicator already draws the box. Grid
+  Layout's root shows the dashed outline alone: its placeholder shows the landing.
+- **The empty drop area** (a sortable list, a query group or a pivot area with no item)
+  is one box, `rounded-lg` with a 1px dashed `line`: a border where the box is the
+  family's own element, an outline where it is the app's (`drag.sortableGroup`).
 - **Header type.** A column's title (Data Grid, Pivot Table) is `text-sm` in `contrast`;
   a time axis's labels (Event Calendar's weekdays, Gantt's scale) are secondary
   `text-xs`, labels of an axis, not titles. Gantt's list header shares the scale's row,

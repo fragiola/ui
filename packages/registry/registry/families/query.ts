@@ -171,7 +171,7 @@ const not = tv({
 // with secondary text, one tree level in like the list it stands for.
 const empty = tv({
     base: `
-        ms-4 flex flex-wrap items-center gap-2 rounded-md border
+        ms-4 flex flex-wrap items-center gap-2 rounded-lg border
         border-dashed border-palette-line px-3 py-2 text-sm
         text-palette-accent/85
     `,

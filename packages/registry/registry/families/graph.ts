@@ -238,7 +238,7 @@ const edgePath = tv({
         group-focus-visible/edge:stroke-palette-ring
         group-focus-visible/edge:stroke-[3px]
         data-animated:[stroke-dasharray:6_4]
-        data-reconnecting:opacity-40
+        data-reconnecting:opacity-50
     `,
 });
 

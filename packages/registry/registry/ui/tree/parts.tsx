@@ -30,7 +30,6 @@ import {
     ChevronRightIcon,
     CircleAlertIcon,
     LoaderCircleIcon,
-    MinusIcon,
 } from "lucide-react";
 import type * as React from "react";
 import { Clickable } from "#/atoms/clickable";
@@ -227,15 +226,9 @@ function Checkbox<T extends TreeTypes = AnyTypes>({
             }}
             // the box is a span with no tab stop: a press lands on the item
             render={({ tabIndex: _tabIndex, ...box }) => <span {...box} />}
-            className={cn(tree.checkbox(), className)}
+            className={className}
         >
-            {state.indeterminate ? (
-                <span className={tree.checkboxDash()}>
-                    <MinusIcon className={iconSize.buttonSm} />
-                </span>
-            ) : (
-                <CheckboxBox.Indicator />
-            )}
+            <CheckboxBox.Indicator />
         </CheckboxBox.Root>
     );
 }
