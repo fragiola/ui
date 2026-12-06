@@ -15,6 +15,7 @@ import {
 import { PENDING } from "../frameworks-pending";
 import {
     angularSelectorProblems,
+    code,
     coverageProblems,
     frameworkImportProblems,
     type ItemFile,
@@ -454,5 +455,13 @@ export function injectCard() {}`,
             "registry/frameworks/vue/ui/kbd/kbd.tsx is not a Vue source (.vue, .ts)",
             'registry/families/x.ts is shared with every framework and imports "vue", a Vue package',
         ]);
+    });
+
+    it("reads past a line comment that quotes a block comment's opener", () => {
+        expect(
+            code(
+                '// accepts "image/*" files\nfield.row();\n/* gone */ field.body();',
+            ),
+        ).toBe("\nfield.row();\n field.body();");
     });
 });
