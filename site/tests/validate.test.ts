@@ -197,8 +197,8 @@ describe("site/docs", () => {
             "dashboard-01",
             "builder-01",
             "builder-03",
-            "authentication-02",
-            "application-shell-01",
+            "scheduling-02",
+            "project-01",
         ]);
         expect(() => exampleBlock("login-01")).toThrow(
             '"login" is not a category of examples/blocks.ts',
