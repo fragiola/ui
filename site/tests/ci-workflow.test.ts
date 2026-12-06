@@ -43,11 +43,29 @@ describe("the CI workflow", () => {
         );
     });
 
-    it("runs the per-base job on every base of the registry", () => {
-        const listed = workflow().jobs.bases?.strategy?.matrix?.base;
-        expect(listed, "the bases job's matrix").toBeDefined();
-        expect([...(listed ?? [])].sort()).toEqual(
-            BASES.map((base) => base.name).sort(),
+    it.each(["bases", "registry-smoke"])(
+        "runs the %s job on every base of the registry",
+        (name) => {
+            const job = workflow().jobs[name];
+            const listed = job?.strategy?.matrix?.base;
+            expect(listed, `the ${name} job's matrix`).toBeDefined();
+            expect([...(listed ?? [])].sort()).toEqual(
+                BASES.map((base) => base.name).sort(),
+            );
+        },
+    );
+
+    it("installs one base per registry smoke job", () => {
+        const smoke = runs(workflow().jobs["registry-smoke"] ?? {});
+        expect(
+            smoke.filter((run) =>
+                /^pnpm registry:smoke --base \$\{\{ matrix\.base \}\}$/.test(
+                    run,
+                ),
+            ),
+        ).toHaveLength(1);
+        expect(runs(workflow().jobs.checks ?? {}).join("\n")).not.toContain(
+            "registry:smoke",
         );
     });
 

@@ -60,8 +60,28 @@ jobs:
 
       - run: pnpm build
 
-      # Every item of every base, installed with the real shadcn CLI offline.
-      - run: pnpm registry:smoke
+  # Every item of this base, installed with the real shadcn CLI offline into
+  # its four scaffolds at once.
+  registry-smoke:
+    name: Registry smoke (${{ matrix.base }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        base: [primitives, base]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm registry:smoke --base ${{ matrix.base }}
 
   bases:
     name: Bases (${{ matrix.base }} ${{ matrix.shard }}/5)
@@ -118,7 +138,7 @@ jobs:
   trigger-www-build:
     name: Trigger www build
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [checks, bases, site-export]
+    needs: [checks, bases, registry-smoke, site-export]
     runs-on: ubuntu-latest
     env:
       WWW_DISPATCH_TOKEN: ${{ secrets.WWW_DISPATCH_TOKEN }}
