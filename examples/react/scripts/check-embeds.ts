@@ -11,8 +11,9 @@ import {
     baseOutputDir,
 } from "../../../packages/registry/bases.ts";
 import { THEMES } from "../../gallery.ts";
+import { inShard, parseShard } from "./shard.ts";
 
-// `pnpm check:embeds [--width <px>] [--floors] [--screenshots <dir>] [id…]`
+// `pnpm check:embeds [--width <px>] [--floors] [--screenshots <dir>] [--shard <n>/<N>] [id…]`
 //
 // Builds the embed app under a real base (/ui/embed/react/), hosts every
 // example in an iframe the way the site does, and checks what the contract
@@ -41,6 +42,8 @@ import { THEMES } from "../../gallery.ts";
 // --screenshots write one PNG per example and theme, and one per open
 //               popup, for a human to look at
 // --width       the frame's width (default 720, the docs column)
+// --shard n/N   check only the n-th of N round-robin slices of the examples
+//               selected (scripts/shard.ts); CI runs one shard per job
 //
 // Needs a Chromium: `pnpm exec playwright install chromium`.
 const APP = path.resolve(import.meta.dirname, "..");
@@ -55,8 +58,10 @@ const { values, positionals } = parseArgs({
         screenshots: { type: "string" },
         // The docs column is about 720px wide; the gallery's stage is wider.
         width: { type: "string", default: "720" },
+        shard: { type: "string" },
     },
 });
+const SHARD = parseShard(values.shard);
 const WIDTH = Number(values.width);
 // A frame tall enough that every popup opens where it wants to.
 const ROOM = 1400;
@@ -2096,8 +2101,13 @@ async function contentHeight(page: Page): Promise<number> {
     return resizes.at(-1)?.height ?? 0;
 }
 
-const selected = manifest.examples.filter(
-    (e) => positionals.length === 0 || positionals.includes(e.id),
+// Every later pass (weekdays, block widths, promotion) checks a subset of
+// these, so a shard owns each of its examples' checks.
+const selected = inShard(
+    manifest.examples.filter(
+        (e) => positionals.length === 0 || positionals.includes(e.id),
+    ),
+    SHARD,
 );
 const floors: string[] = [];
 
@@ -4823,4 +4833,6 @@ if (problems.length) {
     for (const problem of problems) console.error(`  ✗ ${problem}`);
     process.exit(1);
 }
-console.log(`\n${selected.length} examples pass in the frame.`);
+console.log(
+    `\n${selected.length} examples pass in the frame${SHARD ? ` (shard ${SHARD.index}/${SHARD.total})` : ""}.`,
+);
