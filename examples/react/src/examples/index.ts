@@ -2917,6 +2917,25 @@ export const examples: Example[] = [
         load: () => import("./data-02.tsx"),
     },
     {
+        id: "project-01",
+        title: "Project 01: roadmap",
+        description:
+            "A project's roadmap on the Gantt chart: phases, tasks and milestones with owners, progress and links, bars to move, resize and link by pointer and keyboard, a zoom by day, week or month, the critical path on a toggle and a details drawer. Narrower than 40rem the list keeps only the task names.",
+        level: "blocks",
+        order: 23,
+        features: [
+            "Gantt",
+            "SegmentedControl",
+            "Drawer",
+            "Combobox",
+            "DateRangePicker",
+        ],
+        docs: "/docs/blocks/overview",
+        layout: "fill",
+        height: 760,
+        load: () => import("./project-01.tsx"),
+    },
+    {
         id: "communication-01",
         title: "Communication 01: inbox",
         description:
