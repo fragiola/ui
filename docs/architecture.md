@@ -774,7 +774,7 @@ component behaves the same full-page, in an iframe or in any box it is put in.
 Fragiola publishes a registry in **shadcn's format**, consumed by their CLI:
 
 ```json
-{ "registries": { "@fragiola": { "url": "https://fragiola.dev/r/{name}.json" } } }
+{ "registries": { "@fragiola": { "url": "https://fragiola.com/r/{name}.json" } } }
 ```
 
 ```
@@ -811,7 +811,7 @@ so the base is the registry's only dimension.
   `registry/bases/<base>/<its path>` (`registry/bases/primitives/ui/dialog.tsx`).
   Families, styles, palettes, lib, hooks and the special components stay shared, so
   the "duplicated components" answer holds. shadcn copies every component, example
-  and block per base; here about 30 files are.
+  and block per base; here only the files that wrap a primitive are.
 - **One registry.json, every base.** Items name a file by its logical path
   (`registry/ui/dialog.tsx`). The build writes every item once per base, reading the
   base's copy and adding the base's package to the item's `dependencies`. The
@@ -822,8 +822,11 @@ so the base is the registry's only dimension.
   base's own parts. Classes, families and `data-slot` names never differ. A base
   library is never changed to match another, which is what lets Radix and React Aria
   join later. Each base's adapter is `lib/base.ts` (the `base` item): one set of names
-  (`DirectionProvider`, `CollapsiblePrimitive`, `PrimitiveProps`, `RenderComponentProps`,
-  `POSITIONER_DEFAULTS`, `controlText`), one implementation per base.
+  (`DirectionProvider`, `useDirection`, `useRender`, `CollapsiblePrimitive`,
+  `PrimitiveProps`, `RenderComponentProps`, `POSITIONER_DEFAULTS`, `controlText`), one
+  implementation per base. A component that needs the base's hooks and no primitive
+  (the sidebar: `useRender` for its polymorphic parts, `useDirection` for its side)
+  takes them from the adapter and stays one shared file.
 - **A component only Fragiola Primitives has is primitives-backed.** A component Base UI
   also has is a per-base file pair, as above. One Base UI lacks (a segmented control, a
   password input, ...) is **one shared file that imports `@fragiola/primitives-react` on

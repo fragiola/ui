@@ -1,7 +1,5 @@
 "use client";
 
-import { useDirection } from "@base-ui/react/direction-provider";
-import { useRender } from "@base-ui/react/use-render";
 import { PanelLeftIcon } from "lucide-react";
 import * as React from "react";
 import { tv, type VariantProps } from "tailwind-variants";
@@ -10,6 +8,7 @@ import { Clickable } from "#/atoms/clickable";
 import { Input } from "#/atoms/fields";
 import { foundation } from "#/families/foundation";
 import { menu } from "#/families/menu";
+import { type RenderComponentProps, useDirection, useRender } from "#/lib/base";
 import { cn } from "#/lib/cn";
 import { Drawer } from "#/ui/drawer";
 import { Field } from "#/ui/field";
@@ -17,7 +16,7 @@ import { Separator } from "#/ui/separator";
 import { Skeleton } from "#/ui/skeleton";
 import { Tooltip } from "#/ui/tooltip";
 
-// Sidebar — the app shell's navigation column. Base UI has no sidebar
+// Sidebar — the app shell's navigation column. Neither base has a sidebar
 // primitive, so this component is a RECOMBINATION: the behaviour comes from
 // primitives that already sit behind Fragiola components (Drawer on mobile,
 // Tooltip in icon mode, useRender for polymorphic parts), and the appearance
@@ -86,7 +85,7 @@ import { Tooltip } from "#/ui/tooltip";
 // ─── SIDE IS LOGICAL ────────────────────────────────────────────────────────
 // `side="start" | "end"` (rule 6). The desktop layout flips on its own with
 // logical properties. The Drawer's `side` is physical, so the mobile edge is
-// resolved against the reading direction Base UI reads (DirectionProvider).
+// resolved against the reading direction the base reads (DirectionProvider).
 
 const SIDEBAR_WIDTH = "16rem";
 const SIDEBAR_KEYBOARD_SHORTCUT = "b";
@@ -639,7 +638,7 @@ function SidebarGroupLabel({
     className,
     render,
     ...props
-}: useRender.ComponentProps<"div">) {
+}: RenderComponentProps<"div">) {
     return useRender({
         defaultTagName: "div",
         render,
@@ -757,7 +756,7 @@ function SidebarMenuButton({
     tooltip,
     className,
     ...props
-}: useRender.ComponentProps<"button"> &
+}: RenderComponentProps<"button"> &
     VariantProps<typeof menuButton> & {
         /** The current page: `data-active`, lit and weighted. */
         isActive?: boolean;
@@ -927,7 +926,7 @@ function SidebarMenuSubButton({
     isActive = false,
     className,
     ...props
-}: useRender.ComponentProps<"a"> &
+}: RenderComponentProps<"a"> &
     VariantProps<typeof menuSubButton> & {
         /** The current page: `data-active`, lit and weighted. */
         isActive?: boolean;

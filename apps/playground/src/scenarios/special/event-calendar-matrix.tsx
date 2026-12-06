@@ -1,4 +1,7 @@
-import type { CalendarEventJson } from "@fragiola/calendar-react";
+import type {
+    CalendarEventJson,
+    CalendarSettingsJson,
+} from "@fragiola/calendar-react";
 import { EventCalendar } from "#/components/ui/event-calendar";
 
 // The same calendar under each condition, beside the default, as a week
@@ -85,6 +88,11 @@ const frames: {
     { label: "motion none", attrs: { "data-motion": "none" } },
 ];
 
+// The week starts on Monday, the day the events are counted from. Without
+// it the first day comes from the locale, and where that is Sunday the week
+// shown on a Sunday is the one after the events.
+const SETTINGS: CalendarSettingsJson = { firstDayOfWeek: 1 };
+
 export default function EventCalendarMatrix() {
     return (
         <div className="grid w-[80rem] max-w-full grid-cols-1 gap-6 lg:grid-cols-2">
@@ -100,11 +108,13 @@ export default function EventCalendarMatrix() {
                     <EventCalendar.Template.Simple
                         defaultEvents={EVENTS}
                         defaultView="week"
+                        settings={SETTINGS}
                         className={`h-[26rem] ${className ?? ""}`}
                     />
                     <EventCalendar.Template.Simple
                         defaultEvents={EVENTS}
                         defaultView="month"
+                        settings={SETTINGS}
                         className={`h-[26rem] ${className ?? ""}`}
                     />
                 </figure>

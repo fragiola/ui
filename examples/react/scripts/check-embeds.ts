@@ -3560,6 +3560,59 @@ const BLOCK_USES: Record<
     },
 };
 
+// ─── Any weekday ────────────────────────────────────────────────────────────
+//
+// An example whose sample data is "this week" reads the clock, so what it
+// shows depends on the day the check runs. Each one is opened again with the
+// browser's clock on every day of one week (2026-12-06 is a Sunday) and must
+// draw its timed events on all seven: a week that starts on another day than
+// the one the events are anchored on is empty one day in seven.
+const WEEKDAY_EXAMPLES: Record<string, number> = { "event-calendar": 4 };
+const WEEK_OF_DAYS = [
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+];
+
+for (const example of selected.filter((e) => e.id in WEEKDAY_EXAMPLES)) {
+    const say = (problem: string) =>
+        problems.push(`${example.id} (weekdays): ${problem}`);
+    const least = WEEKDAY_EXAMPLES[example.id] ?? 1;
+    for (const day of WEEK_OF_DAYS) {
+        const page = await browser.newPage({
+            viewport: { width: WIDTH + 80, height: ROOM + 100 },
+        });
+        try {
+            const now = new Date(`${day}T10:00:00`);
+            await page.clock.setFixedTime(now);
+            const frame = await open(page, example.id, example.height, {
+                theme: "light",
+            });
+            const drawn = await frame
+                .locator("[data-slot=event-calendar-time-event]")
+                .count();
+            if (drawn < least) {
+                const weekday = now.toLocaleDateString("en-US", {
+                    weekday: "long",
+                });
+                say(
+                    `on a ${weekday} (${day}) the week draws ${drawn} timed events, fewer than ${least}`,
+                );
+            }
+        } catch (error) {
+            say(error instanceof Error ? error.message : String(error));
+        }
+        await page.close();
+    }
+    console.log(
+        `${problems.some((p) => p.startsWith(`${example.id} (weekdays):`)) ? "✗" : "✓"} ${example.id} (weekdays)`,
+    );
+}
+
 for (const example of selected.filter((e) => e.level === "blocks")) {
     const say = (problem: string) =>
         problems.push(`${example.id} (widths): ${problem}`);

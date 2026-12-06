@@ -58,7 +58,7 @@ against the user's `components.json` aliases:
 Stylesheets use a relative target (`styles/…`), which the CLI places under
 `src/` when the project has one. `~/` is the project root, not the source
 root — in a project with `src/` it writes outside it — so the build rejects
-it.
+it, except for static files under `~/public/`.
 
 The placement must match the import rewrite in `scripts/build-registry.ts`
 (`#/atoms/` → `@/components/atoms/`, …): a file anywhere else installs

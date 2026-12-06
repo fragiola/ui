@@ -110,11 +110,12 @@ wherever your aliases point.
 ## Wire the CSS
 
 The CLI writes `styles/global.css` and each palette as a separate file; it
-does not edit your CSS entry. Import them once, after Tailwind — paths are
-relative to your entry, here a Next app's `src/app/globals.css`:
+does not edit your CSS entry. Import them once — paths are relative to your
+entry, here a Next app's `src/app/globals.css`. `global.css` brings Tailwind
+itself (its first line is `@import "tailwindcss";`), so the entry does not
+import it again: a second import emits Tailwind's base styles twice.
 
 ```css
-@import "tailwindcss";
 @import "../styles/global.css";
 @import "../styles/palettes/surface.css";
 @import "../styles/palettes/raised.css";
