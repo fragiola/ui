@@ -2807,6 +2807,14 @@ const BLOCK_USES: Record<
             .first()
             .evaluate((el) => el.getBoundingClientRect().width);
         if (filled < 1) found.push("the sprint's progress bars are empty");
+        const team = frame.getByRole("navigation", { name: "Team pages" });
+        await team.getByRole("button", { name: "Page 2" }).click();
+        const cell = (name: string) =>
+            frame.getByRole("cell", { name, exact: true }).count();
+        if (!(await cell("RP Radia Perlman")))
+            found.push("the team table's second page is not shown");
+        if (await cell("GH Grace Hopper"))
+            found.push("the team table's first page stays shown");
         return found;
     },
     "builder-01": async (page, frame) => {
@@ -3443,11 +3451,31 @@ const BLOCK_USES: Record<
         await page.waitForTimeout(800);
         if (!(await frame.getByText("Visa ending in 1111").isVisible()))
             found.push("a saved card does not replace the one shown");
-        // Invoices: one downloaded.
+        // Invoices: one downloaded, then the next page.
         await frame.getByRole("button", { name: "Download INV-2048" }).click();
         await page.waitForTimeout(600);
         if (!(await toastTitles(frame)).includes("Invoice downloaded"))
             found.push("a download ends in no toast");
+        const pages = frame.getByRole("navigation", { name: "Invoice pages" });
+        const next = pages.getByRole("button", { name: "Go to next page" });
+        await next.click();
+        if (!(await frame.getByText("INV-1822").isVisible()))
+            found.push("the invoices' next page is not shown");
+        await next.click();
+        await page.keyboard.press("Enter");
+        if (
+            (await pages
+                .getByRole("button", { name: "Page 3" })
+                .getAttribute("aria-current")) !== "page" ||
+            (await next.getAttribute("aria-disabled")) !== "true"
+        )
+            found.push("the invoices' pages do not stop at the last one");
+        if (
+            !(await next.evaluate(
+                (button) => button === document.activeElement,
+            ))
+        )
+            found.push("the focus leaves Next at the last page");
         return found;
     },
     "onboarding-01": async (page, frame) => {

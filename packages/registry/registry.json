@@ -3772,7 +3772,7 @@
             "name": "dashboard-02",
             "type": "registry:block",
             "title": "Dashboard 02",
-            "description": "Operations at a glance: the services' load as meters, the sprint's goals as progress bars, tabs over the week's throughput, latency and error charts, the activity feed and the team in a table. A block, the same files on every base.",
+            "description": "Operations at a glance: the services' load as meters, the sprint's goals as progress bars, tabs over the week's throughput, latency and error charts, the activity feed and the team in a paginated table. A block, the same files on every base.",
             "registryDependencies": [
                 "@fragiola/avatar",
                 "@fragiola/badge",
@@ -3781,6 +3781,7 @@
                 "@fragiola/clickable",
                 "@fragiola/cn",
                 "@fragiola/meter",
+                "@fragiola/pagination",
                 "@fragiola/palette-blue",
                 "@fragiola/palette-green",
                 "@fragiola/palette-orange",
@@ -4361,7 +4362,7 @@
             "name": "settings-02",
             "type": "registry:block",
             "title": "Settings 02",
-            "description": "Billing: the plans as radio cards (a switch confirmed by a toast), the usage against the plan as meters, the card on file with an edit dialog (a validated form) and the invoices in a table, each downloadable. A block, the same files on every base.",
+            "description": "Billing: the plans as radio cards (a switch confirmed by a toast), the usage against the plan as meters, the card on file with an edit dialog (a validated form) and a year of invoices in a paginated table, each downloadable. A block, the same files on every base.",
             "registryDependencies": [
                 "@fragiola/badge",
                 "@fragiola/card",
@@ -4373,6 +4374,7 @@
                 "@fragiola/foundation",
                 "@fragiola/input",
                 "@fragiola/meter",
+                "@fragiola/pagination",
                 "@fragiola/palette-green",
                 "@fragiola/palette-neutral",
                 "@fragiola/palette-orange",

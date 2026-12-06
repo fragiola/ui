@@ -78,6 +78,7 @@ export type Invoice = {
     status: "Paid" | "Due";
 };
 
+// A year of invoices, newest first: more than a page of the table.
 export const INVOICES: Invoice[] = [
     {
         id: "INV-2048",
@@ -103,6 +104,62 @@ export const INVOICES: Invoice[] = [
     {
         id: "INV-1876",
         date: "Aug 1, 2026",
+        plan: "Starter",
+        amount: 0,
+        status: "Paid",
+    },
+    {
+        id: "INV-1822",
+        date: "Jul 1, 2026",
+        plan: "Starter",
+        amount: 0,
+        status: "Paid",
+    },
+    {
+        id: "INV-1769",
+        date: "Jun 1, 2026",
+        plan: "Starter",
+        amount: 0,
+        status: "Paid",
+    },
+    {
+        id: "INV-1715",
+        date: "May 1, 2026",
+        plan: "Starter",
+        amount: 0,
+        status: "Paid",
+    },
+    {
+        id: "INV-1660",
+        date: "Apr 1, 2026",
+        plan: "Starter",
+        amount: 0,
+        status: "Paid",
+    },
+    {
+        id: "INV-1604",
+        date: "Mar 1, 2026",
+        plan: "Starter",
+        amount: 0,
+        status: "Paid",
+    },
+    {
+        id: "INV-1551",
+        date: "Feb 1, 2026",
+        plan: "Starter",
+        amount: 0,
+        status: "Paid",
+    },
+    {
+        id: "INV-1499",
+        date: "Jan 1, 2026",
+        plan: "Starter",
+        amount: 0,
+        status: "Paid",
+    },
+    {
+        id: "INV-1446",
+        date: "Dec 1, 2025",
         plan: "Starter",
         amount: 0,
         status: "Paid",
