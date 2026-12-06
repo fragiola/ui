@@ -10,8 +10,8 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { BLOCKS, exampleBlock } from "../../examples/blocks.ts";
-import { LEVELS, THEMES } from "../../examples/gallery.ts";
+import { BLOCKS, exampleBlock } from "../../examples/shared/src/meta/blocks.ts";
+import { LEVELS, THEMES } from "../../examples/shared/src/meta/gallery.ts";
 import { PROJECT } from "../scripts/project.ts";
 import {
     type DocsConfig,
@@ -201,7 +201,7 @@ describe("site/docs", () => {
             "project-01",
         ]);
         expect(() => exampleBlock("login-01")).toThrow(
-            '"login" is not a category of examples/blocks.ts',
+            '"login" is not a category of examples/shared/src/meta/blocks.ts',
         );
     });
 });

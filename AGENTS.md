@@ -98,6 +98,34 @@ the others at `r/<base>/`. Do not "fix" these:
   server per base behind a proxy on its port, each at its base's path, so
   fragiola.com's dev server switches base too.
 
+## Frameworks
+
+`packages/registry/frameworks.ts` lists the frameworks: React (the default, at `r/`,
+with its bases), Vue (`r/vue/`) and Angular (`r/angular/`), on Fragiola Primitives
+only (architecture §5, "Frameworks"). Do not "fix" these:
+
+- A framework's own file lives at `registry/frameworks/<framework>/<logical path>`;
+  a file with no framework in it stays shared. The framework's manifest
+  (`registry/frameworks/<framework>/registry.json`) lists its items with React's names
+  and `registryDependencies`, every file with a relative target (`components/ui/…`,
+  never `@ui/…`). A ported item leaves `frameworks-pending.ts` in the same change; a
+  new React item is ported or joins every framework's pending list.
+- Vue: SFC parts reached through the item's `index.ts`, `class` declared and merged
+  with `cn(…, props.class)`, `as` and the `#render` slot for React's `render`, no
+  `.vue` basename equal to a module another file imports (shadcn-vue re-resolves
+  imports by basename). Angular: directives on the consumer's element with
+  `[fui<ClassName>]` selectors, a SCREAMING_SNAKE array per namespace,
+  `input(…, { alias: "class" })` merged with `cn()` on the host, primitives composed
+  through `hostDirectives`. Classes, families and `data-slot` names are React's; a
+  public name that differs on purpose is an `IDIOMS` entry with its reason.
+- Each framework's examples are `examples/<framework>/src/examples/<id>.<ext>`, at
+  React's ids; they render pixel-identical to React's (light, dark, RTL, every
+  design axis level). `examples/shared` holds the gallery metadata, the host
+  messages, the theme, overlay promotion and the manifest and `check:embeds`
+  scripts, which take the framework from the app they run in.
+- The export does not declare Vue or Angular yet (E8, ui#283): `site:export` builds
+  React only.
+
 ## Secondary text
 
 The most-used token in the shadcn baseline (`muted-foreground`, 44 occurrences)
@@ -120,14 +148,14 @@ Apply this value uniformly, including to placeholders.
 a theme / direction / design-axes toolbar and the source beside the stage. It shows
 two things, which are not interchangeable:
 
-- **Examples** live in `examples/react/src/examples` and are listed in its
-  `index.ts`. They are public: the docs embed them (fragiola/www `CONTRACT.md`
+- **Examples** live in `examples/react/src/examples` (`<id>.tsx`) and are listed,
+  for every framework, in `examples/shared/src/meta/examples.ts`. They are public: the docs embed them (fragiola/www `CONTRACT.md`
   §5; a block's is on the Blocks page instead), `site:export` ships them, and
   readers copy them verbatim.
 - **Scenarios** live in `apps/playground/src/scenarios/<level>/<id>.tsx`. They
   are dev-only (edge cases, full variant matrices, animation comparisons) and
   never shipped. A file is all it takes: `<level>` is a level of
-  `examples/gallery.ts`, `<id>` is kebab-case, and the module has **only a
+  `examples/shared/src/meta/gallery.ts`, `<id>` is kebab-case, and the module has **only a
   default export** (anything else costs Fast Refresh);
   `tests/scenarios.test.ts` enforces it.
 
@@ -159,7 +187,7 @@ and again at the largest density and type scale, the data grid's pager in view),
 generator on the hues where it is hardest.
 
 When a scenario becomes something readers should see, it becomes an example,
-with its entry in `examples/react/src/examples/index.ts`. A scenario is never
+with its entry in `examples/shared/src/meta/examples.ts`. A scenario is never
 linked from the docs.
 
 **Blocks** are whole screens made of registry items (a sign-in page, an app
@@ -169,13 +197,13 @@ rules B1–B6). Each has one example of level `blocks`,
 `examples/react/src/examples/<name>.tsx`, that only mounts it: the manifest
 shows the block's files after it, and `check:embeds` renders it at 375, 768
 and 1280px and uses its controls. Readers see blocks on fragiola.com's Blocks
-page (`/ui/blocks/`, contract v1.9), not in the gallery: `examples/blocks.ts`
+page (`/ui/blocks/`, contract v1.9), not in the gallery: `examples/shared/src/meta/blocks.ts`
 declares its categories (in chip order) and featured blocks, `site:export`
 writes it to `project.json` `blocks`, and the manifest gives each block
 example `block: { category, item }` from its id (`<category>-<nn>`). The docs
 keep one page, `site/docs/blocks/overview.mdx`, linking `/blocks` and each
 `/blocks/<category>`. A new block joins `scenarios/blocks/blocks-axes.tsx`
-and the overview's table; a new category is declared in `examples/blocks.ts`.
+and the overview's table; a new category is declared in `examples/shared/src/meta/blocks.ts`.
 
 **Two examples are fragiola.com's home page.** `component-showcase` is the
 landing's showcase (`site/docs/index.mdx`, right after the Hero), and www's
@@ -198,7 +226,7 @@ neither scrolling (`check:embeds` holds it). Keep both ids.
 **A modal example covers the site's page.** On fragiola.com a Dialog, an
 AlertDialog or a Drawer opened in an example (the Sidebar's mobile Drawer too)
 is promoted over the whole page, not kept inside the example's frame
-(fragiola/www `CONTRACT.md` v1.3 §5.4). `examples/react/src/host/overlay-promotion.ts`
+(fragiola/www `CONTRACT.md` v1.3 §5.4). `examples/shared/src/host/overlay-promotion.ts`
 holds the trigger's click until the frame covers the site's viewport, pins the
 stage where it was, and lets the frame go back once the exit animation has
 ended. It keys off the registry's `data-slot` names, so neither the components
@@ -209,14 +237,15 @@ gives them room. `check:embeds` checks both.
 ## CI
 
 `.github/workflows/ci.yml` (its comment header describes every job) runs on pull requests and on
-a manual run: Checks (Biome, `typecheck`, `test`, `build`), Bases, Registry smoke and Site export.
+a manual run: Checks (Biome, `typecheck`, `test`, `build`), Bases, Frameworks, Registry smoke
+(one per base, and Vue's) and Site export.
 A push to `main` runs no tests, only the Trigger www build job (main is what its PR tested;
 `guidelines/repository.md#ci`). Until Epic #255 a run took ~16 min, almost all of it
 `check:embeds` (~16 min per base, one example at a time) and the smoke test (~5 min in Checks);
 both are now spread over jobs:
 
 - **Bases** is a matrix of base × shard: `check:embeds --shard n/5` checks a round-robin fifth
-  of the examples (`examples/react/scripts/shard.ts`). Run one shard locally with
+  of the examples (`examples/shared/scripts/shard.ts`). Run one shard locally with
   `FRAGIOLA_BASE=base pnpm --filter examples-react check:embeds --shard 2/5`. Changing the
   count changes the `shard:` list and the `/5` together; raise it when the slowest shard passes
   about 4 min (a shard costs ~30–45 s of container start and install). Never run several pages
@@ -245,4 +274,7 @@ both are now spread over jobs:
 | `pnpm registry:smoke [--base <base>]` | install every registry item of every base (or of one) with the real shadcn CLI |
 | `pnpm site:export --base /ui --out <dir>` | the export fragiola.com builds from, every base included, validated against its contract (v1.9, fragiola/www `CONTRACT.md`) |
 | `pnpm site:dev --base /ui --port <n>` | the examples app of every base with hot reload, for fragiola.com's dev server (a proxy on `<n>`, one Vite server per base on the next ports) |
+| `pnpm --filter examples-vue typecheck` / `examples-angular typecheck` | the framework's registry sources and examples with its own checker (vue-tsc; ngc, strict templates) |
+| `pnpm --filter examples-vue build && pnpm --filter examples-vue check:embeds` | the Vue embed app and its examples in a real iframe (the same for `examples-angular`) |
+| `pnpm registry:smoke --framework vue` | install every Vue item with the real shadcn-vue CLI into a Vite + Vue project, then vue-tsc and vite build it |
 | `pnpm --filter examples-react check:embeds [--shard n/N]` | every example (or a shard of them) in a real iframe, as a v1.2 host shows it, and every modal example promoted by a v1.3 host (needs `playwright install chromium` locally; CI runs it in Playwright's image, see `.github/workflows/ci.yml`) |

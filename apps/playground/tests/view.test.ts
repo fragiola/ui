@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { THEMES } from "../../../examples/gallery.ts";
+import { THEMES } from "../../../examples/shared/src/meta/gallery.ts";
 import { AXES, AXIS_NAMES, DEFAULT_AXES } from "../src/axes.ts";
 import { parseView, toSearch, type View } from "../src/view.ts";
 

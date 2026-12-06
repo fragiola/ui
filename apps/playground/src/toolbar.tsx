@@ -1,6 +1,6 @@
 import { BASE, BASES } from "virtual:registry-bases";
 import { Clickable } from "#/components/atoms/clickable";
-import { LEVELS, THEMES } from "../../../examples/gallery.ts";
+import { LEVELS, THEMES } from "../../../examples/shared/src/meta/gallery.ts";
 import { AXES, AXIS_NAMES, type AxisName } from "./axes";
 import type { Entry } from "./catalog";
 import { DIRECTIONS, type View } from "./view";

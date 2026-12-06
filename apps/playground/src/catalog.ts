@@ -1,6 +1,9 @@
 import type { ComponentType } from "react";
-import { LEVELS, type LevelId } from "../../../examples/gallery.ts";
 import { examples } from "../../../examples/react/src/examples/index.ts";
+import {
+    LEVELS,
+    type LevelId,
+} from "../../../examples/shared/src/meta/gallery.ts";
 import type { ItemRef, Kind } from "./view.ts";
 
 // Everything the playground can show, read where it lives, grouped by the

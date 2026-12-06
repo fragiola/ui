@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { BASES } from "../../packages/registry/bases.ts";
+import { OTHER_FRAMEWORKS } from "../../packages/registry/frameworks.ts";
 
 const root = join(import.meta.dirname, "../..");
 const read = (path: string) => readFileSync(join(root, path), "utf8");
@@ -54,6 +55,26 @@ describe("the CI workflow", () => {
             );
         },
     );
+
+    // The other frameworks are served on Fragiola Primitives only (contract
+    // v1.10 §7): one job each, building its embed app and checking it.
+    it("runs the frameworks job on every other framework of the registry", () => {
+        const job = workflow().jobs.frameworks;
+        const listed = job?.strategy?.matrix?.framework;
+        expect([...(listed ?? [])].sort()).toEqual(
+            OTHER_FRAMEWORKS.map((framework) => framework.name).sort(),
+        );
+        const app = "pnpm --filter examples-$" + "{{ matrix.framework }}";
+        const commands = runs(job ?? {});
+        expect(commands).toContain(`${app} build`);
+        expect(commands).toContain(`${app} check:embeds`);
+    });
+
+    it("installs the Vue registry with shadcn-vue in its own smoke job", () => {
+        expect(runs(workflow().jobs["registry-smoke-vue"] ?? {})).toContain(
+            "pnpm registry:smoke --framework vue",
+        );
+    });
 
     // A push to main runs only the www trigger (guidelines/repository.md#ci):
     // main is what its pull request tested.

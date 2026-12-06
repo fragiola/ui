@@ -1,4 +1,4 @@
-import { BLOCKS } from "../../examples/blocks.ts";
+import { BLOCKS } from "../../examples/shared/src/meta/blocks.ts";
 import { BASES } from "../../packages/registry/bases.ts";
 import { CONTRACT, type ProjectJson } from "./validate.ts";
 
@@ -42,7 +42,7 @@ export const PROJECT: ProjectJson = {
         ...(isDefault ? { default: true } : {}),
     })),
     // v1.9: the Blocks page, /ui/blocks/ and /ui/blocks/<category>/
-    // (examples/blocks.ts); the blocks are the manifest's examples with a
+    // (examples/shared/src/meta/blocks.ts); the blocks are the manifest's examples with a
     // `block` (§5.3)
     blocks: BLOCKS,
 };

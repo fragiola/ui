@@ -1,0 +1,29 @@
+{
+    // TypeScript 6.0.3, pinned in this app only: vue-tsc (the SFC checker)
+    // does not run on TypeScript 7 yet, which the rest of the workspace uses
+    // (as fragiola/primitives' examples/vue). `pnpm typecheck` here runs
+    // vue-tsc over the examples and the registry's Vue sources
+    // (packages/registry/scripts/typecheck-frameworks.ts).
+    "extends": "../../tsconfig.json",
+    "compilerOptions": {
+        "jsx": "preserve",
+        "paths": {
+            "#/components/*": [
+                "../../packages/registry/registry/frameworks/vue/*",
+                "../../packages/registry/registry/*"
+            ],
+            "#/*": [
+                "../../packages/registry/registry/frameworks/vue/*",
+                "../../packages/registry/registry/*"
+            ]
+        },
+        "types": ["node", "vite/client"]
+    },
+    "include": [
+        "src/**/*.ts",
+        "src/**/*.vue",
+        "../../packages/registry/registry/frameworks/vue/**/*.ts",
+        "../../packages/registry/registry/frameworks/vue/**/*.vue",
+        "vite.config.ts"
+    ]
+}

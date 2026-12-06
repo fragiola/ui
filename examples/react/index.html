@@ -8,8 +8,8 @@
         <title>Fragiola UI — examples</title>
         <script>
             // Before first paint (contract §5.1): the same mapping as
-            // src/theme.ts, which owns the theme afterwards. The theme list is
-            // injected from examples/gallery.ts at build time.
+            // examples/shared/src/theme/theme.ts, which owns the theme afterwards. The theme list is
+            // injected from examples/shared/src/meta/gallery.ts at build time.
             (() => {
                 const themes = __EXAMPLE_THEMES__;
                 const name = new URLSearchParams(location.search).get("theme");

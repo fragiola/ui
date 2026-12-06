@@ -1,7 +1,7 @@
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { promoteOverlays } from "../host/overlay-promotion";
-import { keepNavigationInPlace } from "../navigation";
+import { keepNavigationInPlace } from "../../../shared/src/embed/navigation.ts";
+import { promoteOverlays } from "../../../shared/src/host/overlay-promotion.ts";
 import { applyDesign } from "./design/apply-design";
 import {
     INITIAL,

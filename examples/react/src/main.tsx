@@ -1,10 +1,10 @@
 import { lazy, StrictMode, Suspense, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
+import { announceReady } from "../../shared/src/embed/messages.ts";
+import { keepNavigationInPlace } from "../../shared/src/embed/navigation.ts";
+import { promoteOverlays } from "../../shared/src/host/overlay-promotion.ts";
+import { syncTheme } from "../../shared/src/theme/theme.ts";
 import { type Example, examples } from "./examples";
-import { promoteOverlays } from "./host/overlay-promotion";
-import { announceReady } from "./messages";
-import { keepNavigationInPlace } from "./navigation";
-import { syncTheme } from "./theme";
 import "./styles.css";
 
 // `index.html?id=<id>&theme=<name>` renders that example alone, filling the

@@ -1,5 +1,5 @@
-import { resolveTheme } from "../../../examples/gallery.ts";
-import { applyTheme } from "../../../examples/react/src/theme.ts";
+import { resolveTheme } from "../../../examples/shared/src/meta/gallery.ts";
+import { applyTheme } from "../../../examples/shared/src/theme/theme.ts";
 import { AXES, AXIS_NAMES, type Axes } from "./axes.ts";
 
 // What the playground shows, entirely in the URL: a reload restores it and
@@ -7,7 +7,7 @@ import { AXES, AXIS_NAMES, type Axes } from "./axes.ts";
 //
 //   ?example=<id>              an example from examples/react
 //   ?scenario=<level>/<id>     a scenario from src/scenarios
-//   &theme=<name>              an entry of THEMES (examples/gallery.ts)
+//   &theme=<name>              an entry of THEMES (examples/shared/src/meta/gallery.ts)
 //   &dir=rtl                   direction; ltr when absent
 //   &density= &radius= &text= &elevation= &motion=
 //                              the design axes (axes.ts): data-density,

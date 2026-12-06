@@ -19,10 +19,14 @@
         "@fragiola/gantt-react": "^0.1.0",
         "@fragiola/grid-layout-react": "^0.1.0",
         "@fragiola/pivot-table-react": "^0.1.0",
+        "@fragiola/primitives-angular": "0.3.1",
         "@fragiola/primitives-react": "0.3.0",
+        "@fragiola/primitives-vue": "0.3.1",
         "@fragiola/query-builder-react": "^0.1.0",
         "@fragiola/splitter-react": "^0.2.0",
         "@fragiola/tree-react": "^0.1.1",
+        "@lucide/angular": "^1.88.0",
+        "@lucide/vue": "^1.88.0",
         "clsx": "^2.1.1",
         "echarts": "^6.1.0",
         "echarts-for-react": "^3.0.6",
@@ -36,6 +40,8 @@
         "react-dom": "^19.2.8"
     },
     "devDependencies": {
+        "@angular/common": "22.3.2",
+        "@angular/core": "22.3.2",
         "@tailwindcss/cli": "^4.3.3",
         "@types/node": "^26.3.0",
         "@types/react": "^19.2.18",
@@ -43,10 +49,13 @@
         "react": "^19.2.8",
         "react-dom": "19.2.8",
         "rolldown": "1.2.5",
+        "rxjs": "7.8.2",
         "shadcn": "4.21.0",
+        "shadcn-vue": "2.9.0",
         "tailwindcss": "^4.3.3",
         "typescript": "^7.0.2",
         "vitest": "^4.1.11",
+        "vue": "3.5.47",
         "zod": "^4.4.3"
     }
 }

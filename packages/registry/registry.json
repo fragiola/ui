@@ -510,7 +510,7 @@
             "dependencies": ["tailwind-variants"],
             "files": [
                 {
-                    "path": "registry/families/field.tsx",
+                    "path": "registry/families/field.ts",
                     "type": "registry:lib",
                     "target": "@components/families/field.tsx"
                 },
@@ -902,7 +902,7 @@
             "dependencies": ["lucide-react", "tailwind-variants"],
             "files": [
                 {
-                    "path": "registry/families/toast.tsx",
+                    "path": "registry/families/toast.ts",
                     "type": "registry:lib",
                     "target": "@components/families/toast.tsx"
                 },
@@ -1547,7 +1547,7 @@
             "dependencies": ["lucide-react", "tailwind-variants"],
             "files": [
                 {
-                    "path": "registry/families/calendar.tsx",
+                    "path": "registry/families/calendar.ts",
                     "type": "registry:lib",
                     "target": "@components/families/calendar.tsx"
                 },
@@ -2646,7 +2646,7 @@
             ],
             "files": [
                 {
-                    "path": "registry/families/tree.tsx",
+                    "path": "registry/families/tree.ts",
                     "type": "registry:lib",
                     "target": "@components/families/tree.tsx"
                 },

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { LEVELS } from "../../../examples/gallery.ts";
 import { examples } from "../../../examples/react/src/examples/index.ts";
+import { LEVELS } from "../../../examples/shared/src/meta/gallery.ts";
 import { entries, findEntry, sections } from "../src/catalog.ts";
 
 describe("the catalog", () => {

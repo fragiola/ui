@@ -289,10 +289,33 @@ async function sources(dir: string): Promise<string[]> {
         entries.map((entry) => {
             const full = path.join(dir, entry.name);
             if (entry.isDirectory()) return sources(full);
-            return /\.(?:tsx?|css)$/.test(entry.name) ? [full] : [];
+            return /\.(?:tsx?|vue|css)$/.test(entry.name) ? [full] : [];
         }),
     );
     return nested.flat();
+}
+
+/**
+ * An arbitrary radius that does not follow the axis down to zero: not an
+ * expression over a radius token, additive, or a subtraction not floored.
+ * Reads a source in any framework (React, a Vue SFC, an Angular directive)
+ * or a stylesheet.
+ */
+function arbitraryRadii(name: string, source: string): string[] {
+    const problems: string[] = [];
+    for (const match of source.matchAll(
+        /(?<![\w-])rounded(?:-(?:ss|se|es|ee|tl|tr|bl|br|s|e|t|b|l|r))?-\[([^\]\s]+)\]/g,
+    )) {
+        const value = match[1] ?? "";
+        if (value === "inherit") continue;
+        const token = /var\(--(?:radius-[a-z]+|field-radius)\)/.test(value);
+        const additive = /\+/.test(value);
+        const floored = !/-_?\d|_-_/.test(value) || /max\(0px,/.test(value);
+        if (!token || additive || !floored) {
+            problems.push(`${name}: ${match[0]}`);
+        }
+    }
+    return problems;
 }
 
 describe("shape policy", () => {
@@ -377,25 +400,36 @@ describe("shape policy", () => {
         // subtraction floored with `max(0px, …)`.
         const problems: string[] = [];
         for (const file of await sources(REGISTRY)) {
-            const source = await readFile(file, "utf8");
-            for (const match of source.matchAll(
-                /(?<![\w-])rounded(?:-(?:ss|se|es|ee|tl|tr|bl|br|s|e|t|b|l|r))?-\[([^\]\s]+)\]/g,
-            )) {
-                const value = match[1] ?? "";
-                if (value === "inherit") continue;
-                const token = /var\(--(?:radius-[a-z]+|field-radius)\)/.test(
-                    value,
-                );
-                const additive = /\+/.test(value);
-                const floored =
-                    !/-_?\d|_-_/.test(value) || /max\(0px,/.test(value);
-                if (!token || additive || !floored) {
-                    problems.push(
-                        `${path.relative(REGISTRY, file)}: ${match[0]}`,
-                    );
-                }
-            }
+            problems.push(
+                ...arbitraryRadii(
+                    path.relative(REGISTRY, file),
+                    await readFile(file, "utf8"),
+                ),
+            );
         }
         expect(problems).toEqual([]);
+    });
+});
+
+describe("the shape guard in Vue and Angular", () => {
+    it("refuses an arbitrary radius that ignores the axis, in a template or a host binding", () => {
+        expect(
+            arbitraryRadii(
+                "kbd.vue",
+                '<template><kbd class="rounded-[6px]"><slot /></kbd></template>',
+            ),
+        ).toEqual(["kbd.vue: rounded-[6px]"]);
+        expect(
+            arbitraryRadii(
+                "kbd.directive.ts",
+                'host: { class: "rounded-s-[calc(var(--radius-md)+2px)]" }',
+            ),
+        ).toEqual(["kbd.directive.ts: rounded-s-[calc(var(--radius-md)+2px)]"]);
+        expect(
+            arbitraryRadii(
+                "kbd.vue",
+                '<template><kbd class="rounded-[max(0px,calc(var(--field-radius)-2px))]" /></template>',
+            ),
+        ).toEqual([]);
     });
 });

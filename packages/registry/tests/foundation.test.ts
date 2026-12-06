@@ -1,7 +1,8 @@
-import { readdir, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { everyBase } from "./base-sources";
+import { callAt, classLists, sourceFiles } from "./framework-sources";
 
 // ─── Foundation guard ───────────────────────────────────────────────────────
 // The visual language (docs/visual-language.md) lives in ONE family,
@@ -45,55 +46,86 @@ const RESTATED: { idea: string; pattern: RegExp }[] = [
 
 const PENDING = new Set<string>();
 
-async function sources(dir: string): Promise<string[]> {
-    const entries = await readdir(dir, { withFileTypes: true });
-    const files: string[] = [];
-    for (const entry of entries) {
-        const full = path.join(dir, entry.name);
-        if (entry.isDirectory()) files.push(...(await sources(full)));
-        else if (/\.tsx?$/.test(entry.name)) files.push(full);
-    }
-    return files;
-}
-
 // Comments explain the drift they replaced, so they may name the classes.
 function code(source: string): string {
-    return source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+    return source
+        .replace(/<!--[\s\S]*?-->/g, "")
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .replace(/\/\/.*$/gm, "");
 }
 
-/** The text of the call whose opening parenthesis is at `open`. */
-function block(text: string, open: number): string {
-    let depth = 0;
-    for (let i = open; i < text.length; i++) {
-        if (text[i] === "(") depth++;
-        else if (text[i] === ")" && --depth === 0) {
-            return text.slice(open, i + 1);
+// Each check reads one source (`text` with its comments out) in any
+// framework: a React component, a Vue single-file component or an Angular
+// directive (tests/framework-sources.ts), and returns what it refuses.
+
+/** The ideas a file spells instead of composing the foundation's member. */
+function restated(name: string, text: string): string[] {
+    return RESTATED.filter(({ pattern }) => pattern.test(text)).map(
+        ({ idea }) => `${name}: ${idea}`,
+    );
+}
+
+/** A class list holding `outline-none` beside a focus ring. */
+function ringReset(name: string, text: string): string[] {
+    const RING =
+        /foundation\.(?:focus|focusInset|fieldFocus|focusNested)\(|field\.row\(|LINK_TEXT/;
+    return classLists(text).some(
+        (list) => /(?<![\w:-])outline-none/.test(list) && RING.test(list),
+    )
+        ? [name]
+        : [];
+}
+
+/** A trigger or slot drawn as `field.row()` without the `field-control` marker. */
+function unmarkedRow(name: string, text: string): string[] {
+    const offenders: string[] = [];
+    // React (`className={cn(`) and Vue (`:class="cn(`): the class list follows the slot.
+    for (const match of text.matchAll(
+        /data-slot="[\w-]*(?:trigger|otp-field-input)"\s+(?:className=\{|:class=")cn\(/g,
+    )) {
+        const list = callAt(text, match.index + match[0].length - 1);
+        if (/field\.row\(/.test(list) && !/field-control/.test(list)) {
+            offenders.push(`${name}: ${match[0].split('"')[1]}`);
         }
     }
-    return text.slice(open);
+    // Angular: the slot is a host attribute, the classes a host binding of the same directive.
+    for (const match of text.matchAll(
+        /["']data-slot["']\s*:\s*["']([\w-]*(?:trigger|otp-field-input))["']/g,
+    )) {
+        if (/field\.row\(/.test(text) && !/field-control/.test(text)) {
+            offenders.push(`${name}: ${match[1]}`);
+        }
+    }
+    return offenders;
 }
 
-/** Every `cn(…)` and `tv(…)` call of a source: one element's class list. */
-function classLists(text: string): string[] {
-    return [...text.matchAll(/(?<![\w.])(?:cn|tv)\(/g)].map((match) =>
-        block(text, match.index + match[0].length - 1),
-    );
+/** A `--color-palette-*` variable read in an arbitrary value. */
+function themeVariable(name: string, text: string): string[] {
+    return /var\(--color-palette-/.test(text) ? [name] : [];
+}
+
+async function everySource(
+    check: (name: string, text: string) => string[],
+    skip: (name: string) => boolean = () => false,
+): Promise<string[]> {
+    const offenders: string[] = [];
+    for (const file of await sourceFiles(REGISTRY)) {
+        const name = path.relative(REGISTRY, file);
+        if (skip(name)) continue;
+        offenders.push(...check(name, code(await readFile(file, "utf-8"))));
+    }
+    return offenders;
 }
 
 describe("foundation", () => {
     it("is the only file that spells the visual language's ideas", async () => {
-        const offenders: string[] = [];
-        for (const file of await sources(REGISTRY)) {
-            const name = path.relative(REGISTRY, file);
-            if (name === "families/foundation.ts" || PENDING.has(name)) {
-                continue;
-            }
-            const text = code(await readFile(file, "utf-8"));
-            for (const { idea, pattern } of RESTATED) {
-                if (pattern.test(text)) offenders.push(`${name}: ${idea}`);
-            }
-        }
-        expect(offenders).toEqual([]);
+        expect(
+            await everySource(
+                restated,
+                (name) =>
+                    name === "families/foundation.ts" || PENDING.has(name),
+            ),
+        ).toEqual([]);
     });
 
     it("never resets the outline beside a focus ring", async () => {
@@ -102,19 +134,7 @@ describe("foundation", () => {
         // draws, with no error anywhere (families/foundation.ts). So one
         // class list never holds both. This was the navigation trigger's
         // and the OTP slot's bug.
-        const RING =
-            /foundation\.(?:focus|focusInset|fieldFocus|focusNested)\(|field\.row\(|LINK_TEXT/;
-        const offenders: string[] = [];
-        for (const file of await sources(REGISTRY)) {
-            const text = code(await readFile(file, "utf-8"));
-            for (const list of classLists(text)) {
-                if (/(?<![\w:-])outline-none/.test(list) && RING.test(list)) {
-                    offenders.push(path.relative(REGISTRY, file));
-                    break;
-                }
-            }
-        }
-        expect(offenders).toEqual([]);
+        expect(await everySource(ringReset)).toEqual([]);
     });
 
     it("marks a field row that is itself the control", async () => {
@@ -122,21 +142,7 @@ describe("foundation", () => {
         // `field-focus`). A trigger or a slot that is drawn as `field.row()`
         // and takes the focus itself must carry the marker, or it shows the
         // browser's ring instead of the registry's. This was Select's.
-        const offenders: string[] = [];
-        for (const file of await sources(REGISTRY)) {
-            const text = code(await readFile(file, "utf-8"));
-            for (const match of text.matchAll(
-                /data-slot="[\w-]*(?:trigger|otp-field-input)"\s+className=\{cn\(/g,
-            )) {
-                const list = block(text, match.index + match[0].length - 1);
-                if (/field\.row\(/.test(list) && !/field-control/.test(list)) {
-                    offenders.push(
-                        `${path.relative(REGISTRY, file)}: ${match[0].split('"')[1]}`,
-                    );
-                }
-            }
-        }
-        expect(offenders).toEqual([]);
+        expect(await everySource(unmarkedRow)).toEqual([]);
     });
 
     it("never reads a --color-palette-* variable in an arbitrary value", async () => {
@@ -144,14 +150,7 @@ describe("foundation", () => {
         // :root, where no palette is applied: read through `var()` they
         // resolve to nothing and the colour is dropped, silently. Arbitrary
         // values read the palette's own `--palette-*` roles.
-        const offenders: string[] = [];
-        for (const file of await sources(REGISTRY)) {
-            const text = code(await readFile(file, "utf-8"));
-            if (/var\(--color-palette-/.test(text)) {
-                offenders.push(path.relative(REGISTRY, file));
-            }
-        }
-        expect(offenders).toEqual([]);
+        expect(await everySource(themeVariable)).toEqual([]);
     });
 
     it("spells every idea it owns", async () => {
@@ -180,7 +179,7 @@ describe("foundation", () => {
 
     it("is composed by the control families", async () => {
         for (const name of [
-            "families/field.tsx",
+            "families/field.ts",
             "families/choice.ts",
             "families/track.ts",
             "atoms/clickable/index.tsx",
@@ -203,5 +202,78 @@ describe("foundation", () => {
                 expect(source, label).toContain('from "#/families/choice"');
             }
         }
+    });
+});
+
+describe("the foundation guard in Vue and Angular", () => {
+    // The same checks, on a seeded violation in each framework's idiom.
+    const vue = (classes: string) => `<script setup lang="ts">
+import { cn } from "#/lib/cn";
+const props = defineProps<{ class?: string }>();
+</script>
+<template>
+    <button data-slot="select-trigger" :class="cn(${classes}, props.class)"><slot /></button>
+</template>`;
+    const angular = (
+        classes: string,
+    ) => `import { computed, Directive, input } from "@angular/core";
+@Directive({
+    selector: "[fuiSelectTrigger]",
+    host: { "data-slot": "select-trigger", "[class]": "classes()" },
+})
+export class SelectTrigger {
+    readonly userClass = input<string>("", { alias: "class" });
+    protected readonly classes = computed(() => cn(${classes}, this.userClass()));
+}`;
+
+    it("refuses a restated idea", () => {
+        expect(restated("x.vue", code(vue('"hover:bg-palette-soft"')))).toEqual(
+            ["x.vue: hover"],
+        );
+        expect(
+            restated("x.ts", code(angular('"focus-visible:outline-2"'))),
+        ).toEqual(["x.ts: focus ring"]);
+        expect(
+            restated(
+                "x.vue",
+                code(
+                    '<template><div class="data-checked:bg-palette-base" /></template>',
+                ),
+            ),
+        ).toEqual(["x.vue: checked"]);
+    });
+
+    it("refuses outline-none beside a focus ring", () => {
+        expect(
+            ringReset("x.vue", code(vue('foundation.focus(), "outline-none"'))),
+        ).toEqual(["x.vue"]);
+        expect(
+            ringReset(
+                "x.ts",
+                code(angular('foundation.focus(), "outline-none"')),
+            ),
+        ).toEqual(["x.ts"]);
+        expect(ringReset("x.vue", code(vue("foundation.focus()")))).toEqual([]);
+    });
+
+    it("refuses a field row trigger without the control marker", () => {
+        expect(unmarkedRow("x.vue", code(vue("field.row()")))).toEqual([
+            "x.vue: select-trigger",
+        ]);
+        expect(unmarkedRow("x.ts", code(angular("field.row()")))).toEqual([
+            "x.ts: select-trigger",
+        ]);
+        expect(
+            unmarkedRow("x.vue", code(vue('field.row(), "field-control"'))),
+        ).toEqual([]);
+    });
+
+    it("refuses a --color-palette-* variable", () => {
+        expect(
+            themeVariable(
+                "x.ts",
+                code(angular('"bg-[var(--color-palette-base)]"')),
+            ),
+        ).toEqual(["x.ts"]);
     });
 });

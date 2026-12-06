@@ -58,7 +58,11 @@ function returnedKeys(body: unknown): string[] {
 }
 
 function parse(source: string, file: string): Node {
-    return parseAst(source, { lang: "tsx" }, file) as unknown as Node;
+    return parseAst(
+        source,
+        { lang: file.endsWith(".ts") ? "ts" : "tsx" },
+        file,
+    ) as unknown as Node;
 }
 
 /**

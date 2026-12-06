@@ -5,10 +5,10 @@
     "type": "module",
     "scripts": {
         "dev": "vite",
-        "build": "vite build && node scripts/build-manifest.ts",
+        "build": "vite build && node ../shared/scripts/build-manifest.ts",
         "typecheck": "node ../../packages/registry/scripts/typecheck-bases.ts",
         "test": "vitest run",
-        "check:embeds": "node scripts/check-embeds.ts",
+        "check:embeds": "node ../shared/scripts/check-embeds.ts",
         "check:create": "node scripts/check-create.ts"
     },
     "dependencies": {

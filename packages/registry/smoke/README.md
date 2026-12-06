@@ -52,3 +52,15 @@ pnpm registry:smoke -- --keep     # keep the projects to inspect them
   `registry/atoms/` → `components/atoms/`, `registry/families/` →
   `components/families/`, `registry/lib/` → `lib/`, `registry/hooks/` →
   `hooks/`, `registry/styles/` → `styles/` — all under `src/` when it exists.
+
+## Vue
+
+`pnpm registry:smoke --framework vue` (smoke/vue.ts) installs every Vue item
+(`r/vue/`, built from `registry/frameworks/vue/registry.json`) with the real
+shadcn-vue CLI, offline, into a Vite + Vue project with `src/`, under
+`~/.cache` (the project links a whole toolchain). It checks the same things —
+no external request, no registry 404, every file at `src/<target>` and nowhere
+else, the emitted `@/` imports unchanged, only the pinned ranges installed —
+and then builds the project: every installed module imported once, `vue-tsc`
+and `vite build`, with the toolchain of examples/vue linked in. Angular has no
+shadcn CLI: `fragiola add` installs it (fragiola/cli).

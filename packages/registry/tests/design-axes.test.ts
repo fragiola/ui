@@ -1,9 +1,11 @@
 import { execSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { cn } from "../registry/lib/cn";
+import { SOURCE_FILE } from "./framework-sources";
 import { readPaletteNames } from "./palette-utils";
 
 // ─── Design axes guard ──────────────────────────────────────────────────────
@@ -279,9 +281,32 @@ async function sourceFiles(dir: string): Promise<string[]> {
     for (const entry of await readdir(dir, { withFileTypes: true })) {
         const full = path.join(dir, entry.name);
         if (entry.isDirectory()) files.push(...(await sourceFiles(full)));
-        else if (/\.tsx?$/.test(entry.name)) files.push(full);
+        else if (SOURCE_FILE.test(entry.name)) files.push(full);
     }
     return files;
+}
+
+/** A rounded-* step off the radius scale (it compiles to nothing): React, a Vue SFC, an Angular directive. */
+function offScale(name: string, source: string, steps: Set<string>): string[] {
+    const text = source
+        .replace(/<!--[\s\S]*?-->/g, "")
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .replace(/\/\/.*$/gm, "");
+    const offenders: string[] = [];
+    for (const [, step] of text.matchAll(
+        /(?<![\w-])rounded(?:-(?:[tblrse]|ss|se|es|ee|tl|tr|bl|br|x|y))?-([a-z0-9]+)(?![\w[-])/g,
+    )) {
+        if (!steps.has(step ?? ""))
+            offenders.push(`${name}: rounded-…-${step}`);
+    }
+    return offenders;
+}
+
+/** An icon default on the spacing scale instead of the text axis. */
+function spacingIcons(name: string, source: string): string[] {
+    return [
+        ...source.matchAll(/\[&[^\s]*svg[^\s]*\]:size-[\d.]+(?![\w-])/g),
+    ].map(([token]) => `${name}: ${token}`);
 }
 
 let css = "";
@@ -298,7 +323,7 @@ beforeAll(async () => {
     const input = path.join(TMP_DIR, "input.css");
     await writeFile(
         input,
-        `${imports.map((p) => `@import "${p}";`).join("\n")}\n@source "${REGISTRY_DIR}/**/*.{ts,tsx}";\n`,
+        `${imports.map((p) => `@import "${p}";`).join("\n")}\n@source "${REGISTRY_DIR}/**/*.{ts,tsx,vue}";\n`,
     );
     execSync(
         `pnpm exec tailwindcss --input "${input}" --output "${OUTPUT_CSS}"`,
@@ -382,10 +407,10 @@ describe("design axes", () => {
             path.join(REGISTRY_DIR, "styles", "global.css"),
             "utf-8",
         );
-        const steps = new Set([
+        const steps = new Set<string>([
             "none",
             ...[...theme.matchAll(/^\s*--radius-([a-z]+):/gm)].map(
-                ([, step]) => step,
+                ([, step]) => step ?? "",
             ),
         ]);
         expect([...steps].sort()).toEqual(
@@ -394,41 +419,36 @@ describe("design axes", () => {
         const dirs = [
             REGISTRY_DIR,
             path.resolve(ROOT, "../../examples/react/src"),
+            path.resolve(ROOT, "../../examples/vue/src"),
+            path.resolve(ROOT, "../../examples/angular/src"),
             path.resolve(ROOT, "../../apps/playground/src"),
-        ];
+        ].filter((dir) => existsSync(dir));
         const offenders: string[] = [];
         for (const dir of dirs) {
             for (const file of await sourceFiles(dir)) {
-                const text = (await readFile(file, "utf-8"))
-                    .replace(/\/\*[\s\S]*?\*\//g, "")
-                    .replace(/\/\/.*$/gm, "");
-                for (const [, step] of text.matchAll(
-                    /(?<![\w-])rounded(?:-(?:[tblrse]|ss|se|es|ee|tl|tr|bl|br|x|y))?-([a-z0-9]+)(?![\w[-])/g,
-                )) {
-                    if (!steps.has(step ?? "")) {
-                        offenders.push(
-                            `${path.relative(ROOT, file)}: rounded-…-${step}`,
-                        );
-                    }
-                }
+                offenders.push(
+                    ...offScale(
+                        path.relative(ROOT, file),
+                        await readFile(file, "utf-8"),
+                        steps,
+                    ),
+                );
             }
         }
         expect(offenders).toEqual([]);
     });
 
     it("no icon default in the registry is spacing-based", async () => {
-        const spacingIcons: string[] = [];
+        const offenders: string[] = [];
         for (const file of await sourceFiles(REGISTRY_DIR)) {
-            const content = await readFile(file, "utf-8");
-            for (const [token] of content.matchAll(
-                /\[&[^\s]*svg[^\s]*\]:size-[\d.]+(?![\w-])/g,
-            )) {
-                spacingIcons.push(
-                    `${path.relative(REGISTRY_DIR, file)}: ${token}`,
-                );
-            }
+            offenders.push(
+                ...spacingIcons(
+                    path.relative(REGISTRY_DIR, file),
+                    await readFile(file, "utf-8"),
+                ),
+            );
         }
-        expect(spacingIcons).toEqual([]);
+        expect(offenders).toEqual([]);
     });
 
     it("no shadow or duration utility the registry compiles is inlined", () => {
@@ -496,5 +516,50 @@ describe("design axes", () => {
         expect(cn("rounded-sm", "rounded-pill")).toBe("rounded-pill");
         expect(cn("rounded-control", "rounded-none")).toBe("rounded-none");
         expect(cn("rounded-md", "rounded-control")).toBe("rounded-control");
+    });
+});
+
+describe("the design-axes guard in Vue and Angular", () => {
+    const steps = new Set([
+        "none",
+        "sm",
+        "md",
+        "lg",
+        "full",
+        "control",
+        "pill",
+    ]);
+
+    it("refuses a rounded-* step off the scale in a template or a host binding", () => {
+        expect(
+            offScale(
+                "card.vue",
+                '<template><div class="rounded-xl"><slot /></div></template>',
+                steps,
+            ),
+        ).toEqual(["card.vue: rounded-…-xl"]);
+        expect(
+            offScale(
+                "card.directive.ts",
+                'host: { class: "rounded-t-2xl" }',
+                steps,
+            ),
+        ).toEqual(["card.directive.ts: rounded-…-2xl"]);
+        expect(
+            offScale(
+                "card.vue",
+                '<template><div class="rounded-lg" /></template>',
+                steps,
+            ),
+        ).toEqual([]);
+    });
+
+    it("refuses a spacing-based icon default", () => {
+        expect(
+            spacingIcons(
+                "badge.vue",
+                '<template><span class="[&_svg]:size-4" /></template>',
+            ),
+        ).toEqual(["badge.vue: [&_svg]:size-4"]);
     });
 });
