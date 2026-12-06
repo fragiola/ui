@@ -21,6 +21,7 @@ import {
 import { cn } from "#/lib/cn";
 import { GridLayout } from "#/ui/grid-layout";
 import { Toggle } from "#/ui/toggle";
+import { Tooltip } from "#/ui/tooltip";
 
 // Builder 01 — a dashboard the user assembles: a catalog of widgets to
 // drag onto a Grid Layout canvas (or bring in from the keyboard), cards to
@@ -184,18 +185,29 @@ export function Builder01({ className }: { className?: string }) {
                                                 {name}
                                             </GridLayout.Title>
                                             {editing && (
-                                                <Clickable.Button
-                                                    variant="icon"
-                                                    size="sm"
-                                                    shape="square"
-                                                    className="-me-2"
-                                                    aria-label={`Remove ${name}`}
-                                                    onClick={() =>
-                                                        remove(item.id)
-                                                    }
-                                                >
-                                                    <XIcon aria-hidden="true" />
-                                                </Clickable.Button>
+                                                <Tooltip.Root>
+                                                    <Tooltip.Trigger
+                                                        render={
+                                                            <Clickable.Button
+                                                                variant="icon"
+                                                                size="sm"
+                                                                shape="square"
+                                                                className="-me-2"
+                                                                aria-label={`Remove ${name}`}
+                                                                onClick={() =>
+                                                                    remove(
+                                                                        item.id,
+                                                                    )
+                                                                }
+                                                            />
+                                                        }
+                                                    >
+                                                        <XIcon aria-hidden="true" />
+                                                    </Tooltip.Trigger>
+                                                    <Tooltip.Content>
+                                                        Remove
+                                                    </Tooltip.Content>
+                                                </Tooltip.Root>
                                             )}
                                         </GridLayout.Header>
                                         <GridLayout.Content>

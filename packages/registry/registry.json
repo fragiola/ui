@@ -3645,7 +3645,8 @@
                 "@fragiola/palette-surface",
                 "@fragiola/popover",
                 "@fragiola/text",
-                "@fragiola/toast"
+                "@fragiola/toast",
+                "@fragiola/tooltip"
             ],
             "dependencies": ["lucide-react"],
             "files": [
@@ -3692,6 +3693,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/splitter",
                 "@fragiola/tabs",
+                "@fragiola/tooltip",
                 "@fragiola/tree"
             ],
             "dependencies": ["@fragiola/tree-react@^0.1.1", "lucide-react"],
@@ -3841,7 +3843,8 @@
                 "@fragiola/palette-danger",
                 "@fragiola/palette-green",
                 "@fragiola/palette-surface",
-                "@fragiola/toggle"
+                "@fragiola/toggle",
+                "@fragiola/tooltip"
             ],
             "dependencies": [
                 "@fragiola/grid-layout-react@^0.1.0",
@@ -3905,7 +3908,8 @@
                 "@fragiola/tabs",
                 "@fragiola/text",
                 "@fragiola/toast",
-                "@fragiola/toggle"
+                "@fragiola/toggle",
+                "@fragiola/tooltip"
             ],
             "dependencies": [
                 "@fragiola/grid-layout-react@^0.1.0",
@@ -4039,7 +4043,8 @@
                 "@fragiola/spinner",
                 "@fragiola/text",
                 "@fragiola/toast",
-                "@fragiola/toolbar"
+                "@fragiola/toolbar",
+                "@fragiola/tooltip"
             ],
             "dependencies": [
                 "@fragiola/data-grid-react@^0.1.0",
@@ -4110,6 +4115,7 @@
                 "@fragiola/toast",
                 "@fragiola/toggle",
                 "@fragiola/toggle-group",
+                "@fragiola/tooltip",
                 "@fragiola/tree"
             ],
             "dependencies": ["@fragiola/tree-react@^0.1.1", "lucide-react"],
@@ -4235,7 +4241,8 @@
                 "@fragiola/palette-neutral",
                 "@fragiola/palette-surface",
                 "@fragiola/tag-group",
-                "@fragiola/text"
+                "@fragiola/text",
+                "@fragiola/tooltip"
             ],
             "dependencies": ["lucide-react"],
             "files": [
@@ -4385,7 +4392,8 @@
                 "@fragiola/spinner",
                 "@fragiola/table",
                 "@fragiola/text",
-                "@fragiola/toast"
+                "@fragiola/toast",
+                "@fragiola/tooltip"
             ],
             "dependencies": ["lucide-react"],
             "files": [

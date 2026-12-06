@@ -2462,6 +2462,27 @@ const focusedHeading = (frame: Frame) =>
 const toastTitles = (frame: Frame) =>
     frame.locator('[data-slot="toast-title"]').allTextContents();
 
+// An icon-only button's Tooltip: hovered, it shows `text`; the pointer
+// then leaves the frame.
+async function tipShown(
+    page: Page,
+    frame: Frame,
+    trigger: Locator,
+    text: string,
+): Promise<boolean> {
+    await trigger.hover();
+    const tip = frame.locator('[data-slot="tooltip-content"]', {
+        hasText: text,
+    });
+    const shown = await tip
+        .waitFor({ state: "visible", timeout: 3000 })
+        .then(() => true)
+        .catch(() => false);
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(300);
+    return shown;
+}
+
 // A Clipboard's copy button pressed: what the clipboard then holds.
 async function copied(page: Page, frame: Frame, trigger: Locator) {
     await page
@@ -2703,6 +2724,8 @@ const BLOCK_USES: Record<
         if (!(await focusedHeading(frame)).includes("Mobile app"))
             found.push("a navigation menu's link does not go to its page");
         const bell = frame.getByRole("button", { name: /^Notifications/ });
+        if (!(await tipShown(page, frame, bell, "Notifications")))
+            found.push("the bell shows no tooltip");
         if (
             (await bell.getAttribute("aria-label")) !==
             "Notifications, 2 unread"
@@ -2736,7 +2759,10 @@ const BLOCK_USES: Record<
         const tab = frame.getByRole("tab", { name: "README.md" });
         if ((await tab.getAttribute("aria-selected")) !== "true")
             found.push("choosing a file in the tree does not open its tab");
-        await frame.getByRole("button", { name: "Close README.md" }).click();
+        const close = frame.getByRole("button", { name: "Close README.md" });
+        if (!(await tipShown(page, frame, close, "Close tab")))
+            found.push("the tab's close button shows no tooltip");
+        await close.click();
         if ((await frame.getByRole("tab", { name: "README.md" }).count()) !== 0)
             found.push("closing a tab leaves it open");
         if (
@@ -2860,7 +2886,10 @@ const BLOCK_USES: Record<
         if (((await metric.boundingBox())?.height ?? 0) < 200)
             found.push("Shift and an arrow did not resize the card");
         const count = await items.count();
-        await frame.getByRole("button", { name: "Remove Note 1" }).click();
+        const removeNote = frame.getByRole("button", { name: "Remove Note 1" });
+        if (!(await tipShown(page, frame, removeNote, "Remove")))
+            found.push("a card's remove button shows no tooltip");
+        await removeNote.click();
         await page.waitForTimeout(200);
         if ((await items.count()) !== count - 1)
             found.push("the remove button did not remove its card");
@@ -2891,7 +2920,10 @@ const BLOCK_USES: Record<
             found.push("a click on the palette did not add a field");
         if (!(await frame.getByText("Switch properties").isVisible()))
             found.push("a new field is not open in the properties panel");
-        await frame.getByRole("button", { name: "Edit Full name" }).click();
+        const editName = frame.getByRole("button", { name: "Edit Full name" });
+        if (!(await tipShown(page, frame, editName, "Edit")))
+            found.push("a field's edit toggle shows no tooltip");
+        await editName.click();
         await page.waitForTimeout(100);
         const focused = await frame.evaluate(
             () => (document.activeElement as HTMLInputElement)?.value,
@@ -3063,10 +3095,12 @@ const BLOCK_USES: Record<
                 grid.scrollLeft = grid.scrollWidth;
             });
         await toEnd();
-        await frame
+        const actions = frame
             .getByRole("button", { name: /^Actions for / })
-            .nth(1)
-            .click();
+            .nth(1);
+        if (!(await tipShown(page, frame, actions, "Actions")))
+            found.push("a row's actions button shows no tooltip");
+        await actions.click();
         await frame.getByRole("menuitem", { name: "Edit" }).click();
         const drawer = frame.getByRole("dialog", { name: "Edit user" });
         await drawer.waitFor({ state: "visible", timeout: 3000 });
@@ -3118,6 +3152,8 @@ const BLOCK_USES: Record<
         if ((await current()) !== "Photos")
             found.push("a folder in the list does not open");
         const grid = frame.getByRole("button", { name: "Grid" });
+        if (!(await tipShown(page, frame, grid, "Grid view")))
+            found.push("the grid view toggle shows no tooltip");
         await grid.click();
         if ((await grid.getAttribute("aria-pressed")) !== "true")
             found.push("the grid view does not toggle on");
@@ -3284,6 +3320,15 @@ const BLOCK_USES: Record<
         await page.waitForTimeout(1800);
         if ((await thread.locator(":scope > li").count()) !== 4)
             found.push("the answer does not arrive");
+        if (
+            !(await tipShown(
+                page,
+                frame,
+                frame.getByRole("button", { name: "Attach files" }),
+                "Attach files",
+            ))
+        )
+            found.push("the attach button shows no tooltip");
         const attach = async () => {
             const chooser = page.waitForEvent("filechooser");
             await frame.getByRole("button", { name: "Attach files" }).click();
@@ -3485,7 +3530,12 @@ const BLOCK_USES: Record<
         if (!(await frame.getByText("Visa ending in 1111").isVisible()))
             found.push("a saved card does not replace the one shown");
         // Invoices: one downloaded, then the next page.
-        await frame.getByRole("button", { name: "Download INV-2048" }).click();
+        const download = frame.getByRole("button", {
+            name: "Download INV-2048",
+        });
+        if (!(await tipShown(page, frame, download, "Download")))
+            found.push("the download button shows no tooltip");
+        await download.click();
         await page.waitForTimeout(600);
         if (!(await toastTitles(frame)).includes("Invoice downloaded"))
             found.push("a download ends in no toast");

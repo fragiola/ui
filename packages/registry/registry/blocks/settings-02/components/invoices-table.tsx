@@ -10,6 +10,7 @@ import { Pagination } from "#/ui/pagination";
 import { Spinner } from "#/ui/spinner";
 import { Table } from "#/ui/table";
 import { Toast, type ToastData } from "#/ui/toast";
+import { Tooltip } from "#/ui/tooltip";
 
 // The invoices, newest first: the date, the number, the plan, the amount
 // and whether it is paid, a page of them at a time under Pagination (its
@@ -87,20 +88,33 @@ export function InvoicesTable() {
                                     </Badge>
                                 </Table.Cell>
                                 <Table.Cell className="text-end">
-                                    <Clickable.Button
-                                        variant="icon"
-                                        shape="square"
-                                        size="sm"
-                                        aria-label={`Download ${invoice.id}`}
-                                        disabled={pending === invoice.id}
-                                        onClick={() => download(invoice.id)}
-                                    >
-                                        {pending === invoice.id ? (
-                                            <Spinner aria-hidden />
-                                        ) : (
-                                            <DownloadIcon />
-                                        )}
-                                    </Clickable.Button>
+                                    <Tooltip.Root>
+                                        <Tooltip.Trigger
+                                            render={
+                                                <Clickable.Button
+                                                    variant="icon"
+                                                    shape="square"
+                                                    size="sm"
+                                                    aria-label={`Download ${invoice.id}`}
+                                                    disabled={
+                                                        pending === invoice.id
+                                                    }
+                                                    onClick={() =>
+                                                        download(invoice.id)
+                                                    }
+                                                />
+                                            }
+                                        >
+                                            {pending === invoice.id ? (
+                                                <Spinner aria-hidden />
+                                            ) : (
+                                                <DownloadIcon />
+                                            )}
+                                        </Tooltip.Trigger>
+                                        <Tooltip.Content>
+                                            Download
+                                        </Tooltip.Content>
+                                    </Tooltip.Root>
                                 </Table.Cell>
                             </Table.Row>
                         ))}

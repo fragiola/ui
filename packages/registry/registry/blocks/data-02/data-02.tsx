@@ -37,6 +37,7 @@ import { Splitter } from "#/ui/splitter";
 import { Toast, type ToastData } from "#/ui/toast";
 import { Toggle } from "#/ui/toggle";
 import { ToggleGroup } from "#/ui/toggle-group";
+import { Tooltip } from "#/ui/tooltip";
 
 // Data 02 — a file manager: the folders in a Tree, the folder's files as a
 // list or a grid with a drop zone above them, and the selected file's
@@ -188,22 +189,46 @@ function FileManager({ className }: { className?: string }) {
                 >
                     {folderLabel(folder)}
                 </Text.Heading>
-                <ToggleGroup
-                    aria-label="View"
-                    value={[view]}
-                    onValueChange={(next) => {
-                        const value = next[0];
-                        if (value === "list" || value === "grid")
-                            setView(value);
-                    }}
-                >
-                    <Toggle value="list" shape="square" aria-label="List">
-                        <ListIcon />
-                    </Toggle>
-                    <Toggle value="grid" shape="square" aria-label="Grid">
-                        <LayoutGridIcon />
-                    </Toggle>
-                </ToggleGroup>
+                <Tooltip.Provider>
+                    <ToggleGroup
+                        aria-label="View"
+                        value={[view]}
+                        onValueChange={(next) => {
+                            const value = next[0];
+                            if (value === "list" || value === "grid")
+                                setView(value);
+                        }}
+                    >
+                        <Tooltip.Root>
+                            <Tooltip.Trigger
+                                render={
+                                    <Toggle
+                                        value="list"
+                                        shape="square"
+                                        aria-label="List"
+                                    />
+                                }
+                            >
+                                <ListIcon />
+                            </Tooltip.Trigger>
+                            <Tooltip.Content>List view</Tooltip.Content>
+                        </Tooltip.Root>
+                        <Tooltip.Root>
+                            <Tooltip.Trigger
+                                render={
+                                    <Toggle
+                                        value="grid"
+                                        shape="square"
+                                        aria-label="Grid"
+                                    />
+                                }
+                            >
+                                <LayoutGridIcon />
+                            </Tooltip.Trigger>
+                            <Tooltip.Content>Grid view</Tooltip.Content>
+                        </Tooltip.Root>
+                    </ToggleGroup>
+                </Tooltip.Provider>
             </div>
             <DropZone.Template.Simple
                 hint="Any file type"

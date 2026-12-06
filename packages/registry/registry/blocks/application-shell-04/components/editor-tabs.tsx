@@ -4,6 +4,7 @@ import { XIcon } from "lucide-react";
 import { Clickable } from "#/atoms/clickable";
 import { FILES } from "#/blocks/application-shell-04/data";
 import { Tabs } from "#/ui/tabs";
+import { Tooltip } from "#/ui/tooltip";
 
 // The open files as tabs, the one in front showing its text. The arrows
 // move between the tabs; the close button beside the strip closes the tab
@@ -44,15 +45,22 @@ export function EditorTabs({
                         <Tabs.Indicator />
                     </Tabs.List>
                 </div>
-                <Clickable.Button
-                    variant="icon"
-                    shape="square"
-                    size="sm"
-                    aria-label={`Close ${FILES[active]?.label}`}
-                    onClick={() => onClose(active)}
-                >
-                    <XIcon />
-                </Clickable.Button>
+                <Tooltip.Root>
+                    <Tooltip.Trigger
+                        render={
+                            <Clickable.Button
+                                variant="icon"
+                                shape="square"
+                                size="sm"
+                                aria-label={`Close ${FILES[active]?.label}`}
+                                onClick={() => onClose(active)}
+                            />
+                        }
+                    >
+                        <XIcon />
+                    </Tooltip.Trigger>
+                    <Tooltip.Content>Close tab</Tooltip.Content>
+                </Tooltip.Root>
             </div>
             {tabs.map((id) => (
                 <Tabs.Panel
