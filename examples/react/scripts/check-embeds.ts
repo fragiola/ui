@@ -3143,6 +3143,249 @@ const BLOCK_USES: Record<
             found.push("narrow, the details do not lead back to the files");
         return found;
     },
+    "project-01": async (page, frame) => {
+        const found: string[] = [];
+        const status = frame.getByRole("status").first();
+        const said = async () => (await status.textContent()) ?? "";
+        const timelineCell = (name: string) =>
+            frame.locator(
+                `[data-slot="gantt-timeline-cell"][aria-label="${name}"]`,
+            );
+        const bar = (name: string) =>
+            timelineCell(name).locator('[data-slot="gantt-bar"]');
+        // Moved from the keyboard: Space holds the bar, an arrow moves it a
+        // day, Enter drops it; QA testing waits for it and follows.
+        const before = await bar("Front end").boundingBox();
+        await timelineCell("Front end").focus();
+        await page.keyboard.press("Space");
+        if (!(await said()).includes("grabbed"))
+            found.push("Space on a bar's cell does not say it is grabbed");
+        await page.keyboard.press("ArrowRight");
+        await page.keyboard.press("ArrowRight");
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(200);
+        const after = await bar("Front end").boundingBox();
+        if (!before || !after || after.x <= before.x)
+            found.push("the arrows and Enter did not move the task");
+        if (!(await said()).includes("moved too"))
+            found.push("a task moved later does not push the one after it");
+        // Moved by the pointer: Content writing two weeks later (pressed
+        // past its middle, clear of the links that cross it).
+        const box = await bar("Content writing").boundingBox();
+        if (box) {
+            const x = box.x + box.width * 0.8;
+            const y = box.y + box.height / 2;
+            await page.mouse.move(x, y);
+            await page.mouse.down();
+            await page.mouse.move(x + 10, y, { steps: 4 });
+            await page.mouse.move(x + 160, y, { steps: 10 });
+            await page.mouse.up();
+            await page.waitForTimeout(250);
+        }
+        const moved = await bar("Content writing").boundingBox();
+        if (!box || !moved || moved.x <= box.x + 40)
+            found.push("a bar dragged by the pointer did not move");
+        if (!(await said()).startsWith("Content writing:"))
+            found.push("a pointer move is not said");
+        // The zoom: a day per column.
+        const cells = frame.locator('[data-slot="gantt-scale-cell"]');
+        const weeks = await cells.count();
+        await frame.getByRole("radio", { name: "Day" }).click();
+        await page.waitForTimeout(200);
+        if ((await cells.count()) <= weeks)
+            found.push("the Day zoom does not show more columns");
+        await frame.getByRole("radio", { name: "Week" }).click();
+        // The critical path, off and on.
+        const critical = frame.locator(
+            '[data-slot="gantt-bar"][data-critical]',
+        );
+        if (!(await critical.count()))
+            found.push("the critical path is not shown");
+        const toggle = frame.getByRole("button", { name: "Critical path" });
+        await toggle.click();
+        await page.waitForTimeout(200);
+        if ((await critical.count()) !== 0)
+            found.push("the toggle does not hide the critical path");
+        await toggle.click();
+        await page.waitForTimeout(200);
+        if (!(await critical.count()))
+            found.push("the toggle does not show the critical path again");
+        // Selecting a task opens its details; saving updates the chart.
+        await frame
+            .locator('[data-slot="gantt-task-name"]', { hasText: "Wireframes" })
+            .click();
+        const drawer = frame.getByRole("dialog", { name: "Task details" });
+        await drawer.waitFor({ state: "visible", timeout: 3000 });
+        await drawer.getByLabel("Name").fill("");
+        await drawer.getByRole("button", { name: "Save changes" }).click();
+        if ((await errorsShown(frame)) !== 1)
+            found.push("an empty name shows no error in the drawer");
+        await drawer.getByLabel("Name").fill("Wireframes and flows");
+        await drawer
+            .getByRole("button", { name: "Remove the link from Sign-off" })
+            .click();
+        await drawer.getByRole("button", { name: "Save changes" }).click();
+        await page.waitForTimeout(900);
+        if (!(await toastTitles(frame)).includes("Task updated"))
+            found.push("saving the drawer ends in no toast");
+        if (!(await timelineCell("Wireframes and flows").count()))
+            found.push("the new name is not in the chart");
+        // Deleting asks first, then the focus goes to the title.
+        await frame
+            .locator('[data-slot="gantt-task-name"]', { hasText: "Interviews" })
+            .click();
+        await drawer.waitFor({ state: "visible", timeout: 3000 });
+        await drawer.getByRole("button", { name: "Delete" }).click();
+        const confirm = frame.getByRole("alertdialog");
+        await confirm.waitFor({ state: "visible", timeout: 3000 });
+        await confirm.getByRole("button", { name: "Delete task" }).click();
+        await page.waitForTimeout(900);
+        if (!(await toastTitles(frame)).includes("Task deleted"))
+            found.push("a confirmed delete ends in no toast");
+        if (await timelineCell("Interviews").count())
+            found.push("the deleted task is still in the chart");
+        if ((await focusedHeading(frame)) !== "Website relaunch")
+            found.push("after a delete the focus is not on the title");
+        // Adding a task.
+        await frame.getByRole("button", { name: "Add task" }).click();
+        const adding = frame.getByRole("dialog", { name: "Add task" });
+        await adding.waitFor({ state: "visible", timeout: 3000 });
+        await adding.getByLabel("Name").fill("Usability tests");
+        await adding.getByRole("button", { name: "Add task" }).click();
+        await page.waitForTimeout(900);
+        if (!(await toastTitles(frame)).includes("Task added"))
+            found.push("adding a task ends in no toast");
+        if (!(await timelineCell("Usability tests").count()))
+            found.push("the new task is not in the chart");
+        return found;
+    },
+    "project-02": async (page, frame) => {
+        const found: string[] = [];
+        const status = frame.getByRole("status").first();
+        const said = async () => (await status.textContent()) ?? "";
+        const column = (name: string) => frame.getByRole("region", { name });
+        const card = (title: string) =>
+            frame.getByRole("listitem", { name: title, exact: true });
+        // Across columns by keyboard: picked up in Review, down past its
+        // last card into Done, dropped.
+        await card("Search results paging").focus();
+        await page.keyboard.press("Space");
+        await page.waitForTimeout(150);
+        if (!(await said()).includes("picked up"))
+            found.push("picking a card up from the keyboard is not said");
+        await page.keyboard.press("ArrowDown");
+        await page.waitForTimeout(150);
+        await page.keyboard.press("ArrowDown");
+        await page.waitForTimeout(150);
+        if (!(await said()).includes("Done, 1 of"))
+            found.push("a keyboard move into the next column is not said");
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(300);
+        if (
+            !(await column("Done")
+                .getByRole("listitem", { name: "Search results paging" })
+                .count())
+        )
+            found.push("the card moved by keyboard is not in Done");
+        if (!(await said()).includes("moved to Done"))
+            found.push("a keyboard drop across columns is not said");
+        const focused = await frame.evaluate(
+            () => document.activeElement?.getAttribute("aria-label") ?? "",
+        );
+        if (focused !== "Search results paging")
+            found.push("the focus does not follow the moved card");
+        // The filters.
+        const cards = frame.locator("[data-card]");
+        const every = await cards.count();
+        await frame
+            .getByRole("searchbox", { name: "Search cards" })
+            .fill("bug");
+        await page.waitForTimeout(150);
+        if ((await cards.count()) !== 2)
+            found.push("the search does not narrow the cards");
+        await frame.getByRole("button", { name: "Reset" }).click();
+        await frame.getByRole("button", { name: "Sam Okafor" }).click();
+        await page.waitForTimeout(150);
+        if ((await cards.count()) !== 3)
+            found.push("the people filter does not narrow the cards");
+        await frame.getByRole("button", { name: "Sam Okafor" }).click();
+        if ((await cards.count()) !== every)
+            found.push("the people filter does not let every card back");
+        // Added at a column's foot.
+        await column("Backlog")
+            .getByRole("button", { name: "Add a card" })
+            .click();
+        await page.keyboard.type("Write the release notes");
+        await page.keyboard.press("Enter");
+        await page.keyboard.press("Escape");
+        if (!(await card("Write the release notes").count()))
+            found.push("a card typed at a column's foot was not added");
+        // The menu: moved to In progress (over its limit), duplicated,
+        // deleted with an undo.
+        await frame
+            .getByRole("button", {
+                name: "Actions for Write the release notes",
+            })
+            .click();
+        await frame.getByRole("menuitem", { name: "In progress" }).click();
+        await page.waitForTimeout(200);
+        if (
+            !(await column("In progress")
+                .getByRole("listitem", { name: "Write the release notes" })
+                .count())
+        )
+            found.push("Move to does not move the card");
+        await frame
+            .getByRole("button", {
+                name: "Actions for Offline mode for the inbox",
+            })
+            .click();
+        await frame.getByRole("menuitem", { name: "In progress" }).click();
+        await page.waitForTimeout(200);
+        if (!(await column("In progress").getByText("Over limit").count()))
+            found.push("a column past its limit does not say so");
+        await frame
+            .getByRole("button", {
+                name: "Actions for Write the release notes",
+            })
+            .click();
+        await frame.getByRole("menuitem", { name: "Duplicate" }).click();
+        await page.waitForTimeout(200);
+        if (!(await card("Write the release notes (copy)").count()))
+            found.push("Duplicate does not copy the card");
+        await frame
+            .getByRole("button", {
+                name: "Actions for Write the release notes (copy)",
+            })
+            .click();
+        await frame.getByRole("menuitem", { name: "Delete" }).click();
+        await page.waitForTimeout(900);
+        if (!(await toastTitles(frame)).includes("Card deleted"))
+            found.push("a deleted card ends in no toast");
+        if (await card("Write the release notes (copy)").count())
+            found.push("the deleted card is still on the board");
+        // The dialog: an empty title is refused, a label and a new title
+        // are saved.
+        await frame
+            .getByRole("button", { name: "Onboarding checklist", exact: true })
+            .click();
+        const dialog = frame.getByRole("dialog", { name: "Edit card" });
+        await dialog.waitFor({ state: "visible", timeout: 3000 });
+        await dialog.getByLabel("Title").fill("");
+        await dialog.getByRole("button", { name: "Save card" }).click();
+        if ((await errorsShown(frame)) !== 1)
+            found.push("an empty title shows no error in the dialog");
+        await dialog.getByLabel("Title").fill("First-run checklist");
+        await dialog.getByLabel("Labels").fill("Urgent");
+        await page.keyboard.press("Enter");
+        await dialog.getByRole("button", { name: "Save card" }).click();
+        await page.waitForTimeout(900);
+        if (!(await toastTitles(frame)).includes("Card saved"))
+            found.push("saving the dialog ends in no toast");
+        if (!(await card("First-run checklist").getByText("Urgent").count()))
+            found.push("the dialog's changes are not on the card");
+        return found;
+    },
     "communication-01": async (page) => {
         const found: string[] = [];
         // Wide: the three panes (the docs column is narrower than they need).

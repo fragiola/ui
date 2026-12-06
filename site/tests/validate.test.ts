@@ -174,7 +174,7 @@ describe("site/docs", () => {
             .map((e) => e.id)
             .sort();
         expect(blockExamples).toEqual(items);
-        expect(items).toHaveLength(22);
+        expect(items).toHaveLength(24);
         for (const id of items) {
             expect(exampleBlock(id)).toEqual({
                 category: id.replace(/-\d+$/, ""),
@@ -187,6 +187,7 @@ describe("site/docs", () => {
             "dashboard",
             "builder",
             "data",
+            "project",
             "communication",
             "settings",
             "onboarding",
@@ -1221,9 +1222,9 @@ describe("validate (v1.9)", () => {
         ]);
     });
 
-    it("is what site:export declares: nine categories, five featured", () => {
+    it("is what site:export declares: ten categories, five featured", () => {
         expect(PROJECT.blocks).toEqual(BLOCKS);
-        expect(PROJECT.blocks?.categories).toHaveLength(9);
+        expect(PROJECT.blocks?.categories).toHaveLength(10);
         expect(PROJECT.blocks?.featured).toHaveLength(5);
     });
 });
