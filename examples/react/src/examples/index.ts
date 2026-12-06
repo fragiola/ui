@@ -2937,6 +2937,26 @@ export const examples: Example[] = [
         load: () => import("./data-03.tsx"),
     },
     {
+        id: "data-04",
+        title: "Data 04: sales report",
+        description:
+            "A sales report on the Pivot Table: drag fields between rows, columns and values, preset views, the totals as a chart, a cell's orders in a drawer and a CSV export to copy; narrower than 56rem the field list folds behind a button.",
+        level: "blocks",
+        order: 28,
+        features: [
+            "PivotTable",
+            "dragAndDrop",
+            "toCsv",
+            "Chart",
+            "Drawer",
+            "ToggleGroup",
+        ],
+        docs: "/docs/blocks/overview",
+        layout: "fill",
+        height: 720,
+        load: () => import("./data-04.tsx"),
+    },
+    {
         id: "communication-01",
         title: "Communication 01: inbox",
         description:

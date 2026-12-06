@@ -4208,6 +4208,80 @@
             ]
         },
         {
+            "name": "data-04",
+            "type": "registry:block",
+            "title": "Data 04",
+            "description": "A sales report on the Pivot Table: a year of orders by region, product, channel and quarter, the field list beside it (drag a field between the rows, the columns and the values, an aggregator per value, a filter per field), preset views, the report as the table or as a chart of its totals, a drill-down that lists a cell's orders in a drawer, and a CSV export through the package's export, ready to copy, that ends in a toast. Narrower than 56rem the field list folds behind a button. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/chart",
+                "@fragiola/clickable",
+                "@fragiola/clipboard",
+                "@fragiola/cn",
+                "@fragiola/drawer",
+                "@fragiola/empty",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/pivot-table",
+                "@fragiola/select",
+                "@fragiola/table",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toggle",
+                "@fragiola/toggle-group"
+            ],
+            "dependencies": [
+                "@fragiola/pivot-table-react@^0.1.0",
+                "echarts",
+                "lucide-react"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/data-04/data-04.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-04/data-04.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/csv-export.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-04/components/csv-export.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/drill-drawer.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-04/components/drill-drawer.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/field-list.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-04/components/field-list.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/report-chart.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-04/components/report-chart.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/report-table.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-04/components/report-table.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/data-04/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/data-04/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/data-04/data.ts"
+                }
+            ]
+        },
+        {
             "name": "communication-01",
             "type": "registry:block",
             "title": "Communication 01",

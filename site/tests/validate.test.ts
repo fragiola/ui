@@ -174,7 +174,7 @@ describe("site/docs", () => {
             .map((e) => e.id)
             .sort();
         expect(blockExamples).toEqual(items);
-        expect(items).toHaveLength(23);
+        expect(items).toHaveLength(24);
         for (const id of items) {
             expect(exampleBlock(id)).toEqual({
                 category: id.replace(/-\d+$/, ""),
