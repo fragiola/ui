@@ -15,6 +15,7 @@
                     "target": "styles/global.css"
                 }
             ],
+            "dependencies": ["tw-animate-css"],
             "registryDependencies": []
         },
         {
@@ -414,11 +415,7 @@
             "type": "registry:ui",
             "title": "Dropdown Menu",
             "description": "A menu of actions triggered by a button. Declares only Root, Trigger, Content and SubContent with its own positioning defaults — everything else comes from the menu parts factory. No tone/variant/destructive prop; tone arrives as a palette class.",
-            "registryDependencies": [
-                "@fragiola/menu",
-                "@fragiola/popup",
-                "@fragiola/base"
-            ],
+            "registryDependencies": ["@fragiola/menu", "@fragiola/base"],
             "files": [
                 {
                     "path": "registry/ui/dropdown-menu.tsx",
@@ -432,11 +429,7 @@
             "type": "registry:ui",
             "title": "Context Menu",
             "description": "A menu of actions triggered by right-click. Declares only Root, Trigger (with select-none — behavioural, not visual), Content and SubContent. Installing after dropdown-menu writes exactly one file — the shared families are already on disk.",
-            "registryDependencies": [
-                "@fragiola/menu",
-                "@fragiola/popup",
-                "@fragiola/base"
-            ],
+            "registryDependencies": ["@fragiola/menu", "@fragiola/base"],
             "files": [
                 {
                     "path": "registry/ui/context-menu.tsx",
@@ -453,7 +446,6 @@
             "registryDependencies": [
                 "@fragiola/foundation",
                 "@fragiola/menu",
-                "@fragiola/popup",
                 "@fragiola/cn",
                 "@fragiola/base"
             ],
@@ -573,11 +565,7 @@
             "type": "registry:lib",
             "title": "choice family",
             "description": "The checkable controls family. Zero variants. Shared by Checkbox, Radio and Switch: mark (box or circle), indicator, track and thumb (the switch), label, description. Composes the foundation: a control box unchecked, filled with ring when checked.",
-            "registryDependencies": [
-                "@fragiola/theme",
-                "@fragiola/cn",
-                "@fragiola/foundation"
-            ],
+            "registryDependencies": ["@fragiola/theme", "@fragiola/foundation"],
             "dependencies": ["tailwind-variants"],
             "files": [
                 {
@@ -776,13 +764,7 @@
             "type": "registry:ui",
             "title": "Dialog",
             "description": "A modal layer — a centred panel over a scrim. Consumes the layer family through createLayerParts; declares only Root, Trigger, Portal and the centring transform. Title renders Text.Heading as=\"h2\" through render; Description renders Text.Paragraph. The close affordance is Clickable.Button variant=\"icon\" shape=\"square\" size=\"sm\" with an sr-only label, positioned with logical properties.",
-            "registryDependencies": [
-                "@fragiola/layer",
-                "@fragiola/text",
-                "@fragiola/clickable",
-                "@fragiola/base"
-            ],
-            "dependencies": ["lucide-react"],
+            "registryDependencies": ["@fragiola/layer", "@fragiola/base"],
             "files": [
                 {
                     "path": "registry/ui/dialog.tsx",
@@ -796,12 +778,7 @@
             "type": "registry:ui",
             "title": "Alert Dialog",
             "description": "A modal layer that requires an explicit action to dismiss — no backdrop click, no close button. This file is the proof that layer is a family: it declares only what genuinely differs from dialog (the namespace, showClose={false}, the action/cancel pair). Installing after dialog writes exactly one file. A destructive confirmation is className=\"palette-danger\" on the action button.",
-            "registryDependencies": [
-                "@fragiola/layer",
-                "@fragiola/text",
-                "@fragiola/clickable",
-                "@fragiola/base"
-            ],
+            "registryDependencies": ["@fragiola/layer", "@fragiola/base"],
             "files": [
                 {
                     "path": "registry/ui/alert-dialog.tsx",
@@ -1088,7 +1065,6 @@
                 "@fragiola/field",
                 "@fragiola/base"
             ],
-            "dependencies": ["tailwind-variants"],
             "files": [
                 {
                     "path": "registry/ui/progress.tsx",
@@ -1109,7 +1085,6 @@
                 "@fragiola/field",
                 "@fragiola/base"
             ],
-            "dependencies": ["tailwind-variants"],
             "files": [
                 {
                     "path": "registry/ui/meter.tsx",
@@ -1132,7 +1107,6 @@
                 "@fragiola/foundation",
                 "@fragiola/base"
             ],
-            "dependencies": ["tailwind-variants"],
             "files": [
                 {
                     "path": "registry/ui/slider.tsx",
@@ -1152,7 +1126,6 @@
                 "@fragiola/foundation",
                 "@fragiola/base"
             ],
-            "dependencies": ["tailwind-variants"],
             "files": [
                 {
                     "path": "registry/ui/tabs.tsx",
@@ -1172,7 +1145,6 @@
                 "@fragiola/foundation",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["tailwind-variants"],
             "files": [
                 {
                     "path": "registry/ui/segmented-control.tsx",
@@ -1234,7 +1206,6 @@
                 "@fragiola/field",
                 "@fragiola/base"
             ],
-            "dependencies": ["tailwind-variants"],
             "files": [
                 {
                     "path": "registry/ui/toolbar.tsx",
@@ -1310,7 +1281,7 @@
                 "@fragiola/foundation",
                 "@fragiola/base"
             ],
-            "dependencies": ["lucide-react", "tailwind-variants"],
+            "dependencies": ["lucide-react"],
             "files": [
                 {
                     "path": "registry/ui/number-field.tsx",
@@ -2194,7 +2165,6 @@
             "registryDependencies": [
                 "@fragiola/popup",
                 "@fragiola/text",
-                "@fragiola/clickable",
                 "@fragiola/foundation",
                 "@fragiola/base"
             ],
@@ -2712,7 +2682,6 @@
                 "@fragiola/cn",
                 "@fragiola/palette-raised",
                 "@fragiola/palette-danger",
-                "@fragiola/icon-size",
                 "@fragiola/foundation",
                 "@fragiola/handle"
             ],
@@ -2843,7 +2812,6 @@
                 "@fragiola/cn",
                 "@fragiola/palette-raised",
                 "@fragiola/palette-danger",
-                "@fragiola/icon-size",
                 "@fragiola/foundation"
             ],
             "dependencies": [
@@ -3065,7 +3033,6 @@
                 "@fragiola/cn",
                 "@fragiola/palette-raised",
                 "@fragiola/palette-danger",
-                "@fragiola/icon-size",
                 "@fragiola/foundation",
                 "@fragiola/handle",
                 "@fragiola/clickable",
