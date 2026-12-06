@@ -76,7 +76,25 @@ function asObject(value: unknown): Loose | undefined {
         : undefined;
 }
 
-function mergeTheme(
+// Applies `style` to an option that is one object or an array of them, and
+// keeps its shape: ECharts takes either for an axis, a title or a legend.
+// Anything else (absent, or not an object) is `undefined`.
+function each(
+    value: unknown,
+    style: (entry: Loose) => Loose,
+): Loose | Loose[] | undefined {
+    if (Array.isArray(value)) {
+        return value.map((entry) => {
+            const object = asObject(entry);
+            return object ? style(object) : entry;
+        });
+    }
+    const object = asObject(value);
+    return object && style(object);
+}
+
+// Exported for its test (`tests/chart.test.ts`); the component is `Chart`.
+export function mergeTheme(
     option: EChartsOption,
     tokens: ThemeTokens,
     shorthand: Pick<ChartProps, "categories">,
@@ -106,22 +124,38 @@ function mergeTheme(
     };
 
     // Axes are injected only for cartesian charts. A pie has none, and
-    // handing it a value axis draws an empty grid behind the donut.
+    // handing it a value axis draws an empty grid behind the donut. An
+    // option may hold several axes (two y axes, a grid per chart): each
+    // entry of the array gets the same defaults and keeps its own values.
     const isCartesian = Boolean(categories || option.xAxis || option.yAxis);
+    const xDefaults = {
+        type: "category",
+        ...(categories ? { data: categories } : {}),
+        ...axisStyle,
+    };
+    const yDefaults = { type: "value", ...axisStyle };
     const xAxis = isCartesian
-        ? {
-              type: "category",
-              ...(categories ? { data: categories } : {}),
-              ...axisStyle,
-              ...asObject(option.xAxis),
-          }
+        ? (each(option.xAxis, (axis) => ({ ...xDefaults, ...axis })) ??
+          xDefaults)
         : option.xAxis;
     const yAxis = isCartesian
-        ? { type: "value", ...axisStyle, ...asObject(option.yAxis) }
+        ? (each(option.yAxis, (axis) => ({ ...yDefaults, ...axis })) ??
+          yDefaults)
         : option.yAxis;
 
-    const title = asObject(option.title);
-    const legend = asObject(option.legend);
+    // A title and a legend may be several too.
+    const title = each(option.title, (entry) => ({
+        ...entry,
+        textStyle: {
+            color: palette.accent,
+            fontWeight: 600,
+            ...asObject(entry.textStyle),
+        },
+    }));
+    const legend = each(option.legend, (entry) => ({
+        textStyle: { color: palette.accent },
+        ...entry,
+    }));
 
     // Text roles: the chart draws on whatever floor it sits on, which is a
     // foreign background for the chart's own palette — so every label is
@@ -132,18 +166,8 @@ function mergeTheme(
         color: categorical,
         textStyle: { color: palette.accent },
         ...option,
-        title: title && {
-            ...title,
-            textStyle: {
-                color: palette.accent,
-                fontWeight: 600,
-                ...asObject(title.textStyle),
-            },
-        },
-        legend: legend && {
-            textStyle: { color: palette.accent },
-            ...legend,
-        },
+        title,
+        legend,
         tooltip: {
             backgroundColor: palette.soft,
             borderColor: palette.line,
