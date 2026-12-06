@@ -113,7 +113,13 @@ only (architecture §5, "Frameworks"). Do not "fix" these:
 - Vue: SFC parts reached through the item's `index.ts`, `class` declared and merged
   with `cn(…, props.class)`, `as` and the `#render` slot for React's `render`, no
   `.vue` basename equal to a module another file imports (shadcn-vue re-resolves
-  imports by basename). Angular: directives on the consumer's element with
+  imports by basename). A Vue wrapper that declares a model prop (`value`, `checked`,
+  `open`) declares and re-emits its `update:` event (Vue keeps the listener off the
+  root); one that leaves it undeclared lets `v-model:<prop>` fall through. A part
+  around a virtual list renders through `h()` with the consumer's slots as they are
+  (a template `<slot>` hands the primitive a fragment it cannot mark), and a root
+  wrapped in `PrimitivesDirection` (a fragment) binds `$attrs` on the primitive.
+  Angular: directives on the consumer's element with
   `[fui<ClassName>]` selectors, a SCREAMING_SNAKE array per namespace,
   `input(…, { alias: "class" })` merged with `cn()` on the host, primitives composed
   through `hostDirectives`. Classes, families and `data-slot` names are React's; a

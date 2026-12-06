@@ -249,10 +249,15 @@ export function angularExports(files: ItemFile[]): string[] {
 
 // ─── data-slot and families ─────────────────────────────────────────────────
 
-/** Comments out: they may name a slot or a member they do not render. */
+/**
+ * Comments out: they may name a slot or a member they do not render. A
+ * whole-line `//` comment goes first, so a `/*` it quotes (`"image/*"`)
+ * opens no block comment.
+ */
 export function code(source: string): string {
     return source
         .replace(/<!--[\s\S]*?-->/g, "")
+        .replace(/^[ \t]*\/\/.*$/gm, "")
         .replace(/\/\*[\s\S]*?\*\//g, "")
         .replace(/(^|[^:"'`])\/\/.*$/gm, "$1");
 }

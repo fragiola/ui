@@ -21,6 +21,9 @@ const props = withDefaults(
     }>(),
     { step: 1 },
 );
+// `v-model:value`: Vue keeps a declared prop's `update:value` listener off the
+// root, so it is re-emitted.
+const emit = defineEmits<{ "update:value": [value: string] }>();
 
 function onKeydown(event: KeyboardEvent) {
     if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
@@ -49,6 +52,7 @@ function onKeydown(event: KeyboardEvent) {
         :class="cn(field.control(), props.class)"
         :value="controlText(props.value)"
         :default-value="controlText(props.defaultValue)"
+        @update:value="(value: string) => emit('update:value', value)"
         @keydown="onKeydown"
     />
 </template>

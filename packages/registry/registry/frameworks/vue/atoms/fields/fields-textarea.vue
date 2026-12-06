@@ -15,6 +15,9 @@ const props = defineProps<{
     rows?: number;
     class?: HTMLAttributes["class"];
 }>();
+// `v-model:value`: Vue keeps a declared prop's `update:value` listener off the
+// root, so it is re-emitted.
+const emit = defineEmits<{ "update:value": [value: string] }>();
 </script>
 
 <template>
@@ -25,5 +28,6 @@ const props = defineProps<{
         :class="cn(field.control(), 'min-h-control', props.class)"
         :value="controlText(props.value)"
         :default-value="controlText(props.defaultValue)"
+        @update:value="(value: string) => emit('update:value', value)"
     />
 </template>
