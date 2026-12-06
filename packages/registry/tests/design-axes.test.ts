@@ -191,7 +191,7 @@ const UTILITIES: Record<string, [property: string, value: string]> = {
     "shadow-lg": ["--tw-shadow", "var(--elevation-lg)"],
     "transition-colors": [
         "transition-duration",
-        "var(--tw-duration, calc(300ms * var(--motion-scale, 1)))",
+        "var(--tw-duration, calc(150ms * var(--motion-scale, 1)))",
     ],
     "duration-150": [
         "transition-duration",
