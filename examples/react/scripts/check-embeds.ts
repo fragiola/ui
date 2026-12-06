@@ -2420,6 +2420,11 @@ function fitProblems(frame: Frame): Promise<string[]> {
             const style = getComputedStyle(el);
             if (style.display === "none" || style.visibility === "hidden")
                 continue;
+            // A Flow canvas is a coordinate space that pans and zooms: its
+            // viewport and what it holds move past the canvas's edges by
+            // design, and the canvas clips them (builder-04).
+            const canvas = el.closest('[data-slot="flow"]');
+            if (el.closest('[data-slot="flow-viewport"]')) continue;
             const r = el.getBoundingClientRect();
             if (r.width <= 1 || r.height <= 1) continue;
             if ((r.right > width + 1 || r.left < -1) && !scrollsSideways(el)) {
@@ -2428,6 +2433,7 @@ function fitProblems(frame: Frame): Promise<string[]> {
                 );
             }
             if (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) continue;
+            if (el === canvas) continue;
             if (
                 /hidden|clip/.test(style.overflowX) &&
                 el.scrollWidth > el.clientWidth + 1
@@ -3003,6 +3009,174 @@ const BLOCK_USES: Record<
             await frame.getByRole("log", { name: "Console output" }).isVisible()
         )
             found.push("the console toggle does not close the console");
+        return found;
+    },
+    "builder-04": async (page) => {
+        const found: string[] = [];
+        // Wide: the three panes (the docs column is narrower than they need).
+        const frame = await open(page, "builder-04", 760, {
+            theme: "light",
+            width: 1280,
+        });
+        const nodes = frame.locator("[data-flow-part=node]");
+        const edges = frame.locator("[data-flow-part=edge]");
+        const step = (name: string) =>
+            frame.locator(`[data-flow-part=node][aria-label="${name}"]`);
+        const status = frame.locator("header [role=status]");
+        const focusedPart = () =>
+            frame.evaluate(
+                () =>
+                    (document.activeElement as HTMLElement | null)?.dataset
+                        .flowPart,
+            );
+        const startNodes = await nodes.count();
+        const startEdges = await edges.count();
+        // The palette's search.
+        const search = frame.getByRole("searchbox", { name: "Search steps" });
+        const palette = frame.locator("aside").first().getByRole("button");
+        await search.fill("slack");
+        if ((await palette.filter({ hasText: "Send email" }).count()) !== 0)
+            found.push("the search does not narrow the steps");
+        await frame.getByRole("button", { name: "Clear search" }).click();
+        // A step added from the keyboard.
+        await frame.getByRole("button", { name: /^Send email/ }).focus();
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(300);
+        if ((await nodes.count()) !== startNodes + 1)
+            found.push("Enter on a palette step did not add it");
+        if ((await focusedPart()) !== "node")
+            found.push(
+                "a step added from the keyboard does not take the focus",
+            );
+        if (!(await frame.getByText("Action properties").isVisible()))
+            found.push("a new step is not open in the properties panel");
+        // Its properties.
+        await frame.getByLabel("Name", { exact: true }).fill("Welcome email");
+        if ((await step("Welcome email, action").count()) !== 1)
+            found.push("the name typed in the properties is not on its card");
+        // Backspace in a field edits the field, not the canvas.
+        await page.keyboard.type("!");
+        await page.keyboard.press("Backspace");
+        if ((await nodes.count()) !== startNodes + 1)
+            found.push("Backspace in the properties deletes the step");
+        // Validation marks the loose step and announces the count.
+        await frame.getByRole("button", { name: "Validate" }).click();
+        if (!(await status.textContent())?.includes("1 step is not connected"))
+            found.push("Validate does not announce the loose step");
+        const loose = frame.getByText("Not connected", { exact: true });
+        if ((await loose.count()) !== 1)
+            found.push("Validate does not mark the loose step");
+        // A connection drawn from a handle to another.
+        const from = await frame
+            .getByLabel("Notify sales output", { exact: true })
+            .boundingBox();
+        const to = await frame
+            .getByLabel("Welcome email input", { exact: true })
+            .boundingBox();
+        if (from && to) {
+            await page.mouse.move(
+                from.x + from.width / 2,
+                from.y + from.height / 2,
+            );
+            await page.mouse.down();
+            await page.mouse.move(to.x + 4, to.y + 4, { steps: 8 });
+            await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, {
+                steps: 4,
+            });
+            await page.mouse.up();
+            await page.waitForTimeout(200);
+        }
+        if ((await edges.count()) !== startEdges + 1)
+            found.push("dragging from a handle to another does not connect");
+        if ((await loose.count()) !== 0)
+            found.push("a connected step stays marked loose");
+        // The connection selected from the keyboard and deleted.
+        const connection = frame.locator(
+            '[data-flow-part=edge][aria-label="Notify sales to Welcome email"]',
+        );
+        await connection.focus();
+        await page.keyboard.press("Enter");
+        await frame.getByRole("button", { name: "Delete connection" }).click();
+        await page.waitForTimeout(200);
+        if ((await edges.count()) !== startEdges)
+            found.push("a connection's toolbar does not delete it");
+        // A test run, step by step, ending in a toast.
+        await frame.getByRole("button", { name: "Run", exact: true }).click();
+        await page.waitForTimeout(200);
+        if (
+            (await frame
+                .locator("[data-flow-part=node] [data-slot=spinner]")
+                .count()) !== 1
+        )
+            found.push("a run does not show the step it is on");
+        await page.waitForTimeout(2600);
+        if (!(await toastTitles(frame)).includes("Test run finished"))
+            found.push("a run ends in no toast");
+        if ((await frame.getByText("Done", { exact: true }).count()) !== 4)
+            found.push("a run does not mark the four steps it ran done");
+        if ((await frame.getByText("Skipped", { exact: true }).count()) !== 2)
+            found.push("a run does not skip the branch the record leaves");
+        // The JSON, with its copy button.
+        await frame.getByRole("button", { name: "Export JSON" }).click();
+        await page.waitForTimeout(400);
+        const dialog = frame.getByRole("dialog");
+        if (!(await dialog.getByText('"Welcome email"').count()))
+            found.push("the export does not show the workflow's JSON");
+        if (!(await dialog.getByRole("button", { name: "Copy JSON" }).count()))
+            found.push("the export has no copy button");
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(400);
+        // Tidy: the loose step moves into a row.
+        const before = await step("Welcome email, action").boundingBox();
+        await frame.getByRole("button", { name: "Tidy up" }).click();
+        await page.waitForTimeout(500);
+        const after = await step("Welcome email, action").boundingBox();
+        if (!before || !after || (before.x === after.x && before.y === after.y))
+            found.push("Tidy up does not move the steps");
+        // On a phone: one view at a time, with a way back.
+        const phone = await open(page, "builder-04", 760, {
+            theme: "light",
+            width: 375,
+        });
+        const phoneNodes = phone.locator("[data-flow-part=node]");
+        const count = await phoneNodes.count();
+        await phone.getByRole("button", { name: "Add step" }).click();
+        await page.waitForTimeout(100);
+        if (
+            !(
+                await phone.evaluate(() =>
+                    document.activeElement?.getAttribute("aria-label"),
+                )
+            )?.includes("Search steps")
+        )
+            found.push("narrow, the steps view does not take the focus");
+        await phone.getByRole("button", { name: /^Wait/ }).focus();
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(300);
+        if ((await phoneNodes.count()) !== count + 1)
+            found.push("narrow, Enter on a step does not add it");
+        if (
+            (await phone.evaluate(
+                () =>
+                    (document.activeElement as HTMLElement | null)?.dataset
+                        .flowPart,
+            )) !== "node"
+        )
+            found.push("narrow, the new step does not take the focus");
+        await phone.getByRole("button", { name: "Edit step" }).click();
+        await page.waitForTimeout(100);
+        if (
+            (await phone.evaluate(
+                () => (document.activeElement as HTMLInputElement)?.value,
+            )) !== "Wait"
+        )
+            found.push("narrow, Edit step does not focus the step's name");
+        await phone.getByRole("button", { name: "Back to the canvas" }).click();
+        await page.waitForTimeout(200);
+        if (
+            !(await phone.getByRole("button", { name: "Add step" }).isVisible())
+        )
+            found.push("narrow, the properties do not lead back to the canvas");
         return found;
     },
     "data-01": async (page, frame) => {
@@ -3702,6 +3876,8 @@ const MODALS: Record<string, { width?: number; slot: string }> = {
     "dashboard-01": { width: 400, slot: "sidebar-trigger" },
     // The form builder's JSON dialog.
     "builder-02": { slot: "dialog-trigger" },
+    // The workflow editor's JSON export, from its toolbar.
+    "builder-04": { slot: "dialog-trigger" },
     // The users block's drawer, from "Add user" (a row's Edit and the delete
     // confirmations open from code, from a menu or the bulk bar).
     "data-01": { slot: "drawer-trigger" },
