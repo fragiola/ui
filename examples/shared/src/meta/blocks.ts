@@ -3,7 +3,7 @@
 // chip per page, each block in a live preview with its code and its install
 // command. Pure data, like gallery.ts — site:export writes it out as
 // project.json `blocks`, and the manifest gives every `level: "blocks"`
-// example its `block` from it (examples/react/scripts/build-manifest.ts).
+// example its `block` from it (examples/shared/scripts/build-manifest.ts).
 //
 // A block's category is never written per example: it is the prefix of the
 // block's id (`authentication-02` → `authentication`), and it must be one of
@@ -107,7 +107,7 @@ export function exampleBlock(id: string): { category: string; item: string } {
     const category = id.match(/^(.+)-\d+$/)?.[1];
     if (!BLOCKS.categories.some((entry) => entry.id === category)) {
         throw new Error(
-            `block "${id}": "${category ?? id}" is not a category of examples/blocks.ts`,
+            `block "${id}": "${category ?? id}" is not a category of examples/shared/src/meta/blocks.ts`,
         );
     }
     return { category: category as string, item: id };

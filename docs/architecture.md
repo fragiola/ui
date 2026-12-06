@@ -845,8 +845,15 @@ style deduplication holds at distribution, not just in source.
 The cost: their `type` is a closed enum, so families publish as `registry:lib` and
 palettes as `registry:file`. The label is lost, the behavior is not. And the format has **no
 versioning, therefore no update** — whoever installs keeps a frozen copy. That is
-inherent to copy-paste distribution; if it becomes a real problem, that is when to
-consider our own CLI, not before.
+inherent to copy-paste distribution.
+
+**Why `fragiola add` exists now.** The reason to "consider our own CLI" arrived with
+the frameworks (below), not with updates: shadcn's CLI installs React, shadcn-vue's
+installs Vue, and Angular has no such CLI. `fragiola add` (fragiola/cli, contract v1.10
+`registry.frameworks`) reads the same registry format for every framework, rewrites
+`@/` and `#/` imports to the project's aliases and writes each file to its target.
+shadcn's CLI stays a supported way in for React, and shadcn-vue's for Vue: the
+registry is still plain shadcn format.
 
 ### Bases
 
@@ -905,6 +912,45 @@ so the base is the registry's only dimension.
   are not shipped by the item or its registry dependencies on some base. Typecheck,
   `registry:smoke` and `check:embeds` run on every base (CI's "Registry smoke" and
   "Bases" jobs, a job per base, `check:embeds` in shards).
+
+### Frameworks
+
+The registry's second dimension, beside the bases: **React** is the default framework,
+served at `r/` with its bases; **Vue** at `r/vue/` and **Angular** at `r/angular/`, each
+on Fragiola Primitives only (fragiola/www `CONTRACT.md` v1.10 §7: the bases are the
+first framework's). `packages/registry/frameworks.ts` lists them.
+
+- **Only what holds a framework is per framework.** A framework's own files live at
+  `registry/frameworks/<framework>/<its logical path>`; families, styles, palettes,
+  `lib/cn.ts`, the icon sizes and the other framework-free `.ts` files stay shared and
+  ship to every framework as they are (which is why the four React families without
+  JSX are `.ts` sources, still installed as `.tsx` in React: a `.tsx` would hold a
+  framework).
+- **One manifest per framework.** `registry/frameworks/<framework>/registry.json` lists
+  the items the framework has, with the same names and `registryDependencies` as
+  React's; an item not ported yet is on the framework's pending list
+  (`frameworks-pending.ts`), which only shrinks. The build adds the framework's
+  Fragiola Primitives package to an item one of whose files imports it, and refuses a
+  target placeholder (`@ui/…`): shadcn-vue writes a target as a path under the source
+  root, so targets are `components/ui/…`, `lib/…`, `styles/…`.
+- **The same catalog in each framework's idiom.** Vue: parts are single-file
+  components reached through the item's `index.ts` (`Card.Root`), the consumer's
+  `class` a declared prop merged with `cn()`, React's `render` the `as` prop and the
+  `#render` slot (Fragiola Primitives' `renderPart`). Angular: parts are directives on
+  the consumer's own element, which is Angular's `render` (`<div fuiCardRoot>`,
+  selectors `[fui<ClassName>]`), a namespace is an array of them for `imports`
+  (`CARD`), the consumer's `class` an input aliased `class` merged with `cn()` on the
+  host, a primitive composed through `hostDirectives`. Classes, families and
+  `data-slot` names are React's.
+- **Parity is tested.** `tests/frameworks.test.ts` compares every ported item's public
+  names (in the framework's terms), `data-slot` names and family members with React's;
+  a difference decided on purpose is an `IDIOMS` entry with its reason. The class,
+  radius, spacing, palette and `cn()` guards read Vue and Angular sources too. Each
+  framework has its own embed app (`examples/<framework>`, the same page, markup and
+  messages as React's; `examples/shared` holds what they share), typechecked by its own
+  checker (`vue-tsc`, `ngc` with strict templates, on TypeScript 6.0), and checked by
+  `check:embeds` in CI's Frameworks job; the Vue registry is installed with the real
+  shadcn-vue CLI by `registry:smoke --framework vue`.
 
 ### Special components
 
@@ -986,7 +1032,7 @@ dashboards, builders, data, communication, settings, onboarding, scheduling).
 **Where readers see them.** On fragiola.com's **Blocks page** (`/ui/blocks/`, its Featured
 five, and `/ui/blocks/<category>/`, a chip per category; www contract v1.9), each block in a live
 preview at the width the reader picks, with its code as a file tree and its install command. The
-export declares that page: `examples/blocks.ts` (pure data, beside `gallery.ts`) holds its title,
+export declares that page: `examples/shared/src/meta/blocks.ts` (pure data, beside `gallery.ts`) holds its title,
 description, the ten categories in the chips' order and the featured blocks, which `site:export`
 writes to `project.json` `blocks`, and the manifest gives every `level: "blocks"` example its
 `block: { category, item }`: the category is the prefix of the block's id, checked against the

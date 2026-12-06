@@ -22,9 +22,9 @@ import {
 // provides:
 //
 //   <out>/project.json      who this project is, its Create page, its bases
-//                           and its Blocks page (v1.9, examples/blocks.ts)
+//                           and its Blocks page (v1.9, examples/shared/src/meta/blocks.ts)
 //   <out>/docs/             the pages and the sidebar, from site/docs
-//   <out>/examples.json     the gallery's levels and themes (examples/gallery.ts)
+//   <out>/examples.json     the gallery's levels and themes (examples/shared/src/meta/gallery.ts)
 //   <out>/embed/react/      the examples app and the Create page (create.html),
 //                           built for <base>/embed/react/ on the default base;
 //                           embed/react/<base>/ on each other base (v1.8)

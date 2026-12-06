@@ -7,7 +7,7 @@
 // order. The registry's own groups (atoms / families / ui) do not partition
 // the examples: no example shows a family on its own, and ui would hold
 // 23 of the 28. Blocks are one level: their categories (Authentication, …)
-// are the Blocks page's (examples/blocks.ts, contract v1.9), not levels.
+// are the Blocks page's (examples/shared/src/meta/blocks.ts, contract v1.9), not levels.
 //
 // Themes: this project has no example themes of its own, only the two
 // schemes every palette declares, so it declares one `light` and one `dark`

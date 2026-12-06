@@ -43,7 +43,7 @@ import { currentFramework, exampleApp } from "./example-apps.ts";
 //
 // Every `level: "blocks"` example is a block of the Blocks page (contract
 // v1.9 §5.3): it carries `block: { category, item }`, the category the
-// prefix of its id, declared in examples/blocks.ts, and the item its id, a
+// prefix of its id, declared in examples/shared/src/meta/blocks.ts, and the item its id, a
 // registry item.
 //
 // Anything that does not resolve fails the build: a `#/` import no item

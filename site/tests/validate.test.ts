@@ -201,7 +201,7 @@ describe("site/docs", () => {
             "project-01",
         ]);
         expect(() => exampleBlock("login-01")).toThrow(
-            '"login" is not a category of examples/blocks.ts',
+            '"login" is not a category of examples/shared/src/meta/blocks.ts',
         );
     });
 });

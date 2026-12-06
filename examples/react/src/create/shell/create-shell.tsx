@@ -24,7 +24,7 @@ import { usePreviewPromotion } from "./preview-promotion";
 // The preview is another document (create-preview.html in an iframe), so a
 // design reaches only it: an axis is a `data-*` on <html>, and this
 // document's <html> is never written. Its scheme follows the host's theme
-// message (src/theme.ts); the preview's scheme is a design option.
+// message (examples/shared/src/theme/theme.ts); the preview's scheme is a design option.
 
 // The site's root, from the embed app's base: `/ui/embed/react/` → `/ui/`.
 const BASE = import.meta.env.BASE_URL;
@@ -37,7 +37,7 @@ const hostScheme = (): Design["scheme"] =>
 
 export function CreateShell() {
     // The preview opens in the reader's scheme: the host's theme, which
-    // src/theme.ts keeps on this document's <html>. It follows the host until
+    // examples/shared/src/theme/theme.ts keeps on this document's <html>. It follows the host until
     // the reader picks a scheme in the customizer; Reset hands it back.
     const [design, setDesign] = useState<Design>(() => ({
         ...INITIAL,

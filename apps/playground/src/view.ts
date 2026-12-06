@@ -7,7 +7,7 @@ import { AXES, AXIS_NAMES, type Axes } from "./axes.ts";
 //
 //   ?example=<id>              an example from examples/react
 //   ?scenario=<level>/<id>     a scenario from src/scenarios
-//   &theme=<name>              an entry of THEMES (examples/gallery.ts)
+//   &theme=<name>              an entry of THEMES (examples/shared/src/meta/gallery.ts)
 //   &dir=rtl                   direction; ltr when absent
 //   &density= &radius= &text= &elevation= &motion=
 //                              the design axes (axes.ts): data-density,

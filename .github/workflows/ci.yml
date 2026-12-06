@@ -8,7 +8,7 @@
 #                     version of examples/react), which ships Chromium and its system packages,
 #                     so no job installs a browser. A matrix of base × shard: `check:embeds
 #                     --shard n/5` checks a round-robin fifth of the examples
-#                     (examples/react/scripts/shard.ts), one page at a time as before. Run alone,
+#                     (examples/shared/scripts/shard.ts), one page at a time as before. Run alone,
 #                     a base took ~16 min; a shard takes about a fifth. Raise the count when the
 #                     slowest shard passes ~4 min (a shard costs ~30-45 s of container start and
 #                     install); the shard list and the `/N` change together.
