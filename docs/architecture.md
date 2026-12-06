@@ -851,7 +851,8 @@ so the base is the registry's only dimension.
   has; when a file imports another base's library, or a shared file not on the
   primitives-backed list imports one; and when an item's `#/` imports
   are not shipped by the item or its registry dependencies on some base. Typecheck,
-  `registry:smoke` and `check:embeds` run on every base (CI's "Bases" job).
+  `registry:smoke` and `check:embeds` run on every base (CI's "Registry smoke" and
+  "Bases" jobs, a job per base, `check:embeds` in shards).
 
 ### Special components
 
