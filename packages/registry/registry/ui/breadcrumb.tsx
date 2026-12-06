@@ -114,17 +114,19 @@ function BreadcrumbEllipsis({
     className,
     ...props
 }: React.ComponentProps<"span">) {
+    // The icon is decorative; the sr-only label is what a screen reader
+    // announces for the collapsed items. So only the icon is hidden:
+    // `aria-hidden` on the span would hide its label too.
     return (
         <span
             data-slot="breadcrumb-ellipsis"
-            aria-hidden="true"
             className={cn(
                 "flex size-4 items-center justify-center",
                 className as string,
             )}
             {...props}
         >
-            <MoreHorizontalIcon className="size-icon" />
+            <MoreHorizontalIcon aria-hidden="true" className="size-icon" />
             <span className="sr-only">More</span>
         </span>
     );

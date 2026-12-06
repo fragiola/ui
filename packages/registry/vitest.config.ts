@@ -17,7 +17,12 @@ export default defineConfig({
             resolveId(source) {
                 if (!source.startsWith("#/")) return null;
                 for (const root of ROOTS) {
-                    for (const extension of [".ts", ".tsx", "/index.ts"]) {
+                    for (const extension of [
+                        ".ts",
+                        ".tsx",
+                        "/index.ts",
+                        "/index.tsx",
+                    ]) {
                         const file = path.join(
                             root,
                             `${source.slice(2)}${extension}`,

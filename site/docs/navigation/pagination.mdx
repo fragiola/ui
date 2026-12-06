@@ -9,7 +9,7 @@ description: "A strip of page links, all `Clickable`. The current page carries `
 
 ## All Clickable, no button style
 
-`Link` is `Clickable.Link`, `Previous` and `Next` are `Clickable.Link` with an icon. The current page uses `variant="outline"` (a fill strategy), not a colour. The previous/next chevrons invert under RTL via `rtl:rotate-180` — there is no logical utility for icon direction.
+`Link` is `Clickable.Link`, `Previous` and `Next` are `Clickable.Link` with an icon. Every page is a ghost link; the current one carries `aria-current="page"` and takes the foundation's `current` member through it (a soft fill, the contrast text and a heavier weight), not a colour of its own. The previous/next chevrons invert under RTL via `rtl:rotate-180` — there is no logical utility for icon direction.
 
 ## Parts
 
@@ -18,4 +18,4 @@ description: "A strip of page links, all `Clickable`. The current page carries `
 | `Root` | `<nav aria-label>` |
 | `Link` | `Clickable.Link` |
 | `Previous` / `Next` | `Clickable.Link` + icon |
-| `Ellipsis` | decorative `<span>` + sr-only |
+| `Ellipsis` | `<span>`: a decorative icon (`aria-hidden`) and an sr-only label, "More pages", that a screen reader announces |

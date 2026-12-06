@@ -16,9 +16,9 @@ import { cn } from "#/lib/cn";
 // with an icon. There is no button style in this file. If one appeared,
 // `clickable`'s axes would be wrong and that would be the finding.
 //
-// The current page carries `aria-current="page"` and is visually
-// distinguished by a fill strategy (`variant="outline"`), never by a
-// hardcoded colour. The previous/next chevrons must invert under RTL —
+// Every page is a ghost link. The current one carries `aria-current="page"`
+// and takes the foundation's `current` member through it (the soft fill,
+// the contrast text, the heavier weight), never a hardcoded colour. The previous/next chevrons must invert under RTL —
 // there is no logical utility for icon direction, so this is an `rtl:`
 // variant (rotate-180). This is the most likely silent failure in this
 // component.
@@ -75,9 +75,9 @@ function PaginationLink({
     /** Whether this is the current page. Sets aria-current and the fill. */
     active?: boolean;
 }) {
-    // The current page: aria-current="page" + variant="outline" (a fill
-    // strategy, not a colour). Non-current pages: variant="ghost". Both are
-    // Clickable.Link — no button style in this file.
+    // Every page is a ghost Clickable.Link; the current one is told apart
+    // by aria-current="page", which `foundation.current()` styles. No
+    // button style in this file.
     return (
         <Clickable.Link
             data-slot="pagination-link"
@@ -139,19 +139,19 @@ function PaginationEllipsis({
     className,
     ...props
 }: React.ComponentProps<"span">) {
-    // Decorative, with an sr-only label — consistent with the breadcrumb
-    // ellipsis shipped in the first batch.
+    // The icon is decorative; the sr-only label is what a screen reader
+    // announces for the gap, as the breadcrumb's ellipsis does. So only the
+    // icon is hidden: `aria-hidden` on the span would hide its label too.
     return (
         <span
             data-slot="pagination-ellipsis"
-            aria-hidden="true"
             className={cn(
                 "flex size-8 items-center justify-center text-palette-accent/85",
                 className as string,
             )}
             {...props}
         >
-            <MoreHorizontalIcon className="size-icon" />
+            <MoreHorizontalIcon aria-hidden="true" className="size-icon" />
             <span className="sr-only">More pages</span>
         </span>
     );
