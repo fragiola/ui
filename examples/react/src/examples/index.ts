@@ -104,7 +104,7 @@ export const examples: Example[] = [
         id: "component-showcase",
         title: "Component showcase",
         description:
-            "An app's cards in real components, the way Create previews them: a sign-up form with a select, switches, tabs over a chart, badges, progress and a team list whose Invite opens a Dialog.",
+            "An app's cards in real components, the way Create previews them: a sign-up form with a select, switches, a plan's radios and toggle group, a one-time code, tabs over a chart, a table of invoices with row menus and pagination, an accordion, a team list whose Invite opens a Dialog, a calendar and a rating. Taller than a landing's preview, which scrolls it.",
         level: "atoms",
         order: 4,
         features: [
@@ -113,10 +113,25 @@ export const examples: Example[] = [
             "Tabs",
             "Chart",
             "Dialog",
+            "Table",
+            "DropdownMenu",
+            "Pagination",
+            "Calendar",
+            "Accordion",
+            "RadioGroup",
+            "ToggleGroup",
+            "OTPField",
+            "Rating",
+            "Alert",
+            "Tooltip",
             "palette-blue",
         ],
         docs: "/docs/getting-started/introduction",
         layout: "flow",
+        // The floor stays a landing preview's height although the content is
+        // about twice as tall: fragiola.com's live preview sizes its stage to
+        // the tallest manifest `height` of its slides and scrolls a taller
+        // `flow` example (check:embeds holds the content at 900px or more).
         height: 556,
         load: () => import("./component-showcase.tsx"),
     },
