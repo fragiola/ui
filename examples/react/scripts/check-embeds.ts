@@ -3565,8 +3565,17 @@ const BLOCK_USES: Record<
         if ((await options.count()) === 0)
             found.push("picking a date lists no slot");
         const first = (await options.first().textContent()) ?? "";
-        // The time zone rewrites the times.
-        await frame.getByRole("combobox", { name: "Time zone" }).click();
+        // The time zone is searched, and rewrites the times.
+        const zone = frame.getByRole("combobox", { name: "Time zone" });
+        await zone.fill("tok");
+        await page.waitForTimeout(200);
+        const cities = await frame
+            .locator('[data-slot="combobox-item"]')
+            .allTextContents();
+        if (cities.join() !== "Tokyo")
+            found.push(
+                `typing in the time zone does not narrow the cities (${cities.join()})`,
+            );
         await frame.getByRole("option", { name: "Tokyo" }).click();
         await page.waitForTimeout(200);
         if ((await options.first().textContent()) === first)

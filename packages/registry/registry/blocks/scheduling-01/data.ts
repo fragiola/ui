@@ -15,12 +15,39 @@ export const HOST = {
     where: "Video call, the link comes by email",
 };
 
-export const TIME_ZONES = [
+// The zones a guest may pick, by city: too many to scroll through, so the
+// picker searches them.
+export type TimeZone = { id: string; label: string };
+
+export const TIME_ZONES: TimeZone[] = [
+    { id: "Pacific/Auckland", label: "Auckland" },
+    { id: "Europe/Athens", label: "Athens" },
+    { id: "Europe/Berlin", label: "Berlin" },
+    { id: "America/Argentina/Buenos_Aires", label: "Buenos Aires" },
+    { id: "Africa/Cairo", label: "Cairo" },
+    { id: "America/Chicago", label: "Chicago" },
+    { id: "America/Denver", label: "Denver" },
+    { id: "Asia/Dubai", label: "Dubai" },
+    { id: "Asia/Hong_Kong", label: "Hong Kong" },
+    { id: "Pacific/Honolulu", label: "Honolulu" },
+    { id: "Europe/Istanbul", label: "Istanbul" },
+    { id: "Africa/Johannesburg", label: "Johannesburg" },
+    { id: "Europe/Lisbon", label: "Lisbon" },
     { id: "Europe/London", label: "London" },
+    { id: "America/Los_Angeles", label: "Los Angeles" },
+    { id: "Europe/Madrid", label: "Madrid" },
+    { id: "America/Mexico_City", label: "Mexico City" },
+    { id: "Asia/Kolkata", label: "Mumbai" },
+    { id: "Africa/Nairobi", label: "Nairobi" },
     { id: "America/New_York", label: "New York" },
+    { id: "Europe/Paris", label: "Paris" },
+    { id: "Atlantic/Reykjavik", label: "Reykjavík" },
     { id: "America/Sao_Paulo", label: "São Paulo" },
-    { id: "Asia/Tokyo", label: "Tokyo" },
+    { id: "Asia/Seoul", label: "Seoul" },
+    { id: "Asia/Singapore", label: "Singapore" },
     { id: "Australia/Sydney", label: "Sydney" },
+    { id: "Asia/Tokyo", label: "Tokyo" },
+    { id: "America/Toronto", label: "Toronto" },
 ];
 
 export const DEFAULT_ZONE = "Europe/London";

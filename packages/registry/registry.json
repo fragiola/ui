@@ -4486,13 +4486,14 @@
             "name": "scheduling-01",
             "type": "registry:block",
             "title": "Scheduling 01",
-            "description": "Booking a meeting: a calendar of the next 60 days (weekends closed), the chosen date's time slots in the guest's time zone, a validated details form and a confirmation that sums it up. A block, the same files on every base.",
+            "description": "Booking a meeting: a calendar of the next 60 days (weekends closed), the chosen date's time slots in the guest's time zone (a searchable Combobox of cities), a validated details form and a confirmation that sums it up. A block, the same files on every base.",
             "registryDependencies": [
                 "@fragiola/avatar",
                 "@fragiola/calendar",
                 "@fragiola/card",
                 "@fragiola/clickable",
                 "@fragiola/cn",
+                "@fragiola/combobox",
                 "@fragiola/featured-icon",
                 "@fragiola/field",
                 "@fragiola/form",
@@ -4501,7 +4502,6 @@
                 "@fragiola/palette-green",
                 "@fragiola/palette-neutral",
                 "@fragiola/palette-surface",
-                "@fragiola/select",
                 "@fragiola/spinner",
                 "@fragiola/text"
             ],

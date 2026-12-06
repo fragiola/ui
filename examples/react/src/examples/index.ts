@@ -2991,10 +2991,10 @@ export const examples: Example[] = [
         id: "scheduling-01",
         title: "Scheduling 01: booking",
         description:
-            "A calendar of open dates, the chosen date's time slots in the guest's time zone, a details form and a confirmation that sums the booking up.",
+            "A calendar of open dates, the chosen date's time slots in the guest's time zone, searched by city, a details form and a confirmation that sums the booking up.",
         level: "blocks",
         order: 22,
-        features: ["Calendar", "Listbox", "Select", "Form", "Avatar"],
+        features: ["Calendar", "Listbox", "Combobox", "Form", "Avatar"],
         docs: "/docs/blocks/overview",
         layout: "fill",
         height: 820,
