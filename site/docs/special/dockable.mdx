@@ -75,7 +75,7 @@ A template is only parts: no class of its own, so a palette, a density and a dir
 | `TabOverflowMenu` | `DropdownMenu` with `TabOverflowTrigger` as its trigger |
 | `TabRename` | `Field.Root` + `Field.Row` + `Input`, as Tree's `Rename` |
 
-The package's primitives emit their state as `data-*` attributes (`data-selected`, `data-tabset-active`, `data-dragging`, `data-drop-kind`…) and the family reads them with Tailwind's data variants: no React state in the styles. The marker under the active tabset's selected tab reads the tab's own `data-tabset-active` and `data-selected`, with no ancestor selector. Dockable's own example themes size the layout with about 25 `--dk-*` tokens; none comes here. Sizes come from Tailwind's scale, the radius from the radius tokens, and the header is `h-control`.
+The package's primitives emit their state as `data-*` attributes (`data-selected`, `data-tabset-active`, `data-dragging`, `data-drop-kind`…) and the family reads them with Tailwind's data variants: no React state in the styles. The marker under the active tabset's selected tab reads the tab's own `data-tabset-active` and `data-selected`, with no ancestor selector. Dockable's own example themes size the layout with about 25 `--dk-*` tokens; none comes here. Sizes come from Tailwind's scale and the header is `h-control`; only the buttons and the splitter's mark draw a corner.
 
 ## Palette
 

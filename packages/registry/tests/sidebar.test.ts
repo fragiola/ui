@@ -47,3 +47,19 @@ describe("sidebar mobile threshold", () => {
         }
     });
 });
+
+// ─── One palette declaration per mode ───────────────────────────────────────
+// The Root declares the palette and takes `className`, so a swap on it
+// (`palette-surface-blue`) re-tints the sidebar. A palette class below it —
+// `foundation.raised()` on the floating card, say — would redeclare the six
+// roles there and swallow the swap on desktop only.
+describe("sidebar palette", () => {
+    it("the floating card composes the frame without a palette", async () => {
+        for (const { source } of await everyBase("ui/sidebar.tsx")) {
+            expect(source).toMatch(
+                /variant === "floating" &&\s*foundation\.panel\(\{ class: "shadow-sm" \}\)/,
+            );
+            expect(source).not.toMatch(/foundation\.(?:raised|overlay)\(/);
+        }
+    });
+});

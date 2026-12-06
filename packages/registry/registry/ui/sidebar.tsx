@@ -440,7 +440,11 @@ function SidebarRoot({
                             variant === "sidebar" &&
                                 side === "end" &&
                                 "border-s",
-                            variant === "floating" && foundation.raised(),
+                            // The raised frame without its palette class: the
+                            // Root declares the palette, and a swap on it
+                            // must reach this card.
+                            variant === "floating" &&
+                                foundation.panel({ class: "shadow-sm" }),
                         )}
                     >
                         {children}
