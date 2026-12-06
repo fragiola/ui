@@ -381,7 +381,7 @@ describe("shape policy", () => {
             for (const match of source.matchAll(
                 /(?<![\w-])rounded(?:-(?:ss|se|es|ee|tl|tr|bl|br|s|e|t|b|l|r))?-\[([^\]\s]+)\]/g,
             )) {
-                const value = match[1];
+                const value = match[1] ?? "";
                 if (value === "inherit") continue;
                 const token = /var\(--(?:radius-[a-z]+|field-radius)\)/.test(
                     value,
