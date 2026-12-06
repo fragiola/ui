@@ -76,7 +76,7 @@ const fromPlain = (date: PlainDate) =>
 export const FIRST_DATE = toPlain(LAST_DAY - SPAN * DAY);
 export const LAST_DATE = toPlain(LAST_DAY);
 
-/** A date in words: "Nov 28". */
+/** A date in words, the month short: Nov 28. */
 export const formatDay = (date: PlainDate) => dayLabel.format(fromPlain(date));
 
 // A day's visitors, `index` days after the first: a weekly swing over a
