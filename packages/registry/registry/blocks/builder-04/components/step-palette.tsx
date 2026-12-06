@@ -11,6 +11,7 @@ import {
     type StepTemplate,
 } from "#/blocks/builder-04/data";
 import { foundation } from "#/families/foundation";
+import { menu } from "#/families/menu";
 import { cn } from "#/lib/cn";
 import { Empty } from "#/ui/empty";
 import { Field } from "#/ui/field";
@@ -81,10 +82,7 @@ export function StepPalette({
                             aria-labelledby={groupId}
                             className="flex flex-col gap-1"
                         >
-                            <h3
-                                id={groupId}
-                                className="px-2 text-xs font-medium text-palette-accent/85"
-                            >
+                            <h3 id={groupId} className={menu.label()}>
                                 {KINDS[kind].group}
                             </h3>
                             <ul className="flex flex-col gap-0.5">

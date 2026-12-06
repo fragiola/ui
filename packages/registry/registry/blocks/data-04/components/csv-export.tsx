@@ -3,6 +3,7 @@
 import { XIcon } from "lucide-react";
 import { type Ref, useId } from "react";
 import { Clickable } from "#/atoms/clickable";
+import { foundation } from "#/families/foundation";
 import { Card } from "#/ui/card";
 import { Clipboard } from "#/ui/clipboard";
 
@@ -60,7 +61,14 @@ export function CsvExport({
                 </Card.Action>
             </Card.Header>
             <Card.Content>
-                <pre className="max-h-48 overflow-auto rounded-lg border border-palette-line p-3 font-mono text-xs">
+                <pre
+                    className={foundation.panel({
+                        class: [
+                            foundation.focusInset(),
+                            "max-h-48 overflow-auto p-3 font-mono text-xs",
+                        ],
+                    })}
+                >
                     {csv}
                 </pre>
             </Card.Content>

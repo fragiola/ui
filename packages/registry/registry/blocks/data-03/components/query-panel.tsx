@@ -5,6 +5,7 @@ import { formatMongoDb } from "@fragiola/query-builder-react/format/mongodb";
 import { formatSql } from "@fragiola/query-builder-react/format/sql";
 import { useId, useMemo } from "react";
 import { FIELDS } from "#/blocks/data-03/data";
+import { foundation } from "#/families/foundation";
 import { cn } from "#/lib/cn";
 import { Card } from "#/ui/card";
 import { Clipboard } from "#/ui/clipboard";
@@ -72,7 +73,14 @@ export function QueryPanel({
 function Code({ text, language }: { text: string; language: string }) {
     return (
         <div className="relative mt-3">
-            <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-all rounded-lg border border-palette-line p-3 pe-12 font-mono text-xs">
+            <pre
+                className={foundation.panel({
+                    class: [
+                        foundation.focusInset(),
+                        "max-h-64 overflow-auto whitespace-pre-wrap break-all p-3 pe-12 font-mono text-xs",
+                    ],
+                })}
+            >
                 {text}
             </pre>
             <Clipboard.Root

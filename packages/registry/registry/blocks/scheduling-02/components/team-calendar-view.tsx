@@ -162,7 +162,9 @@ function HiddenEvents({ state }: { state: MoreState }) {
 function Repeats({ eventId }: { eventId: string }) {
     const model = useModel();
     if (!model.is("event-recurring", { eventId })) return null;
-    return <RepeatIcon aria-label="Repeats" className="size-3 shrink-0" />;
+    return (
+        <RepeatIcon aria-label="Repeats" className="size-icon-xs shrink-0" />
+    );
 }
 
 // An event in a day grid (a month's row, the all-day row): its title, its

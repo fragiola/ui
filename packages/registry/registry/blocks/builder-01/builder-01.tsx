@@ -7,6 +7,7 @@ import {
 import { PencilIcon, RotateCcwIcon, XIcon } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import { Clickable } from "#/atoms/clickable";
+import { Text } from "#/atoms/text";
 import { Announcer } from "#/blocks/builder-01/components/announcer";
 import { WidgetBody } from "#/blocks/builder-01/components/widget-body";
 import { WidgetCatalog } from "#/blocks/builder-01/components/widget-catalog";
@@ -93,9 +94,9 @@ export function Builder01({ className }: { className?: string }) {
         >
             <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-palette-line px-4 py-3">
                 <div className="flex min-w-0 flex-1 flex-col">
-                    <h1 id={titleId} className="text-lg font-semibold">
+                    <Text.Heading id={titleId} className="text-lg">
                         Dashboard builder
-                    </h1>
+                    </Text.Heading>
                     <p
                         role="status"
                         className="min-h-5 text-sm text-palette-accent/85"

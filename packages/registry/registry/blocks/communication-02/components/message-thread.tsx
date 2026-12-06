@@ -2,6 +2,7 @@
 
 import { PaperclipIcon } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { Badge } from "#/atoms/badge";
 import { formatTime } from "#/blocks/communication-02/components/conversation-list";
 import type { Conversation } from "#/blocks/communication-02/data";
 import { cn } from "#/lib/cn";
@@ -65,20 +66,21 @@ export function MessageThread({
                                     className="flex flex-wrap gap-1"
                                 >
                                     {message.attachments.map((file) => (
-                                        <li
-                                            key={file.id}
-                                            className="flex items-center gap-1.5 rounded-md border border-palette-line px-2 py-1 text-xs"
-                                        >
-                                            <PaperclipIcon
-                                                aria-hidden="true"
-                                                className="size-3.5"
-                                            />
-                                            <span className="break-all">
-                                                {file.name}
-                                            </span>
-                                            <span className="text-palette-accent/85">
-                                                {kilobytes.format(file.size)}
-                                            </span>
+                                        <li key={file.id} className="flex">
+                                            <Badge
+                                                variant="outline"
+                                                className="gap-1.5"
+                                            >
+                                                <PaperclipIcon aria-hidden="true" />
+                                                <span className="break-all">
+                                                    {file.name}
+                                                </span>
+                                                <span className="font-normal text-palette-accent/85">
+                                                    {kilobytes.format(
+                                                        file.size,
+                                                    )}
+                                                </span>
+                                            </Badge>
                                         </li>
                                     ))}
                                 </ul>

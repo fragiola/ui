@@ -13,8 +13,7 @@ import {
     type MailboxId,
     type Message,
 } from "#/blocks/communication-01/data";
-import { foundation } from "#/families/foundation";
-import { cn } from "#/lib/cn";
+import { menu } from "#/families/menu";
 
 const ICONS: Record<MailboxId, LucideIcon> = {
     inbox: InboxIcon,
@@ -22,13 +21,6 @@ const ICONS: Record<MailboxId, LucideIcon> = {
     sent: SendIcon,
     archive: ArchiveIcon,
 };
-
-const item = cn(
-    foundation.focusInset(),
-    foundation.hover(),
-    foundation.current(),
-    "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm transition-colors duration-150",
-);
 
 // The mailboxes, each with its unread count; the open one is the set's
 // current item.
@@ -53,13 +45,10 @@ export function MailboxNav({
                         <button
                             type="button"
                             aria-current={id === mailbox || undefined}
-                            className={item}
+                            className={menu.navItem()}
                             onClick={() => onMailboxChange(id)}
                         >
-                            <Icon
-                                aria-hidden="true"
-                                className="size-4 shrink-0"
-                            />
+                            <Icon aria-hidden="true" />
                             <span className="flex-1">{label}</span>
                             {unread > 0 && (
                                 <span className="text-xs tabular-nums text-palette-accent/85">

@@ -15,6 +15,7 @@ import {
     useSyncExternalStore,
 } from "react";
 import { Clickable } from "#/atoms/clickable";
+import { Text } from "#/atoms/text";
 import { DeleteTaskDialog } from "#/blocks/project-01/components/delete-task-dialog";
 import {
     createRoadmap,
@@ -305,14 +306,14 @@ function ProjectRoadmap({ className }: { className?: string | undefined }) {
         >
             <header className="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-palette-line px-4 py-3">
                 <div className="flex min-w-0 flex-1 flex-col">
-                    <h1
+                    <Text.Heading
                         id={titleId}
                         ref={title}
                         tabIndex={-1}
-                        className="text-lg font-semibold outline-none"
+                        className="text-lg outline-none"
                     >
                         {PROJECT}
-                    </h1>
+                    </Text.Heading>
                     <p className="text-sm text-palette-accent/85">
                         {tasks.length} tasks, {done} done
                         {goLive ? `, going live ${formatDay(goLive)}` : ""}

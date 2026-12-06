@@ -6,6 +6,7 @@ import {
     useGridLayoutRef,
 } from "@fragiola/grid-layout-react";
 import { useId, useRef, useState } from "react";
+import { Text } from "#/atoms/text";
 import { FieldPalette } from "#/blocks/builder-02/components/field-palette";
 import { FieldProperties } from "#/blocks/builder-02/components/field-properties";
 import { FormCanvas } from "#/blocks/builder-02/components/form-canvas";
@@ -164,7 +165,9 @@ function FormBuilder({ className }: { className?: string }) {
             >
                 <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-palette-line px-4 py-3">
                     <div className="flex min-w-0 flex-1 basis-48 flex-col">
-                        <h1 className="text-lg font-semibold">Form builder</h1>
+                        <Text.Heading className="text-lg">
+                            Form builder
+                        </Text.Heading>
                         <p
                             role="status"
                             className="min-h-5 text-sm text-palette-accent/85"

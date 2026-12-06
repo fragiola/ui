@@ -142,7 +142,7 @@ export function KanbanCard({
                                         }
                                     >
                                         <Avatar.Root className="size-6 ring-2 ring-palette-base">
-                                            <Avatar.Fallback className="text-[0.625rem]">
+                                            <Avatar.Fallback className="text-xs">
                                                 {person.initials}
                                             </Avatar.Fallback>
                                         </Avatar.Root>

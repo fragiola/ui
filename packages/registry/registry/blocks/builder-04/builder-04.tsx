@@ -20,6 +20,7 @@ import {
     useSyncExternalStore,
 } from "react";
 import { Clickable } from "#/atoms/clickable";
+import { Text } from "#/atoms/text";
 import { StepPalette } from "#/blocks/builder-04/components/step-palette";
 import { StepProperties } from "#/blocks/builder-04/components/step-properties";
 import { useNarrow } from "#/blocks/builder-04/components/use-narrow";
@@ -347,7 +348,9 @@ function WorkflowEditor({ className }: { className?: string }) {
         >
             <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-palette-line px-4 py-3">
                 <div className="flex min-w-0 flex-1 basis-48 flex-col">
-                    <h1 className="text-lg font-semibold">{WORKFLOW_TITLE}</h1>
+                    <Text.Heading className="text-lg">
+                        {WORKFLOW_TITLE}
+                    </Text.Heading>
                     <p
                         role="status"
                         className="min-h-5 text-sm text-palette-accent/85"

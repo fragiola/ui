@@ -18,6 +18,7 @@ import {
     type Conversation,
     sendMessage,
 } from "#/blocks/communication-02/data";
+import { foundation } from "#/families/foundation";
 import { cn } from "#/lib/cn";
 import { Avatar } from "#/ui/avatar";
 import { Tooltip } from "#/ui/tooltip";
@@ -226,7 +227,11 @@ export function Communication02({ className }: { className?: string }) {
                         : `${unread} unread ${unread === 1 ? "message" : "messages"}.`}
                 </p>
             </header>
-            <div className="flex min-h-0 flex-1 overflow-hidden rounded-lg border border-palette-line">
+            <div
+                className={foundation.panel({
+                    class: "flex min-h-0 flex-1 overflow-hidden",
+                })}
+            >
                 {narrow ? (
                     reading && thread ? (
                         <div className="min-w-0 flex-1">{thread}</div>
