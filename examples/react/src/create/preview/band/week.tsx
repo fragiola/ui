@@ -1,4 +1,7 @@
-import type { CalendarEventJson } from "@fragiola/calendar-react";
+import type {
+    CalendarEventJson,
+    CalendarSettingsJson,
+} from "@fragiola/calendar-react";
 import { EventCalendar } from "#/components/ui/event-calendar";
 
 // Event Calendar's panel: this week, its toolbar above the time grid. The
@@ -61,12 +64,18 @@ const EVENTS: CalendarEventJson[] = [
     },
 ];
 
+// The week starts on Monday, the day the events are counted from. Without
+// it the first day comes from the locale, and where that is Sunday the week
+// shown on a Sunday is the one after the events.
+const SETTINGS: CalendarSettingsJson = { firstDayOfWeek: 1 };
+
 export function TeamWeek() {
     return (
         <div className="h-full p-3">
             <EventCalendar.Template.Simple
                 defaultEvents={EVENTS}
                 defaultView="week"
+                settings={SETTINGS}
                 className="h-full"
             />
         </div>
