@@ -1,5 +1,8 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { cn } from "../registry/lib/cn";
+import { sourceFiles } from "./framework-sources";
 import { readPaletteNames } from "./palette-utils";
 
 // ─── cn() palette merge guard ───────────────────────────────────────────────
@@ -78,5 +81,75 @@ describe("cn() control height merge", () => {
     it("lets a smaller box replace the control height", () => {
         expect(cn("min-h-control px-3", "min-h-8")).toBe("px-3 min-h-8");
         expect(cn("h-control", "h-8")).toBe("h-8");
+    });
+});
+
+// ─── The consumer's class goes through cn() in every framework ──────────────
+// The merge above only protects a part that calls it. A React part merges its
+// `className` with cn(); a Vue part declares `class` as a prop (so it does not
+// fall through unmerged) and merges `props.class`; an Angular directive reads
+// the consumer's `class` through an input aliased `class` and binds the merge
+// on its host. A part that styles its element and skips the merge leaves a
+// consumer's `palette-danger` beside its own palette: both apply, source order
+// wins.
+
+/** A Vue or Angular part that styles its element without merging the consumer's class. */
+function unmergedClass(name: string, source: string): string[] {
+    if (name.endsWith(".vue")) {
+        const styled = /(?<![\w-]):class\s*=/.test(source);
+        const merged =
+            /defineProps<[\s\S]*?\bclass\?:/.test(source) &&
+            /cn\([\s\S]*?props\.class/.test(source);
+        return styled && !merged ? [name] : [];
+    }
+    if (/@(?:Directive|Component)\(/.test(source)) {
+        const styled = /["']\[class\]["']\s*:/.test(source);
+        const merged =
+            /alias:\s*["']class["']/.test(source) && /cn\(/.test(source);
+        return styled && !merged ? [name] : [];
+    }
+    return [];
+}
+
+describe("the consumer's class in Vue and Angular", () => {
+    it("every Vue and Angular part that styles its element merges the consumer's class with cn()", async () => {
+        const dir = path.resolve(import.meta.dirname, "../registry/frameworks");
+        const offenders: string[] = [];
+        for (const file of await sourceFiles(dir)) {
+            offenders.push(
+                ...unmergedClass(
+                    path.relative(dir, file),
+                    await readFile(file, "utf-8"),
+                ),
+            );
+        }
+        expect(offenders).toEqual([]);
+    });
+
+    it("refuses a part that skips the merge", () => {
+        expect(
+            unmergedClass(
+                "kbd.vue",
+                '<script setup lang="ts">\nconst props = defineProps<{ class?: string }>();\n</script>\n<template><kbd :class="[\'rounded-sm\', props.class]" /></template>',
+            ),
+        ).toEqual(["kbd.vue"]);
+        expect(
+            unmergedClass(
+                "kbd.directive.ts",
+                '@Directive({ selector: "[fuiKbd]", host: { "[class]": "classes()" } })\nexport class Kbd { classes = () => "rounded-sm"; }',
+            ),
+        ).toEqual(["kbd.directive.ts"]);
+        expect(
+            unmergedClass(
+                "kbd.vue",
+                '<script setup lang="ts">\nconst props = defineProps<{ class?: string }>();\n</script>\n<template><kbd :class="cn(\'rounded-sm\', props.class)" /></template>',
+            ),
+        ).toEqual([]);
+        expect(
+            unmergedClass(
+                "kbd.directive.ts",
+                '@Directive({ selector: "[fuiKbd]", host: { "[class]": "classes()" } })\nexport class Kbd { userClass = input("", { alias: "class" }); classes = computed(() => cn("rounded-sm", this.userClass())); }',
+            ),
+        ).toEqual([]);
     });
 });

@@ -73,12 +73,18 @@ const EXPECTED_DIRS: Array<{ from: string; to: string; root?: true }> = [
     { from: "registry/public/", to: "public/", root: true },
 ];
 
+//
+// The file keeps its name, except its extension when the target gives
+// another: the four families without JSX are `.ts` sources installed as
+// `.tsx` in React (families/field.ts says why).
 function expectedPath(file: RegistryFile, srcRoot: string): string {
     const dir = EXPECTED_DIRS.find(({ from }) => file.path.startsWith(from));
     if (!dir) throw new Error(`No expected location for ${file.path}`);
-    return (
-        (dir.root ? "" : srcRoot) + dir.to + file.path.slice(dir.from.length)
-    );
+    const rest = file.path.slice(dir.from.length);
+    const installed = file.target
+        ? rest.replace(/\.[^./]+$/, path.posix.extname(file.target))
+        : rest;
+    return (dir.root ? "" : srcRoot) + dir.to + installed;
 }
 
 // ─── Servers ────────────────────────────────────────────────────────────────

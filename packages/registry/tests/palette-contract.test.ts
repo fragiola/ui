@@ -2,6 +2,9 @@ import { readdirSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { frameworkManifest, OTHER_FRAMEWORKS } from "../frameworks";
+import { PENDING } from "../frameworks-pending";
+import { sourceFiles } from "./framework-sources";
 import {
     accent85ContrastOver,
     contrastOverBase,
@@ -560,4 +563,97 @@ describe("achromatic chart series", () => {
             }
         });
     }
+});
+
+// ─── Palette classes in every framework ─────────────────────────────────────
+// A palette class that names no palette file compiles to nothing: no error,
+// the subtree keeps its ancestor's colours (rule 8). Every source in every
+// framework — a React component, a Vue single-file component, an Angular
+// directive's host binding or template — names only declared palettes, and
+// every framework ships (or still has pending) every palette's item.
+
+/** The palette classes a source names that are not declared palettes. */
+function undeclaredPalettes(
+    name: string,
+    source: string,
+    declared: readonly string[],
+): string[] {
+    const text = source
+        .replace(/<!--[\s\S]*?-->/g, "")
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .replace(/(^|[^:])\/\/.*$/gm, "$1");
+    return [
+        ...text.matchAll(
+            /(?<![\w/-])palette-([a-z][a-z0-9-]*[a-z0-9])(?![\w-]|\$)/g,
+        ),
+    ]
+        .map(([, palette]) => palette ?? "")
+        .filter((palette) => !declared.includes(palette))
+        .map((palette) => `${name}: palette-${palette}`);
+}
+
+describe("palette classes in every framework", () => {
+    it("every source names only declared palettes", async () => {
+        const registry = path.join(ROOT, "registry");
+        const offenders: string[] = [];
+        for (const file of await sourceFiles(registry)) {
+            offenders.push(
+                ...undeclaredPalettes(
+                    path.relative(registry, file),
+                    await readFile(file, "utf-8"),
+                    paletteNames,
+                ),
+            );
+        }
+        expect(offenders).toEqual([]);
+    });
+
+    it("every framework ships a palette-* item for every palette file, or has it pending", async () => {
+        for (const framework of OTHER_FRAMEWORKS) {
+            const items = (
+                JSON.parse(
+                    await readFile(
+                        path.join(ROOT, frameworkManifest(framework)),
+                        "utf-8",
+                    ),
+                ) as { items: { name: string; files: { path: string }[] }[] }
+            ).items;
+            for (const p of paletteNames) {
+                const item = items.find((i) => i.name === `palette-${p}`);
+                if (item) {
+                    expect(item.files.map((f) => f.path)).toEqual([
+                        `registry/styles/palettes/${p}.css`,
+                    ]);
+                } else {
+                    expect(PENDING[framework.name], framework.name).toContain(
+                        `palette-${p}`,
+                    );
+                }
+            }
+        }
+    });
+
+    it("refuses an undeclared palette in a Vue template or an Angular host binding", () => {
+        expect(
+            undeclaredPalettes(
+                "badge.vue",
+                '<template><span class="palette-brand bg-palette-base"><slot /></span></template>',
+                paletteNames,
+            ),
+        ).toEqual(["badge.vue: palette-brand"]);
+        expect(
+            undeclaredPalettes(
+                "card.directive.ts",
+                'host: { class: "palette-sidebar" }',
+                paletteNames,
+            ),
+        ).toEqual(["card.directive.ts: palette-sidebar"]);
+        expect(
+            undeclaredPalettes(
+                "card.vue",
+                '<template><div class="palette-raised text-palette-accent" /></template>',
+                paletteNames,
+            ),
+        ).toEqual([]);
+    });
 });

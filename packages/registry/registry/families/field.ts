@@ -1,8 +1,11 @@
-// .tsx without JSX, on purpose: `ui/field.tsx` has the same basename, and
-// after installing, the shadcn CLI re-resolves `@/components/families/field`
-// by basename and prefers .tsx over .ts — every import of this family would
-// be rewritten to the component. With both .tsx, it falls back to the path
-// and picks this file. `pnpm registry:smoke` fails if that regresses.
+// Installed as `field.tsx` in React (its target in registry.json), though it
+// holds no JSX: `ui/field.tsx` has the same basename, and after installing,
+// the shadcn CLI re-resolves `@/components/families/field` by basename and
+// prefers .tsx over .ts — every import of this family would be rewritten to
+// the component. With both .tsx, it falls back to the path and picks this
+// file. `pnpm registry:smoke` fails if that regresses. The source is `.ts`:
+// it is shared with every framework (frameworks.ts), and Vue and Angular
+// install it as `.ts`.
 //
 // Family `field` — input control (root, choiceRoot, row, body, control,
 // addon, inset, label, description, error; segments, segment, separator for

@@ -1,6 +1,7 @@
-// .tsx without JSX, on purpose: `ui/calendar.tsx` has the same basename, and
-// after installing, the shadcn CLI re-resolves `@/components/families/calendar`
-// by basename and prefers .tsx over .ts (families/field.tsx says why).
+// Installed as `calendar.tsx` in React (its target in registry.json):
+// `ui/calendar.tsx` has the same basename, and after installing, the shadcn
+// CLI re-resolves `@/components/families/calendar` by basename and prefers
+// .tsx over .ts (families/field.ts says why).
 //
 // Family `calendar` — every calendar's grid: the day grid (Calendar,
 // RangeCalendar, MultipleCalendar), the month and year grids (MonthCalendar,

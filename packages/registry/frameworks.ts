@@ -1,0 +1,158 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
+
+// The frameworks: the registry's second dimension, beside the bases
+// (bases.ts, docs/architecture.md §5 "Frameworks"). React is the default
+// framework, served at `r/` with its bases (`r/<base>/`); every other
+// framework is served at `r/<framework>/`, with the same item names and
+// registryDependencies, and only on Fragiola Primitives (fragiola/www
+// CONTRACT.md v1.10 §7: the bases are the first framework's).
+//
+// A framework's own files live at `registry/frameworks/<framework>/<its
+// logical path>` (`registry/frameworks/vue/ui/card/card-root.vue`). What has
+// no framework in it stays shared at `registry/<its path>`: the families, the
+// styles and palettes, `lib/cn.ts`, `lib/colour`, `lib/get-token`, the icon
+// sizes. A framework's items are listed in its own manifest,
+// `registry/frameworks/<framework>/registry.json`; an item it has not ported
+// yet is on its pending list (frameworks-pending.ts), which only shrinks.
+// tests/frameworks.test.ts holds the parity.
+//
+// Runs with Node's own type stripping (the build, the smoke): erasable
+// syntax only.
+
+export type Framework = {
+    /** The framework's name: its folder under registry/frameworks/ and its registry path. */
+    name: string;
+    title: string;
+    /** The default framework is served at the registry's root (`r/`), with its bases. */
+    default?: true;
+    /**
+     * The Fragiola Primitives package of the framework (`@fragiola/primitives-vue@0.3.1`):
+     * the build adds it to an item one of whose files imports it. The default
+     * framework's comes from its bases (bases.ts).
+     */
+    primitives?: string;
+    /**
+     * The packages a file of this framework may import and a file of another
+     * framework may not (the framework itself, its primitives, its icons).
+     */
+    packages: RegExp;
+    /** The extensions of the framework's own source files. */
+    extensions: string[];
+};
+
+export const FRAMEWORKS: Framework[] = [
+    {
+        name: "react",
+        title: "React",
+        default: true,
+        packages:
+            /^(?:react|react-dom|@base-ui\/react|@fragiola\/primitives-react|lucide-react|echarts-for-react|@fragiola\/[\w-]+-react)(?:\/|$)/,
+        extensions: [".tsx", ".ts"],
+    },
+    {
+        name: "vue",
+        title: "Vue",
+        primitives: "@fragiola/primitives-vue@0.3.1",
+        packages: /^(?:vue|@fragiola\/primitives-vue|@lucide\/vue)(?:\/|$)/,
+        extensions: [".vue", ".ts"],
+    },
+    {
+        name: "angular",
+        title: "Angular",
+        primitives: "@fragiola/primitives-angular@0.3.1",
+        packages:
+            /^(?:@angular\/[\w-]+|rxjs|@fragiola\/primitives-angular|@lucide\/angular)(?:\/|$)/,
+        extensions: [".ts"],
+    },
+];
+
+export const DEFAULT_FRAMEWORK: Framework = FRAMEWORKS.find(
+    (framework) => framework.default,
+) as Framework;
+
+/** The frameworks served beside the default one, each from its own tree and manifest. */
+export const OTHER_FRAMEWORKS: Framework[] = FRAMEWORKS.filter(
+    (framework) => !framework.default,
+);
+
+/** Where every non-default framework's sources live, relative to the registry package. */
+export const FRAMEWORKS_DIR = "registry/frameworks";
+
+export function findFramework(name: string): Framework {
+    const framework = FRAMEWORKS.find((candidate) => candidate.name === name);
+    if (!framework) {
+        throw new Error(
+            `Unknown framework "${name}". Frameworks: ${FRAMEWORKS.map((f) => f.name).join(", ")}.`,
+        );
+    }
+    return framework;
+}
+
+/** The framework selected by FRAGIOLA_FRAMEWORK, or the default one. */
+export function frameworkFromEnv(
+    env: Record<string, string | undefined>,
+): Framework {
+    const name = env.FRAGIOLA_FRAMEWORK;
+    return name ? findFramework(name) : DEFAULT_FRAMEWORK;
+}
+
+/** Where a framework's output lands under the registry's output: the default at the root. */
+export function frameworkOutputDir(framework: Framework): string {
+    return framework.default ? "" : framework.name;
+}
+
+/** A non-default framework's manifest, relative to the registry package. */
+export function frameworkManifest(framework: Framework): string {
+    return path.join(FRAMEWORKS_DIR, framework.name, "registry.json");
+}
+
+/** The framework's own copy of a logical path, whether or not it exists. */
+export function frameworkFilePath(
+    root: string,
+    framework: Framework,
+    logicalPath: string,
+): string {
+    const rest = path.relative("registry", logicalPath);
+    return path.join(root, FRAMEWORKS_DIR, framework.name, rest);
+}
+
+/**
+ * A logical path (`registry/ui/card/card-root.vue`, relative to the registry
+ * package) to the file a non-default framework builds from: its own copy when
+ * it has one, else the shared file (which must hold no framework:
+ * tests/frameworks.test.ts).
+ */
+export function resolveFrameworkFile(
+    root: string,
+    framework: Framework,
+    logicalPath: string,
+): string {
+    const own = frameworkFilePath(root, framework, logicalPath);
+    return existsSync(own) ? own : path.join(root, logicalPath);
+}
+
+/** The npm name of a dependency entry (`@fragiola/primitives-vue@0.3.1` → `@fragiola/primitives-vue`). */
+export function packageOf(dependency: string): string {
+    const at = dependency.indexOf("@", dependency.startsWith("@") ? 1 : 0);
+    return at > 0 ? dependency.slice(0, at) : dependency;
+}
+
+// ─── Idioms ─────────────────────────────────────────────────────────────────
+// A public name a framework spells differently on purpose, because its own
+// idiom replaces React's (guidelines/decisions.md#np-idioms). The parity
+// guard (tests/frameworks.test.ts) compares every other name; an entry here
+// says which names an item's files in a framework leave out or add, and why.
+// A name in neither list is a missing or an extra part.
+
+export type FrameworkIdiom = {
+    framework: string;
+    item: string;
+    /** React names (in the guard's terms: `Name`, `Name.Member`, Angular's `ARRAY[Class]`) the framework does not export. */
+    omits?: string[];
+    /** Names the framework exports that React does not. */
+    adds?: string[];
+    reason: string;
+};
+
+export const IDIOMS: FrameworkIdiom[] = [];

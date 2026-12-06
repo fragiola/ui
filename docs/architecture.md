@@ -189,8 +189,8 @@ both sides by a test; its hover is `soft/50` because a tree selects many rows. I
 first special item to **compose other registry items** inside the package's parts: the
 check box is `Checkbox` (hidden from assistive technology, never focused, as the
 package's contract asks) and rename is `Field.Row` + `Input` (rule 3: the frame is the
-row). Neither changed. Its family file is `families/tree.tsx`, without JSX, for the
-same reason as `field.tsx`: `ui/tree.tsx` shares its basename.
+row). Neither changed. Its family file, `families/tree.ts`, is installed as `tree.tsx` in
+React for the same reason as `field`: `ui/tree.tsx` shares its basename.
 
 `tile` is the fourth (Grid Layout, §5): root, cells, item, drag handle, resize handle,
 placeholder, drag source and drag preview, plus a card's header, title and content. It

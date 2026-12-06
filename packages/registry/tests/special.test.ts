@@ -69,7 +69,7 @@ const SPECIALS: Special[] = [
         item: "tree",
         namespace: "Tree",
         adapter: "@fragiola/tree-react",
-        family: "tree.tsx",
+        family: "tree.ts",
     },
     {
         item: "grid-layout",

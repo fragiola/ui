@@ -1,9 +1,9 @@
-// .tsx without JSX, on purpose (as families/field.tsx): `ui/tree.tsx` has the
-// same basename, and after installing, the shadcn CLI re-resolves
-// `@/components/families/tree` by basename and prefers .tsx over .ts — every
-// import of this family would be rewritten to the component. With both .tsx,
-// it falls back to the path and picks this file. `pnpm registry:smoke` fails
-// if that regresses.
+// Installed as `tree.tsx` in React (its target in registry.json, as
+// families/field.ts): `ui/tree.tsx` has the same basename, and after
+// installing, the shadcn CLI re-resolves `@/components/families/tree` by
+// basename and prefers .tsx over .ts — every import of this family would be
+// rewritten to the component. With both .tsx, it falls back to the path and
+// picks this file. `pnpm registry:smoke` fails if that regresses.
 //
 // Family `tree` — a tree view (root, item, row, toggle, label, group, the
 // drop indicator, the live region, the check box and the rename field, and the

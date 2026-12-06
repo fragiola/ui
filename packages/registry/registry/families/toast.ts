@@ -1,5 +1,6 @@
-// .tsx without JSX, on purpose: `ui/toast.tsx` has the same basename (as
-// `field.tsx`, `tree.tsx` and `calendar.tsx`); the `toast` item ships both.
+// Installed as `toast.tsx` in React (its target in registry.json):
+// `ui/toast.tsx` has the same basename (as `field`, `tree` and `calendar`);
+// the `toast` item ships both.
 //
 // Family `toast` — the notification stack (viewport, root, content, icon,
 // title, description, actions, close).

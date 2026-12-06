@@ -46,7 +46,7 @@ describe("tree family", () => {
         // controls with the item's check; `data-depth` is the same number as
         // `--tree-depth`, the property the indentation multiplies.
         const source = await readFile(
-            path.join(REGISTRY, "families/tree.tsx"),
+            path.join(REGISTRY, "families/tree.ts"),
             "utf-8",
         );
         const written = Object.values(tree)
