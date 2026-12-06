@@ -3562,6 +3562,118 @@ const BLOCK_USES: Record<
             found.push("the confirmation does not sum up the time zone");
         return found;
     },
+    "scheduling-02": async (page, frame) => {
+        const found: string[] = [];
+        const root = frame.locator("[data-view]").first();
+        // Each view from the switch.
+        for (const [label, view] of [
+            ["Month", "month"],
+            ["Day", "day"],
+            ["List", "list"],
+            ["Week", "week"],
+        ] as const) {
+            await frame
+                .getByRole("radiogroup", { name: "View" })
+                .getByRole("radio", { name: label })
+                .click();
+            await page.waitForTimeout(150);
+            if ((await root.getAttribute("data-view")) !== view)
+                found.push(`${label} does not show the ${view} view`);
+        }
+        // A team calendar hides and shows its events, from the drawer the
+        // side panel goes behind at this width.
+        const engineering = frame.locator('[data-calendar-id="engineering"]');
+        const before = await engineering.count();
+        if (before === 0) found.push("the week shows no Engineering event");
+        await frame.getByRole("button", { name: "Calendars" }).click();
+        const drawer = frame.getByRole("dialog", { name: "Calendars" });
+        await drawer.waitFor({ state: "visible", timeout: 3000 });
+        const box = drawer.getByRole("checkbox", { name: "Engineering" });
+        await box.click();
+        await page.waitForTimeout(150);
+        if ((await engineering.count()) !== 0)
+            found.push("unchecking Engineering does not hide its events");
+        await box.click();
+        await page.waitForTimeout(150);
+        if ((await engineering.count()) !== before)
+            found.push("checking Engineering does not show its events again");
+        await drawer.getByRole("button", { name: "Done" }).click();
+        await page.waitForTimeout(500);
+        // A new event through the dialog: an empty title is refused.
+        await frame.getByRole("button", { name: "New event" }).click();
+        const dialog = frame.getByRole("dialog", { name: "New event" });
+        await dialog.waitFor({ state: "visible", timeout: 3000 });
+        await dialog.getByRole("button", { name: "Create event" }).click();
+        if ((await errorsShown(frame)) !== 1)
+            found.push("an untitled event shows no error");
+        await dialog.getByLabel("Title").fill("Design review");
+        await dialog.getByRole("button", { name: "Create event" }).click();
+        await page.waitForTimeout(600);
+        if (!(await toastTitles(frame)).includes("Event created"))
+            found.push("creating an event ends in no toast");
+        if (
+            !(await frame
+                .locator("[data-event-id]", { hasText: "Design review" })
+                .count())
+        )
+            found.push("the new event is not on the calendar");
+        // Editing one: a click opens it, Save changes it.
+        const event = (title: string) =>
+            frame.locator("[data-event-id]", { hasText: title }).first();
+        await event("Sprint planning").click();
+        const edit = frame.getByRole("dialog", { name: "Edit event" });
+        await edit.waitFor({ state: "visible", timeout: 3000 });
+        await edit.getByLabel("Title").fill("Sprint kickoff");
+        await edit.getByRole("button", { name: "Save changes" }).click();
+        await page.waitForTimeout(600);
+        if (!(await toastTitles(frame)).includes("Event updated"))
+            found.push("saving an event ends in no toast");
+        if (!(await event("Sprint kickoff").count()))
+            found.push("the edited title is not on the calendar");
+        // Moving and resizing from the keyboard: Space, the arrows, Enter.
+        await event("Roadmap review").focus();
+        await page.keyboard.press("Space");
+        await page.keyboard.press("ArrowDown");
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(400);
+        if (!(await toastTitles(frame)).includes("Event moved"))
+            found.push("a keyboard move ends in no toast");
+        await event("Roadmap review").focus();
+        await page.keyboard.press("Space");
+        await page.keyboard.press("Shift+ArrowDown");
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(400);
+        if (!(await toastTitles(frame)).includes("Event resized"))
+            found.push("a keyboard resize ends in no toast");
+        // A recurring event offers to delete one occurrence or all.
+        await event("Stand-up").click();
+        await edit.waitFor({ state: "visible", timeout: 3000 });
+        await edit.getByRole("button", { name: "Delete" }).click();
+        const confirm = frame.getByRole("alertdialog");
+        await confirm.waitFor({ state: "visible", timeout: 3000 });
+        if (
+            !(await confirm
+                .getByRole("button", { name: "Delete this event" })
+                .count())
+        )
+            found.push("a recurring event offers no single deletion");
+        await confirm.getByRole("button", { name: "Cancel" }).click();
+        await page.waitForTimeout(500);
+        // Deleting one ends in a toast, the focus on the title.
+        await event("Demo day").click();
+        await edit.waitFor({ state: "visible", timeout: 3000 });
+        await edit.getByRole("button", { name: "Delete" }).click();
+        await confirm.waitFor({ state: "visible", timeout: 3000 });
+        await confirm.getByRole("button", { name: "Delete" }).click();
+        await page.waitForTimeout(800);
+        if (!(await toastTitles(frame)).includes("Event deleted"))
+            found.push("deleting an event ends in no toast");
+        if (await event("Demo day").count())
+            found.push("the deleted event is still on the calendar");
+        if ((await focusedHeading(frame)) !== "Team calendar")
+            found.push("after a delete the focus is not on the title");
+        return found;
+    },
 };
 
 // ─── Any weekday ────────────────────────────────────────────────────────────
@@ -3571,7 +3683,11 @@ const BLOCK_USES: Record<
 // browser's clock on every day of one week (2026-12-06 is a Sunday) and must
 // draw its timed events on all seven: a week that starts on another day than
 // the one the events are anchored on is empty one day in seven.
-const WEEKDAY_EXAMPLES: Record<string, number> = { "event-calendar": 4 };
+const WEEKDAY_EXAMPLES: Record<string, number> = {
+    "event-calendar": 4,
+    // The team calendar's day at this width (an on-call handoff every day).
+    "scheduling-02": 1,
+};
 const WEEK_OF_DAYS = [
     "2026-12-06",
     "2026-12-07",
