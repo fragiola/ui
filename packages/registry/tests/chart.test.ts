@@ -1,7 +1,8 @@
 import type { EChartsOption } from "echarts";
 import { describe, expect, it } from "vitest";
+import { mergeTheme as vueMergeTheme } from "../registry/frameworks/vue/ui/chart/merge-theme";
 import type { ThemeTokens } from "../registry/hooks/use-theme-tokens";
-import { mergeTheme } from "../registry/ui/chart";
+import { mergeTheme as reactMergeTheme } from "../registry/ui/chart";
 
 // ─── Chart's theme merge ────────────────────────────────────────────────────
 // The wrapper only injects colours: whatever shape the option has, it comes
@@ -9,6 +10,10 @@ import { mergeTheme } from "../registry/ui/chart";
 // an axis, a title and a legend (two y axes, a title per grid), and an array
 // used to be dropped: two y axes became one default axis, the titles and
 // legends disappeared.
+//
+// React's merge (ui/chart.tsx) and Vue's (frameworks/vue/ui/chart/
+// merge-theme.ts, beside vue-echarts) map the tokens alike: every case runs
+// on both, and one full option comes out identical from each.
 
 const tokens = {
     categorical: ["c1", "c2", "c3"],
@@ -24,8 +29,7 @@ const tokens = {
 
 type Loose = Record<string, unknown>;
 
-const merge = (option: Loose, categories?: string[]) =>
-    mergeTheme(option as EChartsOption, tokens, { categories }) as Loose;
+const MERGES = { React: reactMergeTheme, Vue: vueMergeTheme };
 
 const styled = {
     axisLine: { lineStyle: { color: "line" } },
@@ -34,7 +38,10 @@ const styled = {
     splitLine: { lineStyle: { color: "line" } },
 };
 
-describe("mergeTheme", () => {
+describe.each(Object.entries(MERGES))("mergeTheme (%s)", (_, mergeTheme) => {
+    const merge = (option: Loose, categories?: string[]) =>
+        mergeTheme(option as EChartsOption, tokens, { categories }) as Loose;
+
     it("keeps every y axis of an array and styles each", () => {
         const { yAxis } = merge({
             xAxis: { data: ["a", "b"] },
@@ -136,5 +143,38 @@ describe("mergeTheme", () => {
         expect(merged.yAxis).toBeUndefined();
         expect(merged.title).toBeUndefined();
         expect(merged.legend).toBeUndefined();
+    });
+});
+
+describe("mergeTheme in every framework", () => {
+    it("maps the tokens alike: series, axes, tooltip, text", () => {
+        const option = {
+            title: { text: "Visits" },
+            tooltip: { trigger: "axis" },
+            legend: { bottom: 0 },
+            series: [
+                { type: "line", data: [1, 2] },
+                { type: "bar", data: [3, 4], color: "own" },
+                { type: "line", data: [5, 6] },
+                { type: "line", data: [7, 8] },
+                { type: "pie", data: [{ value: 1 }] },
+            ],
+        } as EChartsOption;
+        const react = reactMergeTheme(option, tokens, { categories: ["a"] });
+        const vue = vueMergeTheme(option, tokens, { categories: ["a"] });
+        expect(vue).toEqual(react);
+        expect((vue.series as Loose[]).map((s) => s.color)).toEqual([
+            "c1",
+            "own",
+            "c3",
+            "c1",
+            undefined,
+        ]);
+        expect(vue.tooltip).toEqual({
+            backgroundColor: "soft",
+            borderColor: "line",
+            textStyle: { color: "accent" },
+            trigger: "axis",
+        });
     });
 });

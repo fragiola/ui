@@ -1333,6 +1333,40 @@
             ]
         },
         {
+            "name": "chart",
+            "type": "registry:ui",
+            "title": "Chart",
+            "description": "An ECharts wrapper that resolves the active theme's tokens and applies them to axes, series and tooltip. The chart tokens are a separate axis from the palette contract — no role describes 'the third series'. Includes useThemeTokens hook (MutationObserver on data-theme). Thin wrapper: consumer passes a full EChartsOption, wrapper only injects colours.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/get-token"
+            ],
+            "dependencies": ["echarts", "vue-echarts"],
+            "files": [
+                {
+                    "path": "registry/hooks/use-theme-tokens.ts",
+                    "type": "registry:hook",
+                    "target": "hooks/use-theme-tokens.ts"
+                },
+                {
+                    "path": "registry/ui/chart/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/chart/index.ts"
+                },
+                {
+                    "path": "registry/ui/chart/chart-view.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/chart/chart-view.vue"
+                },
+                {
+                    "path": "registry/ui/chart/merge-theme.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/chart/merge-theme.ts"
+                }
+            ]
+        },
+        {
             "name": "tooltip",
             "type": "registry:ui",
             "title": "Tooltip",
@@ -1851,6 +1885,51 @@
                     "path": "registry/ui/progress/progress-value.vue",
                     "type": "registry:ui",
                     "target": "components/ui/progress/progress-value.vue"
+                }
+            ]
+        },
+        {
+            "name": "meter",
+            "type": "registry:ui",
+            "title": "Meter",
+            "description": "A value within a known range — a quota, a storage, a score — with the meter role, its bounds and its text formatted for the locale. The track family like Progress: the rail is line, the fill ring, from the inline start (inverted under RTL). A field label and a secondary value. Tone is a palette class, not a prop.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/track",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/meter/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/meter/index.ts"
+                },
+                {
+                    "path": "registry/ui/meter/meter-indicator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/meter/meter-indicator.vue"
+                },
+                {
+                    "path": "registry/ui/meter/meter-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/meter/meter-label.vue"
+                },
+                {
+                    "path": "registry/ui/meter/meter-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/meter/meter-root.vue"
+                },
+                {
+                    "path": "registry/ui/meter/meter-track.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/meter/meter-track.vue"
+                },
+                {
+                    "path": "registry/ui/meter/meter-value.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/meter/meter-value.vue"
                 }
             ]
         },
@@ -2808,6 +2887,503 @@
             ]
         },
         {
+            "name": "calendar",
+            "type": "registry:ui",
+            "title": "Calendar",
+            "description": "A month grid for choosing one date (the APG date grid): arrows by a day, Up and Down by a week, Page Up and Down by a month (Shift: a year), RTL swapping Left and Right; visibleMonths shows months side by side. Primitives-backed: Base UI has no calendar, so one shared file wraps Fragiola Primitives' on every base. Ships the calendar family: every cell state is a foundation member (the chosen date checked, today current, unavailable disabled, a range's middle one soft band joined to its ends, logical in RTL). Calendar.Template.Simple is the whole calendar. No variants.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue", "tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/calendar.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/calendar.ts"
+                },
+                {
+                    "path": "registry/ui/calendar/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/calendar/index.ts"
+                },
+                {
+                    "path": "registry/ui/calendar/calendar-header.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/calendar/calendar-header.vue"
+                },
+                {
+                    "path": "registry/ui/calendar/calendar-month.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/calendar/calendar-month.vue"
+                },
+                {
+                    "path": "registry/ui/calendar/calendar-months.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/calendar/calendar-months.vue"
+                },
+                {
+                    "path": "registry/ui/calendar/calendar-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/calendar/calendar-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "range-calendar",
+            "type": "registry:ui",
+            "title": "Range Calendar",
+            "description": "A range of dates: the first choice starts it, the second ends it (swapped when it comes first), the dates between preview it; Escape cancels a started range. Primitives-backed: one shared file on every base, with the Calendar's parts. The ends are checked, the middle one soft band joined to them, rounded at a week's ends, logical in RTL.",
+            "registryDependencies": [
+                "@fragiola/calendar",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/range-calendar/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/range-calendar/index.ts"
+                },
+                {
+                    "path": "registry/ui/range-calendar/range-calendar-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/range-calendar/range-calendar-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "multiple-calendar",
+            "type": "registry:ui",
+            "title": "Multiple Calendar",
+            "description": "Several dates: a press, Enter or Space toggles one; maxSelected caps them and name submits one hidden input per date. Primitives-backed: one shared file on every base, with the Calendar's parts; each chosen date is checked on its own.",
+            "registryDependencies": [
+                "@fragiola/calendar",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/multiple-calendar/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/multiple-calendar/index.ts"
+                },
+                {
+                    "path": "registry/ui/multiple-calendar/multiple-calendar-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/multiple-calendar/multiple-calendar-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "month-calendar",
+            "type": "registry:ui",
+            "title": "Month Calendar",
+            "description": "One month in a page of the 12 months of a year: arrows by a month, Up and Down by a row (columns), Page Up and Down by a year. Primitives-backed: one shared file on every base. Its cells are the Calendar's (the same box, states and range band), wider.",
+            "registryDependencies": [
+                "@fragiola/calendar",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/month-calendar/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/month-calendar/index.ts"
+                },
+                {
+                    "path": "registry/ui/month-calendar/month-calendar-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/month-calendar/month-calendar-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "year-calendar",
+            "type": "registry:ui",
+            "title": "Year Calendar",
+            "description": "One year in a page of 12, a page starting at a multiple of 12. Primitives-backed: one shared file on every base, with the Month Calendar's parts.",
+            "registryDependencies": [
+                "@fragiola/calendar",
+                "@fragiola/month-calendar",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/year-calendar/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/year-calendar/index.ts"
+                },
+                {
+                    "path": "registry/ui/year-calendar/year-calendar-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/year-calendar/year-calendar-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "month-range-calendar",
+            "type": "registry:ui",
+            "title": "Month Range Calendar",
+            "description": "A range of months: two choices, the months between previewed. Primitives-backed: one shared file on every base, with the Month Calendar's parts; the ends checked, the months between the Calendar's band.",
+            "registryDependencies": [
+                "@fragiola/calendar",
+                "@fragiola/month-calendar",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/month-range-calendar/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/month-range-calendar/index.ts"
+                },
+                {
+                    "path": "registry/ui/month-range-calendar/month-range-calendar-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/month-range-calendar/month-range-calendar-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "year-range-calendar",
+            "type": "registry:ui",
+            "title": "Year Range Calendar",
+            "description": "A range of years: two choices, the years between previewed. Primitives-backed: one shared file on every base, with the Month Calendar's parts; the ends checked, the years between the Calendar's band.",
+            "registryDependencies": [
+                "@fragiola/calendar",
+                "@fragiola/month-calendar",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/year-range-calendar/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/year-range-calendar/index.ts"
+                },
+                {
+                    "path": "registry/ui/year-range-calendar/year-range-calendar-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/year-range-calendar/year-range-calendar-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "calendar-preset",
+            "type": "registry:ui",
+            "title": "Calendar Preset",
+            "description": "A button that sets a calendar's value to a known date or range (Today, Last 7 days), inline or in a picker's popup, where a press is a choice. Primitives-backed: one shared file on every base. List is a column beside the calendar; Item a ghost row, selected while its value is the calendar's.",
+            "registryDependencies": [
+                "@fragiola/calendar",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/calendar-preset/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/calendar-preset/index.ts"
+                },
+                {
+                    "path": "registry/ui/calendar-preset/calendar-preset-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/calendar-preset/calendar-preset-item.vue"
+                },
+                {
+                    "path": "registry/ui/calendar-preset/calendar-preset-list.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/calendar-preset/calendar-preset-list.vue"
+                }
+            ]
+        },
+        {
+            "name": "calendar-view",
+            "type": "registry:ui",
+            "title": "Calendar View",
+            "description": "A day calendar switched between days, months and years: the Trigger (the heading as a button) goes one view up, a choice goes back down, and the new view's focused cell takes the focus. Primitives-backed: one shared file on every base. CalendarView.Template.Simple is the three views.",
+            "registryDependencies": [
+                "@fragiola/calendar",
+                "@fragiola/month-calendar",
+                "@fragiola/year-calendar",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/calendar-view/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/calendar-view/index.ts"
+                },
+                {
+                    "path": "registry/ui/calendar-view/calendar-view-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/calendar-view/calendar-view-template-simple.vue"
+                },
+                {
+                    "path": "registry/ui/calendar-view/calendar-view-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/calendar-view/calendar-view-trigger.vue"
+                }
+            ]
+        },
+        {
+            "name": "date-field",
+            "type": "registry:ui",
+            "title": "Date Field",
+            "description": "A date typed in segments: digits fill a segment and move on, the arrows step, Backspace erases; granularity adds the time's segments, min, max and isDateUnavailable make a value invalid, name submits it. Primitives-backed: Base UI has no date field, so one shared file wraps Fragiola Primitives' on every base. The control is only its middle: Root is field.body, Input field.segments (laid out inline, the locale's order in RTL), Segment field.segment (the focused one highlighted, placeholders secondary); it goes in a Field.Row. Invalid is palette-danger by inheritance.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/foundation",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/date-field/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/date-field/index.ts"
+                },
+                {
+                    "path": "registry/ui/date-field/date-field-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/date-field/date-field-root.vue"
+                },
+                {
+                    "path": "registry/ui/date-field/segment-parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/date-field/segment-parts.ts"
+                }
+            ]
+        },
+        {
+            "name": "time-field",
+            "type": "registry:ui",
+            "title": "Time Field",
+            "description": "A time typed in segments (hours, minutes, seconds, the day period on a 12-hour clock). Primitives-backed: one shared file on every base, with the Date Field's parts; it goes in a Field.Row.",
+            "registryDependencies": [
+                "@fragiola/date-field",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/time-field/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/time-field/index.ts"
+                },
+                {
+                    "path": "registry/ui/time-field/time-field-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/time-field/time-field-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "date-range-field",
+            "type": "registry:ui",
+            "title": "Date Range Field",
+            "description": "A start and an end date typed in segments, one sequence across both ends; an end before the start is invalid (palette-danger by inheritance). Primitives-backed: one shared file on every base, with the Date Field's parts and a Separator; one Field.Row holds both ends.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/date-field",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/date-range-field/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/date-range-field/index.ts"
+                },
+                {
+                    "path": "registry/ui/date-range-field/date-range-field-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/date-range-field/date-range-field-root.vue"
+                },
+                {
+                    "path": "registry/ui/date-range-field/date-range-field-separator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/date-range-field/date-range-field-separator.vue"
+                }
+            ]
+        },
+        {
+            "name": "time-range-field",
+            "type": "registry:ui",
+            "title": "Time Range Field",
+            "description": "A start and an end time typed in segments, as the Date Range Field. Primitives-backed: one shared file on every base, with the Date Range Field's parts.",
+            "registryDependencies": [
+                "@fragiola/date-field",
+                "@fragiola/date-range-field",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/time-range-field/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/time-range-field/index.ts"
+                },
+                {
+                    "path": "registry/ui/time-range-field/time-range-field-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/time-range-field/time-range-field-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "date-picker",
+            "type": "registry:ui",
+            "title": "Date Picker",
+            "description": "A trigger and a popup holding a calendar: the trigger opens a non-modal dialog whose calendar takes the focus, a choice sets the value, closes and returns the focus; a Calendar in the popup binds to the picker; name submits the ISO date. Primitives-backed: one shared file wraps Fragiola Primitives' on every base. Trigger is a field row (field.row + field-control) with a calendar icon, Content the popup.content overlay; DatePicker.Template.Simple is the common picker with a bound Calendar.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/foundation",
+                "@fragiola/popup",
+                "@fragiola/calendar",
+                "@fragiola/base",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/date-picker/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/date-picker/index.ts"
+                }
+            ]
+        },
+        {
+            "name": "date-picker-input",
+            "type": "registry:ui",
+            "title": "Date Picker Input",
+            "description": "A date picker typed into segments: the date is typed into a Date Field's segments or chosen in the popup's calendar, and either fills the other; one value, one form input. Primitives-backed: one shared file wraps Fragiola Primitives' on every base. Segments and Segment are the Date Field's, Trigger a small ghost icon button inside the Field.Row, Content the Date Picker's popup.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/date-field",
+                "@fragiola/date-picker",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/date-picker-input/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/date-picker-input/index.ts"
+                }
+            ]
+        },
+        {
+            "name": "date-range-picker",
+            "type": "registry:ui",
+            "title": "Date Range Picker",
+            "description": "A trigger and a popup holding a range calendar; the second choice sets the range and closes, name submits the ISO interval, presets in the popup are choices too. Primitives-backed: one shared file wraps Fragiola Primitives' on every base. Trigger and Content are the Date Picker's.",
+            "registryDependencies": [
+                "@fragiola/date-picker",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/date-range-picker/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/date-range-picker/index.ts"
+                }
+            ]
+        },
+        {
+            "name": "date-range-picker-input",
+            "type": "registry:ui",
+            "title": "Date Range Picker Input",
+            "description": "A date range picker typed into two ends' segments, one sequence across both, with a bound range calendar in the popup. Primitives-backed: one shared file wraps Fragiola Primitives' on every base. Its parts are the Date Picker Input's and the Date Range Field's Separator.",
+            "registryDependencies": [
+                "@fragiola/date-field",
+                "@fragiola/date-range-field",
+                "@fragiola/date-picker",
+                "@fragiola/date-picker-input",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/date-range-picker-input/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/date-range-picker-input/index.ts"
+                }
+            ]
+        },
+        {
+            "name": "month-picker",
+            "type": "registry:ui",
+            "title": "Month Picker",
+            "description": "A trigger and a popup holding a month calendar that binds to it; name submits the month. Primitives-backed: one shared file wraps Fragiola Primitives' on every base. Trigger and Content are the Date Picker's.",
+            "registryDependencies": [
+                "@fragiola/date-picker",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/month-picker/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/month-picker/index.ts"
+                }
+            ]
+        },
+        {
+            "name": "month-range-picker",
+            "type": "registry:ui",
+            "title": "Month Range Picker",
+            "description": "A trigger and a popup holding a month range calendar; name submits the interval. Primitives-backed: one shared file wraps Fragiola Primitives' on every base. Trigger and Content are the Date Picker's.",
+            "registryDependencies": [
+                "@fragiola/date-picker",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/month-range-picker/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/month-range-picker/index.ts"
+                }
+            ]
+        },
+        {
+            "name": "year-picker",
+            "type": "registry:ui",
+            "title": "Year Picker",
+            "description": "A trigger and a popup holding a year calendar; name submits the year. Primitives-backed: one shared file wraps Fragiola Primitives' on every base. Trigger and Content are the Date Picker's.",
+            "registryDependencies": [
+                "@fragiola/date-picker",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/year-picker/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/year-picker/index.ts"
+                }
+            ]
+        },
+        {
+            "name": "year-range-picker",
+            "type": "registry:ui",
+            "title": "Year Range Picker",
+            "description": "A trigger and a popup holding a year range calendar; name submits the interval. Primitives-backed: one shared file wraps Fragiola Primitives' on every base. Trigger and Content are the Date Picker's.",
+            "registryDependencies": [
+                "@fragiola/date-picker",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/year-range-picker/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/year-range-picker/index.ts"
+                }
+            ]
+        },
+        {
             "name": "color",
             "type": "registry:lib",
             "title": "color family",
@@ -2819,6 +3395,315 @@
                     "path": "registry/families/color.ts",
                     "type": "registry:lib",
                     "target": "components/families/color.ts"
+                }
+            ]
+        },
+        {
+            "name": "color-area",
+            "type": "registry:ui",
+            "title": "Color Area",
+            "description": "Two channels of a colour at once (saturation and brightness by default) on a 2D area: two APG sliders, one hidden range input per axis inside the thumb; a press moves and drags the thumb, the arrows move both axes and the focus follows the axis moved, RTL runs x from the right. Primitives-backed: Base UI has no colour area, so one shared file wraps Fragiola Primitives' on every base. The color family's area (the primitive's background layers) and areaThumb (knob, focusNested). ColorArea.Template.Simple is the area with both inputs named. Binds to a ColorPicker.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/color",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/color-area/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-area/index.ts"
+                },
+                {
+                    "path": "registry/ui/color-area/color-area-input.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-area/color-area-input.vue"
+                },
+                {
+                    "path": "registry/ui/color-area/color-area-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-area/color-area-root.vue"
+                },
+                {
+                    "path": "registry/ui/color-area/color-area-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-area/color-area-template-simple.vue"
+                },
+                {
+                    "path": "registry/ui/color-area/color-area-thumb.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-area/color-area-thumb.vue"
+                }
+            ]
+        },
+        {
+            "name": "color-wheel",
+            "type": "registry:ui",
+            "title": "Color Wheel",
+            "description": "A colour's hue on a ring: the thumb is an APG slider over 0–360°, a press on the ring moves and drags it, the arrows step and wrap. Primitives-backed: Base UI has no colour wheel, so one shared file wraps Fragiola Primitives' on every base. The color family's wheelTrack (the primitive's conic gradient masked into a ring) and wheelThumb (knob, focus). ColorWheel.Template.Simple is the ring and its thumb. Binds to a ColorPicker.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/color",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/color-wheel/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-wheel/index.ts"
+                },
+                {
+                    "path": "registry/ui/color-wheel/color-wheel-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-wheel/color-wheel-root.vue"
+                },
+                {
+                    "path": "registry/ui/color-wheel/color-wheel-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-wheel/color-wheel-template-simple.vue"
+                },
+                {
+                    "path": "registry/ui/color-wheel/color-wheel-thumb.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-wheel/color-wheel-thumb.vue"
+                },
+                {
+                    "path": "registry/ui/color-wheel/color-wheel-track.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-wheel/color-wheel-track.vue"
+                }
+            ]
+        },
+        {
+            "name": "color-slider",
+            "type": "registry:ui",
+            "title": "Color Slider",
+            "description": "One channel of a colour (hue, alpha, red, lightness, ...) on a track drawn in that channel's gradient: the thumb is an APG slider over the channel's range, RTL runs it from the right, vertical too. Primitives-backed: Base UI has no colour slider, so one shared file wraps Fragiola Primitives' on every base. The color family's sliderTrack (the primitive's gradient over a checkerboard for alpha) and sliderThumb (knob, focus); Label is the field's label, Output the channel's text, secondary. ColorSlider.Template.Simple is the whole slider. Binds to a ColorPicker.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/text",
+                "@fragiola/field",
+                "@fragiola/foundation",
+                "@fragiola/color",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/color-slider/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-slider/index.ts"
+                },
+                {
+                    "path": "registry/ui/color-slider/color-slider-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-slider/color-slider-label.vue"
+                },
+                {
+                    "path": "registry/ui/color-slider/color-slider-output.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-slider/color-slider-output.vue"
+                },
+                {
+                    "path": "registry/ui/color-slider/color-slider-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-slider/color-slider-root.vue"
+                },
+                {
+                    "path": "registry/ui/color-slider/color-slider-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-slider/color-slider-template-simple.vue"
+                },
+                {
+                    "path": "registry/ui/color-slider/color-slider-thumb.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-slider/color-slider-thumb.vue"
+                },
+                {
+                    "path": "registry/ui/color-slider/color-slider-track.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-slider/color-slider-track.vue"
+                }
+            ]
+        },
+        {
+            "name": "color-field",
+            "type": "registry:ui",
+            "title": "Color Field",
+            "description": "A colour typed as text: hex (rgb() and hsl() read too) committed on Enter or blur, the arrows stepping it; with channel, one channel as a spinbutton. A text that is no colour goes back to the value. Primitives-backed: Base UI has no colour field, so one shared file wraps Fragiola Primitives' on every base. The control is only its middle: Root is field.body, Input a bare field control; it goes in a Field.Row. Binds to a ColorPicker.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/color-field/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-field/index.ts"
+                },
+                {
+                    "path": "registry/ui/color-field/color-field-input.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-field/color-field-input.vue"
+                },
+                {
+                    "path": "registry/ui/color-field/color-field-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-field/color-field-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "color-swatch",
+            "type": "registry:ui",
+            "title": "Color Swatch",
+            "description": "A colour shown as a tile, its transparency over a checkerboard: an img named by the app, else by the colour's CSS text. Primitives-backed: Base UI has no colour swatch, so one shared file wraps Fragiola Primitives' on every base. The color family's swatch: the primitive's colour variable over the checkerboard, with a hairline edge. Shows a ColorPicker's colour when it has none.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/color",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/color-swatch/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-swatch/index.ts"
+                },
+                {
+                    "path": "registry/ui/color-swatch/color-swatch-tile.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-swatch/color-swatch-tile.vue"
+                }
+            ]
+        },
+        {
+            "name": "color-swatch-picker",
+            "type": "registry:ui",
+            "title": "Color Swatch Picker",
+            "description": "One colour of a palette of swatches: a listbox whose options take the focus, the arrows moving along a row and between the rows the layout wraps into, Space or Enter choosing, RTL swapping Left and Right; name submits the hex. Primitives-backed: Base UI has no swatch picker, so one shared file wraps Fragiola Primitives' on every base. The color family's swatchItem: the chosen option is checked (the ring frame), the others take the hover fill, focus is the standalone ring. ColorSwatchPicker.Template.Simple renders one option per colour. Binds to a ColorPicker.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/color",
+                "@fragiola/color-swatch",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/color-swatch-picker/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-swatch-picker/index.ts"
+                },
+                {
+                    "path": "registry/ui/color-swatch-picker/color-swatch-picker-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-swatch-picker/color-swatch-picker-item.vue"
+                },
+                {
+                    "path": "registry/ui/color-swatch-picker/color-swatch-picker-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-swatch-picker/color-swatch-picker-root.vue"
+                },
+                {
+                    "path": "registry/ui/color-swatch-picker/color-swatch-picker-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-swatch-picker/color-swatch-picker-template-simple.vue"
+                }
+            ]
+        },
+        {
+            "name": "color-picker",
+            "type": "registry:ui",
+            "title": "Color Picker",
+            "description": "One colour edited by several controls at once: a Root that shares its colour with the Color Area, Wheel, Slider, Field, Swatch and Swatch Picker inside it (a control without a value of its own binds to it, so the parts stay in sync by pointer and keyboard), a format for the channel fields, an eyedropper where the browser has one, and its hex form value. Primitives-backed: Base UI has no colour picker, so one shared file wraps Fragiola Primitives' on every base. FormatSelect is a control box, EyeDropperTrigger an outline square Clickable. ColorPicker.Template.Simple is an area, a hue and an alpha slider, a swatch and hex field, and swatches.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/clickable",
+                "@fragiola/field",
+                "@fragiola/foundation",
+                "@fragiola/color-area",
+                "@fragiola/color-field",
+                "@fragiola/color-slider",
+                "@fragiola/color-swatch",
+                "@fragiola/color-swatch-picker",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/color-picker/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-picker/index.ts"
+                },
+                {
+                    "path": "registry/ui/color-picker/color-picker-controls.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-picker/color-picker-controls.vue"
+                },
+                {
+                    "path": "registry/ui/color-picker/color-picker-eye-dropper-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-picker/color-picker-eye-dropper-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/color-picker/color-picker-format-select.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-picker/color-picker-format-select.vue"
+                },
+                {
+                    "path": "registry/ui/color-picker/color-picker-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-picker/color-picker-root.vue"
+                },
+                {
+                    "path": "registry/ui/color-picker/color-picker-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-picker/color-picker-template-simple.vue"
+                }
+            ]
+        },
+        {
+            "name": "color-picker-popover",
+            "type": "registry:ui",
+            "title": "Color Picker Popover",
+            "description": "A ColorPicker's controls in a non-modal popup opened from a swatch trigger: the focus moves into the popup, Escape closes it and returns the focus to the trigger, as an outside press does unless it focused something, Tab out closes it; the controls in the popup bind to the picker around them. Primitives-backed: one shared file wraps Fragiola Primitives' opt-in popover on every base. Trigger is an outline square Clickable holding the picker's swatch, Content the popup.content overlay. ColorPickerPopover.Template.Simple is the swatch trigger with the common picker in its popup.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/clickable",
+                "@fragiola/foundation",
+                "@fragiola/popup",
+                "@fragiola/color-picker",
+                "@fragiola/color-swatch",
+                "@fragiola/base",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/color-picker-popover/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-picker-popover/index.ts"
+                },
+                {
+                    "path": "registry/ui/color-picker-popover/color-picker-popover-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-picker-popover/color-picker-popover-content.vue"
+                },
+                {
+                    "path": "registry/ui/color-picker-popover/color-picker-popover-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-picker-popover/color-picker-popover-template-simple.vue"
+                },
+                {
+                    "path": "registry/ui/color-picker-popover/color-picker-popover-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-picker-popover/color-picker-popover-trigger.vue"
                 }
             ]
         },
@@ -3212,6 +4097,71 @@
             ]
         },
         {
+            "name": "carousel",
+            "type": "registry:ui",
+            "title": "Carousel",
+            "description": "Slides shown a page at a time (the APG carousel): Previous and Next, the slide picker's dots, an optional rotation that stops on focus; native scrolling with snapping, swipe and mouse drag, RTL. Primitives-backed: Base UI has no carousel. The arrows are outline icon buttons on the raised surface, a dot is the rail and checked (ring) on the current page.",
+            "registryDependencies": [
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/ui/carousel/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/carousel/index.ts"
+                },
+                {
+                    "path": "registry/ui/carousel/carousel-autoplay-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/carousel/carousel-autoplay-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/carousel/carousel-indicator-group.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/carousel/carousel-indicator-group.vue"
+                },
+                {
+                    "path": "registry/ui/carousel/carousel-indicator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/carousel/carousel-indicator.vue"
+                },
+                {
+                    "path": "registry/ui/carousel/carousel-item-group.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/carousel/carousel-item-group.vue"
+                },
+                {
+                    "path": "registry/ui/carousel/carousel-item.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/carousel/carousel-item.vue"
+                },
+                {
+                    "path": "registry/ui/carousel/carousel-next-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/carousel/carousel-next-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/carousel/carousel-prev-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/carousel/carousel-prev-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/carousel/carousel-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/carousel/carousel-root.vue"
+                },
+                {
+                    "path": "registry/ui/carousel/carousel-viewport.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/carousel/carousel-viewport.vue"
+                }
+            ]
+        },
+        {
             "name": "chip",
             "type": "registry:lib",
             "title": "chip family",
@@ -3440,6 +4390,64 @@
             ]
         },
         {
+            "name": "table",
+            "type": "registry:ui",
+            "title": "Table",
+            "description": "Semantic HTML with palette roles. No primitive, no family. border-palette-line for the grid, bg-palette-soft for the header and hover, text-palette-contrast for header text, text-palette-accent/85 for body text. The wrapper handles horizontal scroll on small screens.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/table/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/table/index.ts"
+                },
+                {
+                    "path": "registry/ui/table/table-body.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/table/table-body.vue"
+                },
+                {
+                    "path": "registry/ui/table/table-caption.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/table/table-caption.vue"
+                },
+                {
+                    "path": "registry/ui/table/table-cell.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/table/table-cell.vue"
+                },
+                {
+                    "path": "registry/ui/table/table-footer.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/table/table-footer.vue"
+                },
+                {
+                    "path": "registry/ui/table/table-head.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/table/table-head.vue"
+                },
+                {
+                    "path": "registry/ui/table/table-header.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/table/table-header.vue"
+                },
+                {
+                    "path": "registry/ui/table/table-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/table/table-root.vue"
+                },
+                {
+                    "path": "registry/ui/table/table-row.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/table/table-row.vue"
+                }
+            ]
+        },
+        {
             "name": "avatar",
             "type": "registry:ui",
             "title": "Avatar",
@@ -3547,6 +4555,68 @@
             ]
         },
         {
+            "name": "alert",
+            "type": "registry:ui",
+            "title": "Alert",
+            "description": "A message that stays in the page: Root (no live role by default; role alert for one inserted after an action), Icon, Title, Description, Actions. No primitive, no family of its own: the box is the control box (foundation.box: a line stroke, transparent, its text in accent), so its colour is only the palette class it carries: palette-danger makes it a red stroke with red text, never a red block; a palette class on the Icon alone colours the mark, the toast's look. No colour variant. Markup only, the same file on every base.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/alert/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/alert/index.ts"
+                },
+                {
+                    "path": "registry/ui/alert/alert-actions.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/alert/alert-actions.vue"
+                },
+                {
+                    "path": "registry/ui/alert/alert-description.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/alert/alert-description.vue"
+                },
+                {
+                    "path": "registry/ui/alert/alert-icon.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/alert/alert-icon.vue"
+                },
+                {
+                    "path": "registry/ui/alert/alert-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/alert/alert-root.vue"
+                },
+                {
+                    "path": "registry/ui/alert/alert-title.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/alert/alert-title.vue"
+                }
+            ]
+        },
+        {
+            "name": "featured-icon",
+            "type": "registry:ui",
+            "title": "Featured Icon",
+            "description": "An icon in a tinted shape: a circle in the palette's soft tint with the icon in its accent, the soft badge's roles. Its colour is only the palette class it carries or inherits; its size is a class. Decorative unless labelled (then role img). No primitive, no family, no variants. Markup only, the same file on every base.",
+            "registryDependencies": ["@fragiola/theme", "@fragiola/cn"],
+            "files": [
+                {
+                    "path": "registry/ui/featured-icon/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/featured-icon/index.ts"
+                },
+                {
+                    "path": "registry/ui/featured-icon/featured-icon-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/featured-icon/featured-icon-root.vue"
+                }
+            ]
+        },
+        {
             "name": "spinner",
             "type": "registry:ui",
             "title": "Spinner",
@@ -3587,6 +4657,79 @@
                     "path": "registry/ui/kbd/kbd-group.vue",
                     "type": "registry:ui",
                     "target": "components/ui/kbd/kbd-group.vue"
+                }
+            ]
+        },
+        {
+            "name": "aspect-ratio",
+            "type": "registry:ui",
+            "title": "Aspect Ratio",
+            "description": "Keeps its content at a width-to-height ratio (ratio, 1 by default): an image, a video, a map. It clips its content, so a radius on it rounds the image inside. Primitives-backed: Base UI has no aspect ratio, so one shared file wraps Fragiola Primitives' on every base. No family.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/aspect-ratio/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/aspect-ratio/index.ts"
+                },
+                {
+                    "path": "registry/ui/aspect-ratio/aspect-ratio-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/aspect-ratio/aspect-ratio-root.vue"
+                }
+            ]
+        },
+        {
+            "name": "empty",
+            "type": "registry:ui",
+            "title": "Empty",
+            "description": "What a list, a table or a search shows when it has nothing to show: Root (a centred column, no box of its own), Header, Icon (a Featured Icon), Title (Text.Heading), Description (secondary text) and Actions. No primitive, no family of its own. Markup only, the same file on every base.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/text",
+                "@fragiola/featured-icon"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/empty/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/empty/index.ts"
+                },
+                {
+                    "path": "registry/ui/empty/empty-actions.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/empty/empty-actions.vue"
+                },
+                {
+                    "path": "registry/ui/empty/empty-description.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/empty/empty-description.vue"
+                },
+                {
+                    "path": "registry/ui/empty/empty-header.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/empty/empty-header.vue"
+                },
+                {
+                    "path": "registry/ui/empty/empty-icon.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/empty/empty-icon.vue"
+                },
+                {
+                    "path": "registry/ui/empty/empty-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/empty/empty-root.vue"
+                },
+                {
+                    "path": "registry/ui/empty/empty-title.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/empty/empty-title.vue"
                 }
             ]
         },

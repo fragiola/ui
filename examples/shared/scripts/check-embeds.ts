@@ -1480,17 +1480,19 @@ async function drivePalettes(frame: Frame): Promise<string[]> {
 
 // The palettes code panel is only the class swap: the card's components in
 // the order they render, each with its palette class and nothing else — no
-// text, no styling, never the palette's CSS.
+// text, no styling, never the palette's CSS. The attribute is the
+// framework's own: React's `className`, Vue's `class`.
 function paletteCode(text: string, action: string, control: string): string[] {
+    const attr = FRAMEWORK.default ? "className" : "class";
     const expected = [
         "<Card>",
-        `  <Badge className="${action}" />`,
-        `  <Field.Root className="${control}" />`,
-        `  <Switch.Root className="${control}" />`,
-        `  <Checkbox.Root className="${control}" />`,
-        `  <Progress.Root className="${action}" />`,
+        `  <Badge ${attr}="${action}" />`,
+        `  <Field.Root ${attr}="${control}" />`,
+        `  <Switch.Root ${attr}="${control}" />`,
+        `  <Checkbox.Root ${attr}="${control}" />`,
+        `  <Progress.Root ${attr}="${action}" />`,
         "  <Clickable.Button />",
-        `  <Clickable.Button className="${action}" />`,
+        `  <Clickable.Button ${attr}="${action}" />`,
         "</Card>",
     ].join("\n");
     const problems: string[] = [];
