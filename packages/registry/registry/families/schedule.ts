@@ -433,7 +433,8 @@ const external = tv({ base: "border-solid" });
 // A resize handle (resize()): a strip on its event's edge, the cursor its
 // axis. A timed event's handles span its width at its top and bottom, and
 // show a short grip while the event is hovered; a segment's span its height
-// at its inline start and end.
+// at its inline start and end, with no grip (wider than its 8px strip, it
+// would overflow the segment, which clips it).
 const resizeHandle = tv({
     base: `
         absolute z-1 touch-none
@@ -447,6 +448,7 @@ const resizeHandle = tv({
         group-data-[calendar-part=segment]/schedule-event:cursor-ew-resize
         group-data-[calendar-part=segment]/schedule-event:data-[edge=start]:start-0
         group-data-[calendar-part=segment]/schedule-event:data-[edge=end]:end-0
+        group-data-[calendar-part=segment]/schedule-event:after:hidden
         after:absolute after:inset-x-0 after:inset-y-0 after:m-auto after:h-1
         after:w-6 after:rounded-pill after:bg-palette-accent after:opacity-0
         after:transition-opacity after:duration-150
