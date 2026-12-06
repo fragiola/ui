@@ -1361,11 +1361,15 @@ const FLOW_USES: Record<
 };
 
 // The examples a landing shows as its showcase (contract §3.5): at the
-// width of a landing's content their content stays within a showcase's
-// height, with nothing wider than the frame — fragiola.com's home page
-// shows Fragiola UI's at that size, one slide, no scrolling.
-const SHOWCASES: Record<string, { width: number; maxHeight: number }> = {
-    "component-showcase": { width: 1152, maxHeight: 640 },
+// width of a landing's content their content is at least this tall, with
+// nothing wider than the frame. fragiola.com's home page shows Fragiola
+// UI's as one slide of its live preview, whose stage is as tall as the
+// tallest slide's manifest `height` (about 720px) and scrolls: a showcase
+// shorter than the stage ends above an empty band, so it must outgrow it
+// (with room for a taller slide of another project). The manifest `height`
+// does not grow with it: that would grow every project's stage.
+const SHOWCASES: Record<string, { width: number; minHeight: number }> = {
+    "component-showcase": { width: 1152, minHeight: 900 },
 };
 
 // The palettes demo's hue form, used: two hues added become `my-palette-1`
@@ -2227,9 +2231,9 @@ for (const example of selected) {
                 width: showcase.width,
             });
             const wide = await contentHeight(page);
-            if (wide > showcase.maxHeight)
+            if (wide < showcase.minHeight)
                 say(
-                    `at ${showcase.width}px: content ${wide}px, over the showcase's ${showcase.maxHeight}px`,
+                    `at ${showcase.width}px: content ${wide}px, under the showcase's ${showcase.minHeight}px`,
                 );
             const overflow = await f.evaluate(
                 () =>
