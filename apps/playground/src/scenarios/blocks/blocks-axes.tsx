@@ -18,6 +18,8 @@ import { Dashboard01 } from "#/components/blocks/dashboard-01/dashboard-01";
 import { Dashboard02 } from "#/components/blocks/dashboard-02/dashboard-02";
 import { Data01 } from "#/components/blocks/data-01/data-01";
 import { Data02 } from "#/components/blocks/data-02/data-02";
+import { Data03 } from "#/components/blocks/data-03/data-03";
+import { Data04 } from "#/components/blocks/data-04/data-04";
 import { Onboarding01 } from "#/components/blocks/onboarding-01/onboarding-01";
 import { Project01 } from "#/components/blocks/project-01/project-01";
 import { Project02 } from "#/components/blocks/project-02/project-02";
@@ -52,6 +54,8 @@ const BLOCKS: { name: string; Block: ComponentType<{ className?: string }> }[] =
         { name: "builder-04", Block: Builder04 },
         { name: "data-01", Block: Data01 },
         { name: "data-02", Block: Data02 },
+        { name: "data-03", Block: Data03 },
+        { name: "data-04", Block: Data04 },
         { name: "project-01", Block: Project01 },
         { name: "project-02", Block: Project02 },
         { name: "communication-01", Block: Communication01 },

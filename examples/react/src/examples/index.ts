@@ -2930,6 +2930,46 @@ export const examples: Example[] = [
         load: () => import("./data-02.tsx"),
     },
     {
+        id: "data-03",
+        title: "Data 03: audience segment",
+        description:
+            "A customer segment on the Query Builder (nested groups, NOT, drag to reorder) with a live count, the matching customers in a table with pages, the query as SQL and MongoDB to copy, a validated save that ends in a toast and saved segments that load back; narrower than 72rem the results go under the builder.",
+        level: "blocks",
+        order: 27,
+        features: [
+            "QueryBuilder",
+            "dragAndDrop",
+            "formatSql",
+            "Table",
+            "Pagination",
+            "Clipboard",
+        ],
+        docs: "/docs/blocks/overview",
+        layout: "fill",
+        height: 900,
+        load: () => import("./data-03.tsx"),
+    },
+    {
+        id: "data-04",
+        title: "Data 04: sales report",
+        description:
+            "A sales report on the Pivot Table: drag fields between rows, columns and values, preset views, the totals as a chart, a cell's orders in a drawer and a CSV export to copy; narrower than 56rem the field list folds behind a button.",
+        level: "blocks",
+        order: 28,
+        features: [
+            "PivotTable",
+            "dragAndDrop",
+            "toCsv",
+            "Chart",
+            "Drawer",
+            "ToggleGroup",
+        ],
+        docs: "/docs/blocks/overview",
+        layout: "fill",
+        height: 720,
+        load: () => import("./data-04.tsx"),
+    },
+    {
         id: "project-01",
         title: "Project 01: roadmap",
         description:

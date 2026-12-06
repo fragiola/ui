@@ -3317,6 +3317,219 @@ const BLOCK_USES: Record<
             found.push("narrow, the details do not lead back to the files");
         return found;
     },
+    "data-03": async (page, frame) => {
+        const found: string[] = [];
+        const count = async () =>
+            Number(
+                (
+                    (await frame
+                        .getByText(/of 180 customers match/)
+                        .textContent()) ?? ""
+                ).match(/\d+/)?.[0],
+            );
+        const shownQuery = () =>
+            frame
+                .getByRole("region", { name: "Query" })
+                .locator("pre:visible")
+                .textContent()
+                .then((text) => text ?? "");
+        const showing = () =>
+            frame.getByText(/^Showing \d+–\d+ of \d+$/).textContent();
+        const before = await count();
+        const sql = await shownQuery();
+        const rows = await showing();
+        // Editing the query: the count, the results and the SQL follow.
+        await frame
+            .getByRole("button", { name: "Remove rule" })
+            .first()
+            .click();
+        await page.waitForTimeout(200);
+        if ((await count()) === before)
+            found.push("removing a rule does not change the count");
+        if ((await showing()) === rows)
+            found.push("removing a rule does not change the results");
+        if ((await shownQuery()) === sql)
+            found.push("removing a rule does not change the SQL");
+        await frame.getByRole("button", { name: "Page 2" }).click();
+        if (!(await frame.getByText(/^Showing 9–16 of/).isVisible()))
+            found.push("the result pages do not move");
+        await frame.getByRole("tab", { name: "MongoDB" }).click();
+        await page.waitForTimeout(300);
+        if (!(await shownQuery()).includes("$"))
+            found.push("the MongoDB tab shows no MongoDB filter");
+        const copy = frame.getByRole("button", { name: "Copy MongoDB query" });
+        await copy.click();
+        await page.waitForTimeout(200);
+        if (
+            (await copy.getAttribute("data-copied")) === null &&
+            (await copy.getAttribute("data-failed")) === null
+        )
+            found.push("the copy button does not copy");
+        // A rule without a value: the save refuses it and shows it red.
+        await frame.getByRole("button", { name: "Add rule" }).first().click();
+        const save = frame.getByRole("button", { name: "Save segment" });
+        await save.click();
+        if (
+            !(await frame
+                .locator("[data-query-builder-part=rule][data-invalid]")
+                .count())
+        )
+            found.push("a rule without a value is not shown invalid");
+        if (!(await frame.getByRole("alert").isVisible()))
+            found.push("a save with an invalid rule says nothing");
+        if (
+            !(await frame.evaluate(() =>
+                Boolean(document.activeElement?.closest("[data-invalid]")),
+            ))
+        )
+            found.push("the focus did not move to the invalid rule");
+        await page.keyboard.type("ada");
+        await page.waitForTimeout(100);
+        await save.click();
+        await page.waitForTimeout(900);
+        if (!(await toastTitles(frame)).includes("Segment saved"))
+            found.push("a valid save ends in no toast");
+        // A saved segment loads back into the builder.
+        await frame.getByRole("combobox", { name: "Saved segments" }).click();
+        await frame
+            .getByRole("option", { name: "Lapsed paying customers" })
+            .click();
+        await page.waitForTimeout(200);
+        if (
+            (await frame.getByLabel("Name", { exact: true }).inputValue()) !==
+            "Lapsed paying customers"
+        )
+            found.push("a saved segment does not load its name");
+        if (
+            (await frame.locator("[data-query-builder-part=rule]").count()) !==
+            2
+        )
+            found.push("a saved segment does not load its rules");
+        await frame.getByRole("button", { name: "New" }).click();
+        await save.click();
+        if ((await errorsShown(frame)) !== 1)
+            found.push("a segment without a name shows no error");
+        return found;
+    },
+    "data-04": async (page) => {
+        const found: string[] = [];
+        // Wide: the field list beside the report (the docs column is
+        // narrower than 56rem, where it folds).
+        const frame = await open(page, "data-04", 720, {
+            theme: "light",
+            width: 1280,
+        });
+        const caption = () =>
+            frame
+                .locator("figcaption")
+                .textContent()
+                .then((text) => text ?? "");
+        const headers = () =>
+            frame
+                .getByRole("treegrid")
+                .getByRole("columnheader")
+                .allTextContents();
+        const view = (name: string) =>
+            frame.getByRole("button", { name, exact: true }).click();
+        await view("Chart");
+        const chartBefore = await caption();
+        const bars = frame.locator('[data-slot="chart"] svg path');
+        await bars
+            .first()
+            .waitFor({ state: "attached", timeout: 3000 })
+            .catch(() => found.push("the chart draws nothing"));
+        await view("Table");
+        // Drag Quarter out of the columns, back to the unused fields.
+        const quarter = frame
+            .locator('[data-pivot-table-part="area"][data-area="cols"]')
+            .getByText("Quarter", { exact: true });
+        const unused = frame.locator(
+            '[data-pivot-table-part="area"][data-area="unused"]',
+        );
+        const from = await quarter.boundingBox();
+        const to = await unused.boundingBox();
+        if (!from || !to) found.push("the field list is not shown");
+        else {
+            await page.mouse.move(from.x + 8, from.y + from.height / 2);
+            await page.mouse.down();
+            for (let step = 1; step <= 10; step++) {
+                await page.mouse.move(
+                    from.x +
+                        8 +
+                        ((to.x + to.width - 20 - from.x - 8) * step) / 10,
+                    from.y +
+                        from.height / 2 +
+                        ((to.y + to.height / 2 - from.y - from.height / 2) *
+                            step) /
+                            10,
+                );
+                await page.waitForTimeout(30);
+            }
+            await page.mouse.up();
+            await page.waitForTimeout(300);
+        }
+        if ((await headers()).some((text) => /^Q\d/.test(text.trim())))
+            found.push(
+                "moving a field out of the columns does not update the table",
+            );
+        await view("Chart");
+        if ((await caption()) === chartBefore)
+            found.push("moving a field does not update the chart");
+        await view("Table");
+        // A preset sets the whole configuration.
+        await frame.getByRole("combobox", { name: "View" }).click();
+        await frame.getByRole("option", { name: "Channel mix" }).click();
+        await page.waitForTimeout(200);
+        if (!(await frame.getByRole("rowheader", { name: "Online" }).count()))
+            found.push("a preset does not set the rows");
+        // Drill down: a cell lists its orders.
+        await frame.locator('[data-slot="pivot-table-cell"]').first().click();
+        const drawer = frame.getByRole("dialog");
+        await drawer.waitFor({ state: "visible", timeout: 3000 });
+        if (!(await drawer.getByRole("row").count()))
+            found.push("a drill-down lists no orders");
+        if (!(await drawer.getByText("Channel: Online").isVisible()))
+            found.push("a drill-down does not say which cell it lists");
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(500);
+        // Export: a toast, and the CSV ready to copy.
+        await frame.getByRole("button", { name: "Export CSV" }).click();
+        await page.waitForTimeout(600);
+        if (!(await toastTitles(frame)).includes("CSV exported"))
+            found.push("an export ends in no toast");
+        if (
+            !(await frame.evaluate(
+                () => document.activeElement?.textContent === "CSV export",
+            ))
+        )
+            found.push("after an export the focus is not on the CSV");
+        if (
+            !(await frame.getByRole("button", { name: "Copy CSV" }).isVisible())
+        )
+            found.push("the export has no copy button");
+        // On a phone the field list folds behind a button.
+        const phone = await open(page, "data-04", 720, {
+            theme: "light",
+            width: 375,
+        });
+        const fields = phone.getByRole("button", { name: "Fields" });
+        if (
+            (await phone
+                .locator('[data-pivot-table-part="area"][data-area="rows"]')
+                .count()) !== 0
+        )
+            found.push("narrow, the field list is not folded");
+        await fields.click();
+        if ((await fields.getAttribute("aria-expanded")) !== "true")
+            found.push("narrow, Fields does not unfold the field list");
+        if (
+            !(await phone.evaluate(
+                () => document.activeElement?.textContent === "Report fields",
+            ))
+        )
+            found.push("narrow, the field list does not take the focus");
+        return found;
+    },
     "project-01": async (page, frame) => {
         const found: string[] = [];
         const status = frame.getByRole("status").first();
