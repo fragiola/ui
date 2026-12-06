@@ -11,22 +11,19 @@ import {
     type Slot,
     slotsOn,
     TIME_ZONES,
+    type TimeZone,
     TODAY,
     timeIn,
 } from "#/blocks/scheduling-01/data";
 import { Calendar } from "#/ui/calendar";
+import { Combobox } from "#/ui/combobox";
 import { Field } from "#/ui/field";
 import { Listbox } from "#/ui/listbox";
-import { Select } from "#/ui/select";
-
-const ZONE_ITEMS = Object.fromEntries(
-    TIME_ZONES.map((zone) => [zone.id, zone.label]),
-);
 
 // The first stage: a date in the calendar (from today to 60 days ahead,
 // weekends closed), its slots in the chosen time zone (a taken one is
-// disabled), and Next once a slot is chosen. Changing the zone rewrites
-// the times, never the slot.
+// disabled), and Next once a slot is chosen. The zone is a Combobox: typing
+// narrows the cities. Changing the zone rewrites the times, never the slot.
 export function SlotPicker({
     date,
     slot,
@@ -67,29 +64,43 @@ export function SlotPicker({
                 />
                 <div className="flex min-w-0 flex-1 flex-col gap-4">
                     <Field.Root>
-                        <Field.Label id={`${id}-zone`}>Time zone</Field.Label>
-                        <Select.Root
-                            items={ZONE_ITEMS}
-                            value={zone}
-                            onValueChange={(next) => onZoneChange(String(next))}
+                        <Field.Label>Time zone</Field.Label>
+                        <Combobox.Root
+                            items={TIME_ZONES}
+                            value={
+                                TIME_ZONES.find(
+                                    (option) => option.id === zone,
+                                ) ?? null
+                            }
+                            onValueChange={(next: TimeZone | null) => {
+                                if (next) onZoneChange(next.id);
+                            }}
+                            itemToStringLabel={(option: TimeZone) =>
+                                option.label
+                            }
+                            isItemEqualToValue={(
+                                option: TimeZone,
+                                value: TimeZone,
+                            ) => option.id === value.id}
                         >
-                            <Select.Trigger
-                                aria-labelledby={`${id}-zone`}
-                                className="w-full"
-                            >
-                                <Select.Value />
-                            </Select.Trigger>
-                            <Select.Content>
-                                {TIME_ZONES.map((option) => (
-                                    <Select.Item
-                                        key={option.id}
-                                        value={option.id}
-                                    >
-                                        {option.label}
-                                    </Select.Item>
-                                ))}
-                            </Select.Content>
-                        </Select.Root>
+                            <Combobox.InputGroup>
+                                <Combobox.Input placeholder="Search a city…" />
+                                <Combobox.Trigger />
+                            </Combobox.InputGroup>
+                            <Combobox.Content>
+                                <Combobox.List className="max-h-64 overflow-y-auto">
+                                    {(option: TimeZone) => (
+                                        <Combobox.Item
+                                            key={option.id}
+                                            value={option}
+                                        >
+                                            {option.label}
+                                        </Combobox.Item>
+                                    )}
+                                </Combobox.List>
+                                <Combobox.Empty>No city found.</Combobox.Empty>
+                            </Combobox.Content>
+                        </Combobox.Root>
                     </Field.Root>
                     {date ? (
                         <Field.Root>

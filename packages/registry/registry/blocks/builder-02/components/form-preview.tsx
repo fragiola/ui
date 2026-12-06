@@ -17,6 +17,7 @@ import { Field } from "#/ui/field";
 import { Form } from "#/ui/form";
 import { Radio, RadioGroup } from "#/ui/radio";
 import { Select } from "#/ui/select";
+import { Spinner } from "#/ui/spinner";
 import { Switch } from "#/ui/switch";
 import { Toast, type ToastData } from "#/ui/toast";
 
@@ -116,6 +117,7 @@ export function FormPreview({ fields }: { fields: FormField[] }) {
                 className="palette-neutral self-start"
                 disabled={pending || fields.length === 0}
             >
+                {pending && <Spinner aria-hidden />}
                 {pending ? "Sending…" : "Submit"}
             </Clickable.Button>
         </Form>

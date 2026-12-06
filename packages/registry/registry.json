@@ -3276,6 +3276,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/password-input",
                 "@fragiola/separator",
+                "@fragiola/spinner",
                 "@fragiola/toast"
             ],
             "dependencies": ["lucide-react"],
@@ -3322,6 +3323,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/password-input",
                 "@fragiola/separator",
+                "@fragiola/spinner",
                 "@fragiola/text",
                 "@fragiola/toast"
             ],
@@ -3374,6 +3376,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/password-input",
                 "@fragiola/separator",
+                "@fragiola/spinner",
                 "@fragiola/text",
                 "@fragiola/toast"
             ],
@@ -3429,6 +3432,7 @@
                 "@fragiola/palette-green",
                 "@fragiola/palette-neutral",
                 "@fragiola/palette-surface",
+                "@fragiola/spinner",
                 "@fragiola/text",
                 "@fragiola/toast"
             ],
@@ -3484,7 +3488,8 @@
                 "@fragiola/palette-green",
                 "@fragiola/palette-neutral",
                 "@fragiola/palette-surface",
-                "@fragiola/password-input"
+                "@fragiola/password-input",
+                "@fragiola/spinner"
             ],
             "dependencies": ["lucide-react"],
             "files": [
@@ -3640,7 +3645,8 @@
                 "@fragiola/palette-surface",
                 "@fragiola/popover",
                 "@fragiola/text",
-                "@fragiola/toast"
+                "@fragiola/toast",
+                "@fragiola/tooltip"
             ],
             "dependencies": ["lucide-react"],
             "files": [
@@ -3687,6 +3693,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/splitter",
                 "@fragiola/tabs",
+                "@fragiola/tooltip",
                 "@fragiola/tree"
             ],
             "dependencies": ["@fragiola/tree-react@^0.1.1", "lucide-react"],
@@ -3717,17 +3724,19 @@
             "name": "dashboard-01",
             "type": "registry:block",
             "title": "Dashboard 01",
-            "description": "Analytics in Application Shell 01: stat cards with trend badges, daily visitors as an area chart with a 7, 30 or 90-day toggle, and the recent orders in a Data Grid that sorts. Stacks on a phone, the grid scrolling inside itself. A block, the same files on every base.",
+            "description": "Analytics in Application Shell 01: stat cards with trend badges, daily visitors as an area chart with a 7, 30 or 90-day toggle or a custom range from a Date Range Picker, and the recent orders in a Data Grid that sorts. Stacks on a phone, the grid scrolling inside itself. A block, the same files on every base.",
             "registryDependencies": [
                 "@fragiola/application-shell-01",
                 "@fragiola/badge",
                 "@fragiola/card",
                 "@fragiola/chart",
                 "@fragiola/data-grid",
+                "@fragiola/date-range-picker",
                 "@fragiola/palette-blue",
                 "@fragiola/palette-danger",
                 "@fragiola/palette-green",
                 "@fragiola/palette-orange",
+                "@fragiola/range-calendar",
                 "@fragiola/segmented-control"
             ],
             "dependencies": [
@@ -3767,7 +3776,7 @@
             "name": "dashboard-02",
             "type": "registry:block",
             "title": "Dashboard 02",
-            "description": "Operations at a glance: the services' load as meters, the sprint's goals as progress bars, tabs over the week's throughput, latency and error charts, the activity feed and the team in a table. A block, the same files on every base.",
+            "description": "Operations at a glance: the services' load as meters, the sprint's goals as progress bars, tabs over the week's throughput, latency and error charts, the activity feed and the team in a paginated table. A block, the same files on every base.",
             "registryDependencies": [
                 "@fragiola/avatar",
                 "@fragiola/badge",
@@ -3776,6 +3785,7 @@
                 "@fragiola/clickable",
                 "@fragiola/cn",
                 "@fragiola/meter",
+                "@fragiola/pagination",
                 "@fragiola/palette-blue",
                 "@fragiola/palette-green",
                 "@fragiola/palette-orange",
@@ -3835,7 +3845,8 @@
                 "@fragiola/palette-danger",
                 "@fragiola/palette-green",
                 "@fragiola/palette-surface",
-                "@fragiola/toggle"
+                "@fragiola/toggle",
+                "@fragiola/tooltip"
             ],
             "dependencies": [
                 "@fragiola/grid-layout-react@^0.1.0",
@@ -3893,12 +3904,14 @@
                 "@fragiola/palette-surface",
                 "@fragiola/radio",
                 "@fragiola/select",
+                "@fragiola/spinner",
                 "@fragiola/splitter",
                 "@fragiola/switch",
                 "@fragiola/tabs",
                 "@fragiola/text",
                 "@fragiola/toast",
-                "@fragiola/toggle"
+                "@fragiola/toggle",
+                "@fragiola/tooltip"
             ],
             "dependencies": [
                 "@fragiola/grid-layout-react@^0.1.0",
@@ -4115,9 +4128,11 @@
                 "@fragiola/palette-surface",
                 "@fragiola/search-field",
                 "@fragiola/select",
+                "@fragiola/spinner",
                 "@fragiola/text",
                 "@fragiola/toast",
-                "@fragiola/toolbar"
+                "@fragiola/toolbar",
+                "@fragiola/tooltip"
             ],
             "dependencies": [
                 "@fragiola/data-grid-react@^0.1.0",
@@ -4170,11 +4185,13 @@
             "name": "data-02",
             "type": "registry:block",
             "title": "Data 02",
-            "description": "A file manager: the folders in a Tree, the folder's files as a list or a grid with a drop zone that adds files, the breadcrumb that follows the folder, and the selected file's details, in three resizable Splitter panes; narrower than 720px the panes become one view at a time with a way back. A block, the same files on every base.",
+            "description": "A file manager: the folders in a Tree, the folder's files as a list or a grid with a drop zone that adds files and a context menu on each file, the breadcrumb that follows the folder, and the selected file's details with its share link to copy, in three resizable Splitter panes; narrower than 720px the panes become one view at a time with a way back. A block, the same files on every base.",
             "registryDependencies": [
                 "@fragiola/breadcrumb",
                 "@fragiola/clickable",
+                "@fragiola/clipboard",
                 "@fragiola/cn",
+                "@fragiola/context-menu",
                 "@fragiola/drop-zone",
                 "@fragiola/empty",
                 "@fragiola/featured-icon",
@@ -4187,6 +4204,7 @@
                 "@fragiola/toast",
                 "@fragiola/toggle",
                 "@fragiola/toggle-group",
+                "@fragiola/tooltip",
                 "@fragiola/tree"
             ],
             "dependencies": ["@fragiola/tree-react@^0.1.1", "lucide-react"],
@@ -4526,6 +4544,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/search-field",
                 "@fragiola/separator",
+                "@fragiola/spinner",
                 "@fragiola/splitter",
                 "@fragiola/tabs",
                 "@fragiola/text",
@@ -4589,7 +4608,8 @@
                 "@fragiola/palette-neutral",
                 "@fragiola/palette-surface",
                 "@fragiola/tag-group",
-                "@fragiola/text"
+                "@fragiola/text",
+                "@fragiola/tooltip"
             ],
             "dependencies": ["lucide-react"],
             "files": [
@@ -4629,13 +4649,14 @@
             "name": "settings-01",
             "type": "registry:block",
             "title": "Settings 01",
-            "description": "Account settings: a section nav beside the sections it scrolls to (profile with an avatar upload and a validated form, notification switches, security with a password change, two-factor authentication through an OTP step and the sessions to revoke, and a danger zone behind a typed confirmation). Every change ends in a toast. A block, the same files on every base.",
+            "description": "Account settings: a section nav beside the sections it scrolls to (profile with an avatar upload and a validated form, notification switches, security with a password change, two-factor authentication through a setup key to copy and an OTP step, the sessions to revoke, and a danger zone behind a typed confirmation). Every change ends in a toast. A block, the same files on every base.",
             "registryDependencies": [
                 "@fragiola/alert-dialog",
                 "@fragiola/avatar",
                 "@fragiola/badge",
                 "@fragiola/card",
                 "@fragiola/clickable",
+                "@fragiola/clipboard",
                 "@fragiola/cn",
                 "@fragiola/field",
                 "@fragiola/file-upload",
@@ -4649,6 +4670,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/password-input",
                 "@fragiola/separator",
+                "@fragiola/spinner",
                 "@fragiola/switch",
                 "@fragiola/text",
                 "@fragiola/toast"
@@ -4716,7 +4738,7 @@
             "name": "settings-02",
             "type": "registry:block",
             "title": "Settings 02",
-            "description": "Billing: the plans as radio cards (a switch confirmed by a toast), the usage against the plan as meters, the card on file with an edit dialog (a validated form) and the invoices in a table, each downloadable. A block, the same files on every base.",
+            "description": "Billing: the plans as radio cards (a switch confirmed by a toast), the usage against the plan as meters, the card on file with an edit dialog (a validated form) and a year of invoices in a paginated table, each downloadable. A block, the same files on every base.",
             "registryDependencies": [
                 "@fragiola/badge",
                 "@fragiola/card",
@@ -4728,14 +4750,17 @@
                 "@fragiola/foundation",
                 "@fragiola/input",
                 "@fragiola/meter",
+                "@fragiola/pagination",
                 "@fragiola/palette-green",
                 "@fragiola/palette-neutral",
                 "@fragiola/palette-orange",
                 "@fragiola/palette-surface",
                 "@fragiola/radio",
+                "@fragiola/spinner",
                 "@fragiola/table",
                 "@fragiola/text",
-                "@fragiola/toast"
+                "@fragiola/toast",
+                "@fragiola/tooltip"
             ],
             "dependencies": ["lucide-react"],
             "files": [
@@ -4790,6 +4815,7 @@
                 "@fragiola/palette-surface",
                 "@fragiola/radio",
                 "@fragiola/select",
+                "@fragiola/spinner",
                 "@fragiola/steps",
                 "@fragiola/tags-input",
                 "@fragiola/text"
@@ -4837,13 +4863,14 @@
             "name": "scheduling-01",
             "type": "registry:block",
             "title": "Scheduling 01",
-            "description": "Booking a meeting: a calendar of the next 60 days (weekends closed), the chosen date's time slots in the guest's time zone, a validated details form and a confirmation that sums it up. A block, the same files on every base.",
+            "description": "Booking a meeting: a calendar of the next 60 days (weekends closed), the chosen date's time slots in the guest's time zone (a searchable Combobox of cities), a validated details form and a confirmation that sums it up. A block, the same files on every base.",
             "registryDependencies": [
                 "@fragiola/avatar",
                 "@fragiola/calendar",
                 "@fragiola/card",
                 "@fragiola/clickable",
                 "@fragiola/cn",
+                "@fragiola/combobox",
                 "@fragiola/featured-icon",
                 "@fragiola/field",
                 "@fragiola/form",
@@ -4852,7 +4879,7 @@
                 "@fragiola/palette-green",
                 "@fragiola/palette-neutral",
                 "@fragiola/palette-surface",
-                "@fragiola/select",
+                "@fragiola/spinner",
                 "@fragiola/text"
             ],
             "dependencies": ["lucide-react"],

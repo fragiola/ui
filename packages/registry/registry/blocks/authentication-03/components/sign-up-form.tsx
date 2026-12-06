@@ -17,6 +17,7 @@ import { Field } from "#/ui/field";
 import { Form } from "#/ui/form";
 import { Link } from "#/ui/link";
 import { PasswordInput } from "#/ui/password-input";
+import { Spinner } from "#/ui/spinner";
 import { Toast, type ToastData } from "#/ui/toast";
 
 const ORDER: (keyof SignUpValues)[] = ["name", "email", "password", "terms"];
@@ -183,6 +184,7 @@ export function SignUpForm({
                     className="palette-neutral w-full"
                     disabled={pending}
                 >
+                    {pending && <Spinner aria-hidden />}
                     {pending ? "Creating account…" : "Create account"}
                 </Clickable.Button>
             </Form>

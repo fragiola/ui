@@ -20,6 +20,7 @@ import {
 } from "#/blocks/communication-02/data";
 import { cn } from "#/lib/cn";
 import { Avatar } from "#/ui/avatar";
+import { Tooltip } from "#/ui/tooltip";
 
 // Communication 02 — a chat: the conversations beside the open one's
 // thread and composer. Enter sends, Shift+Enter starts a new line, the
@@ -159,18 +160,25 @@ export function Communication02({ className }: { className?: string }) {
         >
             <header className="flex items-center gap-3 border-b border-palette-line p-3">
                 {narrow && (
-                    <Clickable.Button
-                        variant="ghost"
-                        shape="square"
-                        size="sm"
-                        aria-label="Back to conversations"
-                        onClick={() => {
-                            moved.current = true;
-                            setReading(false);
-                        }}
-                    >
-                        <ArrowLeftIcon className="rtl:-scale-x-100" />
-                    </Clickable.Button>
+                    <Tooltip.Root>
+                        <Tooltip.Trigger
+                            render={
+                                <Clickable.Button
+                                    variant="ghost"
+                                    shape="square"
+                                    size="sm"
+                                    aria-label="Back to conversations"
+                                    onClick={() => {
+                                        moved.current = true;
+                                        setReading(false);
+                                    }}
+                                />
+                            }
+                        >
+                            <ArrowLeftIcon className="rtl:-scale-x-100" />
+                        </Tooltip.Trigger>
+                        <Tooltip.Content>Back to conversations</Tooltip.Content>
+                    </Tooltip.Root>
                 )}
                 <Avatar.Root aria-hidden="true">
                     <Avatar.Fallback>{initials(open.name)}</Avatar.Fallback>

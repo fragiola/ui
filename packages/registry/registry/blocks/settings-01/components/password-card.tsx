@@ -13,6 +13,7 @@ import { Card } from "#/ui/card";
 import { Field } from "#/ui/field";
 import { Form } from "#/ui/form";
 import { PasswordInput } from "#/ui/password-input";
+import { Spinner } from "#/ui/spinner";
 import { Toast, type ToastData } from "#/ui/toast";
 
 const EMPTY: PasswordDraft = { current: "", next: "", confirm: "" };
@@ -143,6 +144,7 @@ export function PasswordCard() {
                         className="palette-neutral"
                         disabled={pending}
                     >
+                        {pending && <Spinner aria-hidden />}
                         {pending ? "Updating…" : "Update password"}
                     </Clickable.Button>
                 </Card.Footer>

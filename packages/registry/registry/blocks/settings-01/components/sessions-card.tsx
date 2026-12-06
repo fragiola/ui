@@ -6,6 +6,7 @@ import { Badge } from "#/atoms/badge";
 import { Clickable } from "#/atoms/clickable";
 import { revokeSession, SESSIONS } from "#/blocks/settings-01/data";
 import { Card } from "#/ui/card";
+import { Spinner } from "#/ui/spinner";
 import { Toast, type ToastData } from "#/ui/toast";
 
 // The devices signed in to the account, this one marked current. Revoke
@@ -19,6 +20,7 @@ export function SessionsCard() {
     const [sessions, setSessions] = useState(SESSIONS);
     const [pending, setPending] = useState<string>();
     const others = sessions.filter((session) => !session.current);
+    const othersKey = others.map((session) => session.id).join();
 
     async function revoke(ids: string[], what: string) {
         setPending(ids.join());
@@ -94,6 +96,9 @@ export function SessionsCard() {
                                             revoke([session.id], session.device)
                                         }
                                     >
+                                        {pending === session.id && (
+                                            <Spinner aria-hidden />
+                                        )}
                                         Revoke
                                     </Clickable.Button>
                                 )}
@@ -115,6 +120,7 @@ export function SessionsCard() {
                             )
                         }
                     >
+                        {pending === othersKey && <Spinner aria-hidden />}
                         Sign out of other sessions
                     </Clickable.Button>
                 </Card.Footer>

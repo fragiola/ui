@@ -4,6 +4,7 @@ import { type RefObject, useState } from "react";
 import { Clickable } from "#/atoms/clickable";
 import type { User } from "#/blocks/data-01/data";
 import { AlertDialog } from "#/ui/alert-dialog";
+import { Spinner } from "#/ui/spinner";
 
 // The delete confirmation: who is removed (one name, or how many), Cancel
 // and Delete. `onConfirm` runs the removal; the dialog closes when it is
@@ -60,6 +61,7 @@ export function DeleteDialog({
                                 }
                             }}
                         >
+                            {pending && <Spinner aria-hidden />}
                             {pending ? "Deleting…" : "Delete"}
                         </Clickable.Button>
                     </AlertDialog.Footer>

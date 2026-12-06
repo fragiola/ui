@@ -2468,6 +2468,38 @@ const focusedHeading = (frame: Frame) =>
 const toastTitles = (frame: Frame) =>
     frame.locator('[data-slot="toast-title"]').allTextContents();
 
+// An icon-only button's Tooltip: hovered, it shows `text`; the pointer
+// then leaves the frame.
+async function tipShown(
+    page: Page,
+    frame: Frame,
+    trigger: Locator,
+    text: string,
+): Promise<boolean> {
+    await trigger.hover();
+    const tip = frame.locator('[data-slot="tooltip-content"]', {
+        hasText: text,
+    });
+    const shown = await tip
+        .waitFor({ state: "visible", timeout: 3000 })
+        .then(() => true)
+        .catch(() => false);
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(300);
+    return shown;
+}
+
+// A Clipboard's copy button pressed: what the clipboard then holds.
+async function copied(page: Page, frame: Frame, trigger: Locator) {
+    await page
+        .context()
+        .grantPermissions(["clipboard-read", "clipboard-write"]);
+    await trigger.click();
+    await page.waitForTimeout(200);
+    if ((await trigger.getAttribute("data-copied")) === null) return null;
+    return frame.evaluate(() => navigator.clipboard.readText());
+}
+
 async function signIn(page: Page, frame: Frame): Promise<string[]> {
     const found: string[] = [];
     await frame.getByRole("button", { name: "Sign in", exact: true }).click();
@@ -2698,6 +2730,8 @@ const BLOCK_USES: Record<
         if (!(await focusedHeading(frame)).includes("Mobile app"))
             found.push("a navigation menu's link does not go to its page");
         const bell = frame.getByRole("button", { name: /^Notifications/ });
+        if (!(await tipShown(page, frame, bell, "Notifications")))
+            found.push("the bell shows no tooltip");
         if (
             (await bell.getAttribute("aria-label")) !==
             "Notifications, 2 unread"
@@ -2731,7 +2765,10 @@ const BLOCK_USES: Record<
         const tab = frame.getByRole("tab", { name: "README.md" });
         if ((await tab.getAttribute("aria-selected")) !== "true")
             found.push("choosing a file in the tree does not open its tab");
-        await frame.getByRole("button", { name: "Close README.md" }).click();
+        const close = frame.getByRole("button", { name: "Close README.md" });
+        if (!(await tipShown(page, frame, close, "Close tab")))
+            found.push("the tab's close button shows no tooltip");
+        await close.click();
         if ((await frame.getByRole("tab", { name: "README.md" }).count()) !== 0)
             found.push("closing a tab leaves it open");
         if (
@@ -2769,13 +2806,29 @@ const BLOCK_USES: Record<
                 .count()) !== 4
         )
             found.push("the stat cards show no trend badges");
-        const summary = frame.getByText(/in the last \d+ days/);
+        const summary = frame.getByText(
+            /(in the last \d+ days|from \w+ \d+ to)/,
+        );
         const before = await summary.textContent();
         await frame.getByText("90 days", { exact: true }).click();
         await page.waitForTimeout(300);
         const after = (await summary.textContent()) ?? "";
         if (after === before || !after.includes("90 days"))
             found.push("the range toggle does not change the chart's data");
+        // A custom range: two days in the picker's calendar.
+        await frame.getByRole("button", { name: "Custom range" }).click();
+        const days = frame.locator(
+            '[data-slot="range-calendar-item"]:not([data-disabled]):not([data-outside-month])',
+        );
+        await days.nth(2).click();
+        await days.nth(9).click();
+        await page.waitForTimeout(300);
+        if (
+            !/^\d[\d,]* from \w+ \d+ to \w+ \d+$/.test(
+                (await summary.textContent())?.trim() ?? "",
+            )
+        )
+            found.push("a custom range does not change the chart's data");
         if ((await frame.locator("[_echarts_instance_] svg").count()) < 1)
             found.push("the chart is not drawn");
         const total = frame.getByRole("columnheader", { name: /Total/ });
@@ -2813,6 +2866,14 @@ const BLOCK_USES: Record<
             .first()
             .evaluate((el) => el.getBoundingClientRect().width);
         if (filled < 1) found.push("the sprint's progress bars are empty");
+        const team = frame.getByRole("navigation", { name: "Team pages" });
+        await team.getByRole("button", { name: "Page 2" }).click();
+        const cell = (name: string) =>
+            frame.getByRole("cell", { name, exact: true }).count();
+        if (!(await cell("RP Radia Perlman")))
+            found.push("the team table's second page is not shown");
+        if (await cell("GH Grace Hopper"))
+            found.push("the team table's first page stays shown");
         return found;
     },
     "builder-01": async (page, frame) => {
@@ -2847,7 +2908,10 @@ const BLOCK_USES: Record<
         if (((await metric.boundingBox())?.height ?? 0) < 200)
             found.push("Shift and an arrow did not resize the card");
         const count = await items.count();
-        await frame.getByRole("button", { name: "Remove Note 1" }).click();
+        const removeNote = frame.getByRole("button", { name: "Remove Note 1" });
+        if (!(await tipShown(page, frame, removeNote, "Remove")))
+            found.push("a card's remove button shows no tooltip");
+        await removeNote.click();
         await page.waitForTimeout(200);
         if ((await items.count()) !== count - 1)
             found.push("the remove button did not remove its card");
@@ -2878,7 +2942,10 @@ const BLOCK_USES: Record<
             found.push("a click on the palette did not add a field");
         if (!(await frame.getByText("Switch properties").isVisible()))
             found.push("a new field is not open in the properties panel");
-        await frame.getByRole("button", { name: "Edit Full name" }).click();
+        const editName = frame.getByRole("button", { name: "Edit Full name" });
+        if (!(await tipShown(page, frame, editName, "Edit")))
+            found.push("a field's edit toggle shows no tooltip");
+        await editName.click();
         await page.waitForTimeout(100);
         const focused = await frame.evaluate(
             () => (document.activeElement as HTMLInputElement)?.value,
@@ -3218,10 +3285,12 @@ const BLOCK_USES: Record<
                 grid.scrollLeft = grid.scrollWidth;
             });
         await toEnd();
-        await frame
+        const actions = frame
             .getByRole("button", { name: /^Actions for / })
-            .nth(1)
-            .click();
+            .nth(1);
+        if (!(await tipShown(page, frame, actions, "Actions")))
+            found.push("a row's actions button shows no tooltip");
+        await actions.click();
         await frame.getByRole("menuitem", { name: "Edit" }).click();
         const drawer = frame.getByRole("dialog", { name: "Edit user" });
         await drawer.waitFor({ state: "visible", timeout: 3000 });
@@ -3273,6 +3342,8 @@ const BLOCK_USES: Record<
         if ((await current()) !== "Photos")
             found.push("a folder in the list does not open");
         const grid = frame.getByRole("button", { name: "Grid" });
+        if (!(await tipShown(page, frame, grid, "Grid view")))
+            found.push("the grid view toggle shows no tooltip");
         await grid.click();
         if ((await grid.getAttribute("aria-pressed")) !== "true")
             found.push("the grid view does not toggle on");
@@ -3290,6 +3361,28 @@ const BLOCK_USES: Record<
         const details = frame.getByRole("complementary", { name: "Details" });
         if (!(await details.getByText("Notes.txt").isVisible()))
             found.push("the details do not show the selected file");
+        const link = await details.getByLabel("Share link").inputValue();
+        if (
+            !link.startsWith("https://") ||
+            (await copied(
+                page,
+                frame,
+                details.getByRole("button", { name: "Copy", exact: true }),
+            )) !== link
+        )
+            found.push("the file's share link is not copied");
+        // A file's context menu: the details' actions on a right-click.
+        await frame
+            .getByRole("button", { name: "Notes.txt" })
+            .click({ button: "right" });
+        await frame.getByRole("menuitem", { name: "Copy link" }).click();
+        await page.waitForTimeout(300);
+        if (
+            !(await toastTitles(frame)).includes("Link copied") ||
+            (await frame.evaluate(() => navigator.clipboard.readText())) !==
+                link
+        )
+            found.push("a file's context menu does not copy its link");
         const rule = frame.getByRole("separator", {
             name: "Resize the folders",
         });
@@ -3885,6 +3978,15 @@ const BLOCK_USES: Record<
         await page.waitForTimeout(1800);
         if ((await thread.locator(":scope > li").count()) !== 4)
             found.push("the answer does not arrive");
+        if (
+            !(await tipShown(
+                page,
+                frame,
+                frame.getByRole("button", { name: "Attach files" }),
+                "Attach files",
+            ))
+        )
+            found.push("the attach button shows no tooltip");
         const attach = async () => {
             const chooser = page.waitForEvent("filechooser");
             await frame.getByRole("button", { name: "Attach files" }).click();
@@ -4001,6 +4103,18 @@ const BLOCK_USES: Record<
         const slots = frame.locator('[data-slot="otp-field-input"]');
         if (!(await slots.first().isVisible()))
             found.push("enabling two-factor shows no OTP step");
+        const key = await frame
+            .getByLabel("Add this key to your authenticator app")
+            .inputValue();
+        if (
+            (await copied(
+                page,
+                frame,
+                frame.getByRole("button", { name: "Copy", exact: true }),
+            )) !== key
+        )
+            found.push("the setup key's copy button does not copy it");
+        await slots.first().focus();
         await page.keyboard.type("123456");
         await page.waitForTimeout(900);
         if (!(await frame.getByRole("button", { name: "Disable" }).isVisible()))
@@ -4073,11 +4187,36 @@ const BLOCK_USES: Record<
         await page.waitForTimeout(800);
         if (!(await frame.getByText("Visa ending in 1111").isVisible()))
             found.push("a saved card does not replace the one shown");
-        // Invoices: one downloaded.
-        await frame.getByRole("button", { name: "Download INV-2048" }).click();
+        // Invoices: one downloaded, then the next page.
+        const download = frame.getByRole("button", {
+            name: "Download INV-2048",
+        });
+        if (!(await tipShown(page, frame, download, "Download")))
+            found.push("the download button shows no tooltip");
+        await download.click();
         await page.waitForTimeout(600);
         if (!(await toastTitles(frame)).includes("Invoice downloaded"))
             found.push("a download ends in no toast");
+        const pages = frame.getByRole("navigation", { name: "Invoice pages" });
+        const next = pages.getByRole("button", { name: "Go to next page" });
+        await next.click();
+        if (!(await frame.getByText("INV-1822").isVisible()))
+            found.push("the invoices' next page is not shown");
+        await next.click();
+        await page.keyboard.press("Enter");
+        if (
+            (await pages
+                .getByRole("button", { name: "Page 3" })
+                .getAttribute("aria-current")) !== "page" ||
+            (await next.getAttribute("aria-disabled")) !== "true"
+        )
+            found.push("the invoices' pages do not stop at the last one");
+        if (
+            !(await next.evaluate(
+                (button) => button === document.activeElement,
+            ))
+        )
+            found.push("the focus leaves Next at the last page");
         return found;
     },
     "onboarding-01": async (page, frame) => {
@@ -4167,8 +4306,17 @@ const BLOCK_USES: Record<
         if ((await options.count()) === 0)
             found.push("picking a date lists no slot");
         const first = (await options.first().textContent()) ?? "";
-        // The time zone rewrites the times.
-        await frame.getByRole("combobox", { name: "Time zone" }).click();
+        // The time zone is searched, and rewrites the times.
+        const zone = frame.getByRole("combobox", { name: "Time zone" });
+        await zone.fill("tok");
+        await page.waitForTimeout(200);
+        const cities = await frame
+            .locator('[data-slot="combobox-item"]')
+            .allTextContents();
+        if (cities.join() !== "Tokyo")
+            found.push(
+                `typing in the time zone does not narrow the cities (${cities.join()})`,
+            );
         await frame.getByRole("option", { name: "Tokyo" }).click();
         await page.waitForTimeout(200);
         if ((await options.first().textContent()) === first)

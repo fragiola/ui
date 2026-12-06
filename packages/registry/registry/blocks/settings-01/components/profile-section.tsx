@@ -18,6 +18,7 @@ import { Card } from "#/ui/card";
 import { Field } from "#/ui/field";
 import { FileUpload } from "#/ui/file-upload";
 import { Form } from "#/ui/form";
+import { Spinner } from "#/ui/spinner";
 import { Toast, type ToastData } from "#/ui/toast";
 
 const initials = (name: string) =>
@@ -231,6 +232,7 @@ export function ProfileSection() {
                             className="palette-neutral"
                             disabled={pending}
                         >
+                            {pending && <Spinner aria-hidden />}
                             {pending ? "Saving…" : "Save profile"}
                         </Clickable.Button>
                     </Card.Footer>

@@ -14,6 +14,7 @@ import { Card } from "#/ui/card";
 import { Dialog } from "#/ui/dialog";
 import { Field } from "#/ui/field";
 import { Form } from "#/ui/form";
+import { Spinner } from "#/ui/spinner";
 import { Toast, type ToastData } from "#/ui/toast";
 
 const EMPTY: CardDraft = { holder: "", number: "", expiry: "", cvc: "" };
@@ -225,6 +226,7 @@ export function PaymentMethod() {
                                         className="palette-neutral"
                                         disabled={pending}
                                     >
+                                        {pending && <Spinner aria-hidden />}
                                         {pending ? "Saving…" : "Save card"}
                                     </Clickable.Button>
                                 </Dialog.Footer>

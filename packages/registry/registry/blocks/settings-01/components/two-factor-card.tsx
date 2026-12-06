@@ -4,15 +4,18 @@ import { CircleCheckIcon } from "lucide-react";
 import { type FormEvent, useId, useRef, useState } from "react";
 import { Badge } from "#/atoms/badge";
 import { Clickable } from "#/atoms/clickable";
+import { Text } from "#/atoms/text";
 import {
     CODE_LENGTH,
     enableTwoFactor,
     SETUP_KEY,
 } from "#/blocks/settings-01/data";
 import { Card } from "#/ui/card";
+import { Clipboard } from "#/ui/clipboard";
 import { Field } from "#/ui/field";
 import { Form } from "#/ui/form";
 import { OTPField } from "#/ui/otp-field";
+import { Spinner } from "#/ui/spinner";
 import { Toast, type ToastData } from "#/ui/toast";
 
 const SLOTS = Array.from({ length: CODE_LENGTH }, (_, index) => index);
@@ -20,7 +23,8 @@ const SLOTS = Array.from({ length: CODE_LENGTH }, (_, index) => index);
 type Stage = "off" | "setup" | "on";
 
 // Two-factor authentication in three states: off with Enable; the setup
-// step, the key for an authenticator app and the six-digit code it shows
+// step, the key for an authenticator app (a Clipboard: read-only, with a
+// copy button) and the six-digit code it shows
 // (an OTP field, checked on Verify or once whole), with Cancel; and on,
 // with Disable. Each move puts the focus on what replaced the button.
 export function TwoFactorCard() {
@@ -93,12 +97,16 @@ export function TwoFactorCard() {
                     }}
                 >
                     <Card.Content className="flex flex-col gap-4">
-                        <p className="text-sm">
-                            Add this key to your authenticator app:{" "}
-                            <code className="font-mono font-medium break-all">
-                                {SETUP_KEY}
-                            </code>
-                        </p>
+                        <div className="flex flex-col gap-2">
+                            <Text.Label htmlFor={`${id}-key`}>
+                                Add this key to your authenticator app
+                            </Text.Label>
+                            <Clipboard.Template.Simple
+                                id={`${id}-key`}
+                                value={SETUP_KEY}
+                                announcement="Key copied"
+                            />
+                        </div>
                         <Field.Root invalid={Boolean(error)}>
                             <Field.Label>Code from the app</Field.Label>
                             <OTPField.Root
@@ -139,6 +147,7 @@ export function TwoFactorCard() {
                             className="palette-neutral"
                             disabled={pending}
                         >
+                            {pending && <Spinner aria-hidden />}
                             {pending ? "Verifying…" : "Verify and enable"}
                         </Clickable.Button>
                     </Card.Footer>

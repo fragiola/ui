@@ -14,6 +14,7 @@ import { foundation } from "#/families/foundation";
 import { cn } from "#/lib/cn";
 import { Form } from "#/ui/form";
 import { Radio, RadioGroup } from "#/ui/radio";
+import { Spinner } from "#/ui/spinner";
 import { Steps } from "#/ui/steps";
 
 // A plan card is a label around its radio: a press anywhere on it chooses
@@ -108,6 +109,7 @@ export function PlanStep({
                     className="palette-neutral"
                     disabled={pending}
                 >
+                    {pending && <Spinner aria-hidden />}
                     {pending ? "Creating…" : "Create workspace"}
                 </Clickable.Button>
             </Steps.Actions>

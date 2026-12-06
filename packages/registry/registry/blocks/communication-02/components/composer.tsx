@@ -8,6 +8,7 @@ import type { Attachment } from "#/blocks/communication-02/data";
 import { Field } from "#/ui/field";
 import { Form } from "#/ui/form";
 import { TagGroup } from "#/ui/tag-group";
+import { Tooltip } from "#/ui/tooltip";
 
 // The message being written: a text area (Enter sends, Shift+Enter starts
 // a new line), the files attached to it as chips (Delete, Backspace or a
@@ -57,72 +58,90 @@ export function Composer({
                     }
                 />
             )}
-            <div className="flex items-end gap-2">
-                <input
-                    ref={picker}
-                    type="file"
-                    multiple
-                    hidden
-                    onChange={(event) => {
-                        const files = [...(event.target.files ?? [])];
-                        setAttachments((all) => [
-                            ...all,
-                            ...files.map((file, index) => ({
-                                id: `${Date.now()}-${index}`,
-                                name: file.name,
-                                size: file.size,
-                            })),
-                        ]);
-                        event.target.value = "";
-                    }}
-                />
-                <Clickable.Button
-                    type="button"
-                    variant="outline"
-                    shape="square"
-                    aria-label="Attach files"
-                    onClick={() => picker.current?.click()}
-                >
-                    <PaperclipIcon />
-                </Clickable.Button>
-                <Field.Root className="flex-1">
-                    <Field.Label className="sr-only">Message {to}</Field.Label>
-                    <Field.Row>
-                        <Field.Body>
-                            <Textarea
-                                ref={textarea}
-                                name="message"
-                                rows={1}
-                                value={text}
-                                placeholder="Write a message…"
-                                className="max-h-32 resize-none"
-                                onChange={(event) =>
-                                    setText(event.target.value)
-                                }
-                                onKeyDown={(event) => {
-                                    if (
-                                        event.key === "Enter" &&
-                                        !event.shiftKey &&
-                                        !event.nativeEvent.isComposing
-                                    ) {
-                                        event.preventDefault();
-                                        send();
+            <Tooltip.Provider>
+                <div className="flex items-end gap-2">
+                    <input
+                        ref={picker}
+                        type="file"
+                        multiple
+                        hidden
+                        onChange={(event) => {
+                            const files = [...(event.target.files ?? [])];
+                            setAttachments((all) => [
+                                ...all,
+                                ...files.map((file, index) => ({
+                                    id: `${Date.now()}-${index}`,
+                                    name: file.name,
+                                    size: file.size,
+                                })),
+                            ]);
+                            event.target.value = "";
+                        }}
+                    />
+                    <Tooltip.Root>
+                        <Tooltip.Trigger
+                            render={
+                                <Clickable.Button
+                                    type="button"
+                                    variant="outline"
+                                    shape="square"
+                                    aria-label="Attach files"
+                                    onClick={() => picker.current?.click()}
+                                />
+                            }
+                        >
+                            <PaperclipIcon />
+                        </Tooltip.Trigger>
+                        <Tooltip.Content>Attach files</Tooltip.Content>
+                    </Tooltip.Root>
+                    <Field.Root className="flex-1">
+                        <Field.Label className="sr-only">
+                            Message {to}
+                        </Field.Label>
+                        <Field.Row>
+                            <Field.Body>
+                                <Textarea
+                                    ref={textarea}
+                                    name="message"
+                                    rows={1}
+                                    value={text}
+                                    placeholder="Write a message…"
+                                    className="max-h-32 resize-none"
+                                    onChange={(event) =>
+                                        setText(event.target.value)
                                     }
-                                }}
-                            />
-                        </Field.Body>
-                    </Field.Row>
-                </Field.Root>
-                <Clickable.Button
-                    type="submit"
-                    shape="square"
-                    aria-label="Send"
-                    className="palette-neutral"
-                    disabled={empty}
-                >
-                    <SendIcon className="rtl:-scale-x-100" />
-                </Clickable.Button>
-            </div>
+                                    onKeyDown={(event) => {
+                                        if (
+                                            event.key === "Enter" &&
+                                            !event.shiftKey &&
+                                            !event.nativeEvent.isComposing
+                                        ) {
+                                            event.preventDefault();
+                                            send();
+                                        }
+                                    }}
+                                />
+                            </Field.Body>
+                        </Field.Row>
+                    </Field.Root>
+                    <Tooltip.Root>
+                        <Tooltip.Trigger
+                            render={
+                                <Clickable.Button
+                                    type="submit"
+                                    shape="square"
+                                    aria-label="Send"
+                                    className="palette-neutral"
+                                    disabled={empty}
+                                />
+                            }
+                        >
+                            <SendIcon className="rtl:-scale-x-100" />
+                        </Tooltip.Trigger>
+                        <Tooltip.Content>Send</Tooltip.Content>
+                    </Tooltip.Root>
+                </div>
+            </Tooltip.Provider>
         </Form>
     );
 }

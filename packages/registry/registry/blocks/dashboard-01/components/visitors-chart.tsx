@@ -2,19 +2,39 @@
 
 import type { EChartsOption } from "echarts";
 import { useMemo, useState } from "react";
-import { RANGES, type Range, visitors } from "#/blocks/dashboard-01/data";
+import {
+    type DateRange,
+    FIRST_DATE,
+    formatDay,
+    LAST_DATE,
+    lastDays,
+    RANGES,
+    type Range,
+    visitorsBetween,
+} from "#/blocks/dashboard-01/data";
 import { Card } from "#/ui/card";
 import { Chart } from "#/ui/chart";
+import { DateRangePicker } from "#/ui/date-range-picker";
+import { RangeCalendar } from "#/ui/range-calendar";
 import { SegmentedControl } from "#/ui/segmented-control";
 
 // Daily visitors as an area chart, over the range the toggle picks (7, 30
-// or 90 days). The total above the chart is a polite live region, so a
-// screen reader hears what the new range holds; the chart is a picture of
-// it, in palette-blue. On a narrow card the toggle wraps under the title.
+// or 90 days) or a custom one from the Date Range Picker beside it (any
+// days the data holds; the toggle then lets go of its choice). The total
+// above the chart is a polite live region, so a screen reader hears what
+// the new range holds; the chart is a picture of it, in palette-blue. On a
+// narrow card the controls wrap under the title.
 export function VisitorsChart() {
-    const [range, setRange] = useState<Range>("30d");
+    const [range, setRange] = useState<Range | null>("30d");
+    const [custom, setCustom] = useState<DateRange | null>(null);
     const days = RANGES.find((option) => option.value === range)?.days ?? 30;
-    const series = useMemo(() => visitors(days), [days]);
+    const shown = custom
+        ? `${formatDay(custom.start)} – ${formatDay(custom.end)}`
+        : "";
+    const series = useMemo(
+        () => visitorsBetween(custom ?? lastDays(days)),
+        [custom, days],
+    );
     const total = series.counts.reduce((sum, count) => sum + count, 0);
     const option = useMemo<EChartsOption>(
         () => ({
@@ -43,27 +63,56 @@ export function VisitorsChart() {
                         <span className="font-medium text-palette-contrast tabular-nums">
                             {total.toLocaleString("en-US")}
                         </span>{" "}
-                        in the last {days} days
+                        {custom
+                            ? `from ${formatDay(custom.start)} to ${formatDay(custom.end)}`
+                            : `in the last ${days} days`}
                     </Card.Description>
                 </div>
-                <SegmentedControl.Root
-                    aria-label="Range"
-                    value={range}
-                    onValueChange={(value) => {
-                        if (value) setRange(value as Range);
-                    }}
-                >
-                    {RANGES.map((option) => (
-                        <SegmentedControl.Item
-                            key={option.value}
-                            value={option.value}
+                <div className="flex flex-wrap items-center gap-2">
+                    <SegmentedControl.Root
+                        aria-label="Range"
+                        value={range}
+                        onValueChange={(value) => {
+                            if (!value) return;
+                            setRange(value as Range);
+                            setCustom(null);
+                        }}
+                    >
+                        {RANGES.map((option) => (
+                            <SegmentedControl.Item
+                                key={option.value}
+                                value={option.value}
+                            >
+                                <SegmentedControl.ItemText>
+                                    {option.days} days
+                                </SegmentedControl.ItemText>
+                            </SegmentedControl.Item>
+                        ))}
+                    </SegmentedControl.Root>
+                    <DateRangePicker.Root
+                        value={custom}
+                        onValueChange={(next: DateRange | null) => {
+                            if (!next) return;
+                            setCustom(next);
+                            setRange(null);
+                        }}
+                    >
+                        <DateRangePicker.Trigger
+                            aria-label={
+                                custom ? `Custom range: ${shown}` : undefined
+                            }
+                            className="w-auto"
                         >
-                            <SegmentedControl.ItemText>
-                                {option.days} days
-                            </SegmentedControl.ItemText>
-                        </SegmentedControl.Item>
-                    ))}
-                </SegmentedControl.Root>
+                            {custom ? shown : "Custom range"}
+                        </DateRangePicker.Trigger>
+                        <DateRangePicker.Content aria-label="Choose a range">
+                            <RangeCalendar.Template.Simple
+                                min={FIRST_DATE}
+                                max={LAST_DATE}
+                            />
+                        </DateRangePicker.Content>
+                    </DateRangePicker.Root>
+                </div>
             </Card.Header>
             <Card.Content>
                 <Chart
