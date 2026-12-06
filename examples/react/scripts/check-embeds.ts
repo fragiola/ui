@@ -3181,6 +3181,18 @@ const BLOCK_USES: Record<
             )) !== link
         )
             found.push("the file's share link is not copied");
+        // A file's context menu: the details' actions on a right-click.
+        await frame
+            .getByRole("button", { name: "Notes.txt" })
+            .click({ button: "right" });
+        await frame.getByRole("menuitem", { name: "Copy link" }).click();
+        await page.waitForTimeout(300);
+        if (
+            !(await toastTitles(frame)).includes("Link copied") ||
+            (await frame.evaluate(() => navigator.clipboard.readText())) !==
+                link
+        )
+            found.push("a file's context menu does not copy its link");
         const rule = frame.getByRole("separator", {
             name: "Resize the folders",
         });

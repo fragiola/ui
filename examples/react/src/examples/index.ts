@@ -2907,7 +2907,7 @@ export const examples: Example[] = [
         id: "data-02",
         title: "Data 02: file manager",
         description:
-            "Folders in a Tree, the folder's files as a list or a grid with a drop zone, a breadcrumb that follows the folder and the selected file's details with a share link to copy, in three Splitter panes; on a phone, one pane at a time with a way back.",
+            "Folders in a Tree, the folder's files as a list or a grid with a drop zone and a context menu on each file, a breadcrumb that follows the folder and the selected file's details with a share link to copy, in three Splitter panes; on a phone, one pane at a time with a way back.",
         level: "blocks",
         order: 16,
         features: [
@@ -2916,6 +2916,7 @@ export const examples: Example[] = [
             "Breadcrumb",
             "DropZone",
             "ToggleGroup",
+            "ContextMenu",
             "Clipboard",
         ],
         docs: "/docs/blocks/overview",

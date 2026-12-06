@@ -26,6 +26,7 @@ import {
     FILES,
     type FileEntry,
     FOLDERS,
+    fileLink,
     folderLabel,
     folderPath,
     ROOT_FOLDER,
@@ -131,6 +132,26 @@ function FileManager({ className }: { className?: string }) {
             made.length === 1 ? "File uploaded" : "Files uploaded",
             `${made.length === 1 ? made[0]?.name : `${made.length} files`} added to ${folderLabel(folder)}.`,
         );
+    }
+
+    const download = (file: FileEntry) =>
+        done("Download started", `${file.name} is on its way.`);
+
+    // The context menu's copy: the details pane copies through its
+    // Clipboard; a menu item writes the link itself.
+    async function copyLink(file: FileEntry) {
+        try {
+            await navigator.clipboard.writeText(fileLink(file));
+            done(
+                "Link copied",
+                `The link to ${file.name} is on your clipboard.`,
+            );
+        } catch {
+            toasts.add({
+                title: "The link was not copied",
+                description: "Copy it from the file's details instead.",
+            });
+        }
     }
 
     const removeFile = (file: FileEntry) => {
@@ -246,6 +267,9 @@ function FileManager({ className }: { className?: string }) {
                 selected={selectedId}
                 onOpenFolder={(id) => openFolder(id, true)}
                 onSelectFile={selectFile}
+                onDownload={download}
+                onCopyLink={copyLink}
+                onDelete={removeFile}
             />
         </section>
     );
@@ -266,9 +290,7 @@ function FileManager({ className }: { className?: string }) {
             <FileDetails
                 file={selected}
                 folder={folder}
-                onDownload={(file) =>
-                    done("Download started", `${file.name} is on its way.`)
-                }
+                onDownload={download}
                 onDelete={removeFile}
             />
         </PaneSection>
