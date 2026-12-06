@@ -1,5 +1,5 @@
 import { useDirection } from "@base-ui/react/direction-provider";
-import type { useRender } from "@base-ui/react/use-render";
+import { useRender } from "@base-ui/react/use-render";
 import type * as React from "react";
 
 // The base's adapter: what the registry needs from its primitive library
@@ -8,6 +8,10 @@ import type * as React from "react";
 //
 // - DirectionProvider: the direction the primitives read (RTL: keyboard
 //   navigation, slider direction, submenu sides).
+// - useDirection: that direction, for a shared component that resolves a
+//   side against it (the sidebar).
+// - useRender: the base's render hook, for a shared part that takes `render`
+//   without wrapping a primitive (the sidebar's group label and buttons).
 // - useProvidedDirection: the direction a DirectionProvider of this base
 //   gives, for the primitives-backed components (lib/primitives-backed.tsx),
 //   which read Fragiola Primitives' own; `undefined` leaves them theirs.
@@ -25,6 +29,7 @@ import type * as React from "react";
 
 export { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible";
 export { DirectionProvider } from "@base-ui/react/direction-provider";
+export { useDirection, useRender };
 
 /**
  * Base UI's provided direction, for the primitives-backed components. Base
@@ -44,7 +49,10 @@ export type PrimitiveProps<
 
 export type RenderComponentProps<
     Element extends keyof React.JSX.IntrinsicElements,
-    State = Record<string, unknown>,
+    // Base UI's own default, so a `render` typed with it goes to a Base UI
+    // part as it is (the sidebar's menu button to Tooltip.Trigger).
+    // biome-ignore lint/complexity/noBannedTypes: the default of useRender.ComponentProps
+    State = {},
 > = useRender.ComponentProps<Element, State>;
 
 export type ControlValue = string | number | readonly string[];
