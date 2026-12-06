@@ -4143,6 +4143,71 @@
             ]
         },
         {
+            "name": "data-03",
+            "type": "registry:block",
+            "title": "Data 03",
+            "description": "An audience segment builder on the Query Builder: the segment's name and its conditions over a customers schema (text, number, date, enum and boolean fields, nested groups, NOT, drag and drop to reorder), the live count and the matching customers in a table with pages, the query as SQL and MongoDB with a copy button each, a save that checks every rule (a rule without a value is shown invalid) and ends in a toast, and the saved segments, which load back into the builder. Narrower than 72rem the results go under the builder. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/clipboard",
+                "@fragiola/cn",
+                "@fragiola/empty",
+                "@fragiola/field",
+                "@fragiola/input",
+                "@fragiola/pagination",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-purple",
+                "@fragiola/palette-surface",
+                "@fragiola/query-builder",
+                "@fragiola/select",
+                "@fragiola/table",
+                "@fragiola/tabs",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": [
+                "@fragiola/query-builder-react@^0.1.0",
+                "lucide-react"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/data-03/data-03.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-03/data-03.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-03/components/query-panel.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-03/components/query-panel.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-03/components/saved-segments.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-03/components/saved-segments.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-03/components/segment-editor.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-03/components/segment-editor.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-03/components/segment-results.tsx",
+                    "type": "registry:component",
+                    "target": "@components/blocks/data-03/components/segment-results.tsx"
+                },
+                {
+                    "path": "registry/blocks/data-03/data.ts",
+                    "type": "registry:lib",
+                    "target": "@components/blocks/data-03/data.ts"
+                }
+            ]
+        },
+        {
             "name": "communication-01",
             "type": "registry:block",
             "title": "Communication 01",

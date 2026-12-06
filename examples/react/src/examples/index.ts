@@ -2917,6 +2917,26 @@ export const examples: Example[] = [
         load: () => import("./data-02.tsx"),
     },
     {
+        id: "data-03",
+        title: "Data 03: audience segment",
+        description:
+            "A customer segment on the Query Builder (nested groups, NOT, drag to reorder) with a live count, the matching customers in a table with pages, the query as SQL and MongoDB to copy, a validated save that ends in a toast and saved segments that load back; narrower than 72rem the results go under the builder.",
+        level: "blocks",
+        order: 27,
+        features: [
+            "QueryBuilder",
+            "dragAndDrop",
+            "formatSql",
+            "Table",
+            "Pagination",
+            "Clipboard",
+        ],
+        docs: "/docs/blocks/overview",
+        layout: "fill",
+        height: 900,
+        load: () => import("./data-03.tsx"),
+    },
+    {
         id: "communication-01",
         title: "Communication 01: inbox",
         description:
