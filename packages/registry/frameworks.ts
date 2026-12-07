@@ -155,6 +155,35 @@ export type FrameworkIdiom = {
     reason: string;
 };
 
+/**
+ * An Angular item whose React namespace holds a nested `Template: { Simple }`
+ * object: the parity reader takes such an object for a plain value (its
+ * member is no identifier), so React's shape is the bare `Name`. Angular
+ * exports the namespace as every other: its SCREAMING_SNAKE array of part
+ * classes, `Template.Simple` among them as `<Name>TemplateSimple`
+ * (`[fui<Name>TemplateSimple]`).
+ */
+function nestedTemplateIdiom(
+    item: string,
+    namespace: string,
+    array: string,
+    members: string[],
+): FrameworkIdiom {
+    return {
+        framework: "angular",
+        item,
+        omits: [namespace],
+        adds: [
+            array,
+            ...members.flatMap((member) => [
+                `${namespace}${member}`,
+                `${array}[${namespace}${member}]`,
+            ]),
+        ],
+        reason: `React's ${namespace} is an object whose Template member is itself an object (\`${namespace}.Template.Simple\`), which no Angular template can reach: a part reaches a component only through \`imports\`. ${namespace} is the ${array} array of its part classes, as every Angular namespace is, Template.Simple among them as ${namespace}TemplateSimple ([fui${namespace}TemplateSimple]).`,
+    };
+}
+
 export const IDIOMS: FrameworkIdiom[] = [
     {
         framework: "vue",
@@ -252,6 +281,7 @@ export const IDIOMS: FrameworkIdiom[] = [
         adds: ["TemplatePart"],
         reason: "A Content or a Portal is a directive on the consumer's <ng-template>, so its children are created when the primitive opens, as React mounts them: TemplatePart is that part's base, which creates the component rendering its markup (portal, positioner, popup) in the template's place, with the part's injector.",
     },
+<<<<<<< HEAD
     {
         framework: "angular",
 <<<<<<< HEAD
@@ -401,4 +431,44 @@ export const IDIOMS: FrameworkIdiom[] = [
         reason: "React's Steps holds its template as a nested object (`Steps.Template.Simple`), so the guard reads it as a plain value, not a namespace of parts. Angular has no namespace a template can use: each part is a directive class (`StepsRoot`, `[fuiStepsRoot]`), Template.Simple is StepsTemplateSimple, and the namespace is the STEPS array of them for a component's `imports`.",
 >>>>>>> epic-274/b2-navigation
     },
+=======
+    nestedTemplateIdiom("editable", "Editable", "EDITABLE", [
+        "Root",
+        "Area",
+        "Preview",
+        "Input",
+        "EditTrigger",
+        "SubmitTrigger",
+        "CancelTrigger",
+        "TemplateSimple",
+    ]),
+    nestedTemplateIdiom("clipboard", "Clipboard", "CLIPBOARD", [
+        "Root",
+        "Control",
+        "Input",
+        "Trigger",
+        "Indicator",
+        "TemplateSimple",
+    ]),
+    nestedTemplateIdiom("tags-input", "TagsInput", "TAGS_INPUT", [
+        "Root",
+        "Control",
+        "Input",
+        "Tag",
+        "TagText",
+        "TagRemove",
+        "TagInput",
+        "ClearTrigger",
+        "TemplateSimple",
+    ]),
+    nestedTemplateIdiom("tag-group", "TagGroup", "TAG_GROUP", [
+        "Root",
+        "Label",
+        "List",
+        "Tag",
+        "TagCell",
+        "RemoveButton",
+        "TemplateSimple",
+    ]),
+>>>>>>> epic-274/a2-fields
 ];

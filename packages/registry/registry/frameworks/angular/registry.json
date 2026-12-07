@@ -984,6 +984,168 @@
             ]
         },
         {
+            "name": "number-field",
+            "type": "registry:ui",
+            "title": "Number Field",
+            "description": "A number typed, stepped or scrubbed: the arrows (Shift and Alt for the large and small steps), Page Up/Down, Home/End, the Increment and Decrement buttons (held to repeat), the wheel with allowWheelScrub, a ScrubArea's drag, and the locale's format. The control is only its middle: the Group is the field's box (field.row), the Input a bare field control, the steppers field addons on the inline start and end. No style of its own.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/foundation",
+                "@fragiola/base"
+            ],
+            "dependencies": [
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/number-field.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/number-field.ts"
+                }
+            ]
+        },
+        {
+            "name": "otp-field",
+            "type": "registry:ui",
+            "title": "OTP Field",
+            "description": "A one-time code, one character per slot: typing moves to the next slot, Backspace back, a pasted code fills them all, validationType refuses other characters, onValueComplete fires on a whole code. Each slot is the field's box around one centred character; Separator a short line dash between groups.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/otp-field.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/otp-field.ts"
+                }
+            ]
+        },
+        {
+            "name": "password-input",
+            "type": "registry:ui",
+            "title": "Password Input",
+            "description": "A password with a button that shows and hides it (a toggle button the app names), hidden again on submit and reset. Primitives-backed: Base UI has no password input, so one shared file wraps Fragiola Primitives' on every base. The control is only its middle: Root is field.body, Input a bare field control, the trigger a small ghost Clickable with the eye icons; it goes in a Field.Row.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/clickable",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": [
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/password-input.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/password-input.ts"
+                }
+            ]
+        },
+        {
+            "name": "search-field",
+            "type": "registry:ui",
+            "title": "Search Field",
+            "description": "A search box: Escape clears it, Enter submits the query, the clear button empties it and returns the focus. Primitives-backed: Base UI has no search field, so one shared file wraps Fragiola Primitives' on every base. The control is only its middle: Root is field.body, Icon a field inset with the glass, Input a bare field control, ClearButton a small ghost Clickable hidden while empty; it goes in a Field.Row.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/clickable",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": [
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/search-field.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/search-field.ts"
+                }
+            ]
+        },
+        {
+            "name": "tags-input",
+            "type": "registry:ui",
+            "title": "Tags Input",
+            "description": "A text input that turns what is typed into tags: Enter, the delimiter or a paste adds them, Backspace at the start and the arrows move the focus onto the tags, Backspace or Delete removes one, and with editable Enter or a double press edits a tag in place; max, duplicates, validate and blurBehavior decide what is kept, and one hidden input per tag submits them. Primitives-backed: Base UI has no tags input, so one shared file wraps Fragiola Primitives' on every base. Root is the field's box (field.row), Control its wrapping area of chips and the bare Input; a tag is the chip family's item, the same chip as a Combobox's. TagsInput.Template.Simple is every tag with its remove button, the Input and a clear button.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/chip",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": [
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/tags-input.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/tags-input.ts"
+                }
+            ]
+        },
+        {
+            "name": "tag-group",
+            "type": "registry:ui",
+            "title": "Tag Group",
+            "description": "A focusable group of tags that stays on the page (labels, categories, filters): one tab stop, the arrows, Home and End move through them, Space, Enter or a press selects one or several, and Delete, Backspace or a tag's remove button asks the app to remove it. Primitives-backed: Base UI has no tag group, so one shared file wraps Fragiola Primitives' on every base. A tag is the chip family's tag: the soft chip, checked (ring) when chosen. TagGroup.Template.Simple is a label and a tag per entry, removable with onRemove.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/chip",
+                "@fragiola/clickable",
+                "@fragiola/foundation",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": [
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/tag-group.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/tag-group.ts"
+                }
+            ]
+        },
+        {
+            "name": "editable",
+            "type": "registry:ui",
+            "title": "Editable",
+            "description": "A text edited in place: a focus, a press or a double press on the preview (activationMode), or the edit button, shows the field with the text selected; Enter, leaving it or the save button commits (submitMode), Escape or the cancel button reverts, and the focus returns where the edit started. The Input is the form control. Primitives-backed: Base UI has no editable, so one shared file wraps Fragiola Primitives' on every base. The Area is the field's box (field.row), stroked only while editing, so the text does not move; the Preview takes the hover fill, the Input is the bare field control, the triggers are ghost square Clickables. Editable.Template.Simple is the area and its three buttons.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/clickable",
+                "@fragiola/foundation",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": [
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/editable.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/editable.ts"
+                }
+            ]
+        },
+        {
             "name": "rating",
             "type": "registry:ui",
             "title": "Rating",
@@ -1002,6 +1164,29 @@
                     "path": "registry/ui/rating.ts",
                     "type": "registry:ui",
                     "target": "components/ui/rating.ts"
+                }
+            ]
+        },
+        {
+            "name": "clipboard",
+            "type": "registry:ui",
+            "title": "Clipboard",
+            "description": "A button that copies a text and shows for a while that it did: every part carries data-copied, the Indicator turns its copy icon into a check, the trigger turns ring, and the app's announcement is written into a polite live region; a failed copy focuses the read-only Input with its text selected. Primitives-backed: Base UI has no clipboard, so one shared file wraps Fragiola Primitives' on every base. Control is the field's box around the Input and the Trigger, a ghost square Clickable. Clipboard.Template.Simple is the value with its copy button, announcing Copied to clipboard.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/clickable",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": [
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/clipboard.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/clipboard.ts"
                 }
             ]
         },
@@ -1276,6 +1461,78 @@
                     "path": "registry/ui/steps.ts",
                     "type": "registry:ui",
                     "target": "components/ui/steps.ts"
+                }
+            ]
+        },
+        {
+            "name": "chip",
+            "type": "registry:lib",
+            "title": "chip family",
+            "description": "A value shown as a small tag: a Combobox's chosen items, a Tags Input's tags, a Tag Group's tags. Five members, zero variants: group (the wrapping row), item (a soft badge with the badge's type, the standalone focus ring, and the nested ring while a Tags Input edits it in place), tag (an item a Tag Group selects: checked when chosen, disabled), remove (what a chip's remove button adds to the ghost square Clickable: the inline end, the chip's text colour) and input (the in-place edit).",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/foundation"
+            ],
+            "dependencies": [
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/chip.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/chip.ts"
+                }
+            ]
+        },
+        {
+            "name": "combobox",
+            "type": "registry:ui",
+            "title": "Combobox",
+            "description": "The second recombination test. This component is field + popup + menu, and it declares no new style. The input is a field control (field.row + field-control marker); the trigger and clear buttons are Clickable.Button; the content is popup.content; items are menu.selectableItem; the item indicator is menu.itemIndicator; group labels are menu.label; separators are menu.separator. If this file contains a class that does not come from a family, the recombination claim is wrong. It does not. Supports single and multiple selection (with chips: the chip family's group, item and remove, the same chip as a Tags Input's tag).",
+            "registryDependencies": [
+                "@fragiola/field",
+                "@fragiola/chip",
+                "@fragiola/popup",
+                "@fragiola/menu",
+                "@fragiola/clickable",
+                "@fragiola/text",
+                "@fragiola/base"
+            ],
+            "dependencies": [
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/combobox.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox.ts"
+                }
+            ]
+        },
+        {
+            "name": "combobox-virtual",
+            "type": "registry:ui",
+            "title": "Combobox Virtual",
+            "description": "A Combobox over thousands of items that renders only the matching options in view, the ends, the highlighted and the selected one pinned. Primitives-backed: Fragiola Primitives' Combobox on every base, beside the base's own, and its twin part for part (field + popup + menu).",
+            "registryDependencies": [
+                "@fragiola/chip",
+                "@fragiola/field",
+                "@fragiola/popup",
+                "@fragiola/menu",
+                "@fragiola/clickable",
+                "@fragiola/text",
+                "@fragiola/cn",
+                "@fragiola/base",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": [
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/combobox-virtual.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox-virtual.ts"
                 }
             ]
         },
