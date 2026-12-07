@@ -25,6 +25,8 @@ The model and everything around it are the package's: `createCalendarModel`, `cr
 
 `EventCalendar.Template.Simple` renders a whole calendar from its events: a toolbar (the view's title, Today, Previous and Next, a view switch) above the view shown — a month (the weekdays, each day's number and its events, "+N more" opening the day's hidden events), a week or a day (the days' headers, the all-day row, the hours with the timed events over them, the current time, opened at 08:00) or a list (each day's heading and its events). Select a span of days or slots; move and resize an event.
 
+<Framework name="react">
+
 ```tsx
 const EVENTS = [
     { id: "standup", title: "Stand-up", allDay: false,
@@ -34,6 +36,46 @@ const EVENTS = [
 
 <EventCalendar.Template.Simple defaultEvents={EVENTS} defaultView="week" />
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+const EVENTS = [
+    { id: "standup", title: "Stand-up", allDay: false,
+      start: "2026-12-07T09:00:00-03:00", end: "2026-12-07T09:15:00-03:00" },
+    { id: "offsite", title: "Offsite", allDay: true, start: "2026-12-10", end: "2026-12-12" },
+];
+</script>
+
+<template>
+    <EventCalendar.Template.Simple :default-events="EVENTS" default-view="week" />
+</template>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```ts
+const EVENTS = [
+    { id: "standup", title: "Stand-up", allDay: false,
+      start: "2026-12-07T09:00:00-03:00", end: "2026-12-07T09:15:00-03:00" },
+    { id: "offsite", title: "Offsite", allDay: true, start: "2026-12-10", end: "2026-12-12" },
+];
+
+@Component({
+    imports: [EVENT_CALENDAR],
+    template: `<div fuiEventCalendarTemplateSimple [defaultEvents]="events" defaultView="week"></div>`,
+})
+export class Agenda {
+    protected readonly events = EVENTS;
+}
+```
+
+</Framework>
 
 It takes one prop of its own: `views`, the views the switch offers (Month, Week, Day and List unless given). Everything else is forwarded to `EventCalendar.Root`: `defaultEvents`, `defaultView` and `defaultDate` (read once), or controlled `events`, `view` and `date` with their `on*Change`, `settings` (a day of a month shows two events and "+N more" unless `dayMaxEvents` says otherwise), the engine's callbacks (`onEventClick`, `onSelect`, `onEventDrop`, …) and `className`, which goes to the root. Its features are fixed: selection, drag and drop, resize and the now indicator.
 
@@ -45,6 +87,8 @@ Composed from the parts, a month is a `DayGrid` of `Weeks`, each `Week` a row of
 
 <Example id="event-calendar-month" />
 
+<Framework name="react">
+
 ```tsx
 const PALETTES = { work: "palette-blue", personal: "palette-green", travel: "palette-orange" };
 
@@ -53,11 +97,44 @@ const PALETTES = { work: "palette-blue", personal: "palette-green", travel: "pal
 </EventCalendar.Segment>
 ```
 
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+const PALETTES = { work: "palette-blue", personal: "palette-green", travel: "palette-orange" };
+</script>
+
+<!-- the #render slot puts the palette class on the event's element -->
+<EventCalendar.Segment :segment="segment">
+    <template #render="{ props, state, children }">
+        <div v-bind="props" :class="PALETTES[state.calendarId ?? '']"><component :is="children" /></div>
+    </template>
+    <EventCalendar.EventTitle>{{ title }}</EventCalendar.EventTitle>
+</EventCalendar.Segment>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<!-- palette = (state: EventState) => PALETTES[state.calendarId ?? ""], a field of the component -->
+<div fuiEventCalendarSegment [segment]="segment" [class]="palette">
+    <span fuiEventCalendarEventTitle>{{ title }}</span>
+</div>
+```
+
+</Framework>
+
 ## A week, with every gesture
 
 A time grid is `ColumnHeaders`, an `AllDayRow`, then a `Scroller` holding a `Body` with the `SlotRows` and the `Columns` over them. Each feature has its part: `Selection` (with `selection()`) draws the selected range, `DragPreview` (with `dragAndDrop()` or `resize()`) where an event lands — render the new times in it —, `ResizeHandle` an event's edge, `NowIndicator` (with `nowIndicator()`) the current time, and `BusinessHours` (with `constraints()`) the hours outside of which events may not go; the days and slots outside them are dimmed.
 
 <Example id="event-calendar-week" />
+
+<Framework name="react">
 
 ```tsx
 <EventCalendar.Column column={column}>
@@ -70,6 +147,44 @@ A time grid is `ColumnHeaders`, an `AllDayRow`, then a `Scroller` holding a `Bod
     </EventCalendar.DragPreview>
 </EventCalendar.Column>
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<EventCalendar.Column :column="column">
+    <EventCalendar.BusinessHours />
+    <EventCalendar.ColumnEvents v-slot="{ segment }"><Event :segment="segment" /></EventCalendar.ColumnEvents>
+    <EventCalendar.NowIndicator />
+    <EventCalendar.Selection />
+    <EventCalendar.DragPreview v-slot="{ preview }">
+        <EventCalendar.EventTime>{{ times(preview.start, preview.end) }}</EventCalendar.EventTime>
+    </EventCalendar.DragPreview>
+</EventCalendar.Column>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<div fuiEventCalendarColumn [column]="column">
+    <div fuiEventCalendarBusinessHours></div>
+    <div fuiEventCalendarColumnEvents>
+        <ng-template let-segment><div fuiEventCalendarTimeEvent [segment]="segment">…</div></ng-template>
+    </div>
+    <div fuiEventCalendarNowIndicator></div>
+    <div fuiEventCalendarSelection></div>
+    <div fuiEventCalendarDragPreview>
+        <ng-template let-state>
+            <span fuiEventCalendarEventTime>{{ times(state.preview.start, state.preview.end) }}</span>
+        </ng-template>
+    </div>
+</div>
+```
+
+</Framework>
 
 ## A list from a server
 
@@ -134,9 +249,29 @@ The package emits its state as `data-*` attributes and the family reads them wit
 
 A grid is a panel on the floor, ruled by `line`, its header on `soft`. An event is a soft chip (the Badge's soft: `soft` behind `accent`) in the palette the app gives it; the now indicator is `palette-danger`'s line. Everything else paints from the palette in scope, so a palette class on the root (`Template.Simple`'s `className`) re-tints the rules, the selection, the focus and every event without a palette of its own.
 
+<Framework name="react">
+
 ```tsx
 <EventCalendar.Template.Simple defaultEvents={EVENTS} className="palette-surface-blue" />
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<EventCalendar.Template.Simple :default-events="EVENTS" class="palette-surface-blue" />
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<div fuiEventCalendarTemplateSimple [defaultEvents]="events" class="palette-surface-blue"></div>
+```
+
+</Framework>
 
 ## Density and RTL
 

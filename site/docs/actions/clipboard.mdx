@@ -38,6 +38,8 @@ control (`field.control`, monospace). The **Trigger** is a ghost square
 For a button with text, give the Trigger `className="aspect-auto px-3"` and a function of the
 state as its children: the Indicator, then the text that follows the status.
 
+<Framework name="react">
+
 ```tsx
 <Clipboard.Trigger className="aspect-auto px-3">
   {({ copied }) => (
@@ -48,6 +50,32 @@ state as its children: the Indicator, then the text that follows the status.
   )}
 </Clipboard.Trigger>
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<Clipboard.Trigger class="aspect-auto px-3">
+  <template #default="{ state }">
+    <Clipboard.Indicator />
+    {{ state.copied ? "Copied" : "Copy link" }}
+  </template>
+</Clipboard.Trigger>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<button fuiClipboardTrigger #trigger="fuiClipboardTrigger" class="aspect-auto px-3">
+  <span fuiClipboardIndicator></span>
+  {{ trigger.state().copied ? "Copied" : "Copy link" }}
+</button>
+```
+
+</Framework>
 
 The button is named by its visible text in both states, "Copy link" and then "Copied", so give
 it no `aria-label` (WCAG 2.5.3, Label in Name). The Indicator stays hidden from assistive

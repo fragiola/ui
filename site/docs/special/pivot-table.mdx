@@ -23,6 +23,8 @@ The model and everything around it are the package's: `createPivotTableModel`, t
 
 `PivotTable.Template.Simple` renders the whole pivot table from its records and fields: the field list — the fields not in use, the rows, the columns and the values, each a labelled area of chips: a field with its filter, a value with its aggregator menu, "None" in an empty one — over the table in its frame: the corner, the column headers, the row headers (a group's with its collapse chevron, indented by its depth) and the value cells, formatted by their aggregator's kind. Drag a field to another area, or press Space on it, the arrow keys, then Enter.
 
+<Framework name="react">
+
 ```tsx
 const FIELDS = [
     { name: "region", label: "Region" },
@@ -44,6 +46,67 @@ const FIELDS = [
 />
 ```
 
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+const FIELDS = [
+    { name: "region", label: "Region" },
+    { name: "year", label: "Year" },
+    { name: "revenue", label: "Revenue", areas: ["values"] },
+];
+
+const CONFIG = {
+    version: 1,
+    rows: ["region"],
+    cols: ["year"],
+    values: [{ id: "revenue", aggregator: "sum", fields: ["revenue"] }],
+};
+</script>
+
+<template>
+    <PivotTable.Template.Simple
+        :records="sales"
+        :fields="FIELDS"
+        :default-config="CONFIG"
+        aria-label="Revenue by region and year"
+        @update:config="save"
+    />
+</template>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```ts
+@Component({
+    imports: [PIVOT_TABLE],
+    template: `
+        <div fuiPivotTableTemplateSimple [records]="sales" [fields]="fields" [defaultConfig]="config"
+            aria-label="Revenue by region and year" (configChange)="save($event)"></div>
+    `,
+})
+export class Revenue {
+    protected readonly fields = [
+        { name: "region", label: "Region" },
+        { name: "year", label: "Year" },
+        { name: "revenue", label: "Revenue", areas: ["values"] },
+    ];
+    protected readonly config = {
+        version: 1,
+        rows: ["region"],
+        cols: ["year"],
+        values: [{ id: "revenue", aggregator: "sum", fields: ["revenue"] }],
+    };
+    …
+}
+```
+
+</Framework>
+
 It takes six props of its own: `records`, `fields` (the model's fields — their datatype and the areas they may take — each with an optional `label`: the package keeps no label, so this is where the template and the controls read them), `defaultConfig` (the document to start from), `onConfigChange` (the document after every change), `aria-label` (the table's name, "Pivot table" unless given) and `className`, which goes to the root. Everything else is forwarded to `PivotTable.Root`: a controlled `config`, `aggregators`, `features` (`dragAndDrop()` unless given — `[]` keeps the fields still), `onAnnounce`, `pivotTableRef` and a `model` of your own, made with `createPivotTableModel`, in which case `fields` only names the fields.
 
 Its words are English defaults: the areas "Fields", "Rows", "Columns" and "Values", a value "Sum of Revenue", a total "Total", a subtotal line "Europe total", the missing key "(blank)", a field's filter "Filter Region" and a group's chevron "Collapse Europe" or "Expand Europe". A pivot in another language copies the template and `labels.ts`.
@@ -54,6 +117,8 @@ Every group of the rows (and of the columns) has its own line, its subtotal, in 
 
 <Example id="pivot-table-subtotals" />
 
+<Framework name="react">
+
 ```tsx
 const table = usePivotTableRef();
 
@@ -63,13 +128,53 @@ const table = usePivotTableRef();
 <PivotTable.Template.Simple records={sales} fields={FIELDS} defaultConfig={CONFIG} pivotTableRef={table} />
 ```
 
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+const table = usePivotTableRef();
+</script>
+
+<template>
+    <Clickable.Button @click="table.current?.model.run('groups.expand-all', { axis: 'rows' })">
+        Expand all
+    </Clickable.Button>
+    <PivotTable.Template.Simple :records="sales" :fields="FIELDS" :default-config="CONFIG" :pivot-table-ref="table" />
+</template>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```ts
+@Component({
+    imports: [CLICKABLE, PIVOT_TABLE],
+    template: `
+        <button fuiClickableButton (click)="table.current?.model.run('groups.expand-all', { axis: 'rows' })">
+            Expand all
+        </button>
+        <div fuiPivotTableTemplateSimple [records]="sales" [fields]="fields" [defaultConfig]="config"
+            [pivotTableRef]="table"></div>
+    `,
+})
+export class Units {
+    protected readonly table = injectPivotTableRef();
+    …
+}
+```
+
+</Framework>
+
 ## Filters
 
 A field's funnel (`PivotTable.FieldFilter`) opens its values with how many records hold each: search them, leave one out, keep "Only" one, or "Show all". The funnel is `checked` while a filter applies, wherever the field is — a field outside the table filters it too. Filters are part of the document (`filters`), so they start from `defaultConfig` and come back through `onConfigChange`.
 
 <Example id="pivot-table-filters" />
 
-```tsx
+```ts
 const CONFIG = {
     version: 1,
     rows: ["category", "product"],
@@ -84,6 +189,8 @@ const CONFIG = {
 `virtualization()`, from the package's own entry, renders only the lines in view (and a few past each edge): `PivotTable.Rows` and `PivotTable.Row` render its window with their spacers, the head and the row headers stay in view, and the keyboard still reaches every cell. The element that scrolls is the root unless the feature is given a `scrollElement`: here it is `PivotTable.Frame`, given a height. The lines are measured as they render, so a density changes their height with no option to set.
 
 <Example id="pivot-table-large" />
+
+<Framework name="react">
 
 ```tsx
 const frame = useRef<HTMLDivElement>(null);
@@ -102,6 +209,73 @@ const features = useMemo(() => [virtualization({ scrollElement: () => frame.curr
     </PivotTable.Frame>
 </PivotTable.Root>
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+// a function ref: Vue sets it while it mounts the frame, before the Root asks for it
+let frame: HTMLElement | null = null;
+const setFrame = (instance: unknown) => {
+    frame = ((instance as ComponentPublicInstance | null)?.$el as HTMLElement | undefined) ?? null;
+};
+const features = [virtualization({ scrollElement: () => frame })];
+</script>
+
+<template>
+    <PivotTable.Root :default-config="CONFIG" :records="orders" :features="features">
+        <PivotTable.Frame :ref="setFrame" class="h-96">
+            <PivotTable.Table aria-label="Units by region, country, product and month">
+                <PivotTable.Head>
+                    <PivotTable.Cols v-slot="{ rowIndex }">
+                        <PivotTable.Row :row-index="rowIndex" v-slot="{ cell }">…</PivotTable.Row>
+                    </PivotTable.Cols>
+                </PivotTable.Head>
+                <PivotTable.Body>
+                    <PivotTable.Rows v-slot="{ row }">
+                        <PivotTable.Row :row-index="row.rowIndex" v-slot="{ cell }">…</PivotTable.Row>
+                    </PivotTable.Rows>
+                </PivotTable.Body>
+            </PivotTable.Table>
+        </PivotTable.Frame>
+    </PivotTable.Root>
+</template>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```ts
+@Component({
+    imports: [PIVOT_TABLE, PivotRow],
+    template: `
+        <div fuiPivotTableRoot [defaultConfig]="config" [records]="orders" [features]="features">
+            <div fuiPivotTableFrame #frame class="h-96">
+                <table fuiPivotTableTable aria-label="Units by region, country, product and month">
+                    <thead fuiPivotTableHead>
+                        <tr *fuiPivotTableCols="let rowIndex" [fuiPivotTableRow]="rowIndex" pivotRow></tr>
+                    </thead>
+                    <tbody fuiPivotTableBody>
+                        <tr *fuiPivotTableRows="let row" [fuiPivotTableRow]="row.rowIndex" pivotRow></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    `,
+})
+export class Orders {
+    private readonly frame = viewChild<ElementRef<HTMLDivElement>>("frame");
+    protected readonly features = [virtualization({ scrollElement: () => this.frame()?.nativeElement ?? null })];
+    …
+}
+```
+
+</Framework>
+
+<Framework name="react">
 
 `PivotTable.Cols`, `PivotTable.Rows`, `PivotTable.Row` and `PivotTable.Area` call their children function once per item: declare it outside the component (or in a `useCallback`), so a change calls it again only for the items that changed.
 
@@ -128,11 +302,74 @@ const renderHeader = (state: HeaderCellState) => (
 );
 ```
 
+</Framework>
+
+<Framework name="vue">
+
+`PivotTable.Cols`, `PivotTable.Rows`, `PivotTable.Row`, `PivotTable.HeaderCell` and `PivotTable.Cell` take a scoped slot, rendered once per item: a row's slot gets its `cell`, a header's and a cell's their state.
+
+```vue
+<PivotTable.Row :row-index="row.rowIndex" v-slot="{ cell }">
+    <PivotTable.Corner v-if="cell.part === 'corner'" />
+    <PivotTable.HeaderCell v-else-if="cell.part === 'header-cell'" :cell="cell" v-slot="state">
+        <PivotTable.HeaderLabel>
+            <PivotTable.Toggle :header="state" :label="String(state.key.at(-1) ?? 'Total')" />
+            {{ state.key.at(-1) ?? "Total" }}
+        </PivotTable.HeaderLabel>
+    </PivotTable.HeaderCell>
+    <PivotTable.Cell v-else :cell="cell" v-slot="state">{{ state.value ?? "" }}</PivotTable.Cell>
+</PivotTable.Row>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+`*fuiPivotTableCols` and `*fuiPivotTableRows` stamp a `tr` per line in the window. A row's cells come from the package's `*pivotTableRowCell` in a component on that `tr`, so only the lines that enter the window are created; a header reads its state by injecting `PivotTableHeaderCell`.
+
+```ts
+@Component({
+    selector: "[pivotHeader]",
+    imports: [PIVOT_TABLE],
+    template: `
+        <span fuiPivotTableHeaderLabel>
+            <span fuiPivotTableToggle [header]="state()" [label]="label()"></span>
+            {{ label() }}
+        </span>
+    `,
+})
+class PivotHeader {
+    protected readonly state = inject(PivotTableHeaderCell).state;
+    protected readonly label = computed(() => String(this.state().key.at(-1) ?? "Total"));
+}
+
+@Component({
+    selector: "[pivotRow]",
+    imports: [PIVOT_TABLE, PivotTableRowCell, PivotHeader],
+    template: `
+        <ng-container *pivotTableRowCell="let cell">
+            @if (cell.part === "corner") {
+                <td fuiPivotTableCorner></td>
+            } @else if (cell.part === "header-cell") {
+                <th [fuiPivotTableHeaderCell]="cell" pivotHeader></th>
+            } @else {
+                <td [fuiPivotTableCell]="cell" #value="fuiPivotTableCell">{{ value.state().value ?? "" }}</td>
+            }
+        </ng-container>
+    `,
+})
+class PivotRow {}
+```
+
+</Framework>
+
 ## Export
 
 The computed table is one read, `model.get("table")`, and the package's `/export` entry writes it as TSV, CSV or JSON, laid out as the table shows it. Make the model in the app, hand it to the template, and read the table beside it with `usePivotTableState`: every change of the field list, a filter or a collapse rewrites the text.
 
 <Example id="pivot-table-export" />
+
+<Framework name="react">
 
 ```tsx
 import { toTsv } from "@fragiola/pivot-table-react/export";
@@ -142,6 +379,44 @@ const tsv = usePivotTableState((read) => toTsv(read.get("table")), { model });
 
 <PivotTable.Template.Simple model={model} fields={FIELDS} />
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+import { toTsv } from "@fragiola/pivot-table-vue/export";
+
+// made once, in setup: never wrapped in ref() (the package's frozen data)
+const model = createPivotTableModel(CONFIG, { records, fields: FIELDS, features: [dragAndDrop()] });
+const tsv = usePivotTableState((read) => toTsv(read.get("table")), { model });
+</script>
+
+<template>
+    <PivotTable.Template.Simple :model="model" :fields="FIELDS" />
+</template>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```ts
+import { toTsv } from "@fragiola/pivot-table-angular/export";
+
+@Component({
+    imports: [PIVOT_TABLE],
+    template: `<div fuiPivotTableTemplateSimple [model]="model" [fields]="fields"></div>`,
+})
+export class Visits {
+    protected readonly model = createPivotTableModel(CONFIG, { records, fields: FIELDS, features: [dragAndDrop()] });
+    protected readonly tsv = injectPivotTableState((read) => toTsv(read.get("table")), { model: this.model });
+    …
+}
+```
+
+</Framework>
 
 ## Composing the parts
 
@@ -183,9 +458,29 @@ The package emits its state as `data-*` attributes and the family reads them wit
 
 The family declares no palette: a pivot sits in any surface and paints from the palette in scope, so a palette class on the root (`Template.Simple`'s `className`) — or on anything around it — re-tints every part: the head, the totals, the chips, the rings and the drop marks.
 
+<Framework name="react">
+
 ```tsx
 <PivotTable.Template.Simple records={sales} fields={FIELDS} defaultConfig={CONFIG} className="palette-surface-blue" />
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<PivotTable.Template.Simple :records="sales" :fields="FIELDS" :default-config="CONFIG" class="palette-surface-blue" />
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<div fuiPivotTableTemplateSimple [records]="sales" [fields]="fields" [defaultConfig]="config" class="palette-surface-blue"></div>
+```
+
+</Framework>
 
 ## Density and RTL
 

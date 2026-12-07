@@ -23,6 +23,8 @@ The model and everything around it are the package's: `createQueryBuilderModel`,
 
 `QueryBuilder.Template.Simple` renders the whole builder from its fields: the root group (its handle, the combinator as a segmented control, NOT and the add actions), every group inside it, recursively, with Duplicate and Remove, the empty state with its actions, and each rule as a row of its handle, the field, the operator, the value source (when the field allows two) and the value, then Duplicate and Remove.
 
+<Framework name="react">
+
 ```tsx
 const FIELDS = [
     { name: "name", label: "Name", datatype: "text" },
@@ -37,15 +39,94 @@ const FIELDS = [
 />
 ```
 
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+const FIELDS = [
+    { name: "name", label: "Name", datatype: "text" },
+    { name: "age", label: "Age", datatype: "number" },
+    { name: "plan", label: "Plan", datatype: "select", values: [{ value: "pro", label: "Pro" }] },
+];
+</script>
+
+<template>
+    <QueryBuilder.Template.Simple
+        :fields="FIELDS"
+        aria-label="Members filter"
+        @query-change="(document) => save(document)"
+    />
+</template>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```ts
+const FIELDS = [
+    { name: "name", label: "Name", datatype: "text" },
+    { name: "age", label: "Age", datatype: "number" },
+    { name: "plan", label: "Plan", datatype: "select", values: [{ value: "pro", label: "Pro" }] },
+];
+
+@Component({
+    imports: [QUERY_BUILDER],
+    template: `
+        <div fuiQueryBuilderTemplateSimple [fields]="fields" aria-label="Members filter" (queryChange)="save($event)"></div>
+    `,
+})
+class MembersFilter {
+    protected readonly fields = FIELDS;
+}
+```
+
+</Framework>
+
 It takes four props of its own: `fields` (the model's fields, each with an optional `label`: the package keeps no label, so this is where the controls read them), `defaultQuery` (the document to start from: an empty AND group unless given), `onQueryChange` (the document, `{ version: 1, query }`, after every commit) and `className`, which goes to the root. Everything else is forwarded to `QueryBuilder.Root`: `aria-label` (the root group's name, "Query" unless given), `features`, `onAnnounce` and a `model` of your own — made with `createQueryBuilderModel` when you need operators, validators or `maxLevels` — in which case `fields` only names the fields. With `dragAndDrop()` in `features`, every node gets its drop indicator.
 
 <Example id="query-builder-nested" />
+
+<Framework name="react">
 
 ```tsx
 const [model] = useState(() => createQueryBuilderModel(document, { fields: FIELDS, maxLevels: 3 }));
 
 <QueryBuilder.Template.Simple model={model} fields={FIELDS} aria-label="Orders filter" />
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+const model = createQueryBuilderModel(document, { fields: FIELDS, maxLevels: 3 });
+</script>
+
+<template>
+    <QueryBuilder.Template.Simple :model="model" :fields="FIELDS" aria-label="Orders filter" />
+</template>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```ts
+@Component({
+    imports: [QUERY_BUILDER],
+    template: `<div fuiQueryBuilderTemplateSimple [model]="model" [fields]="fields" aria-label="Orders filter"></div>`,
+})
+class OrdersFilter {
+    protected readonly fields = FIELDS;
+    protected readonly model = createQueryBuilderModel(document, { fields: FIELDS, maxLevels: 3 });
+}
+```
+
+</Framework>
 
 ## Values
 
@@ -69,7 +150,7 @@ A field's `validator` (or the model's) decides whether a node is valid, and the 
 
 <Example id="query-builder-validation" />
 
-```tsx
+```ts
 const FIELDS = [
     { name: "email", label: "Email", datatype: "text", validator: (rule) => String(rule.value).includes("@") },
 ];
@@ -80,6 +161,8 @@ const FIELDS = [
 Template.Simple is one arrangement. Here the builder is written from the parts, with `dragAndDrop()`: drag a rule by its grip, and a `ring` line shows where it lands between two rows, a `ring` box around a group it drops into, and the drop outline on that group's list; from the keyboard, Space grabs, Up and Down move, Enter drops and Escape cancels. The engine's announcements are data (`onAnnounce`): the words are the app's, in a live region.
 
 <Example id="query-builder-drag" />
+
+<Framework name="react">
 
 ```tsx
 const FEATURES = [dragAndDrop()];
@@ -127,11 +210,153 @@ function RuleRow({ nodeId }: { nodeId: string }) {
 </QueryBuilder.Root>
 ```
 
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<!-- GroupBlock.vue: it renders itself for a child group -->
+<script setup lang="ts">
+import RuleRow from "./RuleRow.vue";
+
+defineProps<{ nodeId?: string }>();
+</script>
+
+<template>
+    <QueryBuilder.Group :node-id="nodeId" aria-label="Group">
+        <QueryBuilder.Header>
+            <QueryBuilder.Handle aria-label="Move group" />
+            <QueryBuilder.CombinatorControl />
+            <QueryBuilder.Not />
+            <QueryBuilder.Actions>
+                <QueryBuilder.AddRule />
+                <QueryBuilder.AddGroup />
+            </QueryBuilder.Actions>
+        </QueryBuilder.Header>
+        <QueryBuilder.Rules v-slot="{ child }">
+            <GroupBlock v-if="child.type === 'group'" :node-id="child.id" />
+            <RuleRow v-else :node-id="child.id" />
+        </QueryBuilder.Rules>
+        <QueryBuilder.Empty>No rules yet.</QueryBuilder.Empty>
+        <QueryBuilder.DropIndicator />
+    </QueryBuilder.Group>
+</template>
+
+<!-- RuleRow.vue -->
+<script setup lang="ts">
+defineProps<{ nodeId: string }>();
+</script>
+
+<template>
+    <QueryBuilder.Rule :node-id="nodeId">
+        <QueryBuilder.Handle aria-label="Move rule" />
+        <QueryBuilder.FieldSelect :fields="FIELDS" />
+        <QueryBuilder.OperatorSelect />
+        <QueryBuilder.Value />
+        <QueryBuilder.Actions>
+            <QueryBuilder.Remove aria-label="Remove rule" />
+        </QueryBuilder.Actions>
+        <QueryBuilder.DropIndicator />
+    </QueryBuilder.Rule>
+</template>
+
+<!-- The builder -->
+<QueryBuilder.Root :model="model" :features="[dragAndDrop()]" @announce="announce">
+    <GroupBlock />
+</QueryBuilder.Root>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```ts
+@Component({
+    selector: "[ruleRow]",
+    imports: [QUERY_BUILDER],
+    host: { class: "contents" },
+    template: `
+        <div [fuiQueryBuilderRule]="nodeId()">
+            <button type="button" fuiQueryBuilderHandle aria-label="Move rule"></button>
+            <div fuiQueryBuilderFieldSelect [fields]="fields"></div>
+            <div fuiQueryBuilderOperatorSelect></div>
+            <div fuiQueryBuilderValue></div>
+            <div fuiQueryBuilderActions>
+                <button fuiQueryBuilderRemove aria-label="Remove rule"></button>
+            </div>
+            <ng-template fuiQueryBuilderDropIndicator></ng-template>
+        </div>
+    `,
+})
+class RuleRow {
+    readonly nodeId = input.required<string>();
+    protected readonly fields = FIELDS;
+}
+
+@Component({
+    selector: "[groupBlock]",
+    imports: [QUERY_BUILDER, RuleRow],
+    host: { class: "contents" },
+    template: `
+        <div [fuiQueryBuilderGroup]="nodeId()" aria-label="Group">
+            <div fuiQueryBuilderHeader>
+                <button type="button" fuiQueryBuilderHandle aria-label="Move group"></button>
+                <div fuiQueryBuilderCombinatorControl></div>
+                <button type="button" fuiQueryBuilderNot></button>
+                <div fuiQueryBuilderActions>
+                    <button fuiQueryBuilderAddRule></button>
+                    <button fuiQueryBuilderAddGroup></button>
+                </div>
+            </div>
+            <div fuiQueryBuilderRules>
+                <ng-template let-child>
+                    @if (child.type === "group") {
+                        <div groupBlock [nodeId]="child.id"></div>
+                    } @else {
+                        <div ruleRow [nodeId]="child.id"></div>
+                    }
+                </ng-template>
+            </div>
+            <ng-template fuiQueryBuilderEmpty>No rules yet.</ng-template>
+            <ng-template fuiQueryBuilderDropIndicator></ng-template>
+        </div>
+    `,
+})
+class GroupBlock {
+    readonly nodeId = input<string>();
+}
+
+// The builder
+<div [fuiQueryBuilderRoot]="model" [features]="features" (announce)="announce($event)">
+    <div groupBlock></div>
+</div>
+```
+
+</Framework>
+
+<Framework name="react">
+
 `QueryBuilder.Rules` calls its children function for each child: declare it outside the component (or in a `useCallback`), so an edit calls no child again.
+
+</Framework>
+
+<Framework name="vue">
+
+`QueryBuilder.Rules` renders its default slot for each child (`v-slot="{ child }"`).
+
+</Framework>
+
+<Framework name="angular">
+
+`fuiQueryBuilderRules` draws its `<ng-template let-child>` for each child.
+
+</Framework>
 
 The document goes wherever the app needs it. Here `onQueryChange` hands it to the package's `formatSql`, which writes a parameterized PostgreSQL WHERE clause: the values are parameters, never SQL text, and only the configured fields become identifiers.
 
 <Example id="query-builder-sql" />
+
+<Framework name="react">
 
 ```tsx
 import { formatSql } from "@fragiola/query-builder-react/format/sql";
@@ -141,6 +366,45 @@ import { formatSql } from "@fragiola/query-builder-react/format/sql";
     onQueryChange={(document) => setSql(formatSql(document, { fields: FIELDS, dialect: "postgres" }))}
 />
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+import { formatSql } from "@fragiola/query-builder-vue/format/sql";
+</script>
+
+<template>
+    <QueryBuilder.Template.Simple
+        :fields="FIELDS"
+        @query-change="(document) => (sql = formatSql(document, { fields: FIELDS, dialect: 'postgres' }))"
+    />
+</template>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```ts
+import { formatSql } from "@fragiola/query-builder-angular/format/sql";
+
+@Component({
+    imports: [QUERY_BUILDER],
+    template: `<div fuiQueryBuilderTemplateSimple [fields]="fields" (queryChange)="sql.set(where($event))"></div>`,
+})
+class ListingsFilter {
+    protected readonly fields = FIELDS;
+    protected readonly sql = signal<ReturnType<typeof formatSql> | null>(null);
+    protected where(document: QueryDocument) {
+        return formatSql(document, { fields: FIELDS, dialect: "postgres" });
+    }
+}
+```
+
+</Framework>
 
 | Part | Source |
 |---|---|
@@ -178,9 +442,29 @@ The package emits its state as `data-*` attributes and the family reads them wit
 
 The family declares no palette: groups nest, so every part paints from the palette in scope, and a palette class on the root (`Template.Simple`'s `className`) or on any group re-tints its subtree — the rings, the "on" colours and the drop outlines.
 
+<Framework name="react">
+
 ```tsx
 <QueryBuilder.Template.Simple fields={FIELDS} className="palette-surface-blue" />
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<QueryBuilder.Template.Simple :fields="FIELDS" class="palette-surface-blue" />
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<div fuiQueryBuilderTemplateSimple [fields]="fields" class="palette-surface-blue"></div>
+```
+
+</Framework>
 
 ## Density and RTL
 

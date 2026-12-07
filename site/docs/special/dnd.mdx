@@ -22,6 +22,8 @@ Each part imports the package's part from its own entry (`@fragiola/dnd-react/dr
 
 `Dnd.Template.Simple` renders a whole sortable list: a list marked as its group's container, then each item as a row with a drag handle at its start and your content. Drop a row in a new place and `onReorder` gives you the list in its new order.
 
+<Framework name="react">
+
 ```tsx
 const [tasks, setTasks] = useState(initialTasks);
 
@@ -36,6 +38,61 @@ const [tasks, setTasks] = useState(initialTasks);
 </Dnd.Template.Simple>
 ```
 
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+const tasks = ref(initialTasks);
+</script>
+
+<template>
+    <Dnd.Template.Simple
+        :items="tasks"
+        :item-key="(task) => task.id"
+        :item-label="(task) => task.title"
+        aria-label="Tasks"
+        @reorder="tasks = $event"
+    >
+        <template #default="{ item: task }">
+            <TaskRow :task="task" />
+        </template>
+    </Dnd.Template.Simple>
+</template>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```ts
+@Component({
+    imports: [DND, TaskRow],
+    template: `
+        <div
+            fuiDndTemplateSimple
+            [items]="tasks()"
+            [itemKey]="idOf"
+            [itemLabel]="titleOf"
+            (reorder)="tasks.set($event)"
+            aria-label="Tasks"
+        >
+            <ng-template let-task>
+                <task-row [task]="task" />
+            </ng-template>
+        </div>
+    `,
+})
+export class Tasks {
+    protected readonly tasks = signal(initialTasks);
+    protected readonly idOf = (task: Task) => task.id;
+    protected readonly titleOf = (task: Task) => task.title;
+}
+```
+
+</Framework>
+
 It takes seven props of its own: `items` (the list, in its order), `onReorder` (the list in its new order, after a drop that moved an item), `children` (what an item shows after its handle; its label unless given), `itemKey` (an item's id; the item itself when it is a string or a number, its `id` otherwise), `itemLabel` (an item's name, its accessible name and its handle's "Move …"; its key unless given), `handle` (`false` drags a row from anywhere on it) and `className`, which goes to the list. Everything else is forwarded to `Dnd.SortableGroup`: `group` (a name of its own unless given), `strategy`, `scope`, `space`, `disabled`… and the items get the same group, strategy, scope, space and `disabled`. It sorts within its one list: for items moving between lists, compose the parts (the board below). Lay a list out in a row with `className="flex-row"` and `strategy={horizontalList}`.
 
 ## Composing the parts
@@ -45,6 +102,8 @@ Template.Simple is one arrangement. Each of these is written from the parts.
 Files dragged into folders: each file a `Draggable` row, each folder a `Droppable`. Every folder that takes the file shows the drop outline at half strength while you drag, the one under it in full; Images takes only images (`accepts`), so a document over it turns it danger and nothing drops. What happens is announced in the app's words, from `useDragMonitor`.
 
 <Example id="dnd-drop-zones" />
+
+<Framework name="react">
 
 ```tsx
 <Dnd.Droppable id="images" accepts={["image"]} onDrop={(event) => move(event.operation.source.id, "images")}>
@@ -59,9 +118,45 @@ Files dragged into folders: each file a `Draggable` row, each folder a `Droppabl
 </Dnd.Draggable>
 ```
 
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<Dnd.Droppable id="images" :accepts="['image']" @drop="(event) => move(event.operation.source.id, 'images')">
+    <section aria-label="Images">…</section>
+</Dnd.Droppable>
+
+<Dnd.Draggable :id="file.id" :type="file.kind" :keyboard="{ mode: 'targets' }">
+    <Dnd.Item :aria-label="file.name">
+        <FileTextIcon aria-hidden="true" />
+        {{ file.name }}
+    </Dnd.Item>
+</Dnd.Draggable>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<section fuiDndDroppable="images" [accepts]="['image']" (drop)="move($event.operation.source.id, 'images')" aria-label="Images">
+    …
+</section>
+
+<div fuiDndItem [fuiDndDraggable]="file.id" [type]="file.kind" [keyboard]="{ mode: 'targets' }" [attr.aria-label]="file.name">
+    <svg lucideFileText aria-hidden="true"></svg>
+    {{ file.name }}
+</div>
+```
+
+</Framework>
+
 Tiles that trade places: each a `Swappable`. The tile under the dragged one glides into its place, outlined, and the two swap on the drop.
 
 <Example id="dnd-swappable" />
+
+<Framework name="react">
 
 ```tsx
 <Dnd.Swappable
@@ -74,9 +169,49 @@ Tiles that trade places: each a `Swappable`. The tile under the dragged one glid
 </Dnd.Swappable>
 ```
 
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<Dnd.Swappable
+    v-for="(metric, index) in metrics"
+    :id="metric.id"
+    :key="metric.id"
+    :index="index"
+    group="metrics"
+    @swap="({ source, target, canceled }) => !canceled && target && (metrics = swapItems(metrics, source.index, target.index))"
+>
+    <Dnd.Item :aria-label="metric.label">…</Dnd.Item>
+</Dnd.Swappable>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+@for (metric of metrics(); track metric.id) {
+    <div
+        fuiDndItem
+        [fuiDndSwappable]="metric.id"
+        [index]="$index"
+        group="metrics"
+        (swap)="onSwap($event)"
+        [attr.aria-label]="metric.label"
+    >
+        …
+    </div>
+}
+```
+
+</Framework>
+
 A board with a drag handle and an overlay: two lists that take each other's cards, inside columns that scroll and so clip. The cards keep `translate={false}`: the dragged card stays in its list as a dimmed placeholder, and a `DragOverlay` shows a lifted copy above every column.
 
 <Example id="dnd-board" />
+
+<Framework name="react">
 
 ```tsx
 <Dnd.SortableGroup group="todo" accepts={["todo", "done"]}>
@@ -102,6 +237,62 @@ A board with a drag handle and an overlay: two lists that take each other's card
 
 <Dnd.DragOverlay>{(operation) => String(operation.source.id)}</Dnd.DragOverlay>
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<Dnd.SortableGroup group="todo" :accepts="['todo', 'done']">
+    <Dnd.List class="max-h-56 overflow-auto">
+        <Dnd.Sortable
+            v-for="(title, index) in board.todo"
+            :id="title"
+            :key="title"
+            :index="index"
+            group="todo"
+            :accepts="['todo', 'done']"
+            :translate="false"
+            @sort-end="(event) => (board = moveBetween(board, event))"
+        >
+            <Dnd.Item :aria-label="title">
+                <Dnd.DragHandle :aria-label="`Move ${title}`" />
+                {{ title }}
+            </Dnd.Item>
+        </Dnd.Sortable>
+    </Dnd.List>
+</Dnd.SortableGroup>
+
+<Dnd.DragOverlay v-slot="{ operation }">{{ String(operation.source.id) }}</Dnd.DragOverlay>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<div fuiDndList fuiDndSortableGroup="todo" [accepts]="['todo', 'done']" class="max-h-56 overflow-auto">
+    @for (title of board().todo; track title) {
+        <div
+            fuiDndItem
+            [fuiDndSortable]="title"
+            [index]="$index"
+            group="todo"
+            [accepts]="['todo', 'done']"
+            [translate]="false"
+            (sortEnd)="onSortEnd($event)"
+            [attr.aria-label]="title"
+        >
+            <button type="button" fuiDndDragHandle [aria-label]="'Move ' + title"></button>
+            {{ title }}
+        </div>
+    }
+</div>
+
+<ng-template fuiDndDragOverlay let-operation>{{ operation.source.id }}</ng-template>
+```
+
+</Framework>
 
 | Part | Source |
 |---|---|
@@ -142,9 +333,29 @@ A draggable glides home when its drag is cancelled, and the durations come from 
 
 The rows (`Item`) are on the `raised` palette, like a Grid Layout card, so they stand above the page in both themes; a palette class on an `Item` replaces it. The wrappers and the list declare none: a palette class on the list (`Template.Simple`'s `className`) or on a drop target tints the drop outlines and the focus rings there.
 
+<Framework name="react">
+
 ```tsx
 <Dnd.Droppable id="done" className="palette-surface-blue">…</Dnd.Droppable>
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<Dnd.Droppable id="done" class="palette-surface-blue">…</Dnd.Droppable>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<section fuiDndDroppable="done" class="palette-surface-blue">…</section>
+```
+
+</Framework>
 
 The overlay is portalled into the document's `body`, out of your palette's scope and your design axes' subtree: it brings the `raised` palette with it, and follows the axes set on `<html>`.
 
