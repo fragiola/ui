@@ -4901,6 +4901,67 @@
                     "target": "components/ui/sidebar/sidebar-trigger.vue"
                 }
             ]
+        },
+        {
+            "name": "communication-02",
+            "type": "registry:block",
+            "title": "Communication 02",
+            "description": "A chat: the conversations (who is online, the last message, the unread count) beside the open one's thread and a composer where Enter sends and Shift+Enter starts a new line, files attach as removable chips and a typing indicator shows before the answer; narrower than 720px the list and the thread are one view at a time with a way back. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/tag-group",
+                "@fragiola/text",
+                "@fragiola/tooltip"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/blocks/communication-02/communication-02.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-02/communication-02.vue"
+                },
+                {
+                    "path": "registry/blocks/communication-02/components/composer.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-02/components/composer.vue"
+                },
+                {
+                    "path": "registry/blocks/communication-02/components/conversation-format.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/communication-02/components/conversation-format.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-02/components/conversation-list.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-02/components/conversation-list.vue"
+                },
+                {
+                    "path": "registry/blocks/communication-02/components/message-thread.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-02/components/message-thread.vue"
+                },
+                {
+                    "path": "registry/blocks/communication-02/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/communication-02/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/communication-02/data.ts"
+                }
+            ]
         }
     ]
 }

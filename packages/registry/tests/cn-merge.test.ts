@@ -95,6 +95,9 @@ describe("cn() control height merge", () => {
 
 /** A Vue or Angular part that styles its element without merging the consumer's class. */
 function unmergedClass(name: string, source: string): string[] {
+    // A block's own pieces (`blocks/<name>/components/*.vue`) are no parts:
+    // React's take no `className` either, only the block's entry does.
+    if (/(?:^|\/)blocks\/[^/]+\/components\//.test(name)) return [];
     if (name.endsWith(".vue")) {
         const styled = /(?<![\w-]):class\s*=/.test(source);
         const merged =
