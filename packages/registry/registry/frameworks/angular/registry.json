@@ -776,6 +776,31 @@
             ]
         },
         {
+            "name": "combobox-virtual",
+            "type": "registry:ui",
+            "title": "Combobox Virtual",
+            "description": "A Combobox over thousands of items that renders only the matching options in view, the ends, the highlighted and the selected one pinned. Primitives-backed: Fragiola Primitives' Combobox on every base, beside the base's own, and its twin part for part (field + popup + menu).",
+            "registryDependencies": [
+                "@fragiola/chip",
+                "@fragiola/field",
+                "@fragiola/popup",
+                "@fragiola/menu",
+                "@fragiola/clickable",
+                "@fragiola/text",
+                "@fragiola/cn",
+                "@fragiola/base",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/combobox-virtual.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox-virtual.ts"
+                }
+            ]
+        },
+        {
             "name": "skeleton",
             "type": "registry:ui",
             "title": "Skeleton",
