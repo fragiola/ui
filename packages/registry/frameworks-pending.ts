@@ -23,7 +23,6 @@ export const PENDING: Record<string, readonly string[]> = {
         "project-01",
         "project-02",
         "communication-01",
-        "scheduling-02",
     ],
     angular: [
         "date-picker",
