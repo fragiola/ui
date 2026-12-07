@@ -157,6 +157,31 @@ only (architecture §5, "Frameworks"). Do not "fix" these:
     `ngModel`/forms integration.
   - A behaviour that differs because Fragiola Primitives is wrong is fixed there; the
     item stays pending until the fixed release is pinned here.
+  - A special item (over `@fragiola/<library>-angular`, pinned and excluded like
+    React's) keeps React's module layout in `.ts`: `ui/<item>.ts` exports only the
+    namespace array (`SPLITTER`), `ui/<item>/parts.ts`, `templates/{index,simple}.ts`,
+    `features/*.ts`… beside it, imported through `#/ui/<item>/…` (ngc refuses a class
+    reached through a module that does not export it, NG3004). Its parts are named
+    after the namespace member (`SplitterGroup`, `[fuiSplitterGroup]`: specials share
+    member names in one selector scope, `angularSpecial()` in `frameworks.ts`), over
+    the adapter's directives aliased `…Primitive` in `hostDirectives` (feature
+    directives on the Root). Where React maps its children (a separator between
+    panels, a row per item) the consumer gives `<ng-template>`s, read with
+    `contentChild(ren)(TemplateRef)` and drawn with `ngTemplateOutlet`.
+  - A block is `blocks/<name>/<name>.ts` exporting one component `<PascalName>`
+    (`[fui<PascalName>]`, one `class` input), a `.ts` per React component file with
+    React's export names, plain values in a `.ts` of the block, React's `data.ts`
+    shared unless it imports a framework (lucide icons, an adapter's types). A
+    callback is an output (an awaited one a function input), a `key` remount
+    `@for (k of [key()]; track k)`, focus after an overlay closes an
+    `afterRenderEffect` with a `setTimeout`. Zoneless Angular renders an event a frame
+    later than React: the `check:embeds` drivers wait for it; registry code never
+    calls `ApplicationRef.tick()`. A class string in a component template is a bound
+    field, and no field is named after a family (the parity guard reads `menu.set` as
+    a member).
+  - Angular's pending list holds only the date pickers and Color Picker Popover (a
+    Fragiola Primitives 0.3.1 trigger-id bug, fixed by fragiola/primitives#157, not
+    released) and the five blocks that compose a date picker (Epic #280).
 - Each framework's examples are `examples/<framework>/src/examples/<id>.<ext>`, at
   React's ids; they render pixel-identical to React's (light, dark, RTL, every
   design axis level). `examples/shared` holds the gallery metadata, the host
@@ -289,6 +314,8 @@ both are now spread over jobs:
   count changes the `shard:` list and the `/5` together; raise it when the slowest shard passes
   about 4 min (a shard costs ~30–45 s of container start and install). Never run several pages
   at once in one shard: the checks measure timing and layout.
+- **Frameworks** is a matrix of framework × shard the same way (`check:embeds --shard n/4`, Epic
+  #280: one job per framework took ~15 min once the specials and blocks were ported).
 - **Registry smoke** is one job per base (`pnpm registry:smoke --base <base>`), the four
   scaffolds installed at once.
 - The Playwright jobs run in `mcr.microsoft.com/playwright:v<version>-noble` (`--user 1001`),

@@ -2345,6 +2345,2159 @@
                     "target": "components/ui/sidebar.ts"
                 }
             ]
+        },
+        {
+            "name": "dockable",
+            "type": "registry:ui",
+            "title": "Dockable",
+            "description": "A docking layout — tabs, splitters, drag and drop, borders and popout windows — from @fragiola/dockable-angular, styled by the dock family. The first special component: the package's directives under the same names, each wearing its dock member, plus what the package leaves to the app (a tab's close button, maximize, the overflow menu on DropdownMenu, the popout trigger on Clickable, a tab's rename field on Field and Input), each shown only while the model allows its command. Painted from one palette on the root (palette-surface by default); no tokens of its own. Ships the popout host page at public/popout.html. DockableTemplateSimple renders the whole layout from a model and a tab's content (an ng-template). The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-surface",
+                "@fragiola/clickable",
+                "@fragiola/icon-size",
+                "@fragiola/dropdown-menu",
+                "@fragiola/field",
+                "@fragiola/input",
+                "@fragiola/foundation",
+                "@fragiola/handle"
+            ],
+            "dependencies": [
+                "@fragiola/dockable-angular@^0.4.1",
+                "@lucide/angular",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/dock.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/dock.ts"
+                },
+                {
+                    "path": "registry/ui/dockable/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/parts.ts"
+                },
+                {
+                    "path": "registry/ui/dockable/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/dockable/templates/simple.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/templates/simple.ts"
+                },
+                {
+                    "path": "registry/ui/dockable.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable.ts"
+                },
+                {
+                    "path": "registry/public/popout.html",
+                    "type": "registry:file",
+                    "target": "~/public/popout.html"
+                }
+            ]
+        },
+        {
+            "name": "splitter",
+            "type": "registry:ui",
+            "title": "Splitter",
+            "description": "Resizable split views — pointer and keyboard resizing, nested groups, collapsible panels, size constraints in any unit, RTL — from @fragiola/splitter-angular, styled by the split family. A special component: the package's Group, Panel and Separator directives under the same names, each wearing its split member, plus a Grip for a separator. A 1px line rule with a wider invisible hit area, ring on hover, drag and focus, and the handle family's mark (the data-handle axis: line, grip, dots, ide); panels paint from the palette in scope, so a palette class on a group re-tints it. No tokens of its own. SplitterTemplateSimple puts a separator with a grip between the panels it is given (each in an ng-template). The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/handle"
+            ],
+            "dependencies": [
+                "@fragiola/splitter-angular@^0.2.1",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/split.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/split.ts"
+                },
+                {
+                    "path": "registry/ui/splitter/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/splitter/parts.ts"
+                },
+                {
+                    "path": "registry/ui/splitter/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/splitter/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/splitter/templates/simple.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/splitter/templates/simple.ts"
+                },
+                {
+                    "path": "registry/ui/splitter.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/splitter.ts"
+                }
+            ]
+        },
+        {
+            "name": "tree",
+            "type": "registry:ui",
+            "title": "Tree",
+            "description": "An accessible tree view — expand and collapse, selection, the APG keyboard and type-ahead, drag and drop (pointer and keyboard), tri-state checks, inline rename, async children and virtualization — from @fragiola/tree-angular, in Angular, styled by the tree family. A special component, one TREE array for a component's imports: the package's directives under the same names (TreeRoot `[fuiTreeRoot]`, Items, Item, ItemContent, Group, Toggle, LiveRegion, DropIndicator, VirtualItems), each wearing its tree member, plus what the package leaves to the app: Label, a Checkbox on the registry's Checkbox, Rename on Field + Input, the Loading and LoadError rows with a Retry on Clickable's surface, and Empty. Rows share the Sidebar menu button's height, radius and focus ring; depth is a logical start padding on the spacing scale. Parts paint from the palette in scope, so a palette class on the root re-tints it. No tokens of its own. TreeTemplateSimple renders a whole tree from a model, with each installed feature's UI. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-danger",
+                "@fragiola/icon-size",
+                "@fragiola/clickable",
+                "@fragiola/checkbox",
+                "@fragiola/field",
+                "@fragiola/input",
+                "@fragiola/foundation"
+            ],
+            "dependencies": [
+                "@fragiola/tree-angular@^0.1.2",
+                "@lucide/angular",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/tree.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/tree.ts"
+                },
+                {
+                    "path": "registry/ui/tree/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/tree/parts.ts"
+                },
+                {
+                    "path": "registry/ui/tree/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/tree/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/tree/templates/simple.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/tree/templates/simple.ts"
+                },
+                {
+                    "path": "registry/ui/tree.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/tree.ts"
+                }
+            ]
+        },
+        {
+            "name": "grid-layout",
+            "type": "registry:ui",
+            "title": "Grid Layout",
+            "description": "Draggable, resizable dashboard grids — collision and compaction, responsive breakpoints, the keyboard, items brought in from outside, RTL — from @fragiola/grid-layout-angular, styled by the tile family. A special component: the package's parts under the same names (Root, Cells, Items, Item, DragHandle, ResizeHandle, Placeholder, DragSource, DragPreview), each wearing its tile member, plus a card's Header, Title and Content. Items are cards on the raised tier that lift while held; a dashed ring placeholder; line dots behind the grid during a gesture; logical resize handles on every side and corner; a refused drop in danger. No tokens of its own. GridLayoutTemplateSimple renders a whole dashboard from a layout and an item's content (an ng-template). The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-raised",
+                "@fragiola/palette-danger",
+                "@fragiola/foundation",
+                "@fragiola/handle"
+            ],
+            "dependencies": [
+                "@fragiola/grid-layout-angular@^0.1.0",
+                "@lucide/angular",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/tile.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/tile.ts"
+                },
+                {
+                    "path": "registry/ui/grid-layout/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/grid-layout/parts.ts"
+                },
+                {
+                    "path": "registry/ui/grid-layout/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/grid-layout/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/grid-layout/templates/simple.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/grid-layout/templates/simple.ts"
+                },
+                {
+                    "path": "registry/ui/grid-layout.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/grid-layout.ts"
+                }
+            ]
+        },
+        {
+            "name": "data-grid",
+            "type": "registry:ui",
+            "title": "Data Grid",
+            "description": "A virtualized data grid — rows and columns windowed on both axes, the keys and the active cell, column groups, loading rows, RTL — with its common features (sorting, column resizing, column pinning, row selection, filtering, editing, pagination), from @fragiola/data-grid-angular, in Angular, styled by the sheet family. A special component, one DATA_GRID array for a component's imports: the package's directives under the same names (DataGridRoot `[fuiDataGridRoot]`, Grid, Header, HeaderRows, HeaderRow, HeaderCells, HeaderCell, Body, Rows, Row, Cells, Cell, Empty), the Root applying the common features' directives, each wearing its sheet member, plus a header cell's Label and Title, and a piece per feature that renders nothing unless the grid installed it: SortIndicator, ColumnResizer, SelectCell and SelectAllCell on the registry's Checkbox, HeaderFilter on Field + Input or Select, CellEditor on Field + Input, Pagination on the registry's Pagination. The registry's Table made interactive: its cell padding, line dividers and header type; a sticky soft header, an inset ring on the active cell, soft selected rows, opaque pinned columns with an elevation shadow, row heights from the spacing scale through the engine. Parts paint from the palette in scope. No tokens of its own. DataGridTemplateSimple renders a whole grid with the pieces of the features installed. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/icon-size",
+                "@fragiola/checkbox",
+                "@fragiola/field",
+                "@fragiola/input",
+                "@fragiola/select",
+                "@fragiola/pagination",
+                "@fragiola/foundation"
+            ],
+            "dependencies": [
+                "@fragiola/data-grid-angular@^0.1.1",
+                "@lucide/angular",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/sheet.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/sheet.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/parts.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/installed.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/installed.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/sort-indicator.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/sort-indicator.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/column-resizer.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/column-resizer.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/row-selection.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/row-selection.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/header-filter.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/header-filter.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/cell-editor.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/cell-editor.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/pagination.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/pagination.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/templates/simple.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/templates/simple.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid.ts"
+                }
+            ]
+        },
+        {
+            "name": "dnd",
+            "type": "registry:ui",
+            "title": "DnD",
+            "description": "Headless drag and drop — drag sources, drop targets, sortable and swappable lists, a drag handle and an overlay; pointer, touch and the keyboard; RTL; no provider — from @fragiola/dnd-angular, styled by the drag family. A special component: the package's parts under the same names (Draggable, Droppable, Sortable, SortableGroup, Swappable, DragHandle, DragOverlay), each a directive imported from its own entry and wearing its drag member on the consumer's element, plus a List and an Item for a page that has none of its own. A held source lifts (a deep shadow, a slight scale) with the grabbing cursor; a sort's neighbours glide aside; a drop target shows the dashed ring outline over a ring fill, half strength while a drag it accepts runs, danger when it refuses; an empty list keeps a dashed drop area; the handle is a grip button; the overlay is a card on the overlay tier. No tokens of its own. DndTemplateSimple (React's Dnd.Template.Simple) renders a whole sortable list from items and a reorder event. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-raised",
+                "@fragiola/palette-danger",
+                "@fragiola/foundation"
+            ],
+            "dependencies": [
+                "@fragiola/dnd-angular@^0.1.3",
+                "@lucide/angular",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/drag.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/drag.ts"
+                },
+                {
+                    "path": "registry/ui/dnd/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dnd/parts.ts"
+                },
+                {
+                    "path": "registry/ui/dnd/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dnd/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/dnd/templates/simple.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dnd/templates/simple.ts"
+                },
+                {
+                    "path": "registry/ui/dnd.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dnd.ts"
+                }
+            ]
+        },
+        {
+            "name": "query-builder",
+            "type": "registry:ui",
+            "title": "Query Builder",
+            "description": "A headless, accessible query builder — nested groups of rules joined by AND/OR with NOT, one tab stop and the arrows between the nodes, drag and drop, validation as data, SQL, MongoDB, JsonLogic and CEL exports — from @fragiola/query-builder-angular, styled by the query family. A special component: the package's parts under the same names (Root, Group, Rules, Rule, Combinator, Not, Handle, Empty) and its drag and drop entry's DropIndicator, each wearing its query member, plus a group's Header and the Actions; then the controls the package leaves to the app, composed from the registry and wired by its injection functions: FieldSelect, OperatorSelect and ValueSourceSelect (Select), CombinatorControl (SegmentedControl), Value (Input, Tags Input, Select, Combobox or Switch, by the editor the rule calls for) and AddRule, AddGroup, Clone and Remove (Clickable). It reads as a form: a group is a bordered block whose children step in one tree level, a rule a row of controls, an invalid rule red strokes and red text by palette inheritance, the handle a grip button, a drop the ring line or outline. No tokens of its own. QueryBuilderTemplateSimple (React's QueryBuilder.Template.Simple) renders a whole builder from its fields. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/field",
+                "@fragiola/input",
+                "@fragiola/select",
+                "@fragiola/segmented-control",
+                "@fragiola/tags-input",
+                "@fragiola/combobox",
+                "@fragiola/switch"
+            ],
+            "dependencies": [
+                "@fragiola/query-builder-angular@^0.1.1",
+                "@lucide/angular",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/query.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/query.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/parts.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/labels.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/labels.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/controls/selects.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/controls/selects.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/controls/combinator-control.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/controls/combinator-control.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/controls/actions.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/controls/actions.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/text-value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/text-value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/list-value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/list-value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/select-value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/select-value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/multiselect-value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/multiselect-value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/boolean-value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/boolean-value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/templates/simple.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/templates/simple.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder.ts"
+                }
+            ]
+        },
+        {
+            "name": "pivot-table",
+            "type": "registry:ui",
+            "title": "Pivot Table",
+            "description": "A headless, accessible pivot table — records grouped down the rows and across the columns, aggregated in every cell, subtotals and grand totals, collapsible groups, filters, a field list whose fields drag between its areas, one tab stop and a roving focus over the table, virtualization and TSV, CSV and JSON exports — from @fragiola/pivot-table-angular, styled by the pivot family. A special component: the package's parts under the same names (Root, Areas, Area, Field, Value, Table, Head, Cols, Rows, Row, Corner, HeaderCell, Body, Cell) and its drag and drop entry's DropIndicator and DragPreview, each wearing its pivot member, plus the layout pieces the package leaves to the app (Frame, Zone, AreaLabel, AreaEmpty, FieldLabel, HeaderLabel); then the controls the package leaves to the app, composed from the registry and wired by its injection functions: Toggle (Clickable), FieldFilter (Popover, Field, Input, Checkbox) and ValueMenu (Popover, Select). Data Grid's sibling: the same cell padding, line rules and header type, totals bold on soft, the tree's chevron for a group, fields and values as chips in dashed areas that a drag outlines, the ring line where a field would drop. No tokens of its own. PivotTable.Template.Simple renders a whole pivot table from its records and fields. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/chip",
+                "@fragiola/clickable",
+                "@fragiola/field",
+                "@fragiola/input",
+                "@fragiola/checkbox",
+                "@fragiola/popover",
+                "@fragiola/select"
+            ],
+            "dependencies": [
+                "@fragiola/pivot-table-angular@^0.1.1",
+                "@lucide/angular",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/pivot.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/pivot.ts"
+                },
+                {
+                    "path": "registry/ui/pivot-table/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/parts.ts"
+                },
+                {
+                    "path": "registry/ui/pivot-table/layout.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/layout.ts"
+                },
+                {
+                    "path": "registry/ui/pivot-table/labels.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/labels.ts"
+                },
+                {
+                    "path": "registry/ui/pivot-table/controls/toggle.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/controls/toggle.ts"
+                },
+                {
+                    "path": "registry/ui/pivot-table/controls/field-filter.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/controls/field-filter.ts"
+                },
+                {
+                    "path": "registry/ui/pivot-table/controls/value-menu.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/controls/value-menu.ts"
+                },
+                {
+                    "path": "registry/ui/pivot-table/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/pivot-table/templates/simple.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/templates/simple.ts"
+                },
+                {
+                    "path": "registry/ui/pivot-table.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table.ts"
+                }
+            ]
+        },
+        {
+            "name": "flow",
+            "type": "registry:ui",
+            "title": "Flow",
+            "description": "Node-based editors and diagrams — nodes, edges, handles and connections on a pannable, zoomable canvas, with selection, drag, reconnection, sub-flows, node resizing, the keyboard and a minimap — from @fragiola/flow-angular, styled by the graph family. A special component: the package's parts under the same names (Root, Viewport, Background, Nodes, Node, Handle, Edges, Edge, EdgePath, EdgeLabel, ConnectionLine, ReconnectAnchor, Controls, ZoomIn, ZoomOut, FitView, ToggleInteractive, NodeToolbar, EdgeToolbar, SelectionBox, NodesSelection) and its feature entries' (MiniMap, MiniMapNode, MiniMapMask, NodeResizer, ResizeHandle), each wearing its graph member, plus the pieces the package leaves to the app (EdgeHit, Group, GroupLabel, Panel); the controls are a Button Group of icon Clickables. Grid Layout's sibling: nodes are its raised cards, the canvas a panel with line dots, edges stroke line and turn ring when selected, a refused connection turns danger, the resize marks are the handle family's. No tokens of its own. Flow.Template.Simple renders a whole node editor from its nodes and edges. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-raised",
+                "@fragiola/palette-danger",
+                "@fragiola/foundation",
+                "@fragiola/handle",
+                "@fragiola/clickable",
+                "@fragiola/button-group"
+            ],
+            "dependencies": [
+                "@fragiola/flow-angular@^0.1.1",
+                "@lucide/angular",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/graph.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/graph.ts"
+                },
+                {
+                    "path": "registry/ui/flow/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/parts.ts"
+                },
+                {
+                    "path": "registry/ui/flow/controls.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/controls.ts"
+                },
+                {
+                    "path": "registry/ui/flow/layout.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/layout.ts"
+                },
+                {
+                    "path": "registry/ui/flow/features/minimap.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/features/minimap.ts"
+                },
+                {
+                    "path": "registry/ui/flow/features/resize.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/features/resize.ts"
+                },
+                {
+                    "path": "registry/ui/flow/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/flow/templates/simple.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/templates/simple.ts"
+                },
+                {
+                    "path": "registry/ui/flow.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow.ts"
+                }
+            ]
+        },
+        {
+            "name": "event-calendar",
+            "type": "registry:ui",
+            "title": "Event Calendar",
+            "description": "An accessible event calendar — month, week, day, n-day and list views; selecting a range, moving and resizing events by pointer and keyboard, events dropped from outside, the current time, business hours, recurring events, time zones and events from a server — from @fragiola/calendar-angular, styled by the schedule family. A special component (the date picker's grid is the calendar item): the package's parts under the same names (Root, Previous, Next, Today, ViewButton, DayGrid, ColumnHeaders, ColumnHeader, Weeks, Week, WeekNumber, Days, Day, DayEvents, Segment, More, TimeGrid, AllDayRow, Scroller, SlotRows, SlotRow, SlotLabel, Slots, Slot, Columns, Column, ColumnEvents, TimeEvent, List, ListDays, ListDay, ListEvent) and its feature entries' (Selection, DragPreview, ResizeHandle, NowIndicator, BusinessHours), each wearing its schedule member, plus the pieces the package leaves to the app (Toolbar, Title, ViewSwitch, DayHeader, DayNumber, EventTitle, EventTime, AllDayLabel, Body, ListHeading, Empty, MorePopover, Loading); the navigation is the Clickable, the view switch the Segmented Control, +N more a Popover. Data Grid's sibling: a quiet grid of line rules, events soft chips in the palette the app gives each, today the date picker's current day, the now indicator danger's line, a held event lifted and its landing place Grid Layout's dashed placeholder. No tokens of its own. EventCalendar.Template.Simple renders a whole calendar from its events. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-danger",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/button-group",
+                "@fragiola/segmented-control",
+                "@fragiola/popover",
+                "@fragiola/spinner"
+            ],
+            "dependencies": [
+                "@fragiola/calendar-angular@^0.1.1",
+                "@lucide/angular",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/schedule.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/schedule.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/parts.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/controls.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/controls.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/layout.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/layout.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/selection.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/features/selection.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/drag-and-drop.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/features/drag-and-drop.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/resize.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/features/resize.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/now-indicator.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/features/now-indicator.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/constraints.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/features/constraints.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/event-sources.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/features/event-sources.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/templates/simple.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/templates/simple.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar.ts"
+                }
+            ]
+        },
+        {
+            "name": "gantt",
+            "type": "registry:ui",
+            "title": "Gantt",
+            "description": "An accessible Gantt chart — a task treegrid beside a virtualized timeline; summaries, milestones and links; moving, resizing and setting a bar's progress by pointer and keyboard, drawing links, zoom levels, working time, automatic scheduling, the critical path, baselines and reordering rows — from @fragiola/gantt-angular, styled by the timeline family. A special component: the GANTT array of the package's parts under React's names (GanttRoot, GanttScale, GanttScaleRow, GanttScaleCell, GanttRows, GanttRow, GanttCell, GanttToggle, GanttTimelineCell, GanttBar, GanttProgress, GanttLinks, GanttLink) and its feature entries' (GanttResizeHandle, GanttProgressHandle, GanttDragPreview, GanttLinkHandle, GanttLinkPreview, GanttBaseline, GanttDropIndicator), each wearing its timeline member, plus the pieces the package leaves to the app (GanttListHeader, GanttListSpacer, GanttTaskName, and GanttZoomControl, the Button Group of two outline Clickables). Data Grid's sibling: the list reads as its rows, the scale as its header, bars soft chips with an accent progress, summaries thinner accent bars, milestones diamonds, links line strokes, the critical path danger, baselines a line ghost under the bar, non-working scale cells striped. The row height follows the density. No tokens of its own. GanttTemplateSimple renders a whole chart from its document. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-danger",
+                "@fragiola/icon-size",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/button-group"
+            ],
+            "dependencies": [
+                "@fragiola/gantt-angular@^0.1.1",
+                "@lucide/angular",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/timeline.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/timeline.ts"
+                },
+                {
+                    "path": "registry/ui/gantt/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/parts.ts"
+                },
+                {
+                    "path": "registry/ui/gantt/layout.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/layout.ts"
+                },
+                {
+                    "path": "registry/ui/gantt/features/bar-drag.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/features/bar-drag.ts"
+                },
+                {
+                    "path": "registry/ui/gantt/features/linking.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/features/linking.ts"
+                },
+                {
+                    "path": "registry/ui/gantt/features/baselines.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/features/baselines.ts"
+                },
+                {
+                    "path": "registry/ui/gantt/features/reorder.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/features/reorder.ts"
+                },
+                {
+                    "path": "registry/ui/gantt/features/zoom.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/features/zoom.ts"
+                },
+                {
+                    "path": "registry/ui/gantt/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/gantt/templates/simple.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/templates/simple.ts"
+                },
+                {
+                    "path": "registry/ui/gantt.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt.ts"
+                }
+            ]
+        },
+        {
+            "name": "authentication-01",
+            "type": "registry:block",
+            "title": "Authentication 01",
+            "description": "A sign-in card: email, password with its visibility toggle and the forgot link, remember me, and single sign-on or a passkey as the other ways in. Validates on submit with a message under each field and ends in a toast. A block: a composition of registry items, installed to components/blocks/authentication-01/, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/card",
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/link",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/password-input",
+                "@fragiola/separator",
+                "@fragiola/spinner",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/blocks/authentication-01/authentication-01.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-01/authentication-01.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-01/components/provider-buttons.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-01/components/provider-buttons.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-01/components/sign-in-form.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-01/components/sign-in-form.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/authentication-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "authentication-02",
+            "type": "registry:block",
+            "title": "Authentication 02",
+            "description": "A split sign-in: the form beside a cover panel tinted with palette-blue, one column on a phone (the cover hidden). Email, password, remember me, the forgot link and the other ways in; validates on submit and ends in a toast. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/link",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/password-input",
+                "@fragiola/separator",
+                "@fragiola/spinner",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/blocks/authentication-02/authentication-02.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-02/authentication-02.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-02/components/cover-panel.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-02/components/cover-panel.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-02/components/provider-buttons.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-02/components/provider-buttons.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-02/components/sign-in-form.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-02/components/sign-in-form.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/authentication-02/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "authentication-03",
+            "type": "registry:block",
+            "title": "Authentication 03",
+            "description": "A sign-up card: name, email, a password with a live checklist of its rules, the terms to accept and the other ways in. Every rule must pass; submitting ends in a check-your-inbox view. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/card",
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/link",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/password-input",
+                "@fragiola/separator",
+                "@fragiola/spinner",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/blocks/authentication-03/authentication-03.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-03/authentication-03.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-03/components/check-inbox.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-03/components/check-inbox.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-03/components/password-rules.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-03/components/password-rules.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-03/components/provider-buttons.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-03/components/provider-buttons.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-03/components/sign-up-form.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-03/components/sign-up-form.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-03/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/authentication-03/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "authentication-04",
+            "type": "registry:block",
+            "title": "Authentication 04",
+            "description": "Verify an email: a six-digit OTP field that submits when whole, a resend button with its countdown, and a dialog to change the address. Ends in a verified view. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/dialog",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/otp-field",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/spinner",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/blocks/authentication-04/authentication-04.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-04/authentication-04.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-04/components/change-email-dialog.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-04/components/change-email-dialog.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-04/components/resend-button.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-04/components/resend-button.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-04/components/verified.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-04/components/verified.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-04/components/verify-form.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-04/components/verify-form.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-04/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/authentication-04/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "authentication-05",
+            "type": "registry:block",
+            "title": "Authentication 05",
+            "description": "Reset a password in one block with three states: request a link by email, set a new password (rules and confirmation), then a success view back to sign in; the focus follows each step's heading. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/alert",
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/link",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/password-input",
+                "@fragiola/spinner"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/blocks/authentication-05/authentication-05.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-05/authentication-05.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-05/components/done-step.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-05/components/done-step.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-05/components/new-password-step.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-05/components/new-password-step.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-05/components/request-step.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-05/components/request-step.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-05/components/step-title.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-05/components/step-title.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-05/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/authentication-05/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "application-shell-01",
+            "type": "registry:block",
+            "title": "Application Shell 01",
+            "description": "A sidebar that collapses to icons (its trigger, the rail or Ctrl/⌘+B), a header with the breadcrumb of the current page and the user menu at the foot of the column; a drawer in its place on a narrow page. Choosing a page updates the breadcrumb and moves the focus to its title. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/breadcrumb",
+                "@fragiola/cn",
+                "@fragiola/dropdown-menu",
+                "@fragiola/foundation",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/separator",
+                "@fragiola/sidebar",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/blocks/application-shell-01/application-shell-01.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-01/application-shell-01.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-01/components/app-shell.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-01/components/app-shell.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-01/components/app-sidebar.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-01/components/app-sidebar.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-01/components/page-placeholder.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-01/components/page-placeholder.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-01/components/user-menu.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-01/components/user-menu.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/application-shell-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "application-shell-02",
+            "type": "registry:block",
+            "title": "Application Shell 02",
+            "description": "An inset sidebar: a team switcher at the top, groups that fold and items that open the pages under them, and in the header a command search on ⌘K or Ctrl+K that goes to any page or team. A drawer on a narrow page. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/breadcrumb",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/command",
+                "@fragiola/dialog",
+                "@fragiola/dropdown-menu",
+                "@fragiola/foundation",
+                "@fragiola/kbd",
+                "@fragiola/palette-neutral",
+                "@fragiola/separator",
+                "@fragiola/sidebar",
+                "@fragiola/text"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/blocks/application-shell-02/application-shell-02.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-02/application-shell-02.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-02/components/command-search.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-02/components/command-search.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-02/components/nav-groups.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-02/components/nav-groups.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-02/components/team-switcher.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-02/components/team-switcher.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/application-shell-02/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "application-shell-03",
+            "type": "registry:block",
+            "title": "Application Shell 03",
+            "description": "A top navigation: the header holds a navigation menu (links, and menus of the pages under them), a notifications popover that marks them read and the avatar's menu; under 42rem the navigation moves into a drawer. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/drawer",
+                "@fragiola/dropdown-menu",
+                "@fragiola/foundation",
+                "@fragiola/menu",
+                "@fragiola/navigation-menu",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/popover",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/tooltip"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/blocks/application-shell-03/application-shell-03.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-03/application-shell-03.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-03/components/account-menu.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-03/components/account-menu.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-03/components/mobile-nav.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-03/components/mobile-nav.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-03/components/notifications.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-03/components/notifications.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-03/components/top-nav.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-03/components/top-nav.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-03/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/application-shell-03/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "application-shell-04",
+            "type": "registry:block",
+            "title": "Application Shell 04",
+            "description": "An explorer: the project's files in a Tree, in a resizable Splitter pane beside the open files in tabs. Choosing a file opens it in a tab; the separator resizes by pointer and keyboard; under 40rem the panes stack. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/empty",
+                "@fragiola/palette-surface",
+                "@fragiola/splitter",
+                "@fragiola/tabs",
+                "@fragiola/text",
+                "@fragiola/tooltip",
+                "@fragiola/tree"
+            ],
+            "dependencies": [
+                "@fragiola/tree-angular@^0.1.2",
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/application-shell-04/application-shell-04.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-04/application-shell-04.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-04/components/editor-tabs.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-04/components/editor-tabs.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-04/components/file-tree.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-04/components/file-tree.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-04/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/application-shell-04/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "dashboard-02",
+            "type": "registry:block",
+            "title": "Dashboard 02",
+            "description": "Operations at a glance: the services' load as meters, the sprint's goals as progress bars, tabs over the week's throughput, latency and error charts, the activity feed and the team in a paginated table. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/chart",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/meter",
+                "@fragiola/pagination",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-surface",
+                "@fragiola/progress",
+                "@fragiola/table",
+                "@fragiola/tabs",
+                "@fragiola/text"
+            ],
+            "dependencies": ["echarts"],
+            "files": [
+                {
+                    "path": "registry/blocks/dashboard-02/dashboard-02.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/dashboard-02/dashboard-02.ts"
+                },
+                {
+                    "path": "registry/blocks/dashboard-02/components/activity-feed.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/dashboard-02/components/activity-feed.ts"
+                },
+                {
+                    "path": "registry/blocks/dashboard-02/components/metric-tabs.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/dashboard-02/components/metric-tabs.ts"
+                },
+                {
+                    "path": "registry/blocks/dashboard-02/components/service-load.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/dashboard-02/components/service-load.ts"
+                },
+                {
+                    "path": "registry/blocks/dashboard-02/components/team-table.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/dashboard-02/components/team-table.ts"
+                },
+                {
+                    "path": "registry/blocks/dashboard-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/dashboard-02/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "builder-01",
+            "type": "registry:block",
+            "title": "Builder 01",
+            "description": "A dashboard builder: a catalog of widgets to drag onto a Grid Layout canvas (or bring in from the keyboard), cards to move, resize and remove, an edit mode that shows the handles and a view mode that hides them, and a reset. One column on a phone. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/badge",
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/grid-layout",
+                "@fragiola/kbd",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-surface",
+                "@fragiola/text",
+                "@fragiola/toggle",
+                "@fragiola/tooltip"
+            ],
+            "dependencies": [
+                "@fragiola/grid-layout-angular@^0.1.0",
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/builder-01/builder-01.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-01/builder-01.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-01/components/announcer.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-01/components/announcer.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-01/components/widget-body.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-01/components/widget-body.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-01/components/widget-catalog.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-01/components/widget-catalog.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "builder-03",
+            "type": "registry:block",
+            "title": "Builder 03",
+            "description": "A workspace on Dockable: a Tree explorer that opens files as editor tabs, tabs to move, split and close, a properties panel that follows the active tab and a console border to toggle. Borders closed and over the editor on a phone. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/dockable",
+                "@fragiola/empty",
+                "@fragiola/foundation",
+                "@fragiola/palette-surface",
+                "@fragiola/text",
+                "@fragiola/toggle",
+                "@fragiola/tree"
+            ],
+            "dependencies": [
+                "@fragiola/dockable-angular@^0.4.1",
+                "@fragiola/tree-angular@^0.1.2",
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/builder-03/builder-03.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-03/builder-03.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/console-output.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-03/components/console-output.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/explorer.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-03/components/explorer.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/file-editor.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-03/components/file-editor.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/properties-panel.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-03/components/properties-panel.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/use-wide.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-03/components/use-wide.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-03/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-03/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "builder-04",
+            "type": "registry:block",
+            "title": "Builder 04",
+            "description": "A workflow automation editor on Flow: a searchable palette of triggers, actions, conditions and delays to drag onto the canvas or add from the keyboard; steps as cards with an icon, a status badge and handles; connections to draw, move and delete; selection, pan, zoom, the controls and the minimap; the selected step's properties by its kind; and a toolbar to tidy the steps, validate the workflow, run it step by step and export it as JSON. Three Splitter panes when wide, one view at a time on a phone. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/badge",
+                "@fragiola/clickable",
+                "@fragiola/clipboard",
+                "@fragiola/cn",
+                "@fragiola/dialog",
+                "@fragiola/empty",
+                "@fragiola/field",
+                "@fragiola/flow",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/kbd",
+                "@fragiola/menu",
+                "@fragiola/number-field",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-purple",
+                "@fragiola/palette-surface",
+                "@fragiola/search-field",
+                "@fragiola/select",
+                "@fragiola/spinner",
+                "@fragiola/splitter",
+                "@fragiola/switch",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toolbar"
+            ],
+            "dependencies": [
+                "@fragiola/flow-angular@^0.1.1",
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/builder-04/builder-04.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-04/builder-04.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/export-dialog.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-04/components/export-dialog.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/step-format.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-04/components/step-format.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/step-icon.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-04/components/step-icon.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/step-palette.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-04/components/step-palette.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/step-properties.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-04/components/step-properties.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-04/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/workflow-canvas.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-04/components/workflow-canvas.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/workflow-model.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-04/components/workflow-model.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/workflow-toolbar.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-04/components/workflow-toolbar.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-04/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "data-01",
+            "type": "registry:block",
+            "title": "Data 01",
+            "description": "Users management on the Data Grid: a search and role and status filters above it, a check box per row with a bulk action bar while rows are selected, a row actions menu that edits a user in a drawer (validated form) or deletes them behind a confirmation, sorting and pages. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/alert-dialog",
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/data-grid",
+                "@fragiola/drawer",
+                "@fragiola/dropdown-menu",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-raised",
+                "@fragiola/palette-surface",
+                "@fragiola/search-field",
+                "@fragiola/select",
+                "@fragiola/spinner",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toolbar",
+                "@fragiola/tooltip"
+            ],
+            "dependencies": [
+                "@fragiola/data-grid-angular@^0.1.1",
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/data-01/data-01.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-01/data-01.ts"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/bulk-actions.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-01/components/bulk-actions.ts"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/delete-dialog.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-01/components/delete-dialog.ts"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/filters.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/data-01/components/filters.ts"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/user-actions.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-01/components/user-actions.ts"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/user-drawer.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-01/components/user-drawer.ts"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/users-filters.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-01/components/users-filters.ts"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/users-grid.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-01/components/users-grid.ts"
+                },
+                {
+                    "path": "registry/blocks/data-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/data-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "data-02",
+            "type": "registry:block",
+            "title": "Data 02",
+            "description": "A file manager: the folders in a Tree, the folder's files as a list or a grid with a drop zone that adds files and a context menu on each file, the breadcrumb that follows the folder, and the selected file's details with its share link to copy, in three resizable Splitter panes; narrower than 720px the panes become one view at a time with a way back. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/breadcrumb",
+                "@fragiola/clickable",
+                "@fragiola/clipboard",
+                "@fragiola/cn",
+                "@fragiola/context-menu",
+                "@fragiola/drop-zone",
+                "@fragiola/empty",
+                "@fragiola/featured-icon",
+                "@fragiola/foundation",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-surface",
+                "@fragiola/splitter",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toggle",
+                "@fragiola/toggle-group",
+                "@fragiola/tooltip",
+                "@fragiola/tree"
+            ],
+            "dependencies": [
+                "@fragiola/tree-angular@^0.1.2",
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/data-02/data-02.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-02/data-02.ts"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/file-details.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-02/components/file-details.ts"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/file-format.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/data-02/components/file-format.ts"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/file-list.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-02/components/file-list.ts"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/folder-breadcrumb.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-02/components/folder-breadcrumb.ts"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/folder-tree.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-02/components/folder-tree.ts"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/data-02/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/data-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/data-02/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "data-03",
+            "type": "registry:block",
+            "title": "Data 03",
+            "description": "An audience segment builder on the Query Builder: the segment's name and its conditions over a customers schema (text, number, date, enum and boolean fields, nested groups, NOT, drag and drop to reorder), the live count and the matching customers in a table with pages, the query as SQL and MongoDB with a copy button each, a save that checks every rule (a rule without a value is shown invalid) and ends in a toast, and the saved segments, which load back into the builder. Narrower than 72rem the results go under the builder. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/clipboard",
+                "@fragiola/cn",
+                "@fragiola/empty",
+                "@fragiola/field",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/pagination",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-purple",
+                "@fragiola/palette-surface",
+                "@fragiola/query-builder",
+                "@fragiola/select",
+                "@fragiola/table",
+                "@fragiola/tabs",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": [
+                "@fragiola/query-builder-angular@^0.1.1",
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/data-03/data-03.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-03/data-03.ts"
+                },
+                {
+                    "path": "registry/blocks/data-03/components/query-panel.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-03/components/query-panel.ts"
+                },
+                {
+                    "path": "registry/blocks/data-03/components/saved-segments.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-03/components/saved-segments.ts"
+                },
+                {
+                    "path": "registry/blocks/data-03/components/segment-editor.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-03/components/segment-editor.ts"
+                },
+                {
+                    "path": "registry/blocks/data-03/components/segment-results.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-03/components/segment-results.ts"
+                },
+                {
+                    "path": "registry/blocks/data-03/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/data-03/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "data-04",
+            "type": "registry:block",
+            "title": "Data 04",
+            "description": "A sales report on the Pivot Table: a year of orders by region, product, channel and quarter, the field list beside it (drag a field between the rows, the columns and the values, an aggregator per value, a filter per field), preset views, the report as the table or as a chart of its totals, a drill-down that lists a cell's orders in a drawer, and a CSV export through the package's export, ready to copy, that ends in a toast. Narrower than 56rem the field list folds behind a button. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/chart",
+                "@fragiola/clickable",
+                "@fragiola/clipboard",
+                "@fragiola/cn",
+                "@fragiola/drawer",
+                "@fragiola/empty",
+                "@fragiola/foundation",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/pivot-table",
+                "@fragiola/select",
+                "@fragiola/table",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toggle",
+                "@fragiola/toggle-group"
+            ],
+            "dependencies": [
+                "@fragiola/pivot-table-angular@^0.1.1",
+                "echarts",
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/data-04/data-04.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-04/data-04.ts"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/csv-export.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-04/components/csv-export.ts"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/drill-drawer.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-04/components/drill-drawer.ts"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/field-list.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-04/components/field-list.ts"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/report-chart.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-04/components/report-chart.ts"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/report-table.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-04/components/report-table.ts"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/data-04/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/data-04/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/data-04/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "communication-01",
+            "type": "registry:block",
+            "title": "Communication 01",
+            "description": "An inbox in three resizable Splitter panes: the mailboxes with their unread counts, the mailbox's messages with a search and the All and Unread tabs, and the open message with its replies and a reply composer that sends into the thread; narrower than 860px one pane at a time with a way back. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/empty",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/menu",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/search-field",
+                "@fragiola/separator",
+                "@fragiola/spinner",
+                "@fragiola/splitter",
+                "@fragiola/tabs",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/blocks/communication-01/communication-01.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-01/communication-01.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/mailbox-nav.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-01/components/mailbox-nav.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/message-list.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-01/components/message-list.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/message-reader.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-01/components/message-reader.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/reply-composer.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-01/components/reply-composer.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/communication-01/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/communication-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "communication-02",
+            "type": "registry:block",
+            "title": "Communication 02",
+            "description": "A chat: the conversations (who is online, the last message, the unread count) beside the open one's thread and a composer where Enter sends and Shift+Enter starts a new line, files attach as removable chips and a typing indicator shows before the answer; narrower than 720px the list and the thread are one view at a time with a way back. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/tag-group",
+                "@fragiola/text",
+                "@fragiola/tooltip"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/blocks/communication-02/communication-02.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-02/communication-02.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-02/components/composer.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-02/components/composer.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-02/components/conversation-list.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-02/components/conversation-list.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-02/components/message-thread.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-02/components/message-thread.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-02/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/communication-02/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/communication-02/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "settings-01",
+            "type": "registry:block",
+            "title": "Settings 01",
+            "description": "Account settings: a section nav beside the sections it scrolls to (profile with an avatar upload and a validated form, notification switches, security with a password change, two-factor authentication through a setup key to copy and an OTP step, the sessions to revoke, and a danger zone behind a typed confirmation). Every change ends in a toast. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/alert-dialog",
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/clipboard",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/file-upload",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/menu",
+                "@fragiola/otp-field",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/password-input",
+                "@fragiola/separator",
+                "@fragiola/spinner",
+                "@fragiola/switch",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/blocks/settings-01/settings-01.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/settings-01.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/danger-section.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/danger-section.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/notifications-section.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/notifications-section.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/password-card.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/password-card.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/profile-section.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/profile-section.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/section-nav.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/section-nav.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/security-section.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/security-section.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/sessions-card.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/sessions-card.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/settings-section.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/settings-section.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/two-factor-card.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/two-factor-card.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/settings-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "settings-02",
+            "type": "registry:block",
+            "title": "Settings 02",
+            "description": "Billing: the plans as radio cards (a switch confirmed by a toast), the usage against the plan as meters, the card on file with an edit dialog (a validated form) and a year of invoices in a paginated table, each downloadable. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/dialog",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/meter",
+                "@fragiola/pagination",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-surface",
+                "@fragiola/radio",
+                "@fragiola/spinner",
+                "@fragiola/table",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/tooltip"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/blocks/settings-02/settings-02.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-02/settings-02.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-02/components/invoices-table.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-02/components/invoices-table.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-02/components/payment-method.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-02/components/payment-method.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-02/components/plan-picker.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-02/components/plan-picker.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-02/components/usage-card.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-02/components/usage-card.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/settings-02/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "onboarding-01",
+            "type": "registry:block",
+            "title": "Onboarding 01",
+            "description": "A workspace setup wizard on Steps: the details (a name, the URL it suggests, the team's size), the team to invite (a Tags Input of addresses and their role), the plan, then a done view. A step moves on only when it is valid; Back keeps every value. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/radio",
+                "@fragiola/select",
+                "@fragiola/spinner",
+                "@fragiola/steps",
+                "@fragiola/tags-input",
+                "@fragiola/text"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/blocks/onboarding-01/onboarding-01.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/onboarding-01/onboarding-01.ts"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/components/details-step.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/onboarding-01/components/details-step.ts"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/components/done-view.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/onboarding-01/components/done-view.ts"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/components/invite-step.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/onboarding-01/components/invite-step.ts"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/components/plan-step.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/onboarding-01/components/plan-step.ts"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/components/step-heading.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/onboarding-01/components/step-heading.ts"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/onboarding-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "scheduling-01",
+            "type": "registry:block",
+            "title": "Scheduling 01",
+            "description": "Booking a meeting: a calendar of the next 60 days (weekends closed), the chosen date's time slots in the guest's time zone (a searchable Combobox of cities), a validated details form and a confirmation that sums it up. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/calendar",
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/combobox",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/listbox",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/spinner",
+                "@fragiola/text"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/blocks/scheduling-01/scheduling-01.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/scheduling-01/scheduling-01.ts"
+                },
+                {
+                    "path": "registry/blocks/scheduling-01/components/confirmation.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/scheduling-01/components/confirmation.ts"
+                },
+                {
+                    "path": "registry/blocks/scheduling-01/components/details-form.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/scheduling-01/components/details-form.ts"
+                },
+                {
+                    "path": "registry/blocks/scheduling-01/components/meeting-summary.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/scheduling-01/components/meeting-summary.ts"
+                },
+                {
+                    "path": "registry/blocks/scheduling-01/components/slot-picker.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/scheduling-01/components/slot-picker.ts"
+                },
+                {
+                    "path": "registry/blocks/scheduling-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/scheduling-01/data.ts"
+                }
+            ]
         }
     ]
 }

@@ -67,7 +67,9 @@ describe("the CI workflow", () => {
         const app = "pnpm --filter examples-$" + "{{ matrix.framework }}";
         const commands = runs(job ?? {});
         expect(commands).toContain(`${app} build`);
-        expect(commands).toContain(`${app} check:embeds`);
+        expect(
+            commands.some((run) => run.startsWith(`${app} check:embeds`)),
+        ).toBe(true);
     });
 
     it("installs the Vue registry with shadcn-vue in its own smoke job", () => {
@@ -112,19 +114,25 @@ describe("the CI workflow", () => {
 
     // check:embeds is dealt over shards (Epic #255): the matrix lists 1..N and
     // the job passes the same N, so no example falls between two counts.
-    it("runs every shard of check:embeds, with the count it passes", () => {
-        const bases = workflow().jobs.bases;
-        const shards = bases?.strategy?.matrix?.shard ?? [];
-        const flags = runs(bases ?? {}).flatMap((run) => [
-            ...run.matchAll(
-                /check:embeds --shard \$\{\{ matrix\.shard \}\}\/(\d+)/g,
-            ),
-        ]);
-        expect(
-            flags,
-            "the bases job runs check:embeds --shard <matrix.shard>/N once",
-        ).toHaveLength(1);
-        const total = Number(flags[0]?.[1]);
-        expect(shards).toEqual(Array.from({ length: total }, (_, i) => i + 1));
-    });
+    // The frameworks job is dealt the same way (Epic #280).
+    it.each(["bases", "frameworks"])(
+        "runs every shard of check:embeds in %s, with the count it passes",
+        (name) => {
+            const job = workflow().jobs[name];
+            const shards = job?.strategy?.matrix?.shard ?? [];
+            const flags = runs(job ?? {}).flatMap((run) => [
+                ...run.matchAll(
+                    /check:embeds --shard \$\{\{ matrix\.shard \}\}\/(\d+)/g,
+                ),
+            ]);
+            expect(
+                flags,
+                `the ${name} job runs check:embeds --shard <matrix.shard>/N once`,
+            ).toHaveLength(1);
+            const total = Number(flags[0]?.[1]);
+            expect(shards).toEqual(
+                Array.from({ length: total }, (_, i) => i + 1),
+            );
+        },
+    );
 });

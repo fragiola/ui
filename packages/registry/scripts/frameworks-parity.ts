@@ -239,10 +239,13 @@ export function exportedArrays(
                 continue;
             arrays.set(
                 local,
-                (init.elements as unknown[]).flatMap((element) => {
-                    const id = name(element);
-                    return id ? [id] : [];
-                }),
+                // Identifiers only: a block's array of strings or objects
+                // (`HIGHLIGHTS`, `PROVIDERS`) is data, not a namespace.
+                (init.elements as unknown[]).flatMap((element) =>
+                    isNode(element) && element.type === "Identifier"
+                        ? [element.name as string]
+                        : [],
+                ),
             );
         }
     }

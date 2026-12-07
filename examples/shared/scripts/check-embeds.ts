@@ -288,6 +288,9 @@ const DOCK_USES: Record<
         await frame
             .locator("[data-slot=dockable-tab]", { hasText: "Roadmap" })
             .click();
+        // A framework may render the press a frame later (Angular,
+        // zoneless): the marker is read once it has.
+        await frame.waitForTimeout(100);
         const marked = await frame.evaluate(() =>
             [
                 ...document.querySelectorAll<HTMLElement>(
@@ -337,6 +340,9 @@ const DOCK_USES: Record<
             frame.locator("[data-slot=dockable-tab]", { hasText: label });
         await tab("app.tsx").click();
         await page.keyboard.press("F2");
+        // A framework may render the request a frame later (Angular,
+        // zoneless): the field is looked for once it has.
+        await frame.waitForTimeout(100);
         const field = frame.getByRole("textbox", { name: "Rename app.tsx" });
         if ((await field.count()) !== 1)
             return ["F2 on a file tab opens no rename field"];
@@ -357,6 +363,7 @@ const DOCK_USES: Record<
             tab("main.tsx").evaluate((el) => el === document.activeElement);
         if (!(await focused())) found.push("Enter left focus off the tab");
         await page.keyboard.press("F2");
+        await frame.waitForTimeout(100);
         await page.keyboard.type("dropped.tsx");
         await page.keyboard.press("Escape");
         await frame.waitForTimeout(100);
@@ -2529,6 +2536,7 @@ async function copied(page: Page, frame: Frame, trigger: Locator) {
 async function signIn(page: Page, frame: Frame): Promise<string[]> {
     const found: string[] = [];
     await frame.getByRole("button", { name: "Sign in", exact: true }).click();
+    await page.waitForTimeout(150);
     if ((await errorsShown(frame)) !== 2)
         found.push("an empty sign-in shows no error under both fields");
     if (
@@ -2542,6 +2550,7 @@ async function signIn(page: Page, frame: Frame): Promise<string[]> {
     const password = frame.locator('[data-slot="password-input-input"]');
     await password.fill("analytical-engine");
     await frame.getByRole("button", { name: "Show password" }).click();
+    await page.waitForTimeout(150);
     if ((await password.getAttribute("type")) !== "text")
         found.push("the password is not shown by its toggle");
     await frame.getByRole("button", { name: "Sign in", exact: true }).click();
@@ -2577,19 +2586,23 @@ const BLOCK_USES: Record<
         const found: string[] = [];
         const create = frame.getByRole("button", { name: "Create account" });
         await create.click();
+        await page.waitForTimeout(150);
         if ((await errorsShown(frame)) !== 3)
             found.push("an empty sign-up shows no error under each field");
         const password = frame.locator('[data-slot="password-input-input"]');
         const met = () => frame.locator("li", { hasText: "(met)" }).count();
         await password.fill("abcdefgh");
+        await page.waitForTimeout(150);
         if ((await met()) !== 1)
             found.push("“abcdefgh” does not meet one rule");
         await password.fill("Abcdefg1!");
+        await page.waitForTimeout(150);
         if ((await met()) !== 4)
             found.push("“Abcdefg1!” does not meet every rule");
         await frame.getByLabel("Name").fill("Ada Lovelace");
         await frame.getByLabel("Email").fill("ada@example.com");
         await create.click();
+        await page.waitForTimeout(150);
         if (
             !(await frame
                 .getByText("Accept the terms to create an account.")
@@ -2612,6 +2625,7 @@ const BLOCK_USES: Record<
         if (!(await resend.isDisabled()))
             found.push("resend is enabled before its countdown ends");
         await frame.getByRole("button", { name: "Verify email" }).click();
+        await page.waitForTimeout(150);
         if ((await errorsShown(frame)) !== 1)
             found.push("an incomplete code shows no error");
         await page.waitForTimeout(1100);
@@ -2627,6 +2641,7 @@ const BLOCK_USES: Record<
     "authentication-05": async (page, frame) => {
         const found: string[] = [];
         await frame.getByRole("button", { name: "Send reset link" }).click();
+        await page.waitForTimeout(150);
         if ((await errorsShown(frame)) !== 1)
             found.push("an empty request shows no error");
         await frame.getByLabel("Email").fill("ada@example.com");
@@ -2641,6 +2656,7 @@ const BLOCK_USES: Record<
         await confirm?.fill("Lovelace1816");
         const reset = frame.getByRole("button", { name: "Reset password" });
         await reset.click();
+        await page.waitForTimeout(150);
         if (!(await frame.getByText("The passwords do not match").isVisible()))
             found.push("a mismatch is not reported");
         await confirm?.fill("Lovelace1815");
@@ -2649,6 +2665,7 @@ const BLOCK_USES: Record<
         if (!(await focusedHeading(frame)).includes("Password reset"))
             found.push("a valid password does not end in the success view");
         await frame.getByRole("button", { name: "Back to sign in" }).click();
+        await page.waitForTimeout(150);
         if (!(await focusedHeading(frame)).includes("Forgot your password"))
             found.push("the success view does not lead back");
         return found;
@@ -2700,11 +2717,14 @@ const BLOCK_USES: Record<
         const found: string[] = [];
         const group = frame.getByRole("button", { name: "Workspace" });
         await group.click();
+        await page.waitForTimeout(150);
         if (await frame.getByRole("button", { name: "Inbox" }).isVisible())
             found.push("a folded group still shows its pages");
         await group.click();
+        await page.waitForTimeout(150);
         const projects = frame.getByRole("button", { name: "Projects" });
         await projects.click();
+        await page.waitForTimeout(150);
         if ((await projects.getAttribute("aria-expanded")) !== "true")
             found.push("an item does not open the pages under it");
         await frame.getByRole("button", { name: "Mobile app" }).click();
@@ -2795,6 +2815,8 @@ const BLOCK_USES: Record<
         if (!(await tipShown(page, frame, close, "Close tab")))
             found.push("the tab's close button shows no tooltip");
         await close.click();
+        // Angular (zoneless) renders a click's change in a macrotask.
+        await page.waitForTimeout(200);
         if ((await frame.getByRole("tab", { name: "README.md" }).count()) !== 0)
             found.push("closing a tab leaves it open");
         if (
@@ -2876,6 +2898,9 @@ const BLOCK_USES: Record<
         if ((await frame.locator("[_echarts_instance_] svg").count()) < 1)
             found.push("the chart is not drawn");
         await frame.getByRole("button", { name: /Show all/ }).click();
+        // Angular (zoneless) renders a click's change in a macrotask, later
+        // still while a chart animates: let the frame catch up.
+        await page.waitForTimeout(200);
         if (
             (await frame
                 .getByRole("listitem")
@@ -2894,6 +2919,7 @@ const BLOCK_USES: Record<
         if (filled < 1) found.push("the sprint's progress bars are empty");
         const team = frame.getByRole("navigation", { name: "Team pages" });
         await team.getByRole("button", { name: "Page 2" }).click();
+        await page.waitForTimeout(200);
         const cell = (name: string) =>
             frame.getByRole("cell", { name, exact: true }).count();
         if (!(await cell("RP Radia Perlman")))
@@ -2943,6 +2969,8 @@ const BLOCK_USES: Record<
             found.push("the remove button did not remove its card");
         const edit = frame.getByRole("button", { name: "Edit layout" });
         await edit.click();
+        // Angular (zoneless) renders a click's change in a macrotask.
+        await page.waitForTimeout(200);
         if (
             (await frame
                 .locator("[data-grid-layout-part=drag-handle]")
@@ -3154,6 +3182,8 @@ const BLOCK_USES: Record<
             found.push("Backspace in the properties deletes the step");
         // Validation marks the loose step and announces the count.
         await frame.getByRole("button", { name: "Validate" }).click();
+        // Angular (zoneless) renders a click's change in a macrotask.
+        await page.waitForTimeout(200);
         if (!(await status.textContent())?.includes("1 step is not connected"))
             found.push("Validate does not announce the loose step");
         const loose = frame.getByText("Not connected", { exact: true });
@@ -3299,6 +3329,8 @@ const BLOCK_USES: Record<
         if (!(await bar.getByText("1 selected").isVisible()))
             found.push("selecting a row shows no bulk action bar");
         await bar.getByRole("button", { name: "Delete" }).click();
+        // Angular renders the opened confirmation a frame later.
+        await page.waitForTimeout(200);
         const confirm = frame.getByRole("alertdialog");
         if (!(await confirm.isVisible()))
             found.push("the bulk delete asks for no confirmation");
@@ -3322,6 +3354,8 @@ const BLOCK_USES: Record<
         await drawer.waitFor({ state: "visible", timeout: 3000 });
         await drawer.getByLabel("Name").fill("");
         await drawer.getByRole("button", { name: "Save changes" }).click();
+        // Angular renders the messages a frame later.
+        await page.waitForTimeout(200);
         if ((await errorsShown(frame)) !== 1)
             found.push("an empty name shows no error in the drawer");
         await drawer.getByLabel("Name").fill("Grace Brewster Hopper");
@@ -3350,27 +3384,33 @@ const BLOCK_USES: Record<
     },
     "data-02": async (page, frame) => {
         const found: string[] = [];
+        // Angular renders a click a frame later.
+        const settle = () => page.waitForTimeout(150);
         const current = () =>
             frame
                 .locator('[data-slot="breadcrumb-page"]')
                 .textContent()
                 .then((text) => text ?? "");
         await frame.getByRole("treeitem", { name: "Design" }).click();
+        await settle();
         if ((await current()) !== "Design")
             found.push("the tree does not move the breadcrumb");
         await frame
             .getByRole("navigation", { name: "Folder path" })
             .getByRole("link", { name: "My drive" })
             .click();
+        await settle();
         if ((await current()) !== "My drive")
             found.push("the breadcrumb does not go back up");
         await frame.getByRole("button", { name: "Photos" }).click();
+        await settle();
         if ((await current()) !== "Photos")
             found.push("a folder in the list does not open");
         const grid = frame.getByRole("button", { name: "Grid" });
         if (!(await tipShown(page, frame, grid, "Grid view")))
             found.push("the grid view toggle shows no tooltip");
         await grid.click();
+        await settle();
         if ((await grid.getAttribute("aria-pressed")) !== "true")
             found.push("the grid view does not toggle on");
         const chooser = page.waitForEvent("filechooser");
@@ -3384,6 +3424,7 @@ const BLOCK_USES: Record<
         if (!(await toastTitles(frame)).includes("File uploaded"))
             found.push("an upload ends in no toast");
         await frame.getByRole("button", { name: "Notes.txt" }).click();
+        await settle();
         const details = frame.getByRole("complementary", { name: "Details" });
         if (!(await details.getByText("Notes.txt").isVisible()))
             found.push("the details do not show the selected file");
@@ -3415,6 +3456,7 @@ const BLOCK_USES: Record<
         const before = await rule.getAttribute("aria-valuenow");
         await rule.focus();
         await page.keyboard.press("ArrowRight");
+        await settle();
         if ((await rule.getAttribute("aria-valuenow")) === before)
             found.push("the splitter does not resize");
         // On a phone: one pane at a time, with a way back.
@@ -3429,9 +3471,11 @@ const BLOCK_USES: Record<
             found.push("narrow, the folders view does not take the focus");
         await phone.getByRole("treeitem", { name: "Finance" }).click();
         await phone.getByRole("button", { name: "Payroll.xlsx" }).click();
+        await settle();
         if ((await focused()) !== "Details")
             found.push("narrow, a file does not open its details view");
         await phone.getByRole("button", { name: "Finance" }).click();
+        await settle();
         if ((await focused()) !== "Finance")
             found.push("narrow, the details do not lead back to the files");
         return found;
@@ -3470,6 +3514,7 @@ const BLOCK_USES: Record<
         if ((await shownQuery()) === sql)
             found.push("removing a rule does not change the SQL");
         await frame.getByRole("button", { name: "Page 2" }).click();
+        await page.waitForTimeout(200);
         if (!(await frame.getByText(/^Showing 9–16 of/).isVisible()))
             found.push("the result pages do not move");
         await frame.getByRole("tab", { name: "MongoDB" }).click();
@@ -3488,6 +3533,7 @@ const BLOCK_USES: Record<
         await frame.getByRole("button", { name: "Add rule" }).first().click();
         const save = frame.getByRole("button", { name: "Save segment" });
         await save.click();
+        await page.waitForTimeout(200);
         if (
             !(await frame
                 .locator("[data-query-builder-part=rule][data-invalid]")
@@ -3526,6 +3572,7 @@ const BLOCK_USES: Record<
             found.push("a saved segment does not load its rules");
         await frame.getByRole("button", { name: "New" }).click();
         await save.click();
+        await page.waitForTimeout(200);
         if ((await errorsShown(frame)) !== 1)
             found.push("a segment without a name shows no error");
         return found;
@@ -3907,6 +3954,8 @@ const BLOCK_USES: Record<
             const before = await rule.getAttribute("aria-valuenow");
             await rule.focus();
             await page.keyboard.press("ArrowRight");
+            // Angular (zoneless) renders a keypress's change in a macrotask.
+            await page.waitForTimeout(100);
             if ((await rule.getAttribute("aria-valuenow")) === before)
                 found.push(`“${name}” does not resize`);
         }
@@ -3928,6 +3977,7 @@ const BLOCK_USES: Record<
         if ((await settled(3)) !== 3)
             found.push("the Unread tab does not keep the unread messages");
         await messages.first().click();
+        await page.waitForTimeout(200);
         const subject = frame.getByRole("heading", {
             name: "Compiler review on Thursday",
         });
@@ -3937,6 +3987,7 @@ const BLOCK_USES: Record<
             found.push("an opened message stays unread");
         const send = frame.getByRole("button", { name: "Send" });
         await send.click();
+        await page.waitForTimeout(200);
         if ((await errorsShown(frame)) !== 1)
             found.push("an empty reply shows no error");
         await frame.getByLabel("Reply to Grace Hopper").fill("Thursday works.");
@@ -3959,15 +4010,19 @@ const BLOCK_USES: Record<
         const focused = () =>
             phone.evaluate(() => document.activeElement?.textContent ?? "");
         await phone.getByRole("button", { name: /Alan Turing/ }).click();
+        await page.waitForTimeout(200);
         if (!(await focused()).includes("Puzzle for the newsletter"))
             found.push("narrow, a message does not open its own view");
         await phone.getByRole("button", { name: "Inbox" }).click();
+        await page.waitForTimeout(200);
         if ((await focused()) !== "Inbox")
             found.push("narrow, the message does not lead back to the list");
         await phone.getByRole("button", { name: "Mailboxes" }).click();
+        await page.waitForTimeout(200);
         if ((await focused()) !== "Mailboxes")
             found.push("narrow, the mailboxes view does not take the focus");
         await phone.getByRole("button", { name: /^Starred/ }).click();
+        await page.waitForTimeout(200);
         if ((await focused()) !== "Starred")
             found.push("narrow, a mailbox does not lead back to its list");
         return found;
@@ -3993,6 +4048,8 @@ const BLOCK_USES: Record<
         if (!(await box.inputValue()).includes("\n"))
             found.push("Shift+Enter does not start a new line");
         await page.keyboard.press("Enter");
+        // Angular (zoneless) renders a change in a macrotask.
+        await page.waitForTimeout(200);
         const thread = frame.getByRole("list", { name: "Messages" });
         if (!(await thread.getByText("line two").isVisible()))
             found.push("Enter does not send the message");
@@ -4023,6 +4080,7 @@ const BLOCK_USES: Record<
             });
         };
         await attach();
+        await page.waitForTimeout(200);
         const remove = frame.getByRole("button", { name: "Remove Notes.txt" });
         if (!(await remove.isVisible()))
             found.push("an attached file shows no chip");
@@ -4030,6 +4088,7 @@ const BLOCK_USES: Record<
         if (await remove.count()) found.push("a chip is not removed");
         await attach();
         await frame.getByRole("button", { name: "Send" }).click();
+        await page.waitForTimeout(200);
         if (
             !(await thread
                 .getByRole("list", { name: "Attachments" })
@@ -4050,6 +4109,7 @@ const BLOCK_USES: Record<
         await phone
             .getByRole("button", { name: "Back to conversations" })
             .click();
+        await page.waitForTimeout(200);
         if ((await focused()) !== "Conversations")
             found.push("narrow, the thread does not lead back to the list");
         return found;
@@ -4092,6 +4152,9 @@ const BLOCK_USES: Record<
         await name.fill("");
         const save = frame.getByRole("button", { name: "Save profile" });
         await save.click();
+        // Angular (zoneless) renders a click's change in a macrotask: let
+        // the frame catch up before each read that follows one.
+        await page.waitForTimeout(200);
         if ((await errorsShown(frame)) !== 1)
             found.push("an empty name shows no error");
         await name.fill("Ada King");
@@ -4102,11 +4165,13 @@ const BLOCK_USES: Record<
         // Notifications: a switch toggles.
         const digest = frame.getByRole("switch", { name: "Weekly digest" });
         await digest.click();
+        await page.waitForTimeout(200);
         if ((await digest.getAttribute("aria-checked")) !== "true")
             found.push("a notification switch does not toggle");
         // Security: the password is checked, then changed.
         const update = frame.getByRole("button", { name: "Update password" });
         await update.click();
+        await page.waitForTimeout(200);
         if ((await errorsShown(frame)) !== 2)
             found.push("an empty password change shows no errors");
         const [current, next, confirm] = await frame
@@ -4116,6 +4181,7 @@ const BLOCK_USES: Record<
         await next?.fill("Lovelace1815");
         await confirm?.fill("Lovelace1816");
         await update.click();
+        await page.waitForTimeout(200);
         if (!(await frame.getByText("The passwords do not match.").isVisible()))
             found.push("a mismatched confirmation is not reported");
         await confirm?.fill("Lovelace1815");
@@ -4204,6 +4270,9 @@ const BLOCK_USES: Record<
         await dialog.waitFor({ state: "visible" });
         const save = dialog.getByRole("button", { name: "Save card" });
         await save.click();
+        // Angular (zoneless) renders a click's change in a macrotask: let
+        // the frame catch up before each read that follows one.
+        await page.waitForTimeout(200);
         if ((await errorsShown(frame)) !== 3)
             found.push("an empty card shows no error under its fields");
         await dialog.getByLabel("Card number").fill("4111 1111 1111 1111");
@@ -4226,10 +4295,12 @@ const BLOCK_USES: Record<
         const pages = frame.getByRole("navigation", { name: "Invoice pages" });
         const next = pages.getByRole("button", { name: "Go to next page" });
         await next.click();
+        await page.waitForTimeout(200);
         if (!(await frame.getByText("INV-1822").isVisible()))
             found.push("the invoices' next page is not shown");
         await next.click();
         await page.keyboard.press("Enter");
+        await page.waitForTimeout(200);
         if (
             (await pages
                 .getByRole("button", { name: "Page 3" })
@@ -4298,6 +4369,8 @@ const BLOCK_USES: Record<
         await page.waitForTimeout(200);
         const create = frame.getByRole("button", { name: "Create workspace" });
         await create.click();
+        // Angular (zoneless) renders a submit's errors in a macrotask.
+        await page.waitForTimeout(200);
         if (
             !(await frame.getByText("Choose a plan to start with.").isVisible())
         )
@@ -4354,6 +4427,8 @@ const BLOCK_USES: Record<
             found.push("Next does not open the details");
         const confirm = frame.getByRole("button", { name: "Confirm booking" });
         await confirm.click();
+        // Angular (zoneless) renders a submit's errors in a macrotask.
+        await page.waitForTimeout(200);
         if ((await errorsShown(frame)) !== 2)
             found.push("empty details show no error under each field");
         await frame.getByLabel("Name").fill("Ada Lovelace");

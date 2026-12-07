@@ -137,6 +137,39 @@ describe("frameworks", () => {
         expect(PENDING.vue).toEqual([]);
     });
 
+    it("keeps on Angular's pending list only what waits on a Fragiola Primitives release", () => {
+        // Epics E5 (#274) and E7 (#280) ported the rest of the catalog to
+        // Angular, the special components and the blocks included. The date
+        // pickers and Color Picker Popover wait on @fragiola/primitives-angular
+        // with fragiola/primitives#157 (trigger ids), and the blocks that compose
+        // a date picker wait with them; strict parity follows that release.
+        const blocked = [
+            "date-picker",
+            "date-picker-input",
+            "date-range-picker",
+            "date-range-picker-input",
+            "month-picker",
+            "month-range-picker",
+            "year-picker",
+            "year-range-picker",
+            "color-picker-popover",
+        ];
+        const dependsOnBlocked = (
+            name: string,
+            seen = new Set<string>(),
+        ): boolean =>
+            (byName.get(name)?.registryDependencies ?? []).some((dep) => {
+                const local = dep.replace(/^@fragiola\//, "");
+                if (seen.has(local)) return false;
+                seen.add(local);
+                return blocked.includes(local) || dependsOnBlocked(local, seen);
+            });
+        const expected = items
+            .map((item) => item.name)
+            .filter((name) => blocked.includes(name) || dependsOnBlocked(name));
+        expect([...(PENDING.angular ?? [])]).toEqual(expected);
+    });
+
     it("keeps a ported item's type and registryDependencies, and ports what it depends on", () => {
         const problems: string[] = [];
         for (const framework of OTHER_FRAMEWORKS) {

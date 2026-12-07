@@ -29,6 +29,12 @@ import { importSpecifiers, packageOf } from "./base-imports.ts";
 // placeholder), the SFC its file's one default export, and Fragiola
 // Primitives' Vue package refused like React's.
 //
+// Angular holds them the same way: the entry is `<name>.ts`, a `.ts` file
+// that declares a `@Component` a `registry:component` and any other `.ts` a
+// `registry:lib`, targets as Vue's, the entry exporting the one component
+// class named like React's (`Authentication01`), and Fragiola Primitives'
+// Angular package refused.
+//
 // Pure: the test feeds it the registry's items and files, and planted ones.
 // Erasable syntax only (Node type stripping).
 
@@ -45,7 +51,7 @@ export type BlockInput = {
     /** The primitives-backed list (default: bases.ts's). */
     primitivesBacked?: { file: string }[];
     /** The framework whose manifest and files these are (default: React). */
-    framework?: "react" | "vue";
+    framework?: "react" | "vue" | "angular";
 };
 
 /** What a block looks like in each framework: its entry, component files and targets. */
@@ -59,6 +65,11 @@ const SHAPES = {
         component: ".vue",
         target: "components/blocks/",
         primitives: "@fragiola/primitives-vue",
+    },
+    angular: {
+        component: ".ts",
+        target: "components/blocks/",
+        primitives: "@fragiola/primitives-angular",
     },
 } as const;
 
@@ -139,11 +150,21 @@ export function blockProblems({
                 continue;
             }
             const rest = file.path.slice(BLOCKS.length);
-            const types = file.path.endsWith(shape.component)
-                ? ["registry:component"]
-                : file.path.endsWith(".ts")
-                  ? ["registry:lib"]
-                  : ["registry:file"];
+            const types =
+                framework === "angular" && file.path.endsWith(".ts")
+                    ? /@Component\(/.test(
+                          code(
+                              files.get(file.path.slice("registry/".length)) ??
+                                  "",
+                          ),
+                      )
+                        ? ["registry:component"]
+                        : ["registry:lib"]
+                    : file.path.endsWith(shape.component)
+                      ? ["registry:component"]
+                      : file.path.endsWith(".ts")
+                        ? ["registry:lib"]
+                        : ["registry:file"];
             if (!types.includes(file.type)) {
                 problems.push(
                     `${item.name}: ${file.path} is a ${file.type}, not a ${types.join(" or ")}`,
