@@ -6096,6 +6096,216 @@
                     "target": "components/ui/query-builder/index.ts"
                 }
             ]
+        },
+        {
+            "name": "pivot-table",
+            "type": "registry:ui",
+            "title": "Pivot Table",
+            "description": "A headless, accessible pivot table — records grouped down the rows and across the columns, aggregated in every cell, subtotals and grand totals, collapsible groups, filters, a field list whose fields drag between its areas, one tab stop and a roving focus over the table, virtualization and TSV, CSV and JSON exports — from @fragiola/pivot-table-vue, styled by the pivot family. A special component: the package's parts under the same names (Root, Areas, Area, Field, Value, Table, Head, Cols, Rows, Row, Corner, HeaderCell, Body, Cell) and its drag and drop entry's DropIndicator and DragPreview, each wearing its pivot member, plus the layout pieces the package leaves to the app (Frame, Zone, AreaLabel, AreaEmpty, FieldLabel, HeaderLabel); then the controls the package leaves to the app, composed from the registry and wired by its composables: Toggle (Clickable), FieldFilter (Popover, Field, Input, Checkbox) and ValueMenu (Popover, Select). Data Grid's sibling: the same cell padding, line rules and header type, totals bold on soft, the tree's chevron for a group, fields and values as chips in dashed areas that a drag outlines, the ring line where a field would drop. No tokens of its own. PivotTable.Template.Simple renders a whole pivot table from its records and fields. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/chip",
+                "@fragiola/clickable",
+                "@fragiola/field",
+                "@fragiola/input",
+                "@fragiola/checkbox",
+                "@fragiola/popover",
+                "@fragiola/select"
+            ],
+            "dependencies": [
+                "@fragiola/pivot-table-vue@^0.1.1",
+                "@lucide/vue",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/pivot.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/pivot.ts"
+                },
+                {
+                    "path": "registry/ui/pivot-table/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/index.ts"
+                },
+                {
+                    "path": "registry/ui/pivot-table/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/parts.ts"
+                },
+                {
+                    "path": "registry/ui/pivot-table/layout.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/layout.ts"
+                },
+                {
+                    "path": "registry/ui/pivot-table/labels.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/labels.ts"
+                },
+                {
+                    "path": "registry/ui/pivot-table/controls/toggle.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/controls/toggle.ts"
+                },
+                {
+                    "path": "registry/ui/pivot-table/controls/field-filter.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/controls/field-filter.ts"
+                },
+                {
+                    "path": "registry/ui/pivot-table/controls/value-menu.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/controls/value-menu.ts"
+                },
+                {
+                    "path": "registry/ui/pivot-table/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/pivot-table/controls/pivot-table-field-filter.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/controls/pivot-table-field-filter.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/controls/pivot-table-group-toggle.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/controls/pivot-table-group-toggle.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/controls/pivot-table-toggle.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/controls/pivot-table-toggle.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/controls/pivot-table-value-menu.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/controls/pivot-table-value-menu.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/pivot-table-area-empty.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/pivot-table-area-empty.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/pivot-table-area-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/pivot-table-area-label.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/pivot-table-area.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/pivot-table-area.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/pivot-table-areas.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/pivot-table-areas.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/pivot-table-body.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/pivot-table-body.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/pivot-table-cell.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/pivot-table-cell.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/pivot-table-corner.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/pivot-table-corner.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/pivot-table-drag-preview.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/pivot-table-drag-preview.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/pivot-table-drop-indicator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/pivot-table-drop-indicator.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/pivot-table-field-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/pivot-table-field-label.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/pivot-table-field.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/pivot-table-field.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/pivot-table-frame.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/pivot-table-frame.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/pivot-table-head.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/pivot-table-head.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/pivot-table-header-cell.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/pivot-table-header-cell.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/pivot-table-header-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/pivot-table-header-label.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/pivot-table-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/pivot-table-root.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/pivot-table-row.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/pivot-table-row.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/pivot-table-table.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/pivot-table-table.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/pivot-table-value.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/pivot-table-value.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/pivot-table-zone.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/pivot-table-zone.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/templates/pivot-table-simple-cell.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/templates/pivot-table-simple-cell.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/templates/pivot-table-simple-header.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/templates/pivot-table-simple-header.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/templates/pivot-table-simple-row.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/templates/pivot-table-simple-row.vue"
+                },
+                {
+                    "path": "registry/ui/pivot-table/templates/pivot-table-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/pivot-table/templates/pivot-table-template-simple.vue"
+                }
+            ]
         }
     ]
 }
