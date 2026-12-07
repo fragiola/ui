@@ -2458,6 +2458,95 @@
                     "target": "components/blocks/communication-02/data.ts"
                 }
             ]
+        },
+        {
+            "name": "settings-01",
+            "type": "registry:block",
+            "title": "Settings 01",
+            "description": "Account settings: a section nav beside the sections it scrolls to (profile with an avatar upload and a validated form, notification switches, security with a password change, two-factor authentication through a setup key to copy and an OTP step, the sessions to revoke, and a danger zone behind a typed confirmation). Every change ends in a toast. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/alert-dialog",
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/clipboard",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/file-upload",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/menu",
+                "@fragiola/otp-field",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/password-input",
+                "@fragiola/separator",
+                "@fragiola/spinner",
+                "@fragiola/switch",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/blocks/settings-01/settings-01.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/settings-01.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/danger-section.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/danger-section.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/notifications-section.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/notifications-section.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/password-card.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/password-card.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/profile-section.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/profile-section.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/section-nav.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/section-nav.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/security-section.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/security-section.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/sessions-card.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/sessions-card.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/settings-section.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/settings-section.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/two-factor-card.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/two-factor-card.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/settings-01/data.ts"
+                }
+            ]
         }
     ]
 }
