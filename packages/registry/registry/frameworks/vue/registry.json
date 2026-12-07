@@ -4962,6 +4962,100 @@
                     "target": "components/blocks/communication-02/data.ts"
                 }
             ]
+        },
+        {
+            "name": "settings-01",
+            "type": "registry:block",
+            "title": "Settings 01",
+            "description": "Account settings: a section nav beside the sections it scrolls to (profile with an avatar upload and a validated form, notification switches, security with a password change, two-factor authentication through a setup key to copy and an OTP step, the sessions to revoke, and a danger zone behind a typed confirmation). Every change ends in a toast. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/alert-dialog",
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/clipboard",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/file-upload",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/menu",
+                "@fragiola/otp-field",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/password-input",
+                "@fragiola/separator",
+                "@fragiola/spinner",
+                "@fragiola/switch",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/blocks/settings-01/settings-01.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/settings-01.vue"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/danger-section.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/danger-section.vue"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/notifications-section.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/notifications-section.vue"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/password-card.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/password-card.vue"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/profile-section.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/profile-section.vue"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/section-nav.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/section-nav.vue"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/sections.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/settings-01/components/sections.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/security-section.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/security-section.vue"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/sessions-card.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/sessions-card.vue"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/settings-section.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/settings-section.vue"
+                },
+                {
+                    "path": "registry/blocks/settings-01/components/two-factor-card.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-01/components/two-factor-card.vue"
+                },
+                {
+                    "path": "registry/blocks/settings-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/settings-01/data.ts"
+                }
+            ]
         }
     ]
 }
