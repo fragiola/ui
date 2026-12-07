@@ -530,6 +530,82 @@
             ]
         },
         {
+            "name": "drawer",
+            "type": "registry:ui",
+            "title": "Drawer",
+            "description": "An edge-anchored layer with real swipe and snap-point support, built on Base UI's Drawer primitive. Consumes the layer family directly (panel, header, body, footer, title, description) but is not built from createLayerParts — it has its own Viewport, Handle and a transform-based positioning model. The inline edges invert under RTL. This is why sheet does not exist: an edge-anchored dialog and a drawer are the same component.",
+            "registryDependencies": [
+                "@fragiola/layer",
+                "@fragiola/text",
+                "@fragiola/clickable",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/drawer.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/drawer.ts"
+                }
+            ]
+        },
+        {
+            "name": "tooltip",
+            "type": "registry:ui",
+            "title": "Tooltip",
+            "description": "A transient text label that appears on hover or focus. Composes popup.tooltip — a new member of the popup family, not a variant of popup.content. Inverted palette (accent as background, base as text), no border, no shadow, compact padding, fade-only animation. Provider coordinates delay between siblings.",
+            "registryDependencies": [
+                "@fragiola/popup",
+                "@fragiola/cn",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/tooltip.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/tooltip.ts"
+                }
+            ]
+        },
+        {
+            "name": "popover",
+            "type": "registry:ui",
+            "title": "Popover",
+            "description": "A floating surface positioned against a trigger. Composes popup.content (the same floating box dropdown-menu uses) and adds Title, Description and Close through render. Title renders Text.Heading as=\"h2\"; Description renders Text.Paragraph. The close affordance is Clickable.Button variant=\"icon\" positioned with logical properties.",
+            "registryDependencies": [
+                "@fragiola/popup",
+                "@fragiola/text",
+                "@fragiola/clickable",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/popover.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/popover.ts"
+                }
+            ]
+        },
+        {
+            "name": "hover-card",
+            "type": "registry:ui",
+            "title": "Hover Card",
+            "description": "A preview of what is behind a link, shown while the link is hovered or keyboard-focused (Base UI's Preview Card): not modal, never takes the focus, stays open while hovered. Composes popup.content with a card's width and padding; delay and closeDelay are the Root's on every base.",
+            "registryDependencies": [
+                "@fragiola/popup",
+                "@fragiola/cn",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/hover-card.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/hover-card.ts"
+                }
+            ]
+        },
+        {
             "name": "badge",
             "type": "registry:ui",
             "title": "Badge",
