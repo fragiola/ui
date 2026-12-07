@@ -551,6 +551,25 @@
             ]
         },
         {
+            "name": "breadcrumb",
+            "type": "registry:ui",
+            "title": "Breadcrumb",
+            "description": "A navigation trail. Uses a semantic nav with an ordered list. The last item is the current page (aria-current), not a link. Separators are chevrons on the inline axis, RTL-aware. No variants — visual differences (separator type, truncation) are composition. Breadcrumb.Ellipsis for collapsed items.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/breadcrumb.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/breadcrumb.ts"
+                }
+            ]
+        },
+        {
             "name": "link",
             "type": "registry:ui",
             "title": "Link",
@@ -659,6 +678,26 @@
             ]
         },
         {
+            "name": "pagination",
+            "type": "registry:ui",
+            "title": "Pagination",
+            "description": "A strip of links where one is the current page. Every clickable part is Clickable — Link for pages, Previous/Next as Clickable.Link with an icon. No button style in this file. Every page is a ghost link; the current one carries aria-current=page and takes the foundation's current member through it, never a colour of its own. Previous/next chevrons invert under RTL via rtl:rotate-180. Ships no page-computation logic.",
+            "registryDependencies": [
+                "@fragiola/clickable",
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/pagination.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/pagination.ts"
+                }
+            ]
+        },
+        {
             "name": "steps",
             "type": "registry:ui",
             "title": "Steps",
@@ -675,6 +714,24 @@
                     "path": "registry/ui/steps.ts",
                     "type": "registry:ui",
                     "target": "components/ui/steps.ts"
+                }
+            ]
+        },
+        {
+            "name": "avatar",
+            "type": "registry:ui",
+            "title": "Avatar",
+            "description": "A profile picture with a fallback. Uses Base UI primitive for the loading-status state machine. No family — just palette roles and layout. Size is controlled by the consumer via className (default size-10).",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/avatar.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/avatar.ts"
                 }
             ]
         },
