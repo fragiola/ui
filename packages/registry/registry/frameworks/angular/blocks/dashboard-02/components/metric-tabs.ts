@@ -16,11 +16,13 @@ import { TABS } from "#/ui/tabs";
     imports: [Chart],
     host: { class: "flex flex-col gap-2 pt-4" },
     template: `
-        <div fuiChart class="palette-blue h-64" [option]="option()" [categories]="week"></div>
-        <figcaption class="text-xs text-palette-accent/85">{{ metric().caption }}</figcaption>
+        <div fuiChart [class]="chart" [option]="option()" [categories]="week"></div>
+        <figcaption [class]="caption">{{ metric().caption }}</figcaption>
     `,
 })
 class MetricChart {
+    protected readonly chart = "palette-blue h-64";
+    protected readonly caption = "text-xs text-palette-accent/85";
     readonly metric = input.required<Metric>();
     protected readonly week = WEEK;
     protected readonly option = computed<EChartsOption>(() => {

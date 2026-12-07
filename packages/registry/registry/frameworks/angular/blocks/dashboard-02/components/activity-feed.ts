@@ -19,17 +19,17 @@ const FIRST = 4;
             <p fuiCardDescription>Deploys, alerts and changes.</p>
         </div>
         <div fuiCardContent>
-            <ol class="flex flex-col gap-4">
+            <ol [class]="list">
                 @for (event of shown(); track event.id) {
-                    <li class="flex items-start gap-3">
-                        <span fuiAvatarRoot class="size-8">
+                    <li [class]="item">
+                        <span fuiAvatarRoot [class]="avatar">
                             <span fuiAvatarFallback>{{ event.initials }}</span>
                         </span>
-                        <p class="flex min-w-0 flex-col gap-0.5">
+                        <p [class]="text">
                             <span>
-                                <span class="font-medium">{{ event.who }}</span>{{ " " }}<span class="text-palette-accent/85">{{ event.what }}</span>
+                                <span [class]="who">{{ event.who }}</span>{{ " " }}<span [class]="what">{{ event.what }}</span>
                             </span>
-                            <span class="text-xs text-palette-accent/85">{{ event.when }}</span>
+                            <span [class]="when">{{ event.when }}</span>
                         </p>
                     </li>
                 }
@@ -49,6 +49,13 @@ const FIRST = 4;
     `,
 })
 export class ActivityFeed {
+    protected readonly list = "flex flex-col gap-4";
+    protected readonly item = "flex items-start gap-3";
+    protected readonly avatar = "size-8";
+    protected readonly text = "flex min-w-0 flex-col gap-0.5";
+    protected readonly who = "font-medium";
+    protected readonly what = "text-palette-accent/85";
+    protected readonly when = "text-xs text-palette-accent/85";
     protected readonly all = signal(false);
     protected readonly total = ACTIVITY.length;
     protected readonly first = FIRST;

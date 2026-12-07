@@ -36,21 +36,21 @@ type ClassValue = Parameters<typeof cn>[number];
     ],
     host: { "[class]": "classes()" },
     template: `
-        <main class="mx-auto flex w-full max-w-7xl flex-col gap-4 p-4 @3xl:p-6">
-            <div class="flex flex-wrap items-end justify-between gap-2">
-                <div class="flex flex-col gap-1">
+        <main [class]="main">
+            <div [class]="header">
+                <div [class]="heading">
                     <h1 fuiTextHeading>Operations</h1>
-                    <p class="text-sm text-palette-accent/85">
+                    <p [class]="lead">
                         The platform, the sprint and the team, this week.
                     </p>
                 </div>
-                <span fuiBadge class="palette-green">All systems operational</span>
+                <span fuiBadge [class]="status">All systems operational</span>
             </div>
-            <div class="grid gap-4 @3xl:grid-cols-2 [&>*]:min-w-0">
+            <div [class]="pair">
                 <div fuiServiceLoad></div>
                 <div fuiSprintGoals></div>
             </div>
-            <div class="grid gap-4 @5xl:grid-cols-[2fr_1fr] [&>*]:min-w-0">
+            <div [class]="split">
                 <div fuiMetricTabs></div>
                 <div fuiActivityFeed></div>
             </div>
@@ -59,6 +59,16 @@ type ClassValue = Parameters<typeof cn>[number];
     `,
 })
 export class Dashboard02 {
+    protected readonly main =
+        "mx-auto flex w-full max-w-7xl flex-col gap-4 p-4 @3xl:p-6";
+    protected readonly header =
+        "flex flex-wrap items-end justify-between gap-2";
+    protected readonly heading = "flex flex-col gap-1";
+    protected readonly lead = "text-sm text-palette-accent/85";
+    protected readonly status = "palette-green";
+    protected readonly pair = "grid gap-4 @3xl:grid-cols-2 [&>*]:min-w-0";
+    protected readonly split =
+        "grid gap-4 @5xl:grid-cols-[2fr_1fr] [&>*]:min-w-0";
     readonly userClass = input<ClassValue>("", { alias: "class" });
     protected readonly classes = computed(() =>
         cn(

@@ -17,7 +17,7 @@ import { PROGRESS } from "#/ui/progress";
             <h2 fuiCardTitle>Service load</h2>
             <p fuiCardDescription>Across every region, now.</p>
         </div>
-        <div fuiCardContent class="flex flex-col gap-4">
+        <div fuiCardContent [class]="content">
             @for (meter of load; track meter.label) {
                 <div fuiMeterRoot [value]="meter.value">
                     <span fuiMeterLabel>{{ meter.label }}</span>
@@ -29,6 +29,7 @@ import { PROGRESS } from "#/ui/progress";
     `,
 })
 export class ServiceLoad {
+    protected readonly content = "flex flex-col gap-4";
     protected readonly load = LOAD;
 }
 
@@ -41,12 +42,12 @@ export class ServiceLoad {
             <h2 fuiCardTitle>Sprint goals</h2>
             <p fuiCardDescription>Sprint 24 ends on Friday.</p>
         </div>
-        <div fuiCardContent class="flex flex-col gap-4">
+        <div fuiCardContent [class]="content">
             @for (goal of goals; track goal.label) {
                 <div fuiProgressRoot [value]="goal.done" [max]="goal.total">
-                    <div class="flex items-center justify-between gap-2">
+                    <div [class]="row">
                         <label fuiProgressLabel>{{ goal.label }}</label>
-                        <span class="text-sm tabular-nums text-palette-accent/85">{{ goal.done }} of {{ goal.total }}</span>
+                        <span [class]="count">{{ goal.done }} of {{ goal.total }}</span>
                     </div>
                     <div fuiProgressTrack><div fuiProgressIndicator></div></div>
                 </div>
@@ -55,5 +56,8 @@ export class ServiceLoad {
     `,
 })
 export class SprintGoals {
+    protected readonly content = "flex flex-col gap-4";
+    protected readonly row = "flex items-center justify-between gap-2";
+    protected readonly count = "text-sm tabular-nums text-palette-accent/85";
     protected readonly goals = GOALS;
 }
