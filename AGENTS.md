@@ -314,6 +314,8 @@ both are now spread over jobs:
   count changes the `shard:` list and the `/5` together; raise it when the slowest shard passes
   about 4 min (a shard costs ~30–45 s of container start and install). Never run several pages
   at once in one shard: the checks measure timing and layout.
+- **Frameworks** is a matrix of framework × shard the same way (`check:embeds --shard n/4`, Epic
+  #280: one job per framework took ~15 min once the specials and blocks were ported).
 - **Registry smoke** is one job per base (`pnpm registry:smoke --base <base>`), the four
   scaffolds installed at once.
 - The Playwright jobs run in `mcr.microsoft.com/playwright:v<version>-noble` (`--user 1001`),

@@ -15,7 +15,10 @@
 #   Frameworks        The registry's other frameworks (packages/registry/frameworks.ts: Vue,
 #                     Angular), on Fragiola Primitives only: each one's embed app
 #                     (examples/<framework>) builds and `check:embeds` runs every example it has,
-#                     in the same Playwright image. Its typecheck (vue-tsc, ngc) runs in Checks.
+#                     in the same Playwright image, as a matrix of framework × shard like Bases'
+#                     (`--shard n/4`): once Epics #277 and #280 ported the special components and
+#                     the blocks, one job per framework took ~15 min or more. Its typecheck
+#                     (vue-tsc, ngc) runs in Checks.
 #   Registry smoke    one job per base: `pnpm registry:smoke --base <base>` installs every item
 #                     with the real shadcn CLI, offline, into its four scaffolds (Next and Vite,
 #                     with and without src/) at once. Vue's job (`--framework vue`) installs every
@@ -155,7 +158,7 @@ jobs:
       - run: pnpm --filter examples-react check:embeds --shard ${{ matrix.shard }}/5
 
   frameworks:
-    name: Frameworks (${{ matrix.framework }})
+    name: Frameworks (${{ matrix.framework }} ${{ matrix.shard }}/4)
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
     container:
@@ -165,6 +168,7 @@ jobs:
       fail-fast: false
       matrix:
         framework: [vue, angular]
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
 
@@ -179,8 +183,8 @@ jobs:
 
       - run: pnpm --filter examples-${{ matrix.framework }} build
 
-      # Every example this framework has, in a real iframe.
-      - run: pnpm --filter examples-${{ matrix.framework }} check:embeds
+      # Every example this framework has, in a real iframe: this job's quarter of them.
+      - run: pnpm --filter examples-${{ matrix.framework }} check:embeds --shard ${{ matrix.shard }}/4
 
   site-export:
     name: Site export
