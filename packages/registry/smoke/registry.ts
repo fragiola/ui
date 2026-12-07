@@ -20,6 +20,7 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 import { BASES, type Base, baseOutputDir } from "../bases.ts";
 import { splitDependency } from "../scripts/dependencies.ts";
+import { smokeAngular } from "./angular.ts";
 import { smokeVue } from "./vue.ts";
 
 const PACKAGE = path.resolve(import.meta.dirname, "..");
@@ -27,7 +28,9 @@ const BUILT_R = path.join(PACKAGE, "dist", "r");
 const SHADCN_BIN = path.join(PACKAGE, "node_modules", ".bin", "shadcn");
 // `--keep` leaves the projects in place; `--base <name>` installs that base
 // only (CI runs one job per base), every base without it; `--framework vue`
-// installs the Vue registry with shadcn-vue instead (smoke/vue.ts). pnpm passes the
+// installs the Vue registry with shadcn-vue instead (smoke/vue.ts),
+// `--framework angular` the Angular registry with `fragiola add`
+// (smoke/angular.ts). pnpm passes the
 // `--` of `pnpm registry:smoke -- --keep` through: it is not an argument.
 const { values: options } = parseArgs({
     args: process.argv.slice(2).filter((arg) => arg !== "--"),
@@ -490,12 +493,15 @@ async function install(
 
 async function main() {
     if (options.framework && options.framework !== "react") {
-        if (options.framework !== "vue") {
+        const smoke = { vue: smokeVue, angular: smokeAngular }[
+            options.framework
+        ];
+        if (!smoke) {
             throw new Error(
-                `--framework ${options.framework}: the smoke installs React (shadcn) and Vue (shadcn-vue); Angular has no shadcn CLI`,
+                `--framework ${options.framework}: the smoke installs React (shadcn), Vue (shadcn-vue) and Angular (fragiola add)`,
             );
         }
-        const ok = await smokeVue(KEEP);
+        const ok = await smoke(KEEP);
         console.log(
             ok
                 ? "\nRegistry smoke test passed."
