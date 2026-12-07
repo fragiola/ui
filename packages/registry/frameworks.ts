@@ -231,6 +231,23 @@ export const IDIOMS: FrameworkIdiom[] = [
     },
     {
         framework: "angular",
+        item: "rating",
+        omits: ["Rating"],
+        adds: [
+            "RATING",
+            "RATING[RatingRoot]",
+            "RATING[RatingItem]",
+            "RATING[RatingHiddenInput]",
+            "RATING[RatingTemplateSimple]",
+            "RatingRoot",
+            "RatingItem",
+            "RatingHiddenInput",
+            "RatingTemplateSimple",
+        ],
+        reason: "React's Rating object nests a namespace (`Rating.Template.Simple`), so the parity check reads it as a plain object, not a namespace of parts. Angular has no nested arrays of directives: the parts are classes (RatingRoot, RatingItem, RatingHiddenInput) and the template is RatingTemplateSimple (`[fuiRatingTemplateSimple]`), all in the RATING array, React's namespace in Angular's idiom.",
+    },
+    {
+        framework: "angular",
         item: "base",
         adds: ["TemplatePart"],
         reason: "A Content or a Portal is a directive on the consumer's <ng-template>, so its children are created when the primitive opens, as React mounts them: TemplatePart is that part's base, which creates the component rendering its markup (portal, positioner, popup) in the template's place, with the part's injector.",

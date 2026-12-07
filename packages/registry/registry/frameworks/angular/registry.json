@@ -368,6 +368,25 @@
             ]
         },
         {
+            "name": "handle",
+            "type": "registry:lib",
+            "title": "handle family",
+            "description": "The resize handle Splitter, Dockable and Grid Layout share: the target a pointer grabs (cursors, stacking, a ring rule on hover, drag and focus) and its mark, drawn by the data-handle axis (line, grip, dots, ide: a 1px seam with no gap and no mark, brightening on hover, a 3px ring bar while dragged). Zero variants.",
+            "registryDependencies": [
+                "@fragiola/theme"
+            ],
+            "dependencies": [
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/handle.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/handle.ts"
+                }
+            ]
+        },
+        {
             "name": "popup",
             "type": "registry:lib",
             "title": "popup family",
@@ -500,6 +519,83 @@
                     "path": "registry/atoms/fields/templates/simple.ts",
                     "type": "registry:ui",
                     "target": "components/atoms/fields/templates/simple.ts"
+                }
+            ]
+        },
+        {
+            "name": "choice",
+            "type": "registry:lib",
+            "title": "choice family",
+            "description": "The checkable controls family. Zero variants. Shared by Checkbox, Radio and Switch: mark (box or circle), indicator, track and thumb (the switch), label, description. Composes the foundation: a control box unchecked, filled with ring when checked.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/foundation"
+            ],
+            "dependencies": [
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/choice.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/choice.ts"
+                }
+            ]
+        },
+        {
+            "name": "checkbox",
+            "type": "registry:ui",
+            "title": "Checkbox",
+            "description": "A checkable box. Uses the choice family's root (the box) and indicator (the check icon). Base UI's Checkbox provides checked/unchecked/indeterminate states, keyboard and aria.",
+            "registryDependencies": [
+                "@fragiola/choice",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "dependencies": [
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/checkbox.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/checkbox.ts"
+                }
+            ]
+        },
+        {
+            "name": "radio",
+            "type": "registry:ui",
+            "title": "Radio + RadioGroup",
+            "description": "A checkable circle. Uses the choice family's root (the circle, rounded-full) and indicator (a filled dot). RadioGroup provides the group behaviour and keyboard navigation.",
+            "registryDependencies": [
+                "@fragiola/choice",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/radio.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/radio.ts"
+                }
+            ]
+        },
+        {
+            "name": "switch",
+            "type": "registry:ui",
+            "title": "Switch",
+            "description": "A toggle. Uses the choice family's root (the track, w-9 h-5 rounded-full) and control (the thumb that slides). data-checked fills the track with palette-base.",
+            "registryDependencies": [
+                "@fragiola/choice",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/switch.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/switch.ts"
                 }
             ]
         },
@@ -710,6 +806,28 @@
             ]
         },
         {
+            "name": "slider",
+            "type": "registry:ui",
+            "title": "Slider",
+            "description": "A field control — the thesis test of the control/body rule for a non-text control. Carries no border, background, height, focus ring or invalid state of its own; all of that arrives from field.row. The Control carries the field-control marker so the row's outline fires on focus. The thumb's own focus ring uses palette-ring. Range sliders work with the same component. Uses the track family (rail + fill). Installing after progress writes exactly one file.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/track",
+                "@fragiola/text",
+                "@fragiola/field",
+                "@fragiola/foundation",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/slider.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/slider.ts"
+                }
+            ]
+        },
+        {
             "name": "tabs",
             "type": "registry:ui",
             "title": "Tabs",
@@ -725,6 +843,165 @@
                     "path": "registry/ui/tabs.ts",
                     "type": "registry:ui",
                     "target": "components/ui/tabs.ts"
+                }
+            ]
+        },
+        {
+            "name": "segmented-control",
+            "type": "registry:ui",
+            "title": "Segmented Control",
+            "description": "One value of a few, side by side, with a mark that slides to the checked segment: a radio group (APG) whose arrows move and check, RTL included. Primitives-backed: Base UI has no segmented control, so one shared file wraps Fragiola Primitives' on every base. The root is the foundation's control box, the checked segment is current (soft, contrast, font-medium) and the sliding fill is the same current fill. No variants; colour is the palette in scope.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/segmented-control.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/segmented-control.ts"
+                }
+            ]
+        },
+        {
+            "name": "toggle",
+            "type": "registry:ui",
+            "title": "Toggle",
+            "description": "A two-state button (aria-pressed). A Clickable (ghost by default, outline or icon; size and shape) whose pressed state is the foundation's current mark — soft, contrast text, font-medium — read from aria-pressed by the current variant. No colour variant: colour is the palette class. Inside a ToggleGroup it joins the group's value.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/base"
+            ],
+            "dependencies": [
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/toggle.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/toggle.ts"
+                }
+            ]
+        },
+        {
+            "name": "toggle-group",
+            "type": "registry:ui",
+            "title": "Toggle Group",
+            "description": "Toggles sharing one value — one pressed at most, or several with multiple — with one tab stop and the arrows between them (roving focus, RTL included). The group draws nothing: its items are Toggle, a gap apart.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/toggle",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/toggle-group.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/toggle-group.ts"
+                }
+            ]
+        },
+        {
+            "name": "toolbar",
+            "type": "registry:ui",
+            "title": "Toolbar",
+            "description": "A row or column of controls with one tab stop: buttons, toggles, links, inputs, groups and separators, the arrows moving between them (the APG toolbar, RTL included). The root is the foundation's panel; buttons and links are small ghost Clickables; Toolbar.Toggle is a small Toggle that is one of the toolbar's items on both bases (alone or in a ToggleGroup); the input is a bare field control; the separator a line rule. No family of its own.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/toggle",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/toolbar.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/toolbar.ts"
+                }
+            ]
+        },
+        {
+            "name": "checkbox-group",
+            "type": "registry:ui",
+            "title": "Checkbox Group",
+            "description": "Checkboxes sharing one value, the list of the checked ones. With allValues, a parent Checkbox checks or clears them all and shows the mixed mark while some are checked. The group draws nothing: a column of Checkboxes in Field.ChoiceRoot.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/checkbox",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/checkbox-group.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/checkbox-group.ts"
+                }
+            ]
+        },
+        {
+            "name": "fieldset",
+            "type": "registry:ui",
+            "title": "Fieldset",
+            "description": "A group of fields under one name: a native fieldset named by its Legend, disabling every field inside when disabled. The legend is a label (field.label); the root draws no box, only a column of fields.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/fieldset.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/fieldset.ts"
+                }
+            ]
+        },
+        {
+            "name": "form",
+            "type": "registry:ui",
+            "title": "Form",
+            "description": "A native form its Fields validate together: validationMode for every Field, and errors (a server's answer, by Field name) shown on those Fields until their value changes. The Fields show them — data-invalid applies palette-danger by inheritance and Field.Error the message — the form only lays them out.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/form.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/form.ts"
+                }
+            ]
+        },
+        {
+            "name": "rating",
+            "type": "registry:ui",
+            "title": "Rating",
+            "description": "A score chosen among stars, the APG's rating radio group: one tab stop, the arrows (swapped in RTL), Home and End move the value; a mouse previews the value under it, a press chooses it; allowHalf steps by halves, allowClear clears on a second press, readOnly shows a score that stays focusable; the hidden input submits it. Primitives-backed: Base UI has no rating, so one shared file wraps Fragiola Primitives' on every base. A filled star is ring (on), an empty one line, a half star both; the colour is the palette in scope. Rating.Template.Simple names each star by its score.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": [
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/rating.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/rating.ts"
                 }
             ]
         },
