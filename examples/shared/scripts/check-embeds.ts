@@ -2876,6 +2876,9 @@ const BLOCK_USES: Record<
         if ((await frame.locator("[_echarts_instance_] svg").count()) < 1)
             found.push("the chart is not drawn");
         await frame.getByRole("button", { name: /Show all/ }).click();
+        // Angular (zoneless) renders a click's change in a macrotask, later
+        // still while a chart animates: let the frame catch up.
+        await page.waitForTimeout(200);
         if (
             (await frame
                 .getByRole("listitem")
@@ -2894,6 +2897,7 @@ const BLOCK_USES: Record<
         if (filled < 1) found.push("the sprint's progress bars are empty");
         const team = frame.getByRole("navigation", { name: "Team pages" });
         await team.getByRole("button", { name: "Page 2" }).click();
+        await page.waitForTimeout(200);
         const cell = (name: string) =>
             frame.getByRole("cell", { name, exact: true }).count();
         if (!(await cell("RP Radia Perlman")))
