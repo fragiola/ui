@@ -3481,6 +3481,7 @@ const BLOCK_USES: Record<
         if ((await shownQuery()) === sql)
             found.push("removing a rule does not change the SQL");
         await frame.getByRole("button", { name: "Page 2" }).click();
+        await page.waitForTimeout(200);
         if (!(await frame.getByText(/^Showing 9–16 of/).isVisible()))
             found.push("the result pages do not move");
         await frame.getByRole("tab", { name: "MongoDB" }).click();
@@ -3499,6 +3500,7 @@ const BLOCK_USES: Record<
         await frame.getByRole("button", { name: "Add rule" }).first().click();
         const save = frame.getByRole("button", { name: "Save segment" });
         await save.click();
+        await page.waitForTimeout(200);
         if (
             !(await frame
                 .locator("[data-query-builder-part=rule][data-invalid]")
@@ -3537,6 +3539,7 @@ const BLOCK_USES: Record<
             found.push("a saved segment does not load its rules");
         await frame.getByRole("button", { name: "New" }).click();
         await save.click();
+        await page.waitForTimeout(200);
         if ((await errorsShown(frame)) !== 1)
             found.push("a segment without a name shows no error");
         return found;
