@@ -208,6 +208,20 @@ const DAY_CALENDAR_MEMBERS = [
     "TemplateSimple",
 ];
 
+/** The members of a month or year calendar's namespace (MonthCalendar, YearCalendar and their ranges). */
+const MONTH_CALENDAR_MEMBERS = [
+    "Root",
+    "Header",
+    "Heading",
+    "PrevButton",
+    "NextButton",
+    "Grid",
+    "GridBody",
+    "Row",
+    "Cell",
+    "TemplateSimple",
+];
+
 /**
  * An Angular item whose one React export is a namespace the guard reads as
  * a plain value (SPREAD_NAMESPACE): React's name left out, the array and
@@ -372,5 +386,43 @@ export const IDIOMS: FrameworkIdiom[] = [
         "multiple-calendar",
         "MultipleCalendar",
         DAY_CALENDAR_MEMBERS,
+    ),
+    {
+        framework: "angular",
+        item: "month-calendar",
+        omits: [
+            "MonthCalendar",
+            ...reactHelpers("monthCalendarParts", ["create"]),
+        ],
+        adds: [
+            ...angularNamespace(
+                "MONTH_CALENDAR",
+                MONTH_CALENDAR_MEMBERS.map(
+                    (member) => `MonthCalendar${member}`,
+                ),
+            ),
+            "MONTH_CALENDAR_INPUTS",
+            "MONTH_CALENDAR_PRIMITIVES",
+            "MonthCalendarHeadingPart",
+            "MonthCalendarPrevButtonPart",
+            "MonthCalendarNextButtonPart",
+            "MonthCalendarGridPart",
+            "MonthCalendarGridBodyPart",
+            "MonthCalendarRowPart",
+            "MonthCalendarCellPart",
+            "monthCalendarTemplates",
+        ],
+        reason: `${SPREAD_NAMESPACE} ${PARTS_FACTORY} The page buttons' names (React's \`page\`) are each namespace's \`label\`.`,
+    },
+    spreadNamespace("year-calendar", "YearCalendar", MONTH_CALENDAR_MEMBERS),
+    spreadNamespace(
+        "month-range-calendar",
+        "MonthRangeCalendar",
+        MONTH_CALENDAR_MEMBERS,
+    ),
+    spreadNamespace(
+        "year-range-calendar",
+        "YearRangeCalendar",
+        MONTH_CALENDAR_MEMBERS,
     ),
 ];

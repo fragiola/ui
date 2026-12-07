@@ -627,6 +627,78 @@
             ]
         },
         {
+            "name": "month-calendar",
+            "type": "registry:ui",
+            "title": "Month Calendar",
+            "description": "One month in a page of the 12 months of a year: arrows by a month, Up and Down by a row (columns), Page Up and Down by a year. Primitives-backed: one shared file on every base. Its cells are the Calendar's (the same box, states and range band), wider.",
+            "registryDependencies": [
+                "@fragiola/calendar",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/month-calendar.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/month-calendar.ts"
+                }
+            ]
+        },
+        {
+            "name": "year-calendar",
+            "type": "registry:ui",
+            "title": "Year Calendar",
+            "description": "One year in a page of 12, a page starting at a multiple of 12. Primitives-backed: one shared file on every base, with the Month Calendar's parts.",
+            "registryDependencies": [
+                "@fragiola/calendar",
+                "@fragiola/month-calendar",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/year-calendar.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/year-calendar.ts"
+                }
+            ]
+        },
+        {
+            "name": "month-range-calendar",
+            "type": "registry:ui",
+            "title": "Month Range Calendar",
+            "description": "A range of months: two choices, the months between previewed. Primitives-backed: one shared file on every base, with the Month Calendar's parts; the ends checked, the months between the Calendar's band.",
+            "registryDependencies": [
+                "@fragiola/calendar",
+                "@fragiola/month-calendar",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/month-range-calendar.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/month-range-calendar.ts"
+                }
+            ]
+        },
+        {
+            "name": "year-range-calendar",
+            "type": "registry:ui",
+            "title": "Year Range Calendar",
+            "description": "A range of years: two choices, the years between previewed. Primitives-backed: one shared file on every base, with the Month Calendar's parts; the ends checked, the years between the Calendar's band.",
+            "registryDependencies": [
+                "@fragiola/calendar",
+                "@fragiola/month-calendar",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/year-range-calendar.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/year-range-calendar.ts"
+                }
+            ]
+        },
+        {
             "name": "skeleton",
             "type": "registry:ui",
             "title": "Skeleton",
