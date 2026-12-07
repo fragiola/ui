@@ -21,7 +21,7 @@ type ClassValue = Parameters<typeof cn>[number];
 
 /** The loader circle's shapes: Lucide's icon node, its paths. */
 const PATHS = LucideLoaderCircle.icon.node.flatMap(([tag, attributes]) =>
-    tag === "path" ? [String(attributes.d)] : [],
+    tag === "path" ? [String(attributes["d"])] : [],
 );
 
 @Component({

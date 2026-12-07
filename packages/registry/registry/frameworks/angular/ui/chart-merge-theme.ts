@@ -51,7 +51,7 @@ export function mergeTheme(
         Array.isArray(rawSeries) ? rawSeries : rawSeries ? [rawSeries] : []
     ) as Loose[];
     const series = seriesList.map((s, i) =>
-        s.color || s.type === "pie" || s.colorBy === "data"
+        s["color"] || s["type"] === "pie" || s["colorBy"] === "data"
             ? s
             : { ...s, color: categorical[i % categorical.length] },
     );
@@ -89,7 +89,7 @@ export function mergeTheme(
         textStyle: {
             color: palette.accent,
             fontWeight: 600,
-            ...asObject(entry.textStyle),
+            ...asObject(entry["textStyle"]),
         },
     }));
     const legend = each(option.legend, (entry) => ({
