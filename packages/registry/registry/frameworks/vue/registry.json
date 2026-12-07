@@ -5058,6 +5058,62 @@
                     "target": "components/blocks/authentication-03/data.ts"
                 }
             ]
+        },
+        {
+            "name": "authentication-04",
+            "type": "registry:block",
+            "title": "Authentication 04",
+            "description": "Verify an email: a six-digit OTP field that submits when whole, a resend button with its countdown, and a dialog to change the address. Ends in a verified view. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/dialog",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/otp-field",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/spinner",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/blocks/authentication-04/authentication-04.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-04/authentication-04.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-04/components/change-email-dialog.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-04/components/change-email-dialog.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-04/components/resend-button.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-04/components/resend-button.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-04/components/verified.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-04/components/verified.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-04/components/verify-form.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-04/components/verify-form.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-04/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/authentication-04/data.ts"
+                }
+            ]
         }
     ]
 }
