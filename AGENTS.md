@@ -119,6 +119,19 @@ only (architecture §5, "Frameworks"). Do not "fix" these:
   around a virtual list renders through `h()` with the consumer's slots as they are
   (a template `<slot>` hands the primitive a fragment it cannot mark), and a root
   wrapped in `PrimitivesDirection` (a fragment) binds `$attrs` on the primitive.
+  A special item (over `@fragiola/<library>-vue`, its range pinned and excluded like
+  React's) keeps React's module layout: `ui/<item>/index.ts` holds the one namespace,
+  `parts.ts`, `templates/index.ts`, `layout.ts`, `features/*.ts`… re-export its SFCs
+  (`<item>-<part>.vue`) under React's names, and a framework-free module (`labels.ts`)
+  stays shared. The adapters take no function `class`: a part merges a static class,
+  and a class that follows state goes on the element of the part's `#render` slot
+  (or comes from `data-*`). A block is `blocks/<name>/<name>.vue` (its one prop
+  `class`), a `.vue` per React component file (the parity guard reads it as React's
+  PascalCase export), plain values a React component file also exports in a `.ts` of
+  the block, and React's `data.ts` shared when it holds no framework. The Vue embed
+  app dedupes every adapter (`examples/vue/vite.config.ts`: the registry's and the
+  app's TypeScript give pnpm two instances, and an example's composable must reach
+  the registry's parts' context).
   Angular: directives on the consumer's element with
   `[fui<ClassName>]` selectors, a SCREAMING_SNAKE array per namespace,
   `input(…, { alias: "class" })` merged with `cn()` on the host, primitives composed

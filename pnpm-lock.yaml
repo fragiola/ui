@@ -250,6 +250,39 @@ importers:
 
   examples/vue:
     dependencies:
+      '@fragiola/calendar-vue':
+        specifier: ^0.1.1
+        version: 0.1.1(vue@3.5.47(typescript@6.0.3))
+      '@fragiola/data-grid-vue':
+        specifier: ^0.1.1
+        version: 0.1.1(vue@3.5.47(typescript@6.0.3))
+      '@fragiola/dnd-vue':
+        specifier: ^0.1.3
+        version: 0.1.3(vue@3.5.47(typescript@6.0.3))
+      '@fragiola/dockable-vue':
+        specifier: ^0.4.1
+        version: 0.4.1(vue@3.5.47(typescript@6.0.3))
+      '@fragiola/flow-vue':
+        specifier: ^0.1.1
+        version: 0.1.1(vue@3.5.47(typescript@6.0.3))
+      '@fragiola/gantt-vue':
+        specifier: ^0.1.1
+        version: 0.1.1(vue@3.5.47(typescript@6.0.3))
+      '@fragiola/grid-layout-vue':
+        specifier: ^0.1.0
+        version: 0.1.0(vue@3.5.47(typescript@6.0.3))
+      '@fragiola/pivot-table-vue':
+        specifier: ^0.1.1
+        version: 0.1.1(vue@3.5.47(typescript@6.0.3))
+      '@fragiola/query-builder-vue':
+        specifier: ^0.1.1
+        version: 0.1.1(vue@3.5.47(typescript@6.0.3))
+      '@fragiola/splitter-vue':
+        specifier: ^0.2.1
+        version: 0.2.1(vue@3.5.47(typescript@6.0.3))
+      '@fragiola/tree-vue':
+        specifier: ^0.1.2
+        version: 0.1.2(vue@3.5.47(typescript@6.0.3))
       '@lucide/vue':
         specifier: ^1.88.0
         version: 1.88.0(vue@3.5.47(typescript@6.0.3))
@@ -296,27 +329,51 @@ importers:
       '@fragiola/calendar-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/calendar-vue':
+        specifier: ^0.1.1
+        version: 0.1.1(vue@3.5.47(typescript@7.0.2))
       '@fragiola/data-grid-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/data-grid-vue':
+        specifier: ^0.1.1
+        version: 0.1.1(vue@3.5.47(typescript@7.0.2))
       '@fragiola/dnd-react':
         specifier: ^0.1.2
         version: 0.1.2(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/dnd-vue':
+        specifier: ^0.1.3
+        version: 0.1.3(vue@3.5.47(typescript@7.0.2))
       '@fragiola/dockable-react':
         specifier: ^0.4.0
         version: 0.4.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/dockable-vue':
+        specifier: ^0.4.1
+        version: 0.4.1(vue@3.5.47(typescript@7.0.2))
       '@fragiola/flow-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/flow-vue':
+        specifier: ^0.1.1
+        version: 0.1.1(vue@3.5.47(typescript@7.0.2))
       '@fragiola/gantt-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/gantt-vue':
+        specifier: ^0.1.1
+        version: 0.1.1(vue@3.5.47(typescript@7.0.2))
       '@fragiola/grid-layout-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/grid-layout-vue':
+        specifier: ^0.1.0
+        version: 0.1.0(vue@3.5.47(typescript@7.0.2))
       '@fragiola/pivot-table-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/pivot-table-vue':
+        specifier: ^0.1.1
+        version: 0.1.1(vue@3.5.47(typescript@7.0.2))
       '@fragiola/primitives-angular':
         specifier: 0.3.1
         version: 0.3.1(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
@@ -329,12 +386,21 @@ importers:
       '@fragiola/query-builder-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/query-builder-vue':
+        specifier: ^0.1.1
+        version: 0.1.1(vue@3.5.47(typescript@7.0.2))
       '@fragiola/splitter-react':
         specifier: ^0.2.0
         version: 0.2.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/splitter-vue':
+        specifier: ^0.2.1
+        version: 0.2.1(vue@3.5.47(typescript@7.0.2))
       '@fragiola/tree-react':
         specifier: ^0.1.1
         version: 0.1.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fragiola/tree-vue':
+        specifier: ^0.1.2
+        version: 0.1.2(vue@3.5.47(typescript@7.0.2))
       '@lucide/angular':
         specifier: ^1.88.0
         version: 1.88.0(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
@@ -1155,8 +1221,16 @@ packages:
       react: ^19.0.0
       react-dom: ^19.0.0
 
+  '@fragiola/calendar-vue@0.1.1':
+    resolution: {integrity: sha512-39L1PpZfnCxwMJEWeOE7jtbbeCtBJq8zX0TR9dVzuRAk7vsv1tXGlFLBXaXZBKX8iLQOiZ6sJ0U3H8H7udp2Rw==}
+    peerDependencies:
+      vue: ^3.5.0
+
   '@fragiola/calendar@0.1.0':
     resolution: {integrity: sha512-kmaHiECljC4b5cSguQYLM1vFfXUB9n0kwj1Hsn5Vrvy43c3QsHUSd9qtXnZyfJs2ZF1O8SHiRMe0vduueKvKUg==}
+
+  '@fragiola/calendar@0.1.1':
+    resolution: {integrity: sha512-/vlRWxEYsvgzOqSmJxAfQBu2tI2Iv4vq4T28xwrC6xCWBAebBjW6oB3FGIlUps3wzEPsiBy/XGjXje5Y9d9nXA==}
 
   '@fragiola/data-grid-react@0.1.0':
     resolution: {integrity: sha512-NMOR+80CFvN+V0h0yVChmhKZOsNGTFO4aMtKjbxt0UcPBzVuBpl2VU3UC+RalBzho/0MhtNmkrxDjJ9gEzzm4g==}
@@ -1164,8 +1238,16 @@ packages:
       react: ^19.0.0
       react-dom: ^19.0.0
 
+  '@fragiola/data-grid-vue@0.1.1':
+    resolution: {integrity: sha512-XGG8utfY6tA/EOeTfnyeYsfCtnhyaIHu8bFDAeGE+hoo4g4qlkB2WUTVumDovTUidBDYrHCafnCDXGB5PT9pNw==}
+    peerDependencies:
+      vue: ^3.5.0
+
   '@fragiola/data-grid@0.1.0':
     resolution: {integrity: sha512-SrH4Fdz0m/SE1BKAz9WIP3LJ847Wah9wXMlm6Siz3Bjlu+QEqT10UWqZ98guiKmQFv1IoKOOvOhrKsWD1POFkw==}
+
+  '@fragiola/data-grid@0.1.1':
+    resolution: {integrity: sha512-ldz6C+6s/26tJvYus6/5SC3KuywEELCbqGKDY6xs/bIrILKAvXJP+Toquf9l925hATjj4KFzoRv9OOoZ2qyrbQ==}
 
   '@fragiola/dnd-react@0.1.2':
     resolution: {integrity: sha512-q1GPp+i2vp7eNrOWdlTiZG3CMPRcbe/nJyBE2//QUX3NC7BXsrzRNV2cXIcd2pNdt6bZq5nQOT9LlptYGCU+0A==}
@@ -1173,8 +1255,16 @@ packages:
       react: ^19.0.0
       react-dom: ^19.0.0
 
+  '@fragiola/dnd-vue@0.1.3':
+    resolution: {integrity: sha512-9poSuTbIPwkq9GVK0Tr3EebmaMBYrd2IlBniUaeWsFmGZLLtnlVX36cZF7CouMJ/grR7xMS3lSRUPa7TfLUAzg==}
+    peerDependencies:
+      vue: ^3.5.0
+
   '@fragiola/dnd@0.1.2':
     resolution: {integrity: sha512-hRNS4IKldUxR3EDujb2TzUyMjt2sIcB7YU9YANkFF/SbZ6fxmTw0TxBEdGN759/Ndjzu6nvEDCDMWjDNE3cH4A==}
+
+  '@fragiola/dnd@0.1.3':
+    resolution: {integrity: sha512-TzB8vOD/aPRolDTT9dT2RE2OHF5ziNdFSf+cjN+t1e7msJzqe1c8LksVs7mBhr2nMeaNDKhBvIWn73uUN5SwCw==}
 
   '@fragiola/dockable-react@0.4.0':
     resolution: {integrity: sha512-XKMc+G1cUXGU5pCV2SUmp3buLqj8gD4pbqmbAUuXIpPmOT3hMw5K7ptMpI5C9q+oSx/NTh1Ju7f7Bi+ltsxtAg==}
@@ -1182,8 +1272,16 @@ packages:
       react: ^19.0.0
       react-dom: ^19.0.0
 
+  '@fragiola/dockable-vue@0.4.1':
+    resolution: {integrity: sha512-XirmTsEb1FeMLw46s700PdLLn/4hKhXlH0nZi3enUR0pR11lRShfYvArY+0+nOheLhQ7w0WBBTa1ZOoE0R2/YA==}
+    peerDependencies:
+      vue: ^3.5.0
+
   '@fragiola/dockable@0.4.0':
     resolution: {integrity: sha512-lf+bP9B0dhwL+46sGGXbeju3cj1QRjhQDKGHE79+wmHMT47CWlnlB6s8nzSAKZ8cd+8T2HtsDCwrMfQz0r9JRg==}
+
+  '@fragiola/dockable@0.4.1':
+    resolution: {integrity: sha512-NtPZvMCRrsiZ3QAvL0e3V5N7O9TiauwpFKOnzAf/Op4vmynGDMZFS0bT39xk/nnbw50l+/jZIMs75d80UeJQgw==}
 
   '@fragiola/flow-react@0.1.0':
     resolution: {integrity: sha512-KhGYwE+7tM4Te7Phihrn+E5vuxePflnA9jYqvuvJ9kXMffsEAYNBycIS11vQfFgkcraNWB1ecU8Wh+Q3SoYQYQ==}
@@ -1191,8 +1289,16 @@ packages:
       react: ^19.0.0
       react-dom: ^19.0.0
 
+  '@fragiola/flow-vue@0.1.1':
+    resolution: {integrity: sha512-eXbtvQjObxyQus9hAHUOUedqx0ylIel0BHAtoBnh87eIBuq14IUpahUqHxpARLiXhnJvhD1i10/eJJavujM2eA==}
+    peerDependencies:
+      vue: ^3.5.0
+
   '@fragiola/flow@0.1.0':
     resolution: {integrity: sha512-tHREo/XbV7sX7JkCsBB8bo1D6bZilBj8kWB951H3qEAJvNtwdPD8aImu9VKSL3TJP6ThWII4MWszqFt75qnoEQ==}
+
+  '@fragiola/flow@0.1.1':
+    resolution: {integrity: sha512-/d0qyNhbc6Gb/OEehmv2cTkJpjzykY+NICGJtNjqsBPO8IA2NSMl5rJ3QAzWI4L5LvqC6zvhpRBluMChtZtZ4Q==}
 
   '@fragiola/gantt-react@0.1.0':
     resolution: {integrity: sha512-9SDtnz2xL5CwM9HxESu9YBHBuhh+gc1OXFytBaRskxiaouqIXgUIvaNPp+xwJotRy2RpoLCj1LCLlZHrGXTwag==}
@@ -1200,14 +1306,27 @@ packages:
       react: ^19.0.0
       react-dom: ^19.0.0
 
+  '@fragiola/gantt-vue@0.1.1':
+    resolution: {integrity: sha512-QkWJ/B3rKJytULreB8IQduJDX6GI8PkS37T1fwPXnlgrXZpLxfcG/Uf5U7Z4p9F/wDk14AKFdsL4sEQy4E4Gww==}
+    peerDependencies:
+      vue: ^3.5.0
+
   '@fragiola/gantt@0.1.0':
     resolution: {integrity: sha512-EIHSXr19+HiKavi9R43ncTPhPVI7HhQZoNBkxwfx0mXIwaxkFV8Wi/bawJysiQIhlEFapyHqQ7c4yiB3LDYHBw==}
+
+  '@fragiola/gantt@0.1.1':
+    resolution: {integrity: sha512-vIeNZpAPdjiu78K+FXeDpgFz2oRcu3T0ZdwNvIyjHmiG9URpA0SQeoe6yAZir0QWYpaVTBZNaPk62VGNgpKB7Q==}
 
   '@fragiola/grid-layout-react@0.1.0':
     resolution: {integrity: sha512-dDYu27RjkN/WpzbvrDc8I1llkTdtM5KNazH0g+ROA+nEHsI9LS8W6KpUcD5rVYTz8pfaeZ9G/QJRfgU/UK24Eg==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
+
+  '@fragiola/grid-layout-vue@0.1.0':
+    resolution: {integrity: sha512-6oUT2h9jI5ZQuC1XlnXYhJ2hNx8VfyNuHACgrLANnl1KUf7FcsFAJayxhkmBYoUaTDTfIdFa2rz39xb0QyHMVw==}
+    peerDependencies:
+      vue: ^3.5.0
 
   '@fragiola/grid-layout@0.1.0':
     resolution: {integrity: sha512-PlRdmfZg/LKTQNA8eI9L9UbQqOZ8yevV2RDrVURt0LGS+JhMO05F5tzBCoMRwozZJPIUwT9POE6kqPgMDPqelQ==}
@@ -1218,8 +1337,16 @@ packages:
       react: ^19.0.0
       react-dom: ^19.0.0
 
+  '@fragiola/pivot-table-vue@0.1.1':
+    resolution: {integrity: sha512-VdMICpeHLCyZvYOpskSREJ56Xm7eBhovKZluQCOmL9EbRk4c5Dnmz5HknKWzm3dfSYdJp9xkAq/grwvvQZ2uag==}
+    peerDependencies:
+      vue: ^3.5.0
+
   '@fragiola/pivot-table@0.1.0':
     resolution: {integrity: sha512-3+PDXh55UTlZgg68GfaPt67JB685Hz1M8RpEY6g1aoI08vf8f6947G3sgmlNq3NNvl3Dr4xzSz7xU9tgZFVEEQ==}
+
+  '@fragiola/pivot-table@0.1.1':
+    resolution: {integrity: sha512-FMaAxyBHHNhNv/QK9C0RelvkYhDc0wuxjmxhx+4e5Y2ad8dN0B/AOTd/nbHNITp8OvkvWFFaRw0wojgZrNwMCw==}
 
   '@fragiola/primitives-angular@0.3.1':
     resolution: {integrity: sha512-mn3H0J33cl3me8Gj/8NrdT4BEp5gE+bUVaCrj/lLl0f49bSx7AR6+OXrkuFcXhzKtc7wIB3xP9NU4RsAW9KelQ==}
@@ -1249,8 +1376,16 @@ packages:
       react: ^19.0.0
       react-dom: ^19.0.0
 
+  '@fragiola/query-builder-vue@0.1.1':
+    resolution: {integrity: sha512-ZkuG75bFVbwcJaNbg7325jfLFgGkSu3L8TCErAZ9dV+kPRj//nvEdQTlu/o0j+xbknqtJj8rArUBi97iW/vlCw==}
+    peerDependencies:
+      vue: ^3.5.0
+
   '@fragiola/query-builder@0.1.0':
     resolution: {integrity: sha512-tuI82qDfXZAmqnDmt2TC+JnzIC7maHteL6/MElwSuDcV7rLihQeKRj6Rw96/Wcn4pUx6L4o0PiblVPM4S1GhJg==}
+
+  '@fragiola/query-builder@0.1.1':
+    resolution: {integrity: sha512-Wmg/UHlqaSWQTnTCYK3ZRq+jGQjMlF8kW7japrc2yW6QpzWFNl1CQI/uE2QAEFcre5sUJRZGRHLYcnggwa5T5g==}
 
   '@fragiola/splitter-react@0.2.0':
     resolution: {integrity: sha512-oMsk4BFlGs86039UkFr/Ja65iLA99E8s9apHfRbA/JDE90gqM0NnY77G4lXpIMXpIJpbXIvUgn0qdI/qY3DC5g==}
@@ -1258,8 +1393,16 @@ packages:
       react: ^19.0.0
       react-dom: ^19.0.0
 
+  '@fragiola/splitter-vue@0.2.1':
+    resolution: {integrity: sha512-zMuXNNDjfdc+sgEfbDeEYLJ2BuiFoxRH3y6IYefzkpQaWV9xF0jZLGjWWDUfiMbEll6uSkPemIFUIB7PunAiGw==}
+    peerDependencies:
+      vue: ^3.5.0
+
   '@fragiola/splitter@0.2.0':
     resolution: {integrity: sha512-35X3dSmx3IKKI/liQEtF9zsi0gWmHEZrp8OcaUXNvSxtMOicrRbN9aYuvlc1xtaFBpPs4bC3Z+A7b38XrCYIYA==}
+
+  '@fragiola/splitter@0.2.1':
+    resolution: {integrity: sha512-PfO/w9GWVSCnVbA+m9dmbGLX3ICZpDQX2eTJDkW6goKtM+GZxBn7VUI4kn4ARbp/zET8kX3O3e4el7UXa9hmYw==}
 
   '@fragiola/tree-react@0.1.1':
     resolution: {integrity: sha512-CCdtkTuH/PmJuk/8hmEIUdk155xYM3Xu2xD8O0fksp5cxJL8awp2fo16uZf5lDYBvnCdst1TjcuF31MIrG1YCw==}
@@ -1267,8 +1410,16 @@ packages:
       react: ^19.0.0
       react-dom: ^19.0.0
 
+  '@fragiola/tree-vue@0.1.2':
+    resolution: {integrity: sha512-0CY8LxO3BKHTXSK43/qTTtOvpIqRc8vlz+q5VUUeq5YDNd6GtdrDSwGrH1egpvzkF39XWr54fCSwjRrZz03hyQ==}
+    peerDependencies:
+      vue: ^3.5.0
+
   '@fragiola/tree@0.1.1':
     resolution: {integrity: sha512-+1Z5aH+xkGPpZ1K1DAuDgAum55+RuxK2rprUqy2lut9S9dafcKTmc0+IeObsig8Fa9yQwLywjDy1KqnKKJ6D6Q==}
+
+  '@fragiola/tree@0.1.2':
+    resolution: {integrity: sha512-u5IKA/cD5k06CF3TSVRA0KbsyMvOWEiB+LSp83xicLwHAkBfZt1YkMZXkfAz9qbfB+wVsHxMkyFQl/BNv2/qEA==}
 
   '@harperfast/extended-iterable@1.0.5':
     resolution: {integrity: sha512-4ScXlphaKEa49RpHmqwATq9QI9aUTdWVYDlJkzxhsD7ShJP+pHCYLznMO9n/wREY8jPjRZ59wLJY6HM5yB5Gkw==}
@@ -6710,7 +6861,19 @@ snapshots:
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
 
+  '@fragiola/calendar-vue@0.1.1(vue@3.5.47(typescript@6.0.3))':
+    dependencies:
+      '@fragiola/calendar': 0.1.1
+      vue: 3.5.47(typescript@6.0.3)
+
+  '@fragiola/calendar-vue@0.1.1(vue@3.5.47(typescript@7.0.2))':
+    dependencies:
+      '@fragiola/calendar': 0.1.1
+      vue: 3.5.47(typescript@7.0.2)
+
   '@fragiola/calendar@0.1.0': {}
+
+  '@fragiola/calendar@0.1.1': {}
 
   '@fragiola/data-grid-react@0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
@@ -6718,7 +6881,19 @@ snapshots:
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
 
+  '@fragiola/data-grid-vue@0.1.1(vue@3.5.47(typescript@6.0.3))':
+    dependencies:
+      '@fragiola/data-grid': 0.1.1
+      vue: 3.5.47(typescript@6.0.3)
+
+  '@fragiola/data-grid-vue@0.1.1(vue@3.5.47(typescript@7.0.2))':
+    dependencies:
+      '@fragiola/data-grid': 0.1.1
+      vue: 3.5.47(typescript@7.0.2)
+
   '@fragiola/data-grid@0.1.0': {}
+
+  '@fragiola/data-grid@0.1.1': {}
 
   '@fragiola/dnd-react@0.1.2(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
@@ -6726,7 +6901,19 @@ snapshots:
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
 
+  '@fragiola/dnd-vue@0.1.3(vue@3.5.47(typescript@6.0.3))':
+    dependencies:
+      '@fragiola/dnd': 0.1.3
+      vue: 3.5.47(typescript@6.0.3)
+
+  '@fragiola/dnd-vue@0.1.3(vue@3.5.47(typescript@7.0.2))':
+    dependencies:
+      '@fragiola/dnd': 0.1.3
+      vue: 3.5.47(typescript@7.0.2)
+
   '@fragiola/dnd@0.1.2': {}
+
+  '@fragiola/dnd@0.1.3': {}
 
   '@fragiola/dockable-react@0.4.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
@@ -6734,7 +6921,19 @@ snapshots:
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
 
+  '@fragiola/dockable-vue@0.4.1(vue@3.5.47(typescript@6.0.3))':
+    dependencies:
+      '@fragiola/dockable': 0.4.1
+      vue: 3.5.47(typescript@6.0.3)
+
+  '@fragiola/dockable-vue@0.4.1(vue@3.5.47(typescript@7.0.2))':
+    dependencies:
+      '@fragiola/dockable': 0.4.1
+      vue: 3.5.47(typescript@7.0.2)
+
   '@fragiola/dockable@0.4.0': {}
+
+  '@fragiola/dockable@0.4.1': {}
 
   '@fragiola/flow-react@0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
@@ -6742,7 +6941,19 @@ snapshots:
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
 
+  '@fragiola/flow-vue@0.1.1(vue@3.5.47(typescript@6.0.3))':
+    dependencies:
+      '@fragiola/flow': 0.1.1
+      vue: 3.5.47(typescript@6.0.3)
+
+  '@fragiola/flow-vue@0.1.1(vue@3.5.47(typescript@7.0.2))':
+    dependencies:
+      '@fragiola/flow': 0.1.1
+      vue: 3.5.47(typescript@7.0.2)
+
   '@fragiola/flow@0.1.0': {}
+
+  '@fragiola/flow@0.1.1': {}
 
   '@fragiola/gantt-react@0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
@@ -6750,13 +6961,35 @@ snapshots:
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
 
+  '@fragiola/gantt-vue@0.1.1(vue@3.5.47(typescript@6.0.3))':
+    dependencies:
+      '@fragiola/gantt': 0.1.1
+      vue: 3.5.47(typescript@6.0.3)
+
+  '@fragiola/gantt-vue@0.1.1(vue@3.5.47(typescript@7.0.2))':
+    dependencies:
+      '@fragiola/gantt': 0.1.1
+      vue: 3.5.47(typescript@7.0.2)
+
   '@fragiola/gantt@0.1.0': {}
+
+  '@fragiola/gantt@0.1.1': {}
 
   '@fragiola/grid-layout-react@0.1.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
       '@fragiola/grid-layout': 0.1.0
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
+
+  '@fragiola/grid-layout-vue@0.1.0(vue@3.5.47(typescript@6.0.3))':
+    dependencies:
+      '@fragiola/grid-layout': 0.1.0
+      vue: 3.5.47(typescript@6.0.3)
+
+  '@fragiola/grid-layout-vue@0.1.0(vue@3.5.47(typescript@7.0.2))':
+    dependencies:
+      '@fragiola/grid-layout': 0.1.0
+      vue: 3.5.47(typescript@7.0.2)
 
   '@fragiola/grid-layout@0.1.0': {}
 
@@ -6766,7 +6999,19 @@ snapshots:
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
 
+  '@fragiola/pivot-table-vue@0.1.1(vue@3.5.47(typescript@6.0.3))':
+    dependencies:
+      '@fragiola/pivot-table': 0.1.1
+      vue: 3.5.47(typescript@6.0.3)
+
+  '@fragiola/pivot-table-vue@0.1.1(vue@3.5.47(typescript@7.0.2))':
+    dependencies:
+      '@fragiola/pivot-table': 0.1.1
+      vue: 3.5.47(typescript@7.0.2)
+
   '@fragiola/pivot-table@0.1.0': {}
+
+  '@fragiola/pivot-table@0.1.1': {}
 
   '@fragiola/primitives-angular@0.3.1(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))':
     dependencies:
@@ -6798,7 +7043,19 @@ snapshots:
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
 
+  '@fragiola/query-builder-vue@0.1.1(vue@3.5.47(typescript@6.0.3))':
+    dependencies:
+      '@fragiola/query-builder': 0.1.1
+      vue: 3.5.47(typescript@6.0.3)
+
+  '@fragiola/query-builder-vue@0.1.1(vue@3.5.47(typescript@7.0.2))':
+    dependencies:
+      '@fragiola/query-builder': 0.1.1
+      vue: 3.5.47(typescript@7.0.2)
+
   '@fragiola/query-builder@0.1.0': {}
+
+  '@fragiola/query-builder@0.1.1': {}
 
   '@fragiola/splitter-react@0.2.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
@@ -6806,7 +7063,19 @@ snapshots:
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
 
+  '@fragiola/splitter-vue@0.2.1(vue@3.5.47(typescript@6.0.3))':
+    dependencies:
+      '@fragiola/splitter': 0.2.1
+      vue: 3.5.47(typescript@6.0.3)
+
+  '@fragiola/splitter-vue@0.2.1(vue@3.5.47(typescript@7.0.2))':
+    dependencies:
+      '@fragiola/splitter': 0.2.1
+      vue: 3.5.47(typescript@7.0.2)
+
   '@fragiola/splitter@0.2.0': {}
+
+  '@fragiola/splitter@0.2.1': {}
 
   '@fragiola/tree-react@0.1.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
@@ -6814,7 +7083,19 @@ snapshots:
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
 
+  '@fragiola/tree-vue@0.1.2(vue@3.5.47(typescript@6.0.3))':
+    dependencies:
+      '@fragiola/tree': 0.1.2
+      vue: 3.5.47(typescript@6.0.3)
+
+  '@fragiola/tree-vue@0.1.2(vue@3.5.47(typescript@7.0.2))':
+    dependencies:
+      '@fragiola/tree': 0.1.2
+      vue: 3.5.47(typescript@7.0.2)
+
   '@fragiola/tree@0.1.1': {}
+
+  '@fragiola/tree@0.1.2': {}
 
   '@harperfast/extended-iterable@1.0.5':
     optional: true

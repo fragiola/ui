@@ -130,6 +130,13 @@ describe("frameworks", () => {
         expect(problems).toEqual([]);
     });
 
+    it("has ported the whole catalog to Vue: its pending list is empty", () => {
+        // Epics E4 (#270) and E6 (#277) ported every item, the special
+        // components and the blocks included; a new React item is ported
+        // to Vue in the same change.
+        expect(PENDING.vue).toEqual([]);
+    });
+
     it("keeps a ported item's type and registryDependencies, and ports what it depends on", () => {
         const problems: string[] = [];
         for (const framework of OTHER_FRAMEWORKS) {

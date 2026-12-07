@@ -946,6 +946,10 @@ first framework's). `packages/registry/frameworks.ts` lists them.
   overlay's Content is a directive on the consumer's `<ng-template>` (`TemplatePart`)
   whose frame component renders the portal, positioner and popup around it while it
   is open.
+- **Special components and blocks too.** Vue's special items wrap the libraries' Vue
+  adapters (`@fragiola/<library>-vue`), S1–S8 in Vue's terms (`tests/special.test.ts`);
+  Vue's blocks are `blocks/<name>/<name>.vue` under B1–B6 (`scripts/blocks.ts` with
+  `framework: "vue"`). Epic #277 emptied Vue's pending list.
 - **Parity is tested.** `tests/frameworks.test.ts` compares every ported item's public
   names (in the framework's terms), `data-slot` names and family members with React's;
   a difference decided on purpose is an `IDIOMS` entry with its reason. The class,

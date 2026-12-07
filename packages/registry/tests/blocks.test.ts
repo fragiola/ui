@@ -10,10 +10,56 @@ import {
 
 // Blocks (docs/architecture.md §5, "Blocks"): compositions installed to
 // components/blocks/<name>/, shared on every base, importing the registry's
-// own components and never a base library (scripts/blocks.ts).
+// own components and never a base library (scripts/blocks.ts). Vue's blocks
+// (registry/frameworks/vue/blocks/, its manifest) are held to the same rules
+// in Vue's terms.
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const REGISTRY = path.join(ROOT, "registry");
+const VUE = path.join(REGISTRY, "frameworks/vue");
+
+type ManifestItem = BlockItem & { registryDependencies?: string[] };
+
+async function manifestItems(file: string): Promise<ManifestItem[]> {
+    return (
+        JSON.parse(await readFile(path.join(ROOT, file), "utf-8")) as {
+            items: ManifestItem[];
+        }
+    ).items;
+}
+
+/**
+ * Vue's block files by their logical path under registry/ (`blocks/x/x.vue`):
+ * every file of its blocks folder, and each shared file a Vue block item
+ * ships (a framework-free `data.ts`).
+ */
+async function vueBlockFiles(
+    items: ManifestItem[],
+): Promise<Map<string, string>> {
+    const files = new Map<string, string>();
+    const dir = path.join(VUE, "blocks");
+    for (const file of await readdir(dir, { recursive: true }).catch(
+        () => [] as string[],
+    )) {
+        if (!/\.(?:vue|ts)$/.test(file)) continue;
+        files.set(
+            `blocks/${file.split(path.sep).join("/")}`,
+            await readFile(path.join(dir, file), "utf-8"),
+        );
+    }
+    for (const item of items) {
+        if (item.type !== "registry:block") continue;
+        for (const file of item.files ?? []) {
+            const relative = file.path.replace(/^registry\//, "");
+            if (!files.has(relative))
+                files.set(
+                    relative,
+                    await readFile(path.join(REGISTRY, relative), "utf-8"),
+                );
+        }
+    }
+    return files;
+}
 
 async function registryFiles(): Promise<Map<string, string>> {
     const files = new Map<string, string>();
@@ -99,24 +145,106 @@ describe("the registry's blocks", () => {
     });
 });
 
+describe("Vue's blocks", () => {
+    it("follow the block rules", async () => {
+        const items = await manifestItems(
+            "registry/frameworks/vue/registry.json",
+        );
+        expect(
+            blockProblems({
+                items,
+                files: await vueBlockFiles(items),
+                framework: "vue",
+            }),
+        ).toEqual([]);
+    });
+
+    it("depend on every palette their code writes", async () => {
+        // A palette class is an item of React's manifest; Vue's blocks reach
+        // it through their own registryDependencies.
+        const react = new Set(
+            (await manifestItems("registry.json")).map((item) => item.name),
+        );
+        const items = await manifestItems(
+            "registry/frameworks/vue/registry.json",
+        );
+        const byName = new Map(items.map((item) => [item.name, item]));
+        const files = await vueBlockFiles(items);
+        const reach = (name: string, seen = new Set<string>()) => {
+            if (seen.has(name)) return seen;
+            seen.add(name);
+            for (const dep of byName.get(name)?.registryDependencies ?? [])
+                reach(dep.replace(/^@fragiola\//, ""), seen);
+            return seen;
+        };
+        const missing: string[] = [];
+        for (const item of items.filter((i) => i.type === "registry:block")) {
+            const reached = reach(item.name);
+            for (const file of item.files ?? []) {
+                const code = (
+                    files.get(file.path.replace(/^registry\//, "")) ?? ""
+                )
+                    .replace(/<!--[\s\S]*?-->/g, "")
+                    .replace(/\/\*[\s\S]*?\*\//g, "")
+                    .replace(/^\s*\/\/.*$/gm, "");
+                for (const [palette] of code.matchAll(
+                    /(?<![\w-])palette-[a-z]+(?:-[a-z]+)*(?![\w-])/g,
+                )) {
+                    if (react.has(palette) && !reached.has(palette))
+                        missing.push(`${item.name}: ${palette}`);
+                }
+            }
+        }
+        expect([...new Set(missing)]).toEqual([]);
+    });
+
+    it("has an item for every block folder", async () => {
+        const items = await manifestItems(
+            "registry/frameworks/vue/registry.json",
+        );
+        const folders = (
+            await readdir(path.join(VUE, "blocks"), {
+                withFileTypes: true,
+            }).catch(() => [])
+        )
+            .filter((entry) => entry.isDirectory())
+            .map((entry) => entry.name)
+            .sort();
+        expect(folders).toEqual(
+            items
+                .filter((item) => item.type === "registry:block")
+                .map((item) => item.name)
+                .sort(),
+        );
+    });
+});
+
 // A block composes what the registry answers (docs/architecture.md §5, B1):
 // a frame is `foundation.panel()`, a text size is a step of the type scale,
 // an icon beside text is sized by the text (`size-icon*`), never by the
 // spacing scale. What is refused here is the spelling, in code only.
 describe("the blocks' classes", () => {
+    // React's block files and Vue's (`vue/blocks/…`).
     const code = async () => {
         const files = await registryFiles();
-        return [...files]
-            .filter(([file]) => file.startsWith("blocks/"))
-            .map(
-                ([file, source]) =>
-                    [
-                        file,
-                        source
-                            .replace(/\/\*[\s\S]*?\*\//g, "")
-                            .replace(/^\s*\/\/.*$/gm, ""),
-                    ] as const,
-            );
+        const vue = await vueBlockFiles(
+            await manifestItems("registry/frameworks/vue/registry.json"),
+        );
+        return [
+            ...[...files].filter(([file]) => file.startsWith("blocks/")),
+            ...[...vue].map(
+                ([file, source]) => [`vue/${file}`, source] as const,
+            ),
+        ].map(
+            ([file, source]) =>
+                [
+                    file,
+                    source
+                        .replace(/<!--[\s\S]*?-->/g, "")
+                        .replace(/\/\*[\s\S]*?\*\//g, "")
+                        .replace(/^\s*\/\/.*$/gm, ""),
+                ] as const,
+        );
     };
 
     it("never spell the panel frame", async () => {
@@ -148,7 +276,7 @@ describe("the blocks' classes", () => {
             const lucide = new Set(
                 [
                     ...source.matchAll(
-                        /import \{([^}]+)\} from "lucide-react"/g,
+                        /import \{([^}]+)\} from "(?:lucide-react|@lucide\/vue)"/g,
                     ),
                 ].flatMap(([, names = ""]) =>
                     names
@@ -319,6 +447,65 @@ describe("the blocks guard", () => {
             ]),
         ).toEqual([
             "registry/blocks/login-01/login-01.tsx exports LoginForm: a block exports one component, Login01",
+        ]);
+    });
+
+    it("holds a Vue block to the rules in Vue's terms", () => {
+        const vueEntry = `<script setup lang="ts">\nimport { Card } from "#/ui/card";\nimport Form from "#/blocks/login-01/components/form.vue";\nconst props = defineProps<{ class?: string }>();\n</script>\n<template><Card.Root :class="props.class"><Form /></Card.Root></template>\n`;
+        const vue: BlockItem = {
+            name: "login-01",
+            type: "registry:block",
+            files: [
+                {
+                    path: "registry/blocks/login-01/login-01.vue",
+                    type: "registry:component",
+                    target: "components/blocks/login-01/login-01.vue",
+                },
+                {
+                    path: "registry/blocks/login-01/components/form.vue",
+                    type: "registry:component",
+                    target: "components/blocks/login-01/components/form.vue",
+                },
+                {
+                    path: "registry/blocks/login-01/data.ts",
+                    type: "registry:lib",
+                    target: "components/blocks/login-01/data.ts",
+                },
+            ],
+        };
+        const check = (planted: [string, string][] = []) =>
+            blockProblems({
+                items: [vue],
+                files: new Map([
+                    ["blocks/login-01/login-01.vue", vueEntry],
+                    [
+                        "blocks/login-01/components/form.vue",
+                        "<template><input /></template>",
+                    ],
+                    ["blocks/login-01/data.ts", "export const EMAIL = '';"],
+                    ...planted,
+                ]),
+                primitivesBacked: [],
+                framework: "vue",
+            });
+        expect(check()).toEqual([]);
+        expect(
+            check([
+                [
+                    "blocks/login-01/login-01.vue",
+                    vueEntry.replace(
+                        "<script setup",
+                        `<script lang="ts">\nexport const EMAIL = "";\n</script>\n<script setup`,
+                    ),
+                ],
+                [
+                    "blocks/login-01/components/form.vue",
+                    `<script setup lang="ts">\nimport { Input } from "@fragiola/primitives-vue/input";\n</script>`,
+                ],
+            ]),
+        ).toEqual([
+            "registry/blocks/login-01/login-01.vue exports a name: a Vue block is its SFC, the file's one default export",
+            "registry/blocks/login-01/components/form.vue imports @fragiola/primitives-vue: a block composes the registry's components (#/…), never a base library",
         ]);
     });
 

@@ -96,6 +96,13 @@ describe("cn() control height merge", () => {
 /** A Vue or Angular part that styles its element without merging the consumer's class. */
 function unmergedClass(name: string, source: string): string[] {
     if (name.endsWith(".vue")) {
+        // A block's own component that declares no `class` takes none (as
+        // React's, with no `className`): there is no consumer's class to merge.
+        if (
+            name.startsWith("vue/blocks/") &&
+            !/defineProps<[\s\S]*?\bclass\?:/.test(source)
+        )
+            return [];
         const styled = /(?<![\w-]):class\s*=/.test(source);
         const merged =
             /defineProps<[\s\S]*?\bclass\?:/.test(source) &&
@@ -133,6 +140,12 @@ describe("the consumer's class in Vue and Angular", () => {
                 '<script setup lang="ts">\nconst props = defineProps<{ class?: string }>();\n</script>\n<template><kbd :class="[\'rounded-sm\', props.class]" /></template>',
             ),
         ).toEqual(["kbd.vue"]);
+        expect(
+            unmergedClass(
+                "vue/blocks/x-01/components/panel.vue",
+                '<template><div :class="foundation.panel()" /></template>',
+            ),
+        ).toEqual([]);
         expect(
             unmergedClass(
                 "kbd.directive.ts",

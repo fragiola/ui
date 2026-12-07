@@ -54,7 +54,8 @@ export const FRAMEWORKS: Framework[] = [
         name: "vue",
         title: "Vue",
         primitives: "@fragiola/primitives-vue@0.3.1",
-        packages: /^(?:vue|@fragiola\/primitives-vue|@lucide\/vue)(?:\/|$)/,
+        packages:
+            /^(?:vue|vue-echarts|@fragiola\/primitives-vue|@lucide\/vue|@fragiola\/[\w-]+-vue)(?:\/|$)/,
         extensions: [".vue", ".ts"],
     },
     {
@@ -62,7 +63,7 @@ export const FRAMEWORKS: Framework[] = [
         title: "Angular",
         primitives: "@fragiola/primitives-angular@0.3.1",
         packages:
-            /^(?:@angular\/[\w-]+|rxjs|@fragiola\/primitives-angular|@lucide\/angular)(?:\/|$)/,
+            /^(?:@angular\/[\w-]+|rxjs|ngx-echarts|@fragiola\/primitives-angular|@lucide\/angular|@fragiola\/[\w-]+-angular)(?:\/|$)/,
         extensions: [".ts"],
     },
 ];

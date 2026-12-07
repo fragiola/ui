@@ -84,7 +84,9 @@ const itemNames = new Set(registry.items.map((item) => item.name));
 // path. Only a file an item of the app's framework ships counts.
 function registryFile(specifier: string): string | undefined {
     const rest = specifier.replace(/^#\/(components\/)?/, "");
-    for (const ext of [".tsx", ".ts", "/index.tsx", "/index.ts"]) {
+    // A Vue example names a block's entry with its extension
+    // (`#/components/blocks/x/x.vue`), as Vue imports an SFC.
+    for (const ext of ["", ".tsx", ".ts", "/index.tsx", "/index.ts"]) {
         const file = `registry/${rest}${ext}`;
         if (itemByFile.has(file) && existsSync(resolveFile(file))) return file;
     }
