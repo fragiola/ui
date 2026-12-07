@@ -377,6 +377,44 @@
             ]
         },
         {
+            "name": "command",
+            "type": "registry:ui",
+            "title": "Command",
+            "description": "A command palette: a text field filtering a list of actions, always shown; the arrows move the highlight, typing highlights the best match, Enter runs it, Backspace goes back a page. Primitives-backed: Base UI has no command palette, so one shared file wraps Fragiola Primitives' on every base. Root a foundation panel, Item menu.item, Shortcut menu.shortcut, GroupLabel menu.label; in a Dialog it is a composition. Command.Template.Simple is the palette from groups of actions.",
+            "registryDependencies": [
+                "@fragiola/foundation",
+                "@fragiola/menu",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/command.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/command.ts"
+                }
+            ]
+        },
+        {
+            "name": "command-virtual",
+            "type": "registry:ui",
+            "title": "Command Virtual",
+            "description": "A Command palette over thousands of actions that renders only the matches in view; the highlighted one, its neighbours, the best match and the ends stay rendered. Primitives-backed, Command's twin: every part is Command's but the List, which filters items and calls a function for each match in view.",
+            "registryDependencies": [
+                "@fragiola/command",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/command-virtual.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/command-virtual.ts"
+                }
+            ]
+        },
+        {
             "name": "field",
             "type": "registry:ui",
             "title": "Field",

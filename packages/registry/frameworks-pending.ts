@@ -56,8 +56,6 @@ export const PENDING: Record<string, readonly string[]> = {
         "handle",
         "context-menu",
         "menubar",
-        "command",
-        "command-virtual",
         "choice",
         "checkbox",
         "radio",
