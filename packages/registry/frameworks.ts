@@ -630,6 +630,20 @@ export const IDIOMS: FrameworkIdiom[] = [
     // Epic #280 anchor: tree (its angularSpecial entry goes right below this line).
     // Epic #280 anchor: dockable (its angularSpecial entry goes right below this line).
     // Epic #280 anchor: grid-layout (its angularSpecial entry goes right below this line).
+    angularSpecial("grid-layout", "GridLayout", [
+        "Cells",
+        "Content",
+        "DragHandle",
+        "DragPreview",
+        "DragSource",
+        "Header",
+        "Item",
+        "Items",
+        "Placeholder",
+        "ResizeHandle",
+        "Root",
+        "Title",
+    ]),
     // Epic #280 anchor: data-grid (its angularSpecial entry goes right below this line).
     // Epic #280 anchor: dnd (its angularSpecial entry goes right below this line).
     // Epic #280 anchor: query-builder (its angularSpecial entry goes right below this line).

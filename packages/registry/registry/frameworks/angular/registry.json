@@ -2387,6 +2387,52 @@
                     "target": "components/ui/splitter.ts"
                 }
             ]
+        },
+        {
+            "name": "grid-layout",
+            "type": "registry:ui",
+            "title": "Grid Layout",
+            "description": "Draggable, resizable dashboard grids — collision and compaction, responsive breakpoints, the keyboard, items brought in from outside, RTL — from @fragiola/grid-layout-angular, styled by the tile family. A special component: the package's parts under the same names (Root, Cells, Items, Item, DragHandle, ResizeHandle, Placeholder, DragSource, DragPreview), each wearing its tile member, plus a card's Header, Title and Content. Items are cards on the raised tier that lift while held; a dashed ring placeholder; line dots behind the grid during a gesture; logical resize handles on every side and corner; a refused drop in danger. No tokens of its own. GridLayoutTemplateSimple renders a whole dashboard from a layout and an item's content (an ng-template). The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-raised",
+                "@fragiola/palette-danger",
+                "@fragiola/foundation",
+                "@fragiola/handle"
+            ],
+            "dependencies": [
+                "@fragiola/grid-layout-angular@^0.1.0",
+                "@lucide/angular",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/tile.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/tile.ts"
+                },
+                {
+                    "path": "registry/ui/grid-layout/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/grid-layout/parts.ts"
+                },
+                {
+                    "path": "registry/ui/grid-layout/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/grid-layout/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/grid-layout/templates/simple.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/grid-layout/templates/simple.ts"
+                },
+                {
+                    "path": "registry/ui/grid-layout.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/grid-layout.ts"
+                }
+            ]
         }
     ]
 }
