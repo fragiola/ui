@@ -5576,6 +5576,185 @@
                     "target": "components/ui/grid-layout/templates/index.ts"
                 }
             ]
+        },
+        {
+            "name": "data-grid",
+            "type": "registry:ui",
+            "title": "Data Grid",
+            "description": "A virtualized data grid — rows and columns windowed on both axes, the keys and the active cell, column groups, loading rows, RTL — with its common features (sorting, column resizing, column pinning, row selection, filtering, editing, pagination), from @fragiola/data-grid-vue, styled by the sheet family. A special component: the package's parts under the same names (Root, Grid, Header, HeaderRows, HeaderRow, HeaderCells, HeaderCell, Body, Rows, Row, Cells, Cell, Empty), each wearing its sheet member, plus a header cell's Label and Title, and a piece per feature that renders nothing unless the grid installed it: SortIndicator, ColumnResizer, SelectCell and SelectAllCell on the registry's Checkbox, HeaderFilter on Field + Input or Select, CellEditor on Field + Input, Pagination on the registry's Pagination. The registry's Table made interactive: its cell padding, line dividers and header type; a sticky soft header, an inset ring on the active cell, soft selected rows, opaque pinned columns with an elevation shadow, row heights from the spacing scale through the engine. Parts paint from the palette in scope. No tokens of its own. DataGrid.Template.Simple renders a whole grid with the pieces of the features installed. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/icon-size",
+                "@fragiola/checkbox",
+                "@fragiola/field",
+                "@fragiola/input",
+                "@fragiola/select",
+                "@fragiola/pagination",
+                "@fragiola/foundation"
+            ],
+            "dependencies": [
+                "@fragiola/data-grid-vue@^0.1.1",
+                "@lucide/vue",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/sheet.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/sheet.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/index.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/data-grid-body.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/data-grid-body.vue"
+                },
+                {
+                    "path": "registry/ui/data-grid/data-grid-cell.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/data-grid-cell.vue"
+                },
+                {
+                    "path": "registry/ui/data-grid/data-grid-empty.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/data-grid-empty.vue"
+                },
+                {
+                    "path": "registry/ui/data-grid/data-grid-grid.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/data-grid-grid.vue"
+                },
+                {
+                    "path": "registry/ui/data-grid/data-grid-header-cell.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/data-grid-header-cell.vue"
+                },
+                {
+                    "path": "registry/ui/data-grid/data-grid-header-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/data-grid-header-label.vue"
+                },
+                {
+                    "path": "registry/ui/data-grid/data-grid-header-row.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/data-grid-header-row.vue"
+                },
+                {
+                    "path": "registry/ui/data-grid/data-grid-header-title.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/data-grid-header-title.vue"
+                },
+                {
+                    "path": "registry/ui/data-grid/data-grid-header.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/data-grid-header.vue"
+                },
+                {
+                    "path": "registry/ui/data-grid/data-grid-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/data-grid-root.vue"
+                },
+                {
+                    "path": "registry/ui/data-grid/data-grid-row.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/data-grid-row.vue"
+                },
+                {
+                    "path": "registry/ui/data-grid/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/parts.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/cell-editor.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/cell-editor.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/column-resizer.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/column-resizer.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/data-grid-cell-editor.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/data-grid-cell-editor.vue"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/data-grid-column-resizer.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/data-grid-column-resizer.vue"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/data-grid-header-filter.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/data-grid-header-filter.vue"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/data-grid-pagination.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/data-grid-pagination.vue"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/data-grid-select-all-cell.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/data-grid-select-all-cell.vue"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/data-grid-select-cell.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/data-grid-select-cell.vue"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/data-grid-sort-indicator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/data-grid-sort-indicator.vue"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/header-filter.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/header-filter.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/installed.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/installed.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/pagination.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/pagination.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/row-selection.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/row-selection.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/sort-indicator.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/sort-indicator.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/templates/data-grid-template-simple-header-cell.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/templates/data-grid-template-simple-header-cell.vue"
+                },
+                {
+                    "path": "registry/ui/data-grid/templates/data-grid-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/templates/data-grid-template-simple.vue"
+                },
+                {
+                    "path": "registry/ui/data-grid/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/templates/index.ts"
+                }
+            ]
         }
     ]
 }
