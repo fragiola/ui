@@ -2665,6 +2665,54 @@
                     "target": "components/blocks/application-shell-01/data.ts"
                 }
             ]
+        },
+        {
+            "name": "application-shell-02",
+            "type": "registry:block",
+            "title": "Application Shell 02",
+            "description": "An inset sidebar: a team switcher at the top, groups that fold and items that open the pages under them, and in the header a command search on ⌘K or Ctrl+K that goes to any page or team. A drawer on a narrow page. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/breadcrumb",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/command",
+                "@fragiola/dialog",
+                "@fragiola/dropdown-menu",
+                "@fragiola/foundation",
+                "@fragiola/kbd",
+                "@fragiola/palette-neutral",
+                "@fragiola/separator",
+                "@fragiola/sidebar",
+                "@fragiola/text"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/blocks/application-shell-02/application-shell-02.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-02/application-shell-02.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-02/components/command-search.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-02/components/command-search.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-02/components/nav-groups.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-02/components/nav-groups.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-02/components/team-switcher.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-02/components/team-switcher.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/application-shell-02/data.ts"
+                }
+            ]
         }
     ]
 }
