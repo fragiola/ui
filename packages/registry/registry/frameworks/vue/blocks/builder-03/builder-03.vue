@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { createModel, MAIN_LAYOUT, type TabOf, useModelState } from "@fragiola/dockable-vue";
 import { FolderTreeIcon, type LucideIcon, PanelRightIcon, TerminalIcon } from "@lucide/vue";
-import { computed, type HTMLAttributes, watch } from "vue";
+import { computed, type HTMLAttributes, useTemplateRef, watch } from "vue";
 import { Text } from "#/atoms/text";
 import ConsoleOutput from "#/blocks/builder-03/components/console-output.vue";
 import Explorer from "#/blocks/builder-03/components/explorer.vue";
@@ -39,7 +39,8 @@ const PANELS: { panel: Panel; label: string; icon: LucideIcon }[] = [
 const props = defineProps<{ class?: HTMLAttributes["class"] }>();
 
 const model = createModel<DockTypes>(WORKSPACE);
-const [root, wide] = useWide<HTMLDivElement>(900);
+const root = useTemplateRef<HTMLDivElement>("root");
+const wide = useWide(root, 900);
 
 // Docked and open on a wide workspace; over the editor and closed on a
 // narrow one.
