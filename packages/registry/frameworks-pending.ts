@@ -89,8 +89,6 @@ export const PENDING: Record<string, readonly string[]> = {
         "checkbox-group",
         "fieldset",
         "form",
-        "tags-input",
-        "tag-group",
         "rating",
         "file",
         "drop-zone",

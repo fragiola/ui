@@ -635,6 +635,52 @@
             ]
         },
         {
+            "name": "tags-input",
+            "type": "registry:ui",
+            "title": "Tags Input",
+            "description": "A text input that turns what is typed into tags: Enter, the delimiter or a paste adds them, Backspace at the start and the arrows move the focus onto the tags, Backspace or Delete removes one, and with editable Enter or a double press edits a tag in place; max, duplicates, validate and blurBehavior decide what is kept, and one hidden input per tag submits them. Primitives-backed: Base UI has no tags input, so one shared file wraps Fragiola Primitives' on every base. Root is the field's box (field.row), Control its wrapping area of chips and the bare Input; a tag is the chip family's item, the same chip as a Combobox's. TagsInput.Template.Simple is every tag with its remove button, the Input and a clear button.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/chip",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/tags-input.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/tags-input.ts"
+                }
+            ]
+        },
+        {
+            "name": "tag-group",
+            "type": "registry:ui",
+            "title": "Tag Group",
+            "description": "A focusable group of tags that stays on the page (labels, categories, filters): one tab stop, the arrows, Home and End move through them, Space, Enter or a press selects one or several, and Delete, Backspace or a tag's remove button asks the app to remove it. Primitives-backed: Base UI has no tag group, so one shared file wraps Fragiola Primitives' on every base. A tag is the chip family's tag: the soft chip, checked (ring) when chosen. TagGroup.Template.Simple is a label and a tag per entry, removable with onRemove.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/chip",
+                "@fragiola/clickable",
+                "@fragiola/foundation",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/tag-group.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/tag-group.ts"
+                }
+            ]
+        },
+        {
             "name": "editable",
             "type": "registry:ui",
             "title": "Editable",
