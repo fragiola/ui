@@ -182,9 +182,9 @@ function reactHelpers(object: string, members: string[]): string[] {
     ];
 }
 
-/** A React namespace the guard reads as a plain value: the parts it spreads come from a factory local to the file. */
+/** A React namespace the guard reads as a plain value: its parts come from a factory local to the file. */
 const SPREAD_NAMESPACE =
-    "React's namespace spreads the parts of a factory its own file calls (`const parts = calendarParts.create(…)`, `{ Root, ...parts }`), so the guard reads it as a plain value; Angular's is the namespace's array of directives and components, each named after its member (`Calendar.Root` → `CalendarRoot`, `Calendar.Template.Simple` → `CalendarTemplateSimple`).";
+    "React's namespace spreads or picks the parts of a factory its own file calls (`const parts = calendarParts.create(…)`, then `{ Root, ...parts }` or `{ Input: parts.Input }`), so the guard reads it as a plain value; Angular's is the namespace's array of directives and components, each named after its member (`Calendar.Root` → `CalendarRoot`, `Calendar.Template.Simple` → `CalendarTemplateSimple`).";
 
 /** React's parts factory as an exported object of helpers, which Angular's ahead-of-time compilation cannot return directives from. */
 const PARTS_FACTORY =
@@ -431,4 +431,57 @@ export const IDIOMS: FrameworkIdiom[] = [
         ["Root", "Trigger", "TemplateSimple"],
         "React's namespace holds the primitive's Root itself (`Root: CalendarViewPrimitive.Root`, a member expression), so the guard reads it as a plain value. Angular's is the namespace's array: CalendarViewRoot (the primitive in hostDirectives, its `view()` read through `#views=\"fuiCalendarViewRoot\"`, Angular's counterpart of the children function), CalendarViewTrigger and CalendarViewTemplateSimple (Template.Simple, its element `contents`).",
     ),
+    {
+        framework: "angular",
+        item: "date-field",
+        omits: [
+            "DateField",
+            ...reactHelpers("segmentParts", ["create", "rootClass"]),
+        ],
+        adds: [
+            ...angularNamespace("DATE_FIELD", [
+                "DateFieldRoot",
+                "DateFieldInput",
+                "DateFieldSegment",
+            ]),
+            "DATE_FIELD_INPUTS",
+            "SEGMENT_PRIMITIVES",
+            "SegmentStyledPart",
+            "SegmentRootPart",
+            "SegmentPart",
+            "SegmentInputPart",
+            "DateSegmentInputPart",
+            "segmentTemplates",
+            "segmentRootClass",
+        ],
+        reason: `${SPREAD_NAMESPACE} ${PARTS_FACTORY} React's \`input\` argument (the Input's \`data-slot\` suffix) is the part's \`segmentsSlot\`.`,
+    },
+    spreadNamespace("time-field", "TimeField", ["Root", "Input", "Segment"]),
+    {
+        framework: "angular",
+        item: "date-range-field",
+        omits: [
+            "DateRangeField",
+            ...reactHelpers("rangeFieldParts", ["Separator"]),
+        ],
+        adds: [
+            ...angularNamespace("DATE_RANGE_FIELD", [
+                "DateRangeFieldRoot",
+                "DateRangeFieldInput",
+                "DateRangeFieldSegment",
+                "DateRangeFieldSeparator",
+            ]),
+            "RANGE_FIELD_INPUTS",
+            "RANGE_SEPARATOR_TEMPLATE",
+            "RangeSegmentInputPart",
+            "RangeSeparatorPart",
+        ],
+        reason: `${SPREAD_NAMESPACE} React's rangeFieldParts hands TimeRangeField and the typed range picker its Separator component; an Angular part is declared by the namespace that uses it, so the Separator's look and \`data-slot\` are RangeSeparatorPart (with its template, RANGE_SEPARATOR_TEMPLATE), which each namespace's Separator extends, beside the range Input's part and the Root's inputs.`,
+    },
+    spreadNamespace("time-range-field", "TimeRangeField", [
+        "Root",
+        "Input",
+        "Segment",
+        "Separator",
+    ]),
 ];
