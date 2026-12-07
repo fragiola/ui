@@ -288,6 +288,9 @@ const DOCK_USES: Record<
         await frame
             .locator("[data-slot=dockable-tab]", { hasText: "Roadmap" })
             .click();
+        // A framework may render the press a frame later (Angular,
+        // zoneless): the marker is read once it has.
+        await frame.waitForTimeout(100);
         const marked = await frame.evaluate(() =>
             [
                 ...document.querySelectorAll<HTMLElement>(
@@ -337,6 +340,9 @@ const DOCK_USES: Record<
             frame.locator("[data-slot=dockable-tab]", { hasText: label });
         await tab("app.tsx").click();
         await page.keyboard.press("F2");
+        // A framework may render the request a frame later (Angular,
+        // zoneless): the field is looked for once it has.
+        await frame.waitForTimeout(100);
         const field = frame.getByRole("textbox", { name: "Rename app.tsx" });
         if ((await field.count()) !== 1)
             return ["F2 on a file tab opens no rename field"];
@@ -357,6 +363,7 @@ const DOCK_USES: Record<
             tab("main.tsx").evaluate((el) => el === document.activeElement);
         if (!(await focused())) found.push("Enter left focus off the tab");
         await page.keyboard.press("F2");
+        await frame.waitForTimeout(100);
         await page.keyboard.type("dropped.tsx");
         await page.keyboard.press("Escape");
         await frame.waitForTimeout(100);
