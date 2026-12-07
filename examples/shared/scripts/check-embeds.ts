@@ -2802,6 +2802,8 @@ const BLOCK_USES: Record<
         if (!(await tipShown(page, frame, close, "Close tab")))
             found.push("the tab's close button shows no tooltip");
         await close.click();
+        // Angular (zoneless) renders a click's change in a macrotask.
+        await page.waitForTimeout(200);
         if ((await frame.getByRole("tab", { name: "README.md" }).count()) !== 0)
             found.push("closing a tab leaves it open");
         if (
