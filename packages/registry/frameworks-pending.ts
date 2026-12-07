@@ -26,7 +26,6 @@ export const PENDING: Record<string, readonly string[]> = {
         "builder-02",
         "builder-03",
         "builder-04",
-        "data-02",
         "data-03",
         "data-04",
         "project-01",
