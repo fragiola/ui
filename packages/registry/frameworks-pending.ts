@@ -11,7 +11,6 @@
 export const PENDING: Record<string, readonly string[]> = {
     vue: [
         "dockable",
-        "splitter",
         "tree",
         "grid-layout",
         "data-grid",

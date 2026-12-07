@@ -4901,6 +4901,68 @@
                     "target": "components/ui/sidebar/sidebar-trigger.vue"
                 }
             ]
+        },
+        {
+            "name": "splitter",
+            "type": "registry:ui",
+            "title": "Splitter",
+            "description": "Resizable split views — pointer and keyboard resizing, nested groups, collapsible panels, size constraints in any unit, RTL — from @fragiola/splitter-vue, styled by the split family. A special component: the package's Group, Panel and Separator under the same names, each wearing its split member, plus a Grip for a separator. A 1px line rule with a wider invisible hit area, ring on hover, drag and focus, and the handle family's mark (the data-handle axis: line, grip, dots, ide); panels paint from the palette in scope, so a palette class on a group re-tints it. No tokens of its own. Splitter.Template.Simple puts a separator with a grip between the panels it is given. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/handle"
+            ],
+            "dependencies": [
+                "@fragiola/splitter-vue@^0.2.1",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/split.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/split.ts"
+                },
+                {
+                    "path": "registry/ui/splitter/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/splitter/index.ts"
+                },
+                {
+                    "path": "registry/ui/splitter/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/splitter/parts.ts"
+                },
+                {
+                    "path": "registry/ui/splitter/splitter-grip.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/splitter/splitter-grip.vue"
+                },
+                {
+                    "path": "registry/ui/splitter/splitter-group.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/splitter/splitter-group.vue"
+                },
+                {
+                    "path": "registry/ui/splitter/splitter-panel.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/splitter/splitter-panel.vue"
+                },
+                {
+                    "path": "registry/ui/splitter/splitter-separator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/splitter/splitter-separator.vue"
+                },
+                {
+                    "path": "registry/ui/splitter/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/splitter/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/splitter/templates/splitter-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/splitter/templates/splitter-template-simple.vue"
+                }
+            ]
         }
     ]
 }
