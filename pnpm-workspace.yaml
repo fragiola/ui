@@ -25,7 +25,7 @@ allowBuilds:
 # primitives base: Epic #150, bumped by Epic #184; DnD 0.1.2: Epic #201;
 # Query Builder 0.1.0: Epic #204; Pivot Table 0.1.0: Epic #207;
 # Flow 0.1.0: Epic #211; Calendar 0.1.0: Epic #215;
-# Gantt 0.1.0: Epic #219; Primitives 0.3.1 for Vue and Angular, the
+# Gantt 0.1.0: Epic #219; Primitives 0.3.2 for Vue and Angular (Epic #290), the
 # frameworks: Epic #266; the eleven Vue adapters and their cores: Epic #277; the eleven Angular
 # adapters, at the Vue ones' versions: Epic #280);
 # exact versions, so the guard still covers anything else.
@@ -54,9 +54,9 @@ minimumReleaseAgeExclude:
   - '@fragiola/gantt@0.1.0'
   - '@fragiola/primitives-react@0.3.0'
   - '@fragiola/primitives@0.3.0'
-  - '@fragiola/primitives-vue@0.3.1'
-  - '@fragiola/primitives-angular@0.3.1'
-  - '@fragiola/primitives@0.3.1'
+  - '@fragiola/primitives-vue@0.3.2'
+  - '@fragiola/primitives-angular@0.3.2'
+  - '@fragiola/primitives@0.3.2'
   - '@fragiola/dockable-vue@0.4.1'
   - '@fragiola/dockable@0.4.1'
   - '@fragiola/data-grid-vue@0.1.1'

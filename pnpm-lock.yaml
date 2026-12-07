@@ -129,8 +129,8 @@ importers:
         specifier: ^0.1.1
         version: 0.1.1(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
       '@fragiola/primitives-angular':
-        specifier: 0.3.1
-        version: 0.3.1(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
+        specifier: 0.3.2
+        version: 0.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
       '@fragiola/query-builder-angular':
         specifier: ^0.1.1
         version: 0.1.1(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
@@ -432,14 +432,14 @@ importers:
         specifier: ^0.1.1
         version: 0.1.1(vue@3.5.47(typescript@7.0.2))
       '@fragiola/primitives-angular':
-        specifier: 0.3.1
-        version: 0.3.1(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
+        specifier: 0.3.2
+        version: 0.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
       '@fragiola/primitives-react':
         specifier: 0.3.0
         version: 0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@fragiola/primitives-vue':
-        specifier: 0.3.1
-        version: 0.3.1(vue@3.5.47(typescript@7.0.2))
+        specifier: 0.3.2
+        version: 0.3.2(vue@3.5.47(typescript@7.0.2))
       '@fragiola/query-builder-angular':
         specifier: ^0.1.1
         version: 0.1.1(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
@@ -1454,8 +1454,8 @@ packages:
   '@fragiola/pivot-table@0.1.1':
     resolution: {integrity: sha512-FMaAxyBHHNhNv/QK9C0RelvkYhDc0wuxjmxhx+4e5Y2ad8dN0B/AOTd/nbHNITp8OvkvWFFaRw0wojgZrNwMCw==}
 
-  '@fragiola/primitives-angular@0.3.1':
-    resolution: {integrity: sha512-mn3H0J33cl3me8Gj/8NrdT4BEp5gE+bUVaCrj/lLl0f49bSx7AR6+OXrkuFcXhzKtc7wIB3xP9NU4RsAW9KelQ==}
+  '@fragiola/primitives-angular@0.3.2':
+    resolution: {integrity: sha512-vGi9aws9fagYnNpZfj4C4UKauskDOc/+OioqJMU1krWVnZmImQl65pcSzJRlqGiEO4WgSyF2MQ4clDhPk4LaoA==}
     peerDependencies:
       '@angular/core': ^22.0.0
 
@@ -1465,16 +1465,16 @@ packages:
       react: ^19.0.0
       react-dom: ^19.0.0
 
-  '@fragiola/primitives-vue@0.3.1':
-    resolution: {integrity: sha512-R84uJ68gQOViwxuntlpmefipFtflalSMnfIsOUYgGas5Tt1RMclkf2wG7j2tvar3skIRp48NBLZ04VOu6AtR4A==}
+  '@fragiola/primitives-vue@0.3.2':
+    resolution: {integrity: sha512-R4f81ngpsMNd+wLViQcDjMdJ9IWtJLECEeMWyb457EyClg15J52fJjc9m4e78AI0HiBfJ3hEOfVkYuQYg6xW7Q==}
     peerDependencies:
       vue: ^3.5.0
 
   '@fragiola/primitives@0.3.0':
     resolution: {integrity: sha512-rTTaiHMvnKs20Yu0L52gMOeNp9cVbcBNwYe/o2om0Si9Zgjt3drSCAvfhTIAui+87XApDpUIe+Q9QeH51YaKWQ==}
 
-  '@fragiola/primitives@0.3.1':
-    resolution: {integrity: sha512-KWQONPhITb1xKvo8Iw8XN4To1Pew0tFyuW1aaF/motMHV24CtVAeSwc+2mL2DnaV2RXoauUfHnl24nfEI2DDdw==}
+  '@fragiola/primitives@0.3.2':
+    resolution: {integrity: sha512-lZhIqRZnzt1QHnlXYmi4DXvCFuY9nm1cX/Gty2dYsRapQ7nqOD7hVzXcj++nh+HwCSiHFsxMXj/ewto2dc5wog==}
 
   '@fragiola/query-builder-angular@0.1.1':
     resolution: {integrity: sha512-WPfxYWZQCF4GkgSYseGcF2lmHQ/P/9EQiivb0WVClIiN9u9G01E3Bca6UJKH5eHGLbypP6RTS44CpCS66epfRw==}
@@ -7174,10 +7174,10 @@ snapshots:
 
   '@fragiola/pivot-table@0.1.1': {}
 
-  '@fragiola/primitives-angular@0.3.1(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))':
+  '@fragiola/primitives-angular@0.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))':
     dependencies:
       '@angular/core': 22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)
-      '@fragiola/primitives': 0.3.1
+      '@fragiola/primitives': 0.3.2
 
   '@fragiola/primitives-react@0.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
@@ -7185,16 +7185,16 @@ snapshots:
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
 
-  '@fragiola/primitives-vue@0.3.1(vue@3.5.47(typescript@7.0.2))':
+  '@fragiola/primitives-vue@0.3.2(vue@3.5.47(typescript@7.0.2))':
     dependencies:
-      '@fragiola/primitives': 0.3.1
+      '@fragiola/primitives': 0.3.2
       vue: 3.5.47(typescript@7.0.2)
 
   '@fragiola/primitives@0.3.0':
     dependencies:
       '@floating-ui/dom': 1.8.0
 
-  '@fragiola/primitives@0.3.1':
+  '@fragiola/primitives@0.3.2':
     dependencies:
       '@floating-ui/dom': 1.8.0
 

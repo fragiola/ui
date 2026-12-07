@@ -27,7 +27,7 @@ export type Framework = {
     /** The default framework is served at the registry's root (`r/`), with its bases. */
     default?: true;
     /**
-     * The Fragiola Primitives package of the framework (`@fragiola/primitives-vue@0.3.1`):
+     * The Fragiola Primitives package of the framework (`@fragiola/primitives-vue@0.3.2`):
      * the build adds it to an item one of whose files imports it. The default
      * framework's comes from its bases (bases.ts).
      */
@@ -53,7 +53,7 @@ export const FRAMEWORKS: Framework[] = [
     {
         name: "vue",
         title: "Vue",
-        primitives: "@fragiola/primitives-vue@0.3.1",
+        primitives: "@fragiola/primitives-vue@0.3.2",
         packages:
             /^(?:vue|vue-echarts|@fragiola\/primitives-vue|@lucide\/vue|@fragiola\/[\w-]+-vue)(?:\/|$)/,
         extensions: [".vue", ".ts"],
@@ -61,7 +61,7 @@ export const FRAMEWORKS: Framework[] = [
     {
         name: "angular",
         title: "Angular",
-        primitives: "@fragiola/primitives-angular@0.3.1",
+        primitives: "@fragiola/primitives-angular@0.3.2",
         packages:
             /^(?:@angular\/[\w-]+|rxjs|ngx-echarts|@fragiola\/primitives-angular|@lucide\/angular|@fragiola\/[\w-]+-angular)(?:\/|$)/,
         extensions: [".ts"],
@@ -133,7 +133,7 @@ export function resolveFrameworkFile(
     return existsSync(own) ? own : path.join(root, logicalPath);
 }
 
-/** The npm name of a dependency entry (`@fragiola/primitives-vue@0.3.1` → `@fragiola/primitives-vue`). */
+/** The npm name of a dependency entry (`@fragiola/primitives-vue@0.3.2` → `@fragiola/primitives-vue`). */
 export function packageOf(dependency: string): string {
     const at = dependency.indexOf("@", dependency.startsWith("@") ? 1 : 0);
     return at > 0 ? dependency.slice(0, at) : dependency;

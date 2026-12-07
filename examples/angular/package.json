@@ -22,7 +22,7 @@
         "@fragiola/gantt-angular": "^0.1.1",
         "@fragiola/grid-layout-angular": "^0.1.0",
         "@fragiola/pivot-table-angular": "^0.1.1",
-        "@fragiola/primitives-angular": "0.3.1",
+        "@fragiola/primitives-angular": "0.3.2",
         "@fragiola/query-builder-angular": "^0.1.1",
         "@fragiola/splitter-angular": "^0.2.1",
         "@fragiola/tree-angular": "^0.1.2",
