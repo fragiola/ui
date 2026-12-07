@@ -52,7 +52,6 @@ export const PENDING: Record<string, readonly string[]> = {
         "project-01",
         "project-02",
         "communication-01",
-        "onboarding-01",
         "scheduling-01",
         "scheduling-02",
     ],
