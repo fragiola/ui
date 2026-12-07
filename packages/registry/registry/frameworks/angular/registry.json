@@ -2713,6 +2713,64 @@
                     "target": "components/blocks/application-shell-02/data.ts"
                 }
             ]
+        },
+        {
+            "name": "application-shell-03",
+            "type": "registry:block",
+            "title": "Application Shell 03",
+            "description": "A top navigation: the header holds a navigation menu (links, and menus of the pages under them), a notifications popover that marks them read and the avatar's menu; under 42rem the navigation moves into a drawer. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/drawer",
+                "@fragiola/dropdown-menu",
+                "@fragiola/foundation",
+                "@fragiola/menu",
+                "@fragiola/navigation-menu",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/popover",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/tooltip"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/blocks/application-shell-03/application-shell-03.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-03/application-shell-03.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-03/components/account-menu.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-03/components/account-menu.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-03/components/mobile-nav.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-03/components/mobile-nav.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-03/components/notifications.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-03/components/notifications.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-03/components/top-nav.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-03/components/top-nav.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-03/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/application-shell-03/data.ts"
+                }
+            ]
         }
     ]
 }
