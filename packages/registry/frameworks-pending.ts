@@ -137,7 +137,6 @@ export const PENDING: Record<string, readonly string[]> = {
         "featured-icon",
         "aspect-ratio",
         "empty",
-        "sidebar",
         "dockable",
         "splitter",
         "tree",

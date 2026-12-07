@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { everyBase } from "./base-sources";
 
 // ─── The sidebar's mobile threshold ─────────────────────────────────────────
-// ui/sidebar.tsx (and its Vue port) decides desktop vs mobile twice: in CSS, with the
+// ui/sidebar.tsx (and its Vue and Angular ports) decides desktop vs mobile twice: in CSS, with the
 // `@2xl/sidebar:` container variant (first paint, no JS), and in JS, with a
 // ResizeObserver that decides whether the Drawer mounts. They are one
 // decision in two languages; if they drift, a band of widths shows neither
@@ -25,8 +25,21 @@ async function vueSidebar(): Promise<{ source: string }> {
     return { source: sources.join("\n") };
 }
 
+// Angular's sidebar is one file, as React's.
+async function angularSidebar(): Promise<{ source: string }> {
+    const file = path.resolve(
+        import.meta.dirname,
+        "../registry/frameworks/angular/ui/sidebar.ts",
+    );
+    return { source: await readFile(file, "utf-8") };
+}
+
 async function sidebarSources(): Promise<{ source: string }[]> {
-    return [...(await everyBase("ui/sidebar.tsx")), await vueSidebar()];
+    return [
+        ...(await everyBase("ui/sidebar.tsx")),
+        await vueSidebar(),
+        await angularSidebar(),
+    ];
 }
 
 async function tailwindContainer(size: string): Promise<string> {
