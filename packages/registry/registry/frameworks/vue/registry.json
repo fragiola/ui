@@ -5064,6 +5064,68 @@
                     "target": "components/blocks/application-shell-03/data.ts"
                 }
             ]
+        },
+        {
+            "name": "dashboard-02",
+            "type": "registry:block",
+            "title": "Dashboard 02",
+            "description": "Operations at a glance: the services' load as meters, the sprint's goals as progress bars, tabs over the week's throughput, latency and error charts, the activity feed and the team in a paginated table. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/chart",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/meter",
+                "@fragiola/pagination",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-surface",
+                "@fragiola/progress",
+                "@fragiola/table",
+                "@fragiola/tabs",
+                "@fragiola/text"
+            ],
+            "dependencies": ["echarts"],
+            "files": [
+                {
+                    "path": "registry/blocks/dashboard-02/dashboard-02.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/dashboard-02/dashboard-02.vue"
+                },
+                {
+                    "path": "registry/blocks/dashboard-02/components/activity-feed.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/dashboard-02/components/activity-feed.vue"
+                },
+                {
+                    "path": "registry/blocks/dashboard-02/components/metric-tabs.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/dashboard-02/components/metric-tabs.vue"
+                },
+                {
+                    "path": "registry/blocks/dashboard-02/components/service-load.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/dashboard-02/components/service-load.vue"
+                },
+                {
+                    "path": "registry/blocks/dashboard-02/components/sprint-goals.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/dashboard-02/components/sprint-goals.vue"
+                },
+                {
+                    "path": "registry/blocks/dashboard-02/components/team-table.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/dashboard-02/components/team-table.vue"
+                },
+                {
+                    "path": "registry/blocks/dashboard-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/dashboard-02/data.ts"
+                }
+            ]
         }
     ]
 }
