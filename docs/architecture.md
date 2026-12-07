@@ -954,7 +954,8 @@ first framework's). `packages/registry/frameworks.ts` lists them.
   its namespace member (`SplitterGroup`: one selector scope for every special), and
   its blocks are `blocks/<name>/<name>.ts` exporting one component (`framework:
   "angular"`). Epic #280 ported them all except the five blocks that compose a date
-  picker, which wait with the date pickers on a Fragiola Primitives release.
+  picker, which Epic #290 ported with the date pickers on Fragiola Primitives 0.3.2:
+  every pending list is empty, and the frameworks have strict parity.
 - **Parity is tested.** `tests/frameworks.test.ts` compares every ported item's public
   names (in the framework's terms), `data-slot` names and family members with React's;
   a difference decided on purpose is an `IDIOMS` entry with its reason. The class,

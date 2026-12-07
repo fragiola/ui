@@ -1782,6 +1782,158 @@
             ]
         },
         {
+            "name": "date-picker",
+            "type": "registry:ui",
+            "title": "Date Picker",
+            "description": "A trigger and a popup holding a calendar: the trigger opens a non-modal dialog whose calendar takes the focus, a choice sets the value, closes and returns the focus; a Calendar in the popup binds to the picker; name submits the ISO date. Primitives-backed: one shared file wraps Fragiola Primitives' on every base. Trigger is a field row (field.row + field-control) with a calendar icon, Content the popup.content overlay; DatePicker.Template.Simple is the common picker with a bound Calendar.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/foundation",
+                "@fragiola/popup",
+                "@fragiola/calendar",
+                "@fragiola/base",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/date-picker.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/date-picker.ts"
+                }
+            ]
+        },
+        {
+            "name": "date-picker-input",
+            "type": "registry:ui",
+            "title": "Date Picker Input",
+            "description": "A date picker typed into segments: the date is typed into a Date Field's segments or chosen in the popup's calendar, and either fills the other; one value, one form input. Primitives-backed: one shared file wraps Fragiola Primitives' on every base. Segments and Segment are the Date Field's, Trigger a small ghost icon button inside the Field.Row, Content the Date Picker's popup.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/date-field",
+                "@fragiola/date-picker",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/date-picker-input.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/date-picker-input.ts"
+                }
+            ]
+        },
+        {
+            "name": "date-range-picker",
+            "type": "registry:ui",
+            "title": "Date Range Picker",
+            "description": "A trigger and a popup holding a range calendar; the second choice sets the range and closes, name submits the ISO interval, presets in the popup are choices too. Primitives-backed: one shared file wraps Fragiola Primitives' on every base. Trigger and Content are the Date Picker's.",
+            "registryDependencies": [
+                "@fragiola/date-picker",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/date-range-picker.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/date-range-picker.ts"
+                }
+            ]
+        },
+        {
+            "name": "date-range-picker-input",
+            "type": "registry:ui",
+            "title": "Date Range Picker Input",
+            "description": "A date range picker typed into two ends' segments, one sequence across both, with a bound range calendar in the popup. Primitives-backed: one shared file wraps Fragiola Primitives' on every base. Its parts are the Date Picker Input's and the Date Range Field's Separator.",
+            "registryDependencies": [
+                "@fragiola/date-field",
+                "@fragiola/date-range-field",
+                "@fragiola/date-picker",
+                "@fragiola/date-picker-input",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/date-range-picker-input.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/date-range-picker-input.ts"
+                }
+            ]
+        },
+        {
+            "name": "month-picker",
+            "type": "registry:ui",
+            "title": "Month Picker",
+            "description": "A trigger and a popup holding a month calendar that binds to it; name submits the month. Primitives-backed: one shared file wraps Fragiola Primitives' on every base. Trigger and Content are the Date Picker's.",
+            "registryDependencies": [
+                "@fragiola/date-picker",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/month-picker.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/month-picker.ts"
+                }
+            ]
+        },
+        {
+            "name": "month-range-picker",
+            "type": "registry:ui",
+            "title": "Month Range Picker",
+            "description": "A trigger and a popup holding a month range calendar; name submits the interval. Primitives-backed: one shared file wraps Fragiola Primitives' on every base. Trigger and Content are the Date Picker's.",
+            "registryDependencies": [
+                "@fragiola/date-picker",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/month-range-picker.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/month-range-picker.ts"
+                }
+            ]
+        },
+        {
+            "name": "year-picker",
+            "type": "registry:ui",
+            "title": "Year Picker",
+            "description": "A trigger and a popup holding a year calendar; name submits the year. Primitives-backed: one shared file wraps Fragiola Primitives' on every base. Trigger and Content are the Date Picker's.",
+            "registryDependencies": [
+                "@fragiola/date-picker",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/year-picker.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/year-picker.ts"
+                }
+            ]
+        },
+        {
+            "name": "year-range-picker",
+            "type": "registry:ui",
+            "title": "Year Range Picker",
+            "description": "A trigger and a popup holding a year range calendar; name submits the interval. Primitives-backed: one shared file wraps Fragiola Primitives' on every base. Trigger and Content are the Date Picker's.",
+            "registryDependencies": [
+                "@fragiola/date-picker",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/year-range-picker.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/year-range-picker.ts"
+                }
+            ]
+        },
+        {
             "name": "color",
             "type": "registry:lib",
             "title": "color family",
@@ -1938,6 +2090,30 @@
                     "path": "registry/ui/color-picker.ts",
                     "type": "registry:ui",
                     "target": "components/ui/color-picker.ts"
+                }
+            ]
+        },
+        {
+            "name": "color-picker-popover",
+            "type": "registry:ui",
+            "title": "Color Picker Popover",
+            "description": "A ColorPicker's controls in a non-modal popup opened from a swatch trigger: the focus moves into the popup, Escape closes it and returns the focus to the trigger, as an outside press does unless it focused something, Tab out closes it; the controls in the popup bind to the picker around them. Primitives-backed: one shared file wraps Fragiola Primitives' opt-in popover on every base. Trigger is an outline square Clickable holding the picker's swatch, Content the popup.content overlay. ColorPickerPopover.Template.Simple is the swatch trigger with the common picker in its popup.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/clickable",
+                "@fragiola/foundation",
+                "@fragiola/popup",
+                "@fragiola/color-picker",
+                "@fragiola/color-swatch",
+                "@fragiola/base",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/color-picker-popover.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-picker-popover.ts"
                 }
             ]
         },
@@ -3547,6 +3723,58 @@
             ]
         },
         {
+            "name": "dashboard-01",
+            "type": "registry:block",
+            "title": "Dashboard 01",
+            "description": "Analytics in Application Shell 01: stat cards with trend badges, daily visitors as an area chart with a 7, 30 or 90-day toggle or a custom range from a Date Range Picker, and the recent orders in a Data Grid that sorts. Stacks on a phone, the grid scrolling inside itself. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/application-shell-01",
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/chart",
+                "@fragiola/data-grid",
+                "@fragiola/date-range-picker",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-orange",
+                "@fragiola/range-calendar",
+                "@fragiola/segmented-control"
+            ],
+            "dependencies": [
+                "@fragiola/data-grid-angular@^0.1.1",
+                "echarts",
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/dashboard-01/dashboard-01.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/dashboard-01/dashboard-01.ts"
+                },
+                {
+                    "path": "registry/blocks/dashboard-01/components/recent-orders.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/dashboard-01/components/recent-orders.ts"
+                },
+                {
+                    "path": "registry/blocks/dashboard-01/components/stat-cards.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/dashboard-01/components/stat-cards.ts"
+                },
+                {
+                    "path": "registry/blocks/dashboard-01/components/visitors-chart.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/dashboard-01/components/visitors-chart.ts"
+                },
+                {
+                    "path": "registry/blocks/dashboard-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/dashboard-01/data.ts"
+                }
+            ]
+        },
+        {
             "name": "dashboard-02",
             "type": "registry:block",
             "title": "Dashboard 02",
@@ -3652,6 +3880,86 @@
                     "path": "registry/blocks/builder-01/data.ts",
                     "type": "registry:lib",
                     "target": "components/blocks/builder-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "builder-02",
+            "type": "registry:block",
+            "title": "Builder 02",
+            "description": "A form builder: a palette of fields to add to a one-column Grid Layout canvas and reorder by drag or keyboard, a properties panel beside it in a Splitter to edit the label, required and options, a preview tab with the working form, and the schema as JSON in a dialog. Stacked on a phone. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/date-picker",
+                "@fragiola/dialog",
+                "@fragiola/empty",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/grid-layout",
+                "@fragiola/input",
+                "@fragiola/kbd",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/radio",
+                "@fragiola/select",
+                "@fragiola/spinner",
+                "@fragiola/splitter",
+                "@fragiola/switch",
+                "@fragiola/tabs",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toggle",
+                "@fragiola/tooltip"
+            ],
+            "dependencies": [
+                "@fragiola/grid-layout-angular@^0.1.0",
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/builder-02/builder-02.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-02/builder-02.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/field-palette.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-02/components/field-palette.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/field-properties.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-02/components/field-properties.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/form-canvas.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-02/components/form-canvas.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/form-preview.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-02/components/form-preview.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/schema-dialog.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-02/components/schema-dialog.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/use-wide.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-02/components/use-wide.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-02/data.ts"
                 }
             ]
         },
@@ -4107,6 +4415,151 @@
             ]
         },
         {
+            "name": "project-01",
+            "type": "registry:block",
+            "title": "Project 01",
+            "description": "A project roadmap on the Gantt chart: four phases of tasks and milestones with their owners, progress and links; bars that move, resize, set their progress and link by pointer and keyboard, a task pushed later pushing the ones after it; a zoom by day, week or month, the critical path on a toggle, and a details drawer (name, owner, dates, progress, dependencies) with a confirmed delete. Narrow, the list keeps only the task names. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/alert-dialog",
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/combobox",
+                "@fragiola/date-picker",
+                "@fragiola/date-range-picker",
+                "@fragiola/drawer",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/gantt",
+                "@fragiola/input",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-purple",
+                "@fragiola/palette-surface",
+                "@fragiola/range-calendar",
+                "@fragiola/segmented-control",
+                "@fragiola/select",
+                "@fragiola/slider",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toggle"
+            ],
+            "dependencies": [
+                "@fragiola/gantt-angular@^0.1.1",
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/project-01/project-01.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/project-01/project-01.ts"
+                },
+                {
+                    "path": "registry/blocks/project-01/components/delete-task-dialog.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/project-01/components/delete-task-dialog.ts"
+                },
+                {
+                    "path": "registry/blocks/project-01/components/roadmap-chart.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/project-01/components/roadmap-chart.ts"
+                },
+                {
+                    "path": "registry/blocks/project-01/components/task-drawer.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/project-01/components/task-drawer.ts"
+                },
+                {
+                    "path": "registry/blocks/project-01/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/project-01/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/project-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/project-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "project-02",
+            "type": "registry:block",
+            "title": "Project 02",
+            "description": "A sprint's Kanban board on DnD: Backlog, In progress, Review and Done with their counts and work-in-progress limits; cards sorted within a column and moved across columns by pointer and keyboard, every step announced; a card's labels, people (names in tooltips), due date and menu (move to, duplicate, delete with an undo); a search and a people filter; a card added at a column's foot and a dialog to edit one. Narrow, the columns scroll sideways inside the board. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/date-picker",
+                "@fragiola/dialog",
+                "@fragiola/dnd",
+                "@fragiola/dropdown-menu",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-purple",
+                "@fragiola/palette-rose",
+                "@fragiola/palette-surface",
+                "@fragiola/search-field",
+                "@fragiola/tags-input",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toggle",
+                "@fragiola/toggle-group",
+                "@fragiola/tooltip"
+            ],
+            "dependencies": ["@fragiola/dnd-angular@^0.1.3", "@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/blocks/project-02/project-02.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/project-02/project-02.ts"
+                },
+                {
+                    "path": "registry/blocks/project-02/components/board-column.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/project-02/components/board-column.ts"
+                },
+                {
+                    "path": "registry/blocks/project-02/components/board-filters.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/project-02/components/board-filters.ts"
+                },
+                {
+                    "path": "registry/blocks/project-02/components/card-dialog.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/project-02/components/card-dialog.ts"
+                },
+                {
+                    "path": "registry/blocks/project-02/components/card-menu.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/project-02/components/card-menu.ts"
+                },
+                {
+                    "path": "registry/blocks/project-02/components/kanban-card.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/project-02/components/kanban-card.ts"
+                },
+                {
+                    "path": "registry/blocks/project-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/project-02/data.ts"
+                }
+            ]
+        },
+        {
             "name": "communication-01",
             "type": "registry:block",
             "title": "Communication 01",
@@ -4496,6 +4949,87 @@
                     "path": "registry/blocks/scheduling-01/data.ts",
                     "type": "registry:lib",
                     "target": "components/blocks/scheduling-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "scheduling-02",
+            "type": "registry:block",
+            "title": "Scheduling 02",
+            "description": "A team calendar on the Event Calendar: a side panel with New event, a month that moves the view and the team's calendars as check boxes in their palettes that show or hide their events; month, week, day and list views; events selected, moved and resized by pointer and keyboard (announced, each ending in a toast), and a validated dialog that creates, edits and deletes an event (title, calendar, all day, days, times, repeat), recurring and multi-day ones included. Narrow, the side panel goes behind a drawer and the calendar opens on the list. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/alert-dialog",
+                "@fragiola/button-group",
+                "@fragiola/calendar",
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/date-range-picker",
+                "@fragiola/dialog",
+                "@fragiola/drawer",
+                "@fragiola/event-calendar",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/kbd",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-purple",
+                "@fragiola/palette-surface",
+                "@fragiola/range-calendar",
+                "@fragiola/select",
+                "@fragiola/switch",
+                "@fragiola/text",
+                "@fragiola/time-range-field",
+                "@fragiola/toast"
+            ],
+            "dependencies": [
+                "@fragiola/calendar-angular@^0.1.1",
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/scheduling-02/scheduling-02.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/scheduling-02/scheduling-02.ts"
+                },
+                {
+                    "path": "registry/blocks/scheduling-02/components/calendar-sidebar.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/scheduling-02/components/calendar-sidebar.ts"
+                },
+                {
+                    "path": "registry/blocks/scheduling-02/components/calendars-drawer.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/scheduling-02/components/calendars-drawer.ts"
+                },
+                {
+                    "path": "registry/blocks/scheduling-02/components/delete-event-dialog.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/scheduling-02/components/delete-event-dialog.ts"
+                },
+                {
+                    "path": "registry/blocks/scheduling-02/components/event-dialog.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/scheduling-02/components/event-dialog.ts"
+                },
+                {
+                    "path": "registry/blocks/scheduling-02/components/team-calendar-view.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/scheduling-02/components/team-calendar-view.ts"
+                },
+                {
+                    "path": "registry/blocks/scheduling-02/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/scheduling-02/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/scheduling-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/scheduling-02/data.ts"
                 }
             ]
         }

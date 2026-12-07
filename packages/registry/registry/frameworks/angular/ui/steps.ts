@@ -1,9 +1,11 @@
 import { NgTemplateOutlet } from "@angular/common";
 import {
+    afterRenderEffect,
     booleanAttribute,
     Component,
     computed,
     Directive,
+    ElementRef,
     inject,
     input,
     model,
@@ -232,25 +234,39 @@ export class StepsCompletedContent extends StepsPart {
  * A Back or Next button: Clickable.Button's surface (React renders it
  * through Clickable.Button), outline for Back, solid for Next, unless
  * `variant` and `size` say otherwise; disabled while the step it moves to
- * cannot be reached.
+ * cannot be reached, or while `disabled` is set (React's button takes it as
+ * a prop; Fragiola Primitives' Angular trigger has no input for it, so the
+ * wrapper adds it: its look, and `disabled` / `data-disabled` written after
+ * the primitive's own bindings, so a change of either is never lost).
  */
 @Directive()
 abstract class StepsMoveTrigger {
     readonly variant = input<"solid" | "ghost" | "outline" | "icon">();
     readonly size = input<"xs" | "sm" | "md">();
+    readonly disabled = input(false, { transform: booleanAttribute });
     readonly userClass = input<ClassValue>("", { alias: "class" });
     protected abstract readonly look: "solid" | "outline";
-    protected abstract disabled(): boolean;
+    protected abstract unreachable(): boolean;
+    readonly #off = computed(() => this.disabled() || this.unreachable());
     protected readonly classes = computed(() =>
         cn(
             clickable({
                 variant: this.variant() ?? this.look,
                 size: this.size(),
-                disabled: this.disabled() || undefined,
+                disabled: this.#off() || undefined,
             }),
             this.userClass(),
         ),
     );
+
+    constructor() {
+        const host = inject<ElementRef<HTMLButtonElement>>(ElementRef);
+        afterRenderEffect(() => {
+            const off = this.#off();
+            host.nativeElement.toggleAttribute("disabled", off);
+            host.nativeElement.toggleAttribute("data-disabled", off);
+        });
+    }
 }
 
 @Directive({
@@ -261,7 +277,7 @@ abstract class StepsMoveTrigger {
 export class StepsPrevTrigger extends StepsMoveTrigger {
     readonly #trigger = inject(StepsPrevTriggerPrimitive);
     protected readonly look = "outline";
-    protected disabled(): boolean {
+    protected unreachable(): boolean {
         return this.#trigger.state().disabled;
     }
 }
@@ -274,7 +290,7 @@ export class StepsPrevTrigger extends StepsMoveTrigger {
 export class StepsNextTrigger extends StepsMoveTrigger {
     readonly #trigger = inject(StepsNextTriggerPrimitive);
     protected readonly look = "solid";
-    protected disabled(): boolean {
+    protected unreachable(): boolean {
         return this.#trigger.state().disabled;
     }
 }

@@ -27,7 +27,7 @@ export type Framework = {
     /** The default framework is served at the registry's root (`r/`), with its bases. */
     default?: true;
     /**
-     * The Fragiola Primitives package of the framework (`@fragiola/primitives-vue@0.3.1`):
+     * The Fragiola Primitives package of the framework (`@fragiola/primitives-vue@0.3.2`):
      * the build adds it to an item one of whose files imports it. The default
      * framework's comes from its bases (bases.ts).
      */
@@ -53,7 +53,7 @@ export const FRAMEWORKS: Framework[] = [
     {
         name: "vue",
         title: "Vue",
-        primitives: "@fragiola/primitives-vue@0.3.1",
+        primitives: "@fragiola/primitives-vue@0.3.2",
         packages:
             /^(?:vue|vue-echarts|@fragiola\/primitives-vue|@lucide\/vue|@fragiola\/[\w-]+-vue)(?:\/|$)/,
         extensions: [".vue", ".ts"],
@@ -61,7 +61,7 @@ export const FRAMEWORKS: Framework[] = [
     {
         name: "angular",
         title: "Angular",
-        primitives: "@fragiola/primitives-angular@0.3.1",
+        primitives: "@fragiola/primitives-angular@0.3.2",
         packages:
             /^(?:@angular\/[\w-]+|rxjs|ngx-echarts|@fragiola\/primitives-angular|@lucide\/angular|@fragiola\/[\w-]+-angular)(?:\/|$)/,
         extensions: [".ts"],
@@ -133,7 +133,7 @@ export function resolveFrameworkFile(
     return existsSync(own) ? own : path.join(root, logicalPath);
 }
 
-/** The npm name of a dependency entry (`@fragiola/primitives-vue@0.3.1` → `@fragiola/primitives-vue`). */
+/** The npm name of a dependency entry (`@fragiola/primitives-vue@0.3.2` → `@fragiola/primitives-vue`). */
 export function packageOf(dependency: string): string {
     const at = dependency.indexOf("@", dependency.startsWith("@") ? 1 : 0);
     return at > 0 ? dependency.slice(0, at) : dependency;
@@ -448,18 +448,6 @@ export const IDIOMS: FrameworkIdiom[] = [
     },
     {
         framework: "angular",
-        item: "chart",
-        omits: ["mergeTheme()"],
-        reason: "React's mergeTheme returns an object literal, which the parity reads as a function returning parts (`mergeTheme().color`, …) and Angular's shape as a `mergeTheme()` namespace no export can spell. Angular exports the same function, mergeTheme (ui/chart-merge-theme.ts, re-exported by ui/chart.ts), and tests/chart.test.ts holds it to React's output.",
-    },
-    {
-        framework: "angular",
-        item: "builder-04",
-        omits: ["nextSteps()"],
-        reason: "The block's nextSteps (components/workflow-model.ts) returns an object literal (`{ next, skipped }`), which the parity reads as a function returning parts and Angular's shape as a `nextSteps()` namespace no export can spell. Angular's workflow-model.ts is React's file on @fragiola/flow-angular and exports the same nextSteps.",
-    },
-    {
-        framework: "angular",
         item: "calendar",
         omits: [
             "Calendar",
@@ -612,6 +600,92 @@ export const IDIOMS: FrameworkIdiom[] = [
         "Input",
         "Segment",
         "Separator",
+    ]),
+    {
+        framework: "angular",
+        item: "date-picker",
+        omits: [
+            "DatePicker",
+            ...reactHelpers("pickerParts", ["create", "triggerClass"]),
+        ],
+        adds: [
+            ...angularNamespace("DATE_PICKER", [
+                "DatePickerRoot",
+                "DatePickerTrigger",
+                "DatePickerContent",
+                "DatePickerTemplateSimple",
+            ]),
+            "PICKER_INPUTS",
+            "PICKER_TRIGGER_TEMPLATE",
+            "PickerTriggerPart",
+            "PickerContentPart",
+            "pickerTriggerClass",
+        ],
+        reason: `${SPREAD_NAMESPACE} ${PARTS_FACTORY} React's Content is the Portal, Positioner and Popup around its children; Angular's is a directive on the consumer's \`<ng-template>\` (TemplatePart) whose non-exported frame renders them, the overlay rule. The Root renders no element, so it is a directive on an \`<ng-container>\`.`,
+    },
+    {
+        framework: "angular",
+        item: "date-picker-input",
+        omits: [
+            "DatePickerInput",
+            ...reactHelpers("typedPickerParts", ["inputTriggerClass"]),
+        ],
+        adds: [
+            ...angularNamespace("DATE_PICKER_INPUT", [
+                "DatePickerInputRoot",
+                "DatePickerInputSegments",
+                "DatePickerInputSegment",
+                "DatePickerInputTrigger",
+                "DatePickerInputContent",
+            ]),
+            "TYPED_PICKER_INPUTS",
+            ...[
+                "granularity",
+                "placeholderValue",
+                "hourCycle",
+                "timeZone",
+                "hideTimeZone",
+                "disambiguation",
+            ].map((input) => `TYPED_PICKER_INPUTS[${input}]`),
+            "TYPED_PICKER_TRIGGER_TEMPLATE",
+            "TypedPickerTriggerPart",
+            "TypedPickerContentPart",
+            "inputTriggerClass",
+        ],
+        reason: `${SPREAD_NAMESPACE} ${PARTS_FACTORY} React's typedPickerParts hands DateRangePickerInput its trigger's look; in Angular it is TypedPickerTriggerPart (with its template) and TypedPickerContentPart, which both typed pickers' directives extend, beside the field's inputs their Roots forward (TYPED_PICKER_INPUTS).`,
+    },
+    spreadNamespace("date-range-picker", "DateRangePicker", [
+        "Root",
+        "Trigger",
+        "Content",
+    ]),
+    spreadNamespace("date-range-picker-input", "DateRangePickerInput", [
+        "Root",
+        "Segments",
+        "Segment",
+        "Separator",
+        "Trigger",
+        "Content",
+    ]),
+    spreadNamespace("month-picker", "MonthPicker", [
+        "Root",
+        "Trigger",
+        "Content",
+    ]),
+    spreadNamespace("month-range-picker", "MonthRangePicker", [
+        "Root",
+        "Trigger",
+        "Content",
+    ]),
+    spreadNamespace("year-picker", "YearPicker", [
+        "Root",
+        "Trigger",
+        "Content",
+    ]),
+    spreadNamespace("year-range-picker", "YearRangePicker", [
+        "Root",
+        "Trigger",
+        "Content",
     ]),
     {
         framework: "angular",
@@ -933,4 +1007,21 @@ export const IDIOMS: FrameworkIdiom[] = [
             reason: "React's Scale, ScaleRow, Rows and Links take a children function; Angular's are the adapter's own templates (`<ng-template ganttRowsItem let-task>`…), which GANTT carries so one import is enough.",
         },
     ),
+    {
+        framework: "angular",
+        item: "color-picker-popover",
+        omits: ["ColorPickerPopover"],
+        adds: [
+            "COLOR_PICKER_POPOVER",
+            "COLOR_PICKER_POPOVER[ColorPickerPopoverContent]",
+            "COLOR_PICKER_POPOVER[ColorPickerPopoverRoot]",
+            "COLOR_PICKER_POPOVER[ColorPickerPopoverTemplateSimple]",
+            "COLOR_PICKER_POPOVER[ColorPickerPopoverTrigger]",
+            "ColorPickerPopoverContent",
+            "ColorPickerPopoverRoot",
+            "ColorPickerPopoverTemplateSimple",
+            "ColorPickerPopoverTrigger",
+        ],
+        reason: "React's namespace holds its template one level down (`ColorPickerPopover.Template.Simple`), so the guard reads `ColorPickerPopover` as a plain object, not a namespace of parts. In Angular it is a namespace like any other: an exported directive or component per part, `ColorPickerPopoverTemplateSimple` among them (`[fuiColorPickerPopoverTemplateSimple]`), and the COLOR_PICKER_POPOVER array of them for a component's `imports`; nothing is left for a `ColorPickerPopover` object to name. React's `Root` is the primitive's own (`ColorPickerPopoverPrimitive.Root`); in Angular it is `ColorPickerPopoverRoot`, a directive on `<ng-container>` composing it.",
+    },
 ];
