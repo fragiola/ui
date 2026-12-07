@@ -54,11 +54,15 @@ it no `aria-label` (WCAG 2.5.3, Label in Name). The Indicator stays hidden from 
 technology, and the Root's `announcement` still speaks the copy. An icon-only Trigger is the one
 you name with `aria-label`, as `Template.Simple` does ("Copy").
 
+<Framework name="react">
+
 ## Bases
 
 **Primitives-backed.** Base UI has no clipboard, so this is one shared file
 (`ui/clipboard.tsx`) that wraps Fragiola Primitives' `Clipboard` on **both** bases, and the item
 depends on `@fragiola/primitives-react@0.3.0` on both. It is no form control.
+
+</Framework>
 
 ## Parts
 

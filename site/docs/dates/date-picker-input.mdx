@@ -18,6 +18,8 @@ The control is only its middle: the `Field.Row` holds the `Segments` (the Date F
 `Trigger`, a small ghost icon button at the row's inline end named "Choose date". The popup is
 the Date Picker's, aligned to the trigger's end.
 
+<Framework name="react">
+
 ## Bases
 
 **Primitives-backed.** Base UI has no typed date picker, so this is one shared file (`ui/date-picker-input.tsx`) that wraps
@@ -33,6 +35,8 @@ to the Root. On Fragiola Primitives the picker is also a `Field` control.
 (`scenarios/overlays/date-picker-in-dialog`) checks it inside the base's Dialog: the popup takes
 the focus, Escape and a choice close only the popup and return the focus to the trigger, and the
 next Escape closes the dialog.
+
+</Framework>
 
 ## Parts
 

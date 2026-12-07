@@ -24,9 +24,13 @@ A palette in a dialog is a composition, not a part: a `Dialog.Content` (with `sh
 - `Item` is the popup item (`menu.item`), lit by `highlighted`; `Shortcut` is `menu.shortcut`, the keyboard hint at the inline end; `GroupLabel` is `menu.label`, `Separator` `menu.separator`.
 - `Empty` and `Loading` are secondary text.
 
+<Framework name="react">
+
 ## Bases
 
 Primitives-backed: Base UI has no command palette, so this one shared file wraps Fragiola Primitives' Command on every base, and inside a Base UI `Dialog` on the Base UI base. Its behaviour is the same on both bases.
+
+</Framework>
 
 ## Parts
 

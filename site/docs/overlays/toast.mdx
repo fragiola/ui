@@ -30,6 +30,8 @@ The stack is a new idea, so it has a family of its own (`families/toast.tsx`, sh
 
 A toast is not a modal layer: the page stays usable under it. So, like the other non-modal popups, an example's toasts show in the corner of the example's frame on fragiola.com, not over the whole page.
 
+<Framework name="react">
+
 ## Bases
 
 The component is Base UI's Toast on the Base UI base and Fragiola Primitives' on the default one; the queue's API (`add`, `update`, `close`, `promise`, `createToastManager`) is the same. Recorded differences:
@@ -39,6 +41,8 @@ The component is Base UI's Toast on the Base UI base and Fragiola Primitives' on
 - **An action.** Base UI's toasts also take `actionProps`; on both bases `Toast.Template.Simple` reads its action from `data.action`.
 - **Close and assistive technology.** Base UI hides a toast's Close from assistive technology (`aria-hidden`) while the stack is collapsed; Fragiola Primitives keeps it named. Both keep it focusable, and Escape closes the focused toast on both.
 - **Behind the frontmost.** Base UI's `Content` part marks a toast behind the frontmost one (`data-behind`); Fragiola Primitives has no Content part, so `Toast.Content` is a `div` that the Root marks from the toast's index. The look is the same.
+
+</Framework>
 
 ## Parts
 

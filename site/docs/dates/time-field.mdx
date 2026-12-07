@@ -13,6 +13,8 @@ minutes (`granularity="second"` adds seconds) and, on the locale's 12-hour clock
 `{ hour, minute, second, millisecond }`; `min` and `max` make a time outside them invalid.
 Its segments are the Date Field's: the focused one `highlighted`, a placeholder secondary.
 
+<Framework name="react">
+
 ## Bases
 
 **Primitives-backed.** Base UI has no time field, so this is one shared file (`ui/time-field.tsx`) that wraps
@@ -29,6 +31,8 @@ the Field's description, `disabled` and validation reach it.
 **Invalid.** The field's own invalid state (`data-invalid` on its parts) turns its segments
 `palette-danger` by inheritance; the row's stroke follows when the `Field` itself is invalid —
 pass `invalid` to `Field.Root`, which works on both bases.
+
+</Framework>
 
 ## Parts
 

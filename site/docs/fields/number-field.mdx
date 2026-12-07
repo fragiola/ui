@@ -29,12 +29,16 @@ The control is only its middle (rule 3), so a number field is written like any f
 
 The steppers are named "Decrease" and "Increase" unless you give an `aria-label`.
 
+<Framework name="react">
+
 ## Bases
 
 The parts and the props are the same on both bases. Where they differ by design: the Input is a
 `spinbutton` with `aria-valuenow` on Fragiola Primitives, a textbox described as a number field on
 Base UI; Base UI's `allowOutOfRange` is Fragiola Primitives' `clampOnBlur` (its inverse); a
 change cannot be cancelled on Fragiola Primitives.
+
+</Framework>
 
 ## Parts
 

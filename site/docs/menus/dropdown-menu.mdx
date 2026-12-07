@@ -21,9 +21,13 @@ A submenu (`DropdownMenu.Sub`, `SubTrigger`, `SubContent`) opens on the **inline
 
 There is no `tone`, `variant` or `destructive` prop. Tone arrives as a palette class applied from outside: `className="palette-danger"`. The `highlighted:bg-palette-soft` and `text-palette-accent` rules resolve against whichever palette is active — inheritance does the work.
 
+<Framework name="react">
+
 ## Bases
 
 On Fragiola Primitives (the default base) a menu is non-modal by default, as the APG's menu button is: the page keeps scrolling and stays clickable while it is open. Pass `modal` to `DropdownMenu.Root` for Base UI's default (scroll lock, outside presses blocked). Parts, classes and `data-slot` names are the same on both bases.
+
+</Framework>
 
 ## Parts
 

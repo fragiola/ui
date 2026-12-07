@@ -20,12 +20,16 @@ by the Trigger holding its heading. The Trigger is `calendar.viewTrigger`: the h
 a chevron, the `hover` fill and the `focus` ring; in the year view it is disabled and stays a
 heading.
 
+<Framework name="react">
+
 ## Bases
 
 **Primitives-backed.** Base UI has no calendar view, so this is one shared file (`ui/calendar-view.tsx`) that wraps
 Fragiola Primitives' `CalendarView` on **both** bases, and the item depends on
 `@fragiola/primitives-react@0.3.0` on both. It follows the direction of the base's
 `DirectionProvider` on Base UI too, and `dir="rtl"` without one.
+
+</Framework>
 
 
 ## Parts

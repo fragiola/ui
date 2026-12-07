@@ -12,6 +12,8 @@ A year range picker is a [Date Picker](/docs/dates/date-picker) over a
 own binds to the picker, and a choice sets the value, closes the popup and returns the focus to
 the trigger. `name` submits it as ISO 8601.
 
+<Framework name="react">
+
 ## Bases
 
 **Primitives-backed.** Base UI has no year range picker, so this is one shared file (`ui/year-range-picker.tsx`) that wraps
@@ -30,6 +32,8 @@ dialog's focus trap never takes it back (Fragiola Primitives' own Dialog, or Bas
 `scenarios/overlays/date-picker-in-dialog` checks that the popup takes the focus, that Escape and
 an outside press close only the popup, returning the focus to the trigger, and that the next
 Escape closes the dialog.
+
+</Framework>
 
 ## Parts
 

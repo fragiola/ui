@@ -34,6 +34,8 @@ It composes the `color` family:
   as every colour thumb; it is the slider itself, so its ring is the standalone `focus`.
 - the **Label** is the field's label type, the **Output** secondary text.
 
+<Framework name="react">
+
 ## Bases
 
 **Primitives-backed.** Base UI's Slider edits a number, not a colour's channel, and Base UI has no
@@ -41,6 +43,8 @@ color slider, so this is one shared file (`ui/color-slider.tsx`) that wraps Frag
 `ColorSlider` on **both** bases, and the item depends on `@fragiola/primitives-react@0.3.0` on
 both. It follows the direction of the base's `DirectionProvider` on Base UI too, and `dir="rtl"`
 without one. Its `Label` names it on both bases.
+
+</Framework>
 
 ## Parts
 

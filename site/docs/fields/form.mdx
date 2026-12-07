@@ -19,12 +19,16 @@ applies `palette-danger` by inheritance (`global.css`): its box becomes a red st
 red, nothing else (the visual language's "invalid"), and its `Field.Error` shows the message. The
 form only lays its fields out, a column apart.
 
+<Framework name="react">
+
 ## Bases
 
 Both bases' `Form` take `errors` and `validationMode`, and a native `onSubmit`. Base UI also has
 `onFormSubmit` (the values as an object) and `actionsRef` (to validate from code); Fragiola
 Primitives has neither, so the example reads the values with `new FormData(event.currentTarget)`
 in `onSubmit`, which works on both.
+
+</Framework>
 
 ## Parts
 

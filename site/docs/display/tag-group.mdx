@@ -39,6 +39,8 @@ focus is the standalone ring. The **List** wraps the tags (`chip.group`), the **
 field label's type, and the **RemoveButton** is a ghost square [Clickable](/docs/atoms/clickable)
 in the tag's own text colour (`chip.remove`), so it reads on a chosen tag too.
 
+<Framework name="react">
+
 ## Bases
 
 **Primitives-backed.** Base UI has no tag group, so this is one shared file
@@ -49,6 +51,8 @@ depends on `@fragiola/primitives-react@0.3.0` on both. It follows the direction 
 On Base UI, the registry's `Field` is Base UI's and does not reach a Fragiola Primitives control:
 name the list with `TagGroup.Label`, `aria-label` or `aria-labelledby`. On Fragiola Primitives
 the list is also a `Field` control.
+
+</Framework>
 
 ## Parts
 

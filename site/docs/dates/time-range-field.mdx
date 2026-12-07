@@ -12,6 +12,8 @@ Field](/docs/dates/date-range-field) types two dates: one sequence across the en
 `Input` with its own name, and an end before the start makes the range invalid. Its segments are
 the [Time Field](/docs/dates/time-field)'s.
 
+<Framework name="react">
+
 ## Bases
 
 **Primitives-backed.** Base UI has no time range field, so this is one shared file (`ui/time-range-field.tsx`) that wraps
@@ -28,6 +30,8 @@ the Field's description, `disabled` and validation reach it.
 **Invalid.** The range's own invalid state (`data-invalid` on its parts) turns its segments
 `palette-danger` by inheritance; the row's stroke follows when the `Field` itself is invalid —
 pass `invalid` to `Field.Root`, which works on both bases.
+
+</Framework>
 
 ## Parts
 

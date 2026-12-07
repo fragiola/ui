@@ -15,9 +15,13 @@ A listbox is a control, so its root is the control box (`menu.list`: `foundation
 
 Tab enters on the first chosen option, else the first. The arrows, Home, End, Page Up and Page Down move the focus; typing jumps to a label; Space chooses. With `multiple` (the APG's recommended model), Space toggles, Shift with an arrow or a press extends a range, and Ctrl+A chooses every option. `selectionBehavior="replace"` makes the choice follow the focus.
 
+<Framework name="react">
+
 ## Bases
 
 Primitives-backed: Base UI has no listbox, so this one shared file wraps Fragiola Primitives' on every base. On Base UI, Base UI's `Field` does not reach it: name the list with `aria-labelledby` (the label's `id`) or `aria-label`, as the example does on both bases.
+
+</Framework>
 
 ## Parts
 
