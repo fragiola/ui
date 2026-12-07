@@ -659,6 +659,26 @@
             ]
         },
         {
+            "name": "steps",
+            "type": "registry:ui",
+            "title": "Steps",
+            "description": "A process in a fixed number of steps: an ordered list whose current step is aria-current=step, the current step's content, Back and Next, and the completed content; linear makes a step reachable only once the ones before are valid. Primitives-backed: Base UI has no steps. A completed step's indicator is checked (the ring disc with a check), the current one current, one to come the control box; horizontal or vertical by orientation. Steps.Template.Simple is the whole process.",
+            "registryDependencies": [
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/steps.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/steps.ts"
+                }
+            ]
+        },
+        {
             "name": "skeleton",
             "type": "registry:ui",
             "title": "Skeleton",

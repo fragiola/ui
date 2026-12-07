@@ -130,7 +130,6 @@ export const PENDING: Record<string, readonly string[]> = {
         "autocomplete",
         "autocomplete-virtual",
         "pagination",
-        "steps",
         "carousel",
         "chip",
         "combobox",
