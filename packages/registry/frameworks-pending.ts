@@ -67,7 +67,6 @@ export const PENDING: Record<string, readonly string[]> = {
         "cascade-select",
         "alert-dialog",
         "drawer",
-        "chart",
         "tooltip",
         "popover",
         "hover-card",

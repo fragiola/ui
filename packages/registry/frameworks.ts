@@ -295,4 +295,10 @@ export const IDIOMS: FrameworkIdiom[] = [
         ],
         reason: "As drop-zone's: React's FileUpload object nests its template (`FileUpload.Template.Simple`), so the parity reads it as a plain value. Angular's parts are the FILE_UPLOAD array of directives and components, the template FileUploadTemplateSimple (`[fuiFileUploadTemplateSimple]`), and React's render function is the Root's `state`, read through `exportAs` (`#upload=\"fuiFileUploadRoot\"`).",
     },
+    {
+        framework: "angular",
+        item: "chart",
+        omits: ["mergeTheme()"],
+        reason: "React's mergeTheme returns an object literal, which the parity reads as a function returning parts (`mergeTheme().color`, …) and Angular's shape as a `mergeTheme()` namespace no export can spell. Angular exports the same function, mergeTheme (ui/chart-merge-theme.ts, re-exported by ui/chart.ts), and tests/chart.test.ts holds it to React's output.",
+    },
 ];
