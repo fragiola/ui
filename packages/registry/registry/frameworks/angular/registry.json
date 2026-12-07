@@ -3884,6 +3884,86 @@
             ]
         },
         {
+            "name": "builder-02",
+            "type": "registry:block",
+            "title": "Builder 02",
+            "description": "A form builder: a palette of fields to add to a one-column Grid Layout canvas and reorder by drag or keyboard, a properties panel beside it in a Splitter to edit the label, required and options, a preview tab with the working form, and the schema as JSON in a dialog. Stacked on a phone. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/date-picker",
+                "@fragiola/dialog",
+                "@fragiola/empty",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/grid-layout",
+                "@fragiola/input",
+                "@fragiola/kbd",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/radio",
+                "@fragiola/select",
+                "@fragiola/spinner",
+                "@fragiola/splitter",
+                "@fragiola/switch",
+                "@fragiola/tabs",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toggle",
+                "@fragiola/tooltip"
+            ],
+            "dependencies": [
+                "@fragiola/grid-layout-angular@^0.1.0",
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/builder-02/builder-02.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-02/builder-02.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/field-palette.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-02/components/field-palette.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/field-properties.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-02/components/field-properties.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/form-canvas.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-02/components/form-canvas.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/form-preview.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-02/components/form-preview.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/schema-dialog.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-02/components/schema-dialog.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-02/components/use-wide.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-02/components/use-wide.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-02/data.ts"
+                }
+            ]
+        },
+        {
             "name": "builder-03",
             "type": "registry:block",
             "title": "Builder 03",

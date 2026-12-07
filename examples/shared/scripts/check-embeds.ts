@@ -3036,6 +3036,8 @@ const BLOCK_USES: Record<
         await frame.getByRole("tab", { name: "Preview" }).click();
         const submit = frame.getByRole("button", { name: "Submit" });
         await submit.click();
+        // Angular (zoneless) renders a click's change in a macrotask.
+        await page.waitForTimeout(200);
         if ((await errorsShown(frame)) !== 3)
             found.push("an empty preview does not report its required fields");
         await frame.getByLabel("Your name *").fill("Ada Lovelace");
