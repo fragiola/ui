@@ -621,9 +621,58 @@ export const IDIOMS: FrameworkIdiom[] = [
         reason: "React's `colorPickerParts.Controls` (its local `ColorPickerControls`, the popover's building block) is the `ColorPickerControls` component (`[fuiColorPickerControls]`, its host `contents` as React's fragment) in the COLOR_PICKER_PARTS array: a class keeps React's component name, not the lower-case object's member path.",
     },
     // Epic #280 anchor: splitter (its angularSpecial entry goes right below this line).
+    angularSpecial("splitter", "Splitter", [
+        "Grip",
+        "Group",
+        "Panel",
+        "Separator",
+    ]),
     // Epic #280 anchor: tree (its angularSpecial entry goes right below this line).
     // Epic #280 anchor: dockable (its angularSpecial entry goes right below this line).
+    angularSpecial("dockable", "Dockable", [
+        "BorderContent",
+        "Border",
+        "Borders",
+        "DragGroup",
+        "DragSource",
+        "DropIndicator",
+        "DropZone",
+        "EdgeIndicator",
+        "MaximizeTrigger",
+        "Panel",
+        "Panels",
+        "PopoutTrigger",
+        "Popout",
+        "Root",
+        "Row",
+        "Splitter",
+        "TabClose",
+        "TabLabel",
+        "TabList",
+        "TabOverflowMenu",
+        "TabOverflowTrigger",
+        "TabRename",
+        "TabSetActions",
+        "TabSetContent",
+        "TabSetHeader",
+        "TabSet",
+        "Tab",
+    ]),
     // Epic #280 anchor: grid-layout (its angularSpecial entry goes right below this line).
+    angularSpecial("grid-layout", "GridLayout", [
+        "Cells",
+        "Content",
+        "DragHandle",
+        "DragPreview",
+        "DragSource",
+        "Header",
+        "Item",
+        "Items",
+        "Placeholder",
+        "ResizeHandle",
+        "Root",
+        "Title",
+    ]),
     // Epic #280 anchor: data-grid (its angularSpecial entry goes right below this line).
     // Epic #280 anchor: dnd (its angularSpecial entry goes right below this line).
     // Epic #280 anchor: query-builder (its angularSpecial entry goes right below this line).

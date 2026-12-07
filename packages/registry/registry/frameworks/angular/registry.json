@@ -2345,6 +2345,149 @@
                     "target": "components/ui/sidebar.ts"
                 }
             ]
+        },
+        {
+            "name": "dockable",
+            "type": "registry:ui",
+            "title": "Dockable",
+            "description": "A docking layout — tabs, splitters, drag and drop, borders and popout windows — from @fragiola/dockable-angular, styled by the dock family. The first special component: the package's directives under the same names, each wearing its dock member, plus what the package leaves to the app (a tab's close button, maximize, the overflow menu on DropdownMenu, the popout trigger on Clickable, a tab's rename field on Field and Input), each shown only while the model allows its command. Painted from one palette on the root (palette-surface by default); no tokens of its own. Ships the popout host page at public/popout.html. DockableTemplateSimple renders the whole layout from a model and a tab's content (an ng-template). The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-surface",
+                "@fragiola/clickable",
+                "@fragiola/icon-size",
+                "@fragiola/dropdown-menu",
+                "@fragiola/field",
+                "@fragiola/input",
+                "@fragiola/foundation",
+                "@fragiola/handle"
+            ],
+            "dependencies": [
+                "@fragiola/dockable-angular@^0.4.1",
+                "@lucide/angular",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/dock.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/dock.ts"
+                },
+                {
+                    "path": "registry/ui/dockable/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/parts.ts"
+                },
+                {
+                    "path": "registry/ui/dockable/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/dockable/templates/simple.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/templates/simple.ts"
+                },
+                {
+                    "path": "registry/ui/dockable.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable.ts"
+                },
+                {
+                    "path": "registry/public/popout.html",
+                    "type": "registry:file",
+                    "target": "~/public/popout.html"
+                }
+            ]
+        },
+        {
+            "name": "splitter",
+            "type": "registry:ui",
+            "title": "Splitter",
+            "description": "Resizable split views — pointer and keyboard resizing, nested groups, collapsible panels, size constraints in any unit, RTL — from @fragiola/splitter-angular, styled by the split family. A special component: the package's Group, Panel and Separator directives under the same names, each wearing its split member, plus a Grip for a separator. A 1px line rule with a wider invisible hit area, ring on hover, drag and focus, and the handle family's mark (the data-handle axis: line, grip, dots, ide); panels paint from the palette in scope, so a palette class on a group re-tints it. No tokens of its own. SplitterTemplateSimple puts a separator with a grip between the panels it is given (each in an ng-template). The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/handle"
+            ],
+            "dependencies": [
+                "@fragiola/splitter-angular@^0.2.1",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/split.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/split.ts"
+                },
+                {
+                    "path": "registry/ui/splitter/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/splitter/parts.ts"
+                },
+                {
+                    "path": "registry/ui/splitter/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/splitter/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/splitter/templates/simple.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/splitter/templates/simple.ts"
+                },
+                {
+                    "path": "registry/ui/splitter.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/splitter.ts"
+                }
+            ]
+        },
+        {
+            "name": "grid-layout",
+            "type": "registry:ui",
+            "title": "Grid Layout",
+            "description": "Draggable, resizable dashboard grids — collision and compaction, responsive breakpoints, the keyboard, items brought in from outside, RTL — from @fragiola/grid-layout-angular, styled by the tile family. A special component: the package's parts under the same names (Root, Cells, Items, Item, DragHandle, ResizeHandle, Placeholder, DragSource, DragPreview), each wearing its tile member, plus a card's Header, Title and Content. Items are cards on the raised tier that lift while held; a dashed ring placeholder; line dots behind the grid during a gesture; logical resize handles on every side and corner; a refused drop in danger. No tokens of its own. GridLayoutTemplateSimple renders a whole dashboard from a layout and an item's content (an ng-template). The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-raised",
+                "@fragiola/palette-danger",
+                "@fragiola/foundation",
+                "@fragiola/handle"
+            ],
+            "dependencies": [
+                "@fragiola/grid-layout-angular@^0.1.0",
+                "@lucide/angular",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/tile.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/tile.ts"
+                },
+                {
+                    "path": "registry/ui/grid-layout/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/grid-layout/parts.ts"
+                },
+                {
+                    "path": "registry/ui/grid-layout/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/grid-layout/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/grid-layout/templates/simple.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/grid-layout/templates/simple.ts"
+                },
+                {
+                    "path": "registry/ui/grid-layout.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/grid-layout.ts"
+                }
+            ]
         }
     ]
 }
