@@ -1,5 +1,6 @@
 import type { EChartsOption } from "echarts";
 import { describe, expect, it } from "vitest";
+import { mergeTheme as angularMergeTheme } from "../registry/frameworks/angular/ui/chart-merge-theme";
 import { mergeTheme as vueMergeTheme } from "../registry/frameworks/vue/ui/chart/merge-theme";
 import type { ThemeTokens } from "../registry/hooks/use-theme-tokens";
 import { mergeTheme as reactMergeTheme } from "../registry/ui/chart";
@@ -11,9 +12,10 @@ import { mergeTheme as reactMergeTheme } from "../registry/ui/chart";
 // used to be dropped: two y axes became one default axis, the titles and
 // legends disappeared.
 //
-// React's merge (ui/chart.tsx) and Vue's (frameworks/vue/ui/chart/
-// merge-theme.ts, beside vue-echarts) map the tokens alike: every case runs
-// on both, and one full option comes out identical from each.
+// React's merge (ui/chart.tsx), Vue's (frameworks/vue/ui/chart/
+// merge-theme.ts, beside vue-echarts) and Angular's (frameworks/angular/ui/
+// chart-merge-theme.ts, beside ngx-echarts) map the tokens alike: every case
+// runs on each, and one full option comes out identical from each.
 
 const tokens = {
     categorical: ["c1", "c2", "c3"],
@@ -29,7 +31,11 @@ const tokens = {
 
 type Loose = Record<string, unknown>;
 
-const MERGES = { React: reactMergeTheme, Vue: vueMergeTheme };
+const MERGES = {
+    React: reactMergeTheme,
+    Vue: vueMergeTheme,
+    Angular: angularMergeTheme,
+};
 
 const styled = {
     axisLine: { lineStyle: { color: "line" } },
@@ -162,7 +168,11 @@ describe("mergeTheme in every framework", () => {
         } as EChartsOption;
         const react = reactMergeTheme(option, tokens, { categories: ["a"] });
         const vue = vueMergeTheme(option, tokens, { categories: ["a"] });
+        const angular = angularMergeTheme(option, tokens, {
+            categories: ["a"],
+        });
         expect(vue).toEqual(react);
+        expect(angular).toEqual(react);
         expect((vue.series as Loose[]).map((s) => s.color)).toEqual([
             "c1",
             "own",
