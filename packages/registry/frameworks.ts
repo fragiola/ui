@@ -628,6 +628,24 @@ export const IDIOMS: FrameworkIdiom[] = [
         "Separator",
     ]),
     // Epic #280 anchor: tree (its angularSpecial entry goes right below this line).
+    angularSpecial("tree", "Tree", [
+        "Checkbox",
+        "DropIndicator",
+        "Empty",
+        "Group",
+        "ItemContent",
+        "Item",
+        "Items",
+        "Label",
+        "LiveRegion",
+        "LoadError",
+        "Loading",
+        "Rename",
+        "Retry",
+        "Root",
+        "Toggle",
+        "VirtualItems",
+    ]),
     // Epic #280 anchor: dockable (its angularSpecial entry goes right below this line).
     angularSpecial("dockable", "Dockable", [
         "BorderContent",
@@ -674,6 +692,30 @@ export const IDIOMS: FrameworkIdiom[] = [
         "Title",
     ]),
     // Epic #280 anchor: data-grid (its angularSpecial entry goes right below this line).
+    angularSpecial("data-grid", "DataGrid", [
+        "Body",
+        "CellEditor",
+        "Cell",
+        "Cells",
+        "ColumnResizer",
+        "Empty",
+        "Grid",
+        "HeaderCell",
+        "HeaderCells",
+        "HeaderFilter",
+        "HeaderLabel",
+        "HeaderRow",
+        "HeaderRows",
+        "HeaderTitle",
+        "Header",
+        "Pagination",
+        "Root",
+        "Row",
+        "Rows",
+        "SelectAllCell",
+        "SelectCell",
+        "SortIndicator",
+    ]),
     // Epic #280 anchor: dnd (its angularSpecial entry goes right below this line).
     // Epic #280 anchor: query-builder (its angularSpecial entry goes right below this line).
     // Epic #280 anchor: pivot-table (its angularSpecial entry goes right below this line).
