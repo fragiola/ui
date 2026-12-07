@@ -469,6 +469,34 @@ export const DROPDOWN_MENU = [DropdownMenuItem, DropdownMenuContent, DropdownMen
         ).toEqual([]);
     });
 
+    it("reads a nested template namespace as the parent's members", () => {
+        const react: ItemFile[] = [
+            {
+                path: "registry/ui/rating.tsx",
+                source: `function RatingRoot() {}
+function RatingTemplateSimple() {}
+export const Rating = { Root: RatingRoot, Template: { Simple: RatingTemplateSimple } };`,
+            },
+        ];
+        const angular: ItemFile[] = [
+            {
+                path: "registry/ui/rating.ts",
+                source: `export class RatingRoot {}
+export class RatingTemplateSimple {}
+export const RATING = [RatingRoot, RatingTemplateSimple] as const;`,
+            },
+        ];
+        expect(
+            itemParityProblems({
+                framework: "angular",
+                item: "rating",
+                react,
+                other: angular,
+                families,
+            }),
+        ).toEqual([]);
+    });
+
     it("checks an exported part's selector only, not a component it renders", () => {
         expect(
             angularSelectorProblems({

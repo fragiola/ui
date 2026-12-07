@@ -89,7 +89,18 @@ function namespaceOf(
             }
             if (property.type !== "Property") continue;
             const key = name(property.key);
-            if (key) into.set(key, name(property.value));
+            if (!key) continue;
+            const value = unwrap(property.value);
+            // A nested namespace (`Template: { Simple: XTemplateSimple }`)
+            // flattens into the parent's members (`TemplateSimple`).
+            if (isNode(value) && value.type === "ObjectExpression") {
+                const nested = new Map<string, string | undefined>();
+                collect(value, nested);
+                for (const [member, held] of nested)
+                    into.set(`${key}${member}`, held);
+                continue;
+            }
+            into.set(key, name(property.value));
         }
     };
     if (node.type === "ObjectExpression") {
@@ -104,14 +115,18 @@ function namespaceOf(
             isNode(value) &&
             value.type === "MemberExpression" &&
             spreads.has(name(value.object) ?? "");
-        const parts = (node.properties as Node[]).every((property) =>
-            property.type === "SpreadElement"
-                ? spreads.has(name(property.argument) ?? "")
-                : property.type === "Property" &&
-                  isNode(property.value) &&
-                  (property.value.type === "Identifier" ||
-                      fromFactory(property.value)),
-        );
+        const partsOf = (object: Node): boolean =>
+            (object.properties as Node[]).every((property) =>
+                property.type === "SpreadElement"
+                    ? spreads.has(name(property.argument) ?? "")
+                    : property.type === "Property" &&
+                      isNode(property.value) &&
+                      (property.value.type === "Identifier" ||
+                          fromFactory(property.value) ||
+                          (property.value.type === "ObjectExpression" &&
+                              partsOf(property.value))),
+            );
+        const parts = partsOf(node);
         return parts ? { kind: "object", members } : undefined;
     }
     if (
@@ -284,7 +299,14 @@ export function angularShape(
     }
     // A namespace that spreads a factory's parts has members its exports
     // do not name (valueShape sees `DropdownMenu`, not `DropdownMenu.Item`).
-    const entries = new Set(valueShape(reactFiles));
+    // A namespace's members are its own (a nested one's flattened), never
+    // what valueShape lists for it.
+    const entries = new Set(
+        valueShape(reactFiles).filter((entry) => {
+            const [owner = "", member] = entry.split(".");
+            return member === undefined || !declared.has(owner);
+        }),
+    );
     for (const [local, namespace] of declared) {
         if (!entries.has(local)) continue;
         for (const member of namespace.members.keys())
