@@ -7047,6 +7047,284 @@
             ]
         },
         {
+            "name": "authentication-01",
+            "type": "registry:block",
+            "title": "Authentication 01",
+            "description": "A sign-in card: email, password with its visibility toggle and the forgot link, remember me, and single sign-on or a passkey as the other ways in. Validates on submit with a message under each field and ends in a toast. A block: a composition of registry items, installed to components/blocks/authentication-01/, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/card",
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/link",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/password-input",
+                "@fragiola/separator",
+                "@fragiola/spinner",
+                "@fragiola/toast"
+            ],
+            "dependencies": [
+                "@lucide/vue"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/authentication-01/authentication-01.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-01/authentication-01.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-01/components/provider-buttons.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-01/components/provider-buttons.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-01/components/sign-in-form.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-01/components/sign-in-form.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/authentication-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "authentication-02",
+            "type": "registry:block",
+            "title": "Authentication 02",
+            "description": "A split sign-in: the form beside a cover panel tinted with palette-blue, one column on a phone (the cover hidden). Email, password, remember me, the forgot link and the other ways in; validates on submit and ends in a toast. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/link",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/password-input",
+                "@fragiola/separator",
+                "@fragiola/spinner",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": [
+                "@lucide/vue"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/authentication-02/authentication-02.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-02/authentication-02.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-02/components/cover-panel.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-02/components/cover-panel.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-02/components/provider-buttons.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-02/components/provider-buttons.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-02/components/sign-in-form.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-02/components/sign-in-form.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/authentication-02/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "authentication-03",
+            "type": "registry:block",
+            "title": "Authentication 03",
+            "description": "A sign-up card: name, email, a password with a live checklist of its rules, the terms to accept and the other ways in. Every rule must pass; submitting ends in a check-your-inbox view. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/card",
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/link",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/password-input",
+                "@fragiola/separator",
+                "@fragiola/spinner",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": [
+                "@lucide/vue"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/authentication-03/authentication-03.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-03/authentication-03.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-03/components/check-inbox.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-03/components/check-inbox.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-03/components/password-rules.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-03/components/password-rules.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-03/components/provider-buttons.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-03/components/provider-buttons.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-03/components/sign-up-form.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-03/components/sign-up-form.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-03/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/authentication-03/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "authentication-04",
+            "type": "registry:block",
+            "title": "Authentication 04",
+            "description": "Verify an email: a six-digit OTP field that submits when whole, a resend button with its countdown, and a dialog to change the address. Ends in a verified view. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/dialog",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/otp-field",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/spinner",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": [
+                "@lucide/vue"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/authentication-04/authentication-04.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-04/authentication-04.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-04/components/change-email-dialog.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-04/components/change-email-dialog.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-04/components/resend-button.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-04/components/resend-button.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-04/components/verified.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-04/components/verified.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-04/components/verify-form.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-04/components/verify-form.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-04/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/authentication-04/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "authentication-05",
+            "type": "registry:block",
+            "title": "Authentication 05",
+            "description": "Reset a password in one block with three states: request a link by email, set a new password (rules and confirmation), then a success view back to sign in; the focus follows each step's heading. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/alert",
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/link",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/password-input",
+                "@fragiola/spinner"
+            ],
+            "dependencies": [
+                "@lucide/vue"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/authentication-05/authentication-05.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-05/authentication-05.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-05/components/done-step.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-05/components/done-step.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-05/components/new-password-step.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-05/components/new-password-step.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-05/components/request-step.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-05/components/request-step.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-05/components/step-title.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-05/components/step-title.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-05/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/authentication-05/data.ts"
+                }
+            ]
+        },
+        {
             "name": "application-shell-01",
             "type": "registry:block",
             "title": "Application Shell 01",
