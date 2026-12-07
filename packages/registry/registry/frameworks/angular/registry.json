@@ -3504,6 +3504,49 @@
             ]
         },
         {
+            "name": "application-shell-04",
+            "type": "registry:block",
+            "title": "Application Shell 04",
+            "description": "An explorer: the project's files in a Tree, in a resizable Splitter pane beside the open files in tabs. Choosing a file opens it in a tab; the separator resizes by pointer and keyboard; under 40rem the panes stack. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/empty",
+                "@fragiola/palette-surface",
+                "@fragiola/splitter",
+                "@fragiola/tabs",
+                "@fragiola/text",
+                "@fragiola/tooltip",
+                "@fragiola/tree"
+            ],
+            "dependencies": [
+                "@fragiola/tree-angular@^0.1.2",
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/application-shell-04/application-shell-04.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-04/application-shell-04.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-04/components/editor-tabs.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-04/components/editor-tabs.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-04/components/file-tree.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-04/components/file-tree.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-04/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/application-shell-04/data.ts"
+                }
+            ]
+        },
+        {
             "name": "dashboard-02",
             "type": "registry:block",
             "title": "Dashboard 02",
@@ -3557,6 +3600,102 @@
                     "path": "registry/blocks/dashboard-02/data.ts",
                     "type": "registry:lib",
                     "target": "components/blocks/dashboard-02/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "builder-04",
+            "type": "registry:block",
+            "title": "Builder 04",
+            "description": "A workflow automation editor on Flow: a searchable palette of triggers, actions, conditions and delays to drag onto the canvas or add from the keyboard; steps as cards with an icon, a status badge and handles; connections to draw, move and delete; selection, pan, zoom, the controls and the minimap; the selected step's properties by its kind; and a toolbar to tidy the steps, validate the workflow, run it step by step and export it as JSON. Three Splitter panes when wide, one view at a time on a phone. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/badge",
+                "@fragiola/clickable",
+                "@fragiola/clipboard",
+                "@fragiola/cn",
+                "@fragiola/dialog",
+                "@fragiola/empty",
+                "@fragiola/field",
+                "@fragiola/flow",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/kbd",
+                "@fragiola/menu",
+                "@fragiola/number-field",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-purple",
+                "@fragiola/palette-surface",
+                "@fragiola/search-field",
+                "@fragiola/select",
+                "@fragiola/spinner",
+                "@fragiola/splitter",
+                "@fragiola/switch",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toolbar"
+            ],
+            "dependencies": [
+                "@fragiola/flow-angular@^0.1.1",
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/builder-04/builder-04.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-04/builder-04.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/export-dialog.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-04/components/export-dialog.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/step-format.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-04/components/step-format.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/step-icon.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-04/components/step-icon.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/step-palette.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-04/components/step-palette.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/step-properties.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-04/components/step-properties.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-04/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/workflow-canvas.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-04/components/workflow-canvas.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/workflow-model.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-04/components/workflow-model.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/workflow-toolbar.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-04/components/workflow-toolbar.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-04/data.ts"
                 }
             ]
         },

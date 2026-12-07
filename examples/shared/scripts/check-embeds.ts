@@ -2815,6 +2815,8 @@ const BLOCK_USES: Record<
         if (!(await tipShown(page, frame, close, "Close tab")))
             found.push("the tab's close button shows no tooltip");
         await close.click();
+        // Angular (zoneless) renders a click's change in a macrotask.
+        await page.waitForTimeout(200);
         if ((await frame.getByRole("tab", { name: "README.md" }).count()) !== 0)
             found.push("closing a tab leaves it open");
         if (
@@ -3178,6 +3180,8 @@ const BLOCK_USES: Record<
             found.push("Backspace in the properties deletes the step");
         // Validation marks the loose step and announces the count.
         await frame.getByRole("button", { name: "Validate" }).click();
+        // Angular (zoneless) renders a click's change in a macrotask.
+        await page.waitForTimeout(200);
         if (!(await status.textContent())?.includes("1 step is not connected"))
             found.push("Validate does not announce the loose step");
         const loose = frame.getByText("Not connected", { exact: true });
