@@ -16,8 +16,27 @@ import {
 export default defineConfig({
     base: process.env.EMBED_BASE ?? "/",
     plugins: [frameworkRegistry("vue"), vue(), tailwindcss(), exampleThemes()],
-    // The registry's Vue resolves from its own package; one runtime.
-    resolve: { dedupe: ["vue"] },
+    // The registry's Vue resolves from its own package; one runtime. The
+    // ecosystem adapters too: the registry's copy (installed with the
+    // workspace's TypeScript) and this app's (TypeScript 6.0) are two
+    // pnpm instances, and an example that imports the package (a model, a
+    // composable) must share the registry's parts' context.
+    resolve: {
+        dedupe: [
+            "vue",
+            "@fragiola/calendar-vue",
+            "@fragiola/data-grid-vue",
+            "@fragiola/dnd-vue",
+            "@fragiola/dockable-vue",
+            "@fragiola/flow-vue",
+            "@fragiola/gantt-vue",
+            "@fragiola/grid-layout-vue",
+            "@fragiola/pivot-table-vue",
+            "@fragiola/query-builder-vue",
+            "@fragiola/splitter-vue",
+            "@fragiola/tree-vue",
+        ],
+    },
     build: {
         outDir: process.env.EMBED_OUT_DIR ?? "dist",
         emptyOutDir: true,
