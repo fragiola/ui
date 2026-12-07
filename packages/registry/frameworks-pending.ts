@@ -15,7 +15,6 @@ export const PENDING: Record<string, readonly string[]> = {
         // Blocks that compose a date picker (Epic #280), ported next.
         "builder-02",
         "project-01",
-        "project-02",
         "scheduling-02",
     ],
 };
