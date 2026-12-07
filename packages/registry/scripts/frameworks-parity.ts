@@ -329,8 +329,9 @@ export function angularShape(
         }
         if (!namespace) {
             // A member of a plain object (no namespace of parts): the object
-            // is the export.
-            shape.add(angularName(owner));
+            // is the export; for a member of what a function returns
+            // (`startingPlan().tasks`), the function.
+            shape.add(angularName(owner.replace(/\(\)$/, "")));
             continue;
         }
         const held = namespace.members.get(member);

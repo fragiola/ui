@@ -13,7 +13,6 @@ export const PENDING: Record<string, readonly string[]> = {
     vue: [],
     angular: [
         // Blocks that compose a date picker (Epic #280), ported next.
-        "project-01",
         "scheduling-02",
     ],
 };

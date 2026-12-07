@@ -3773,6 +3773,8 @@ const BLOCK_USES: Record<
         await drawer.waitFor({ state: "visible", timeout: 3000 });
         await drawer.getByLabel("Name").fill("");
         await drawer.getByRole("button", { name: "Save changes" }).click();
+        // Angular renders the messages a frame later.
+        await page.waitForTimeout(200);
         if ((await errorsShown(frame)) !== 1)
             found.push("an empty name shows no error in the drawer");
         await drawer.getByLabel("Name").fill("Wireframes and flows");

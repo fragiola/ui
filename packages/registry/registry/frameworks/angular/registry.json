@@ -4415,6 +4415,78 @@
             ]
         },
         {
+            "name": "project-01",
+            "type": "registry:block",
+            "title": "Project 01",
+            "description": "A project roadmap on the Gantt chart: four phases of tasks and milestones with their owners, progress and links; bars that move, resize, set their progress and link by pointer and keyboard, a task pushed later pushing the ones after it; a zoom by day, week or month, the critical path on a toggle, and a details drawer (name, owner, dates, progress, dependencies) with a confirmed delete. Narrow, the list keeps only the task names. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/alert-dialog",
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/combobox",
+                "@fragiola/date-picker",
+                "@fragiola/date-range-picker",
+                "@fragiola/drawer",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/gantt",
+                "@fragiola/input",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-purple",
+                "@fragiola/palette-surface",
+                "@fragiola/range-calendar",
+                "@fragiola/segmented-control",
+                "@fragiola/select",
+                "@fragiola/slider",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toggle"
+            ],
+            "dependencies": [
+                "@fragiola/gantt-angular@^0.1.1",
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/project-01/project-01.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/project-01/project-01.ts"
+                },
+                {
+                    "path": "registry/blocks/project-01/components/delete-task-dialog.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/project-01/components/delete-task-dialog.ts"
+                },
+                {
+                    "path": "registry/blocks/project-01/components/roadmap-chart.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/project-01/components/roadmap-chart.ts"
+                },
+                {
+                    "path": "registry/blocks/project-01/components/task-drawer.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/project-01/components/task-drawer.ts"
+                },
+                {
+                    "path": "registry/blocks/project-01/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/project-01/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/project-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/project-01/data.ts"
+                }
+            ]
+        },
+        {
             "name": "project-02",
             "type": "registry:block",
             "title": "Project 02",
