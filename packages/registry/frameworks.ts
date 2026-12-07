@@ -621,6 +621,12 @@ export const IDIOMS: FrameworkIdiom[] = [
         reason: "React's `colorPickerParts.Controls` (its local `ColorPickerControls`, the popover's building block) is the `ColorPickerControls` component (`[fuiColorPickerControls]`, its host `contents` as React's fragment) in the COLOR_PICKER_PARTS array: a class keeps React's component name, not the lower-case object's member path.",
     },
     // Epic #280 anchor: splitter (its angularSpecial entry goes right below this line).
+    angularSpecial("splitter", "Splitter", [
+        "Grip",
+        "Group",
+        "Panel",
+        "Separator",
+    ]),
     // Epic #280 anchor: tree (its angularSpecial entry goes right below this line).
     // Epic #280 anchor: dockable (its angularSpecial entry goes right below this line).
     // Epic #280 anchor: grid-layout (its angularSpecial entry goes right below this line).

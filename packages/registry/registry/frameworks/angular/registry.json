@@ -2345,6 +2345,48 @@
                     "target": "components/ui/sidebar.ts"
                 }
             ]
+        },
+        {
+            "name": "splitter",
+            "type": "registry:ui",
+            "title": "Splitter",
+            "description": "Resizable split views — pointer and keyboard resizing, nested groups, collapsible panels, size constraints in any unit, RTL — from @fragiola/splitter-angular, styled by the split family. A special component: the package's Group, Panel and Separator directives under the same names, each wearing its split member, plus a Grip for a separator. A 1px line rule with a wider invisible hit area, ring on hover, drag and focus, and the handle family's mark (the data-handle axis: line, grip, dots, ide); panels paint from the palette in scope, so a palette class on a group re-tints it. No tokens of its own. SplitterTemplateSimple puts a separator with a grip between the panels it is given (each in an ng-template). The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/handle"
+            ],
+            "dependencies": [
+                "@fragiola/splitter-angular@^0.2.1",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/split.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/split.ts"
+                },
+                {
+                    "path": "registry/ui/splitter/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/splitter/parts.ts"
+                },
+                {
+                    "path": "registry/ui/splitter/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/splitter/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/splitter/templates/simple.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/splitter/templates/simple.ts"
+                },
+                {
+                    "path": "registry/ui/splitter.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/splitter.ts"
+                }
+            ]
         }
     ]
 }

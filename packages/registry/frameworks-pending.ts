@@ -21,7 +21,6 @@ export const PENDING: Record<string, readonly string[]> = {
         "year-range-picker",
         "color-picker-popover",
         "dockable",
-        "splitter",
         "tree",
         "grid-layout",
         "data-grid",
