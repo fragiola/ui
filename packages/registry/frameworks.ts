@@ -460,6 +460,12 @@ export const IDIOMS: FrameworkIdiom[] = [
     },
     {
         framework: "angular",
+        item: "builder-02",
+        omits: ["newField()", "schemaOf()"],
+        reason: "The block's newField and schemaOf (data.ts) return object literals (a field, the schema), which the parity reads as functions returning parts and Angular's shape as `newField()` and `schemaOf()` namespaces no export can spell. Angular's data.ts is React's file on @fragiola/grid-layout-angular and exports the same newField and schemaOf.",
+    },
+    {
+        framework: "angular",
         item: "calendar",
         omits: [
             "Calendar",
