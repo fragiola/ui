@@ -16,8 +16,10 @@ import {
 export default defineConfig({
     base: process.env.EMBED_BASE ?? "/",
     plugins: [frameworkRegistry("vue"), vue(), tailwindcss(), exampleThemes()],
-    // The registry's Vue resolves from its own package; one runtime.
-    resolve: { dedupe: ["vue"] },
+    // The registry's Vue resolves from its own package; one runtime. So does
+    // an ecosystem adapter whose state is module-wide (Flow's flow refs: a
+    // ref made by the example's copy is unknown to the registry's Root).
+    resolve: { dedupe: ["vue", "@fragiola/flow-vue"] },
     build: {
         outDir: process.env.EMBED_OUT_DIR ?? "dist",
         emptyOutDir: true,
