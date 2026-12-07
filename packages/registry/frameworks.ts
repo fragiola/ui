@@ -460,6 +460,12 @@ export const IDIOMS: FrameworkIdiom[] = [
     },
     {
         framework: "angular",
+        item: "scheduling-02",
+        omits: ["draftOf()", "spanOfDraft()"],
+        reason: "The block's draftOf and spanOfDraft (data.ts) return object literals (an event's draft, a span's `{ allDay, start, end }`), which the parity reads as functions returning parts and Angular's shape as `draftOf()` and `spanOfDraft()` namespaces no export can spell. Angular's data.ts is React's file on @fragiola/calendar-angular and exports the same draftOf and spanOfDraft.",
+    },
+    {
+        framework: "angular",
         item: "calendar",
         omits: [
             "Calendar",
