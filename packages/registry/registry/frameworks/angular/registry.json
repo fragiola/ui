@@ -669,6 +669,50 @@
             ]
         },
         {
+            "name": "autocomplete",
+            "type": "registry:ui",
+            "title": "Autocomplete",
+            "description": "A text input that suggests completions: the value is the text, and picking an item fills it (unlike a Combobox, nothing is selected). Filtering, limit, mode (list, inline or both), the arrows and Enter. Combobox's recombination — field + popup + menu — with no style of its own: the input group is field.row, the content popup.content, items menu.item.",
+            "registryDependencies": [
+                "@fragiola/field",
+                "@fragiola/popup",
+                "@fragiola/menu",
+                "@fragiola/clickable",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/autocomplete.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete.ts"
+                }
+            ]
+        },
+        {
+            "name": "autocomplete-virtual",
+            "type": "registry:ui",
+            "title": "Autocomplete Virtual",
+            "description": "An Autocomplete over thousands of suggestions that renders only the matches in view, the ends and the highlighted one pinned. Primitives-backed: Fragiola Primitives' Autocomplete on every base, beside the base's own, and its twin part for part (field + popup + menu).",
+            "registryDependencies": [
+                "@fragiola/field",
+                "@fragiola/popup",
+                "@fragiola/menu",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/base",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/autocomplete-virtual.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete-virtual.ts"
+                }
+            ]
+        },
+        {
             "name": "skeleton",
             "type": "registry:ui",
             "title": "Skeleton",

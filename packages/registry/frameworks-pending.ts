@@ -126,8 +126,6 @@ export const PENDING: Record<string, readonly string[]> = {
         "color-swatch-picker",
         "color-picker",
         "color-picker-popover",
-        "autocomplete",
-        "autocomplete-virtual",
         "navigation-menu",
         "pagination",
         "steps",
