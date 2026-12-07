@@ -4901,6 +4901,181 @@
                     "target": "components/ui/sidebar/sidebar-trigger.vue"
                 }
             ]
+        },
+        {
+            "name": "dockable",
+            "type": "registry:ui",
+            "title": "Dockable",
+            "description": "A docking layout — tabs, splitters, drag and drop, borders and popout windows — from @fragiola/dockable-vue, styled by the dock family. The first special component: the package's primitives under the same names, each wearing its dock member, plus what the package leaves to the app (a tab's close button, maximize, the overflow menu on DropdownMenu, the popout trigger on Clickable, a tab's rename field on Field and Input), each shown only while the model allows its command. Painted from one palette on the root (palette-surface by default); no tokens of its own. Ships the popout host page at public/popout.html. Dockable.Template.Simple renders the whole layout from a model and a tab's content. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-surface",
+                "@fragiola/clickable",
+                "@fragiola/icon-size",
+                "@fragiola/dropdown-menu",
+                "@fragiola/field",
+                "@fragiola/input",
+                "@fragiola/foundation",
+                "@fragiola/handle"
+            ],
+            "dependencies": [
+                "@fragiola/dockable-vue@^0.4.1",
+                "@lucide/vue",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/dock.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/dock.ts"
+                },
+                {
+                    "path": "registry/ui/dockable/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/index.ts"
+                },
+                {
+                    "path": "registry/ui/dockable/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/parts.ts"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-border-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-border-content.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-border.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-border.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-borders.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-borders.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-drop-indicator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-drop-indicator.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-edge-indicator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-edge-indicator.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-maximize-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-maximize-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-panel.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-panel.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-popout-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-popout-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-popout.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-popout.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-root.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-row.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-row.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-splitter.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-splitter.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-tab-close.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-tab-close.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-tab-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-tab-label.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-tab-list.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-tab-list.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-tab-overflow-menu.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-tab-overflow-menu.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-tab-overflow-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-tab-overflow-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-tab-rename.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-tab-rename.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-tab-set-actions.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-tab-set-actions.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-tab-set-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-tab-set-content.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-tab-set-header.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-tab-set-header.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-tab-set.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-tab-set.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-tab.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-tab.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/dockable/templates/dockable-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/templates/dockable-template-simple.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/templates/dockable-template-simple-node.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/templates/dockable-template-simple-node.vue"
+                },
+                {
+                    "path": "registry/public/popout.html",
+                    "type": "registry:file",
+                    "target": "~/public/popout.html"
+                }
+            ]
         }
     ]
 }
