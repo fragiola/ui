@@ -383,6 +383,110 @@ describe("every special item follows S1–S8 in Vue", () => {
     }
 });
 
+// Angular (frameworks.ts) ships each special item over the library's
+// Angular adapter (`@fragiola/<library>-angular`), with React's name, family
+// and one template, in React's module layout: the namespace is the item's
+// array in `registry/ui/<item>.ts` (`SPLITTER`), its parts directives named
+// after their member (`SplitterGroup`, `[fuiSplitterGroup]`) in
+// `ui/<item>/parts.ts` and beside it, over the adapter's directives aliased
+// `…Primitive`. A special item still pending in Angular is skipped here;
+// tests/frameworks.test.ts holds the pending list.
+const ANGULAR_ITEMS: Item[] = JSON.parse(
+    read(path.join(REGISTRY, "frameworks/angular/registry.json")),
+).items;
+const ANGULAR_UI = path.join(REGISTRY, "frameworks/angular/ui");
+
+/** `GridLayout` → `GRID_LAYOUT`. */
+const screamingSnake = (name: string) =>
+    name.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toUpperCase();
+
+describe("every special item follows S1–S8 in Angular", () => {
+    it("ports every special item to Angular, or keeps it pending", () => {
+        const pending = new Set(PENDING.angular ?? []);
+        expect(
+            SPECIALS.filter(
+                (special) =>
+                    !pending.has(special.item) &&
+                    !ANGULAR_ITEMS.some((i) => i.name === special.item),
+            ).map((special) => special.item),
+        ).toEqual([]);
+    });
+
+    for (const special of SPECIALS) {
+        const item = ANGULAR_ITEMS.find((i) => i.name === special.item);
+        if (!item) continue;
+        const adapter = special.adapter.replace(/-react$/, "-angular");
+        const folder = path.join(ANGULAR_UI, special.item);
+        const sources = [
+            read(path.join(ANGULAR_UI, `${special.item}.ts`)),
+            ...readdirSync(folder, { recursive: true })
+                .map(String)
+                .filter((f) => f.endsWith(".ts"))
+                .map((f) => read(path.join(folder, f))),
+        ];
+
+        describe(special.item, () => {
+            it("is one registry:ui item, its namespace at ui/<item>.ts (S1)", () => {
+                expect(item.type).toBe("registry:ui");
+                expect(item.files.map((f) => f.path)).toContain(
+                    `registry/ui/${special.item}.ts`,
+                );
+            });
+
+            it("depends on the Angular adapter only, at the pinned range (S2)", () => {
+                const range = RANGES[adapter];
+                expect(range, "packages/registry/package.json").toMatch(
+                    /^\^0\.\d+\.\d+$/,
+                );
+                const ecosystem = (item.dependencies ?? []).filter(
+                    (d) =>
+                        d.startsWith("@fragiola/") &&
+                        !d.startsWith("@fragiola/primitives-angular"),
+                );
+                expect(ecosystem).toEqual([`${adapter}@${range}`]);
+            });
+
+            it("is excluded from the release-age guard at that version (S8)", () => {
+                const version = RANGES[adapter]?.slice(1);
+                expect(WORKSPACE).toContain(`'${adapter}@${version}'`);
+            });
+
+            it("exports one namespace array over the package's aliased directives (S3)", () => {
+                const source = code(
+                    read(path.join(ANGULAR_UI, `${special.item}.ts`)),
+                );
+                expect(source.match(/^export\b.*$/gm)).toEqual([
+                    `export const ${screamingSnake(special.namespace)} = [`,
+                ]);
+                expect(
+                    sources.some((source) =>
+                        /import \{[^}]*\b\w+ as \w+Primitive\b/.test(source),
+                    ),
+                ).toBe(true);
+            });
+
+            it("is styled by React's one family (S4)", () => {
+                expect(
+                    item.files
+                        .map((f) => f.path)
+                        .filter((p) => p.startsWith("registry/families/")),
+                ).toEqual([`registry/families/${special.family}`]);
+            });
+
+            it("has exactly one template, <Namespace>TemplateSimple (S6)", () => {
+                const source = code(
+                    read(path.join(folder, "templates/index.ts")),
+                );
+                expect(
+                    [...source.matchAll(/\b(\w*Template\w*)\b/g)]
+                        .map(([, name]) => name)
+                        .filter((name, i, all) => all.indexOf(name) === i),
+                ).toEqual([`${special.namespace}TemplateSimple`]);
+            });
+        });
+    }
+});
+
 describe("one design across Special", () => {
     const FAMILIES = SPECIALS.map((s) => s.family);
 

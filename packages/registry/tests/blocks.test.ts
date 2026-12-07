@@ -10,13 +10,15 @@ import {
 
 // Blocks (docs/architecture.md §5, "Blocks"): compositions installed to
 // components/blocks/<name>/, shared on every base, importing the registry's
-// own components and never a base library (scripts/blocks.ts). Vue's blocks
-// (registry/frameworks/vue/blocks/, its manifest) are held to the same rules
-// in Vue's terms.
+// own components and never a base library (scripts/blocks.ts). Vue's and
+// Angular's blocks (registry/frameworks/<framework>/blocks/, its manifest)
+// are held to the same rules in their own terms.
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const REGISTRY = path.join(ROOT, "registry");
-const VUE = path.join(REGISTRY, "frameworks/vue");
+/** The frameworks besides React whose blocks the guard reads. */
+const FRAMEWORKS = ["vue", "angular"] as const;
+type OtherFramework = (typeof FRAMEWORKS)[number];
 
 type ManifestItem = BlockItem & { registryDependencies?: string[] };
 
@@ -29,15 +31,16 @@ async function manifestItems(file: string): Promise<ManifestItem[]> {
 }
 
 /**
- * Vue's block files by their logical path under registry/ (`blocks/x/x.vue`):
- * every file of its blocks folder, and each shared file a Vue block item
- * ships (a framework-free `data.ts`).
+ * A framework's block files by their logical path under registry/
+ * (`blocks/x/x.vue`): every file of its blocks folder, and each shared file
+ * one of its block items ships (a framework-free `data.ts`).
  */
-async function vueBlockFiles(
+async function frameworkBlockFiles(
+    framework: OtherFramework,
     items: ManifestItem[],
 ): Promise<Map<string, string>> {
     const files = new Map<string, string>();
-    const dir = path.join(VUE, "blocks");
+    const dir = path.join(REGISTRY, "frameworks", framework, "blocks");
     for (const file of await readdir(dir, { recursive: true }).catch(
         () => [] as string[],
     )) {
@@ -145,96 +148,108 @@ describe("the registry's blocks", () => {
     });
 });
 
-describe("Vue's blocks", () => {
-    it("follow the block rules", async () => {
-        const items = await manifestItems(
-            "registry/frameworks/vue/registry.json",
-        );
-        expect(
-            blockProblems({
-                items,
-                files: await vueBlockFiles(items),
-                framework: "vue",
-            }),
-        ).toEqual([]);
-    });
+for (const framework of FRAMEWORKS)
+    describe(`${framework}'s blocks`, () => {
+        it("follow the block rules", async () => {
+            const items = await manifestItems(
+                `registry/frameworks/${framework}/registry.json`,
+            );
+            expect(
+                blockProblems({
+                    items,
+                    files: await frameworkBlockFiles(framework, items),
+                    framework,
+                }),
+            ).toEqual([]);
+        });
 
-    it("depend on every palette their code writes", async () => {
-        // A palette class is an item of React's manifest; Vue's blocks reach
-        // it through their own registryDependencies.
-        const react = new Set(
-            (await manifestItems("registry.json")).map((item) => item.name),
-        );
-        const items = await manifestItems(
-            "registry/frameworks/vue/registry.json",
-        );
-        const byName = new Map(items.map((item) => [item.name, item]));
-        const files = await vueBlockFiles(items);
-        const reach = (name: string, seen = new Set<string>()) => {
-            if (seen.has(name)) return seen;
-            seen.add(name);
-            for (const dep of byName.get(name)?.registryDependencies ?? [])
-                reach(dep.replace(/^@fragiola\//, ""), seen);
-            return seen;
-        };
-        const missing: string[] = [];
-        for (const item of items.filter((i) => i.type === "registry:block")) {
-            const reached = reach(item.name);
-            for (const file of item.files ?? []) {
-                const code = (
-                    files.get(file.path.replace(/^registry\//, "")) ?? ""
-                )
-                    .replace(/<!--[\s\S]*?-->/g, "")
-                    .replace(/\/\*[\s\S]*?\*\//g, "")
-                    .replace(/^\s*\/\/.*$/gm, "");
-                for (const [palette] of code.matchAll(
-                    /(?<![\w-])palette-[a-z]+(?:-[a-z]+)*(?![\w-])/g,
-                )) {
-                    if (react.has(palette) && !reached.has(palette))
-                        missing.push(`${item.name}: ${palette}`);
+        it("depend on every palette their code writes", async () => {
+            // A palette class is an item of React's manifest; a framework's blocks reach
+            // it through their own registryDependencies.
+            const react = new Set(
+                (await manifestItems("registry.json")).map((item) => item.name),
+            );
+            const items = await manifestItems(
+                `registry/frameworks/${framework}/registry.json`,
+            );
+            const byName = new Map(items.map((item) => [item.name, item]));
+            const files = await frameworkBlockFiles(framework, items);
+            const reach = (name: string, seen = new Set<string>()) => {
+                if (seen.has(name)) return seen;
+                seen.add(name);
+                for (const dep of byName.get(name)?.registryDependencies ?? [])
+                    reach(dep.replace(/^@fragiola\//, ""), seen);
+                return seen;
+            };
+            const missing: string[] = [];
+            for (const item of items.filter(
+                (i) => i.type === "registry:block",
+            )) {
+                const reached = reach(item.name);
+                for (const file of item.files ?? []) {
+                    const code = (
+                        files.get(file.path.replace(/^registry\//, "")) ?? ""
+                    )
+                        .replace(/<!--[\s\S]*?-->/g, "")
+                        .replace(/\/\*[\s\S]*?\*\//g, "")
+                        .replace(/^\s*\/\/.*$/gm, "");
+                    for (const [palette] of code.matchAll(
+                        /(?<![\w-])palette-[a-z]+(?:-[a-z]+)*(?![\w-])/g,
+                    )) {
+                        if (react.has(palette) && !reached.has(palette))
+                            missing.push(`${item.name}: ${palette}`);
+                    }
                 }
             }
-        }
-        expect([...new Set(missing)]).toEqual([]);
-    });
+            expect([...new Set(missing)]).toEqual([]);
+        });
 
-    it("has an item for every block folder", async () => {
-        const items = await manifestItems(
-            "registry/frameworks/vue/registry.json",
-        );
-        const folders = (
-            await readdir(path.join(VUE, "blocks"), {
-                withFileTypes: true,
-            }).catch(() => [])
-        )
-            .filter((entry) => entry.isDirectory())
-            .map((entry) => entry.name)
-            .sort();
-        expect(folders).toEqual(
-            items
-                .filter((item) => item.type === "registry:block")
-                .map((item) => item.name)
-                .sort(),
-        );
+        it("has an item for every block folder", async () => {
+            const items = await manifestItems(
+                `registry/frameworks/${framework}/registry.json`,
+            );
+            const folders = (
+                await readdir(
+                    path.join(REGISTRY, "frameworks", framework, "blocks"),
+                    {
+                        withFileTypes: true,
+                    },
+                ).catch(() => [])
+            )
+                .filter((entry) => entry.isDirectory())
+                .map((entry) => entry.name)
+                .sort();
+            expect(folders).toEqual(
+                items
+                    .filter((item) => item.type === "registry:block")
+                    .map((item) => item.name)
+                    .sort(),
+            );
+        });
     });
-});
 
 // A block composes what the registry answers (docs/architecture.md §5, B1):
 // a frame is `foundation.panel()`, a text size is a step of the type scale,
 // an icon beside text is sized by the text (`size-icon*`), never by the
 // spacing scale. What is refused here is the spelling, in code only.
 describe("the blocks' classes", () => {
-    // React's block files and Vue's (`vue/blocks/…`).
+    // React's block files, Vue's (`vue/blocks/…`) and Angular's.
     const code = async () => {
         const files = await registryFiles();
-        const vue = await vueBlockFiles(
-            await manifestItems("registry/frameworks/vue/registry.json"),
-        );
+        const others: (readonly [string, string])[] = [];
+        for (const framework of FRAMEWORKS) {
+            const own = await frameworkBlockFiles(
+                framework,
+                await manifestItems(
+                    `registry/frameworks/${framework}/registry.json`,
+                ),
+            );
+            for (const [file, source] of own)
+                others.push([`${framework}/${file}`, source] as const);
+        }
         return [
             ...[...files].filter(([file]) => file.startsWith("blocks/")),
-            ...[...vue].map(
-                ([file, source]) => [`vue/${file}`, source] as const,
-            ),
+            ...others,
         ].map(
             ([file, source]) =>
                 [
@@ -276,7 +291,7 @@ describe("the blocks' classes", () => {
             const lucide = new Set(
                 [
                     ...source.matchAll(
-                        /import \{([^}]+)\} from "(?:lucide-react|@lucide\/vue)"/g,
+                        /import \{([^}]+)\} from "(?:lucide-react|@lucide\/vue|@lucide\/angular)"/g,
                     ),
                 ].flatMap(([, names = ""]) =>
                     names
@@ -290,7 +305,16 @@ describe("the blocks' classes", () => {
                         .filter(Boolean),
                 ),
             );
-            for (const [tag, name = ""] of source.matchAll(/<(\w+)\b[^>]*>/g)) {
+            // Angular's icon is a directive on an <svg> (`<svg lucideX>`,
+            // imported as `LucideX`).
+            for (const [tag, element = ""] of source.matchAll(
+                /<(\w+)\b[^>]*>/g,
+            )) {
+                const attribute =
+                    element === "svg"
+                        ? /\slucide([A-Z]\w*)/.exec(tag)?.[1]
+                        : undefined;
+                const name = attribute ? `Lucide${attribute}` : element;
                 if (!lucide.has(name)) continue;
                 for (const [size, steps = ""] of tag.matchAll(
                     /(?<![\w-])size-(\d+(?:\.\d+)?)(?![\w-])/g,

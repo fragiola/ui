@@ -250,6 +250,51 @@ function spreadNamespace(
     };
 }
 
+/** Why a special item's Angular parts carry the namespace in their names. */
+const SPECIAL_PARTS =
+    "A special item's parts live in modules of their own in React (`ui/splitter/parts.tsx` exports `Group`, `Panel`…), reached as `Splitter.Group` through the namespace object. An Angular template has no namespace: a part is a directive whose selector the component's `imports` put in one flat scope, and two special items share part names (Group, Panel, Root, Item, Handle…), so `[fuiGroup]` from Tree and from Splitter would both match one element. Each part is named after its namespace member, as every other Angular item's (`Splitter.Group` → `SplitterGroup`, `[fuiSplitterGroup]`; `Splitter.Template.Simple` → `SplitterTemplateSimple`), and the namespace is the item's array (`SPLITTER`), so React's module-level names and its separate Template namespace have no Angular export.";
+
+/**
+ * A special item in Angular (SPECIAL_PARTS): React's module-level part
+ * names and its `Template` namespace left out, the namespace's array holds
+ * `<Namespace><Member>` classes and `<Namespace>TemplateSimple`.
+ */
+function angularSpecial(
+    item: string,
+    namespace: string,
+    members: string[],
+    extra: { omits?: string[]; adds?: string[]; reason?: string } = {},
+): FrameworkIdiom {
+    const array = namespace
+        .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
+        .replace(/([A-Z])([A-Z][a-z])/g, "$1_$2")
+        .toUpperCase();
+    const classes = [...members, "TemplateSimple"].map(
+        (member) => `${namespace}${member}`,
+    );
+    return {
+        framework: "angular",
+        item,
+        omits: [
+            ...members,
+            ...[...members, "Template"].map((member) => `${array}[${member}]`),
+            "Template",
+            "TemplateSimple",
+            "TEMPLATE",
+            "TEMPLATE[TemplateSimple]",
+            ...(extra.omits ?? []),
+        ],
+        adds: [
+            ...classes,
+            ...classes.map((name) => `${array}[${name}]`),
+            ...(extra.adds ?? []),
+        ],
+        reason: extra.reason
+            ? `${SPECIAL_PARTS} ${extra.reason}`
+            : SPECIAL_PARTS,
+    };
+}
+
 export const IDIOMS: FrameworkIdiom[] = [
     {
         framework: "vue",
@@ -575,4 +620,15 @@ export const IDIOMS: FrameworkIdiom[] = [
         ],
         reason: "React's `colorPickerParts.Controls` (its local `ColorPickerControls`, the popover's building block) is the `ColorPickerControls` component (`[fuiColorPickerControls]`, its host `contents` as React's fragment) in the COLOR_PICKER_PARTS array: a class keeps React's component name, not the lower-case object's member path.",
     },
+    // Epic #280 anchor: splitter (its angularSpecial entry goes right below this line).
+    // Epic #280 anchor: tree (its angularSpecial entry goes right below this line).
+    // Epic #280 anchor: dockable (its angularSpecial entry goes right below this line).
+    // Epic #280 anchor: grid-layout (its angularSpecial entry goes right below this line).
+    // Epic #280 anchor: data-grid (its angularSpecial entry goes right below this line).
+    // Epic #280 anchor: dnd (its angularSpecial entry goes right below this line).
+    // Epic #280 anchor: query-builder (its angularSpecial entry goes right below this line).
+    // Epic #280 anchor: pivot-table (its angularSpecial entry goes right below this line).
+    // Epic #280 anchor: flow (its angularSpecial entry goes right below this line).
+    // Epic #280 anchor: event-calendar (its angularSpecial entry goes right below this line).
+    // Epic #280 anchor: gantt (its angularSpecial entry goes right below this line).
 ];
