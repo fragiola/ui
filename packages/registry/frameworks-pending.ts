@@ -19,7 +19,6 @@ export const PENDING: Record<string, readonly string[]> = {
         "query-builder",
         "pivot-table",
         "flow",
-        "event-calendar",
         "gantt",
         "authentication-01",
         "authentication-02",

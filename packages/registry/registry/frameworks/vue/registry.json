@@ -4901,6 +4901,325 @@
                     "target": "components/ui/sidebar/sidebar-trigger.vue"
                 }
             ]
+        },
+        {
+            "name": "event-calendar",
+            "type": "registry:ui",
+            "title": "Event Calendar",
+            "description": "An accessible event calendar — month, week, day, n-day and list views; selecting a range, moving and resizing events by pointer and keyboard, events dropped from outside, the current time, business hours, recurring events, time zones and events from a server — from @fragiola/calendar-vue, styled by the schedule family. A special component (the date picker's grid is the calendar item): the package's parts under the same names (Root, Previous, Next, Today, ViewButton, DayGrid, ColumnHeaders, ColumnHeader, Weeks, Week, WeekNumber, Days, Day, DayEvents, Segment, More, TimeGrid, AllDayRow, Scroller, SlotRows, SlotRow, SlotLabel, Slots, Slot, Columns, Column, ColumnEvents, TimeEvent, List, ListDays, ListDay, ListEvent) and its feature entries' (Selection, DragPreview, ResizeHandle, NowIndicator, BusinessHours), each wearing its schedule member, plus the pieces the package leaves to the app (Toolbar, Title, ViewSwitch, DayHeader, DayNumber, EventTitle, EventTime, AllDayLabel, Body, ListHeading, Empty, MorePopover, Loading); the navigation is the Clickable, the view switch the Segmented Control, +N more a Popover. Data Grid's sibling: a quiet grid of line rules, events soft chips in the palette the app gives each, today the date picker's current day, the now indicator danger's line, a held event lifted and its landing place Grid Layout's dashed placeholder. No tokens of its own. EventCalendar.Template.Simple renders a whole calendar from its events. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-danger",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/button-group",
+                "@fragiola/segmented-control",
+                "@fragiola/popover",
+                "@fragiola/spinner"
+            ],
+            "dependencies": [
+                "@fragiola/calendar-vue@^0.1.1",
+                "@lucide/vue",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/schedule.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/schedule.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/index.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/controls.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/controls.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-all-day-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-all-day-label.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-all-day-row.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-all-day-row.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-body.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-body.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-column-events.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-column-events.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-column-header.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-column-header.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-column-headers.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-column-headers.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-column.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-column.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-columns.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-columns.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-day-events.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-day-events.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-day-grid.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-day-grid.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-day-header.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-day-header.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-day-number.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-day-number.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-day.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-day.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-empty.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-empty.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-event-time.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-event-time.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-event-title.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-event-title.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-list-day.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-list-day.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-list-event.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-list-event.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-list-heading.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-list-heading.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-list.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-list.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-more-popover.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-more-popover.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-more.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-more.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-next.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-next.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-previous.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-previous.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-root.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-scroller.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-scroller.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-segment.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-segment.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-slot-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-slot-label.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-slot-row.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-slot-row.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-slot.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-slot.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-time-event.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-time-event.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-time-grid.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-time-grid.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-title.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-title.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-today.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-today.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-toolbar.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-toolbar.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-view-button.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-view-button.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-view-switch.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-view-switch.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-week-number.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-week-number.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/event-calendar-week.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/event-calendar-week.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/constraints.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/features/constraints.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/drag-and-drop.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/features/drag-and-drop.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/event-calendar-business-hours.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/features/event-calendar-business-hours.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/event-calendar-drag-preview.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/features/event-calendar-drag-preview.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/event-calendar-loading.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/features/event-calendar-loading.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/event-calendar-now-indicator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/features/event-calendar-now-indicator.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/event-calendar-resize-handle.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/features/event-calendar-resize-handle.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/event-calendar-selection.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/features/event-calendar-selection.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/event-sources.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/features/event-sources.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/now-indicator.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/features/now-indicator.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/resize.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/features/resize.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/features/selection.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/features/selection.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/layout.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/layout.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/parts.ts"
+                },
+                {
+                    "path": "registry/ui/event-calendar/templates/event-calendar-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/templates/event-calendar-template-simple.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/templates/event-calendar-template-view.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/templates/event-calendar-template-view.vue"
+                },
+                {
+                    "path": "registry/ui/event-calendar/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/event-calendar/templates/index.ts"
+                }
+            ]
         }
     ]
 }
