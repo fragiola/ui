@@ -353,9 +353,17 @@ export async function smokeVue(keep: boolean): Promise<boolean> {
                     problems.push(`${item.name}: ${file.path} has no target`);
                     continue;
                 }
-                expected.set(`src/${file.target}`, {
-                    content: file.content ?? "",
-                });
+                // A file at the project root (`~/public/popout.html`,
+                // architecture §5 "Files at the project root") lands there,
+                // outside src/, as in React's scaffolds.
+                expected.set(
+                    file.target.startsWith("~/")
+                        ? file.target.slice(2)
+                        : `src/${file.target}`,
+                    {
+                        content: file.content ?? "",
+                    },
+                );
             }
         }
         for (const file of created.filter((f) => !expected.has(f)))
