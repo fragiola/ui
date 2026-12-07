@@ -442,6 +442,108 @@
             ]
         },
         {
+            "name": "select",
+            "type": "registry:ui",
+            "title": "Select",
+            "description": "The recombination test: field + popup + menu, declaring no new style. Trigger uses field.row + field.control; Content uses popup.content; Item uses menu.selectableItem; Indicator uses menu.itemIndicator. Installing after dropdown-menu and field writes exactly one file.",
+            "registryDependencies": [
+                "@fragiola/field",
+                "@fragiola/popup",
+                "@fragiola/menu",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/select.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/select.ts"
+                }
+            ]
+        },
+        {
+            "name": "select-virtual",
+            "type": "registry:ui",
+            "title": "Select Virtual",
+            "description": "A Select over thousands of items that renders only the options in view; the keys and typeahead reach every item and the highlighted option scrolls into view. Primitives-backed: Fragiola Primitives' Select on every base, beside the base's own, and its twin: field.row trigger, popup.content, menu.selectableItem options.",
+            "registryDependencies": [
+                "@fragiola/field",
+                "@fragiola/popup",
+                "@fragiola/menu",
+                "@fragiola/cn",
+                "@fragiola/base",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/select-virtual.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/select-virtual.ts"
+                }
+            ]
+        },
+        {
+            "name": "listbox",
+            "type": "registry:ui",
+            "title": "Listbox",
+            "description": "A list of options that stays on the page, for one value or several (the APG listbox): roving focus, typeahead, Shift ranges and Ctrl+A with multiple; it submits in a form. Primitives-backed: Base UI has no listbox. Root menu.list (the control box), Item menu.option (selected soft with a check, half-soft hover, the ring inside), GroupLabel menu.label.",
+            "registryDependencies": [
+                "@fragiola/menu",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/listbox.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/listbox.ts"
+                }
+            ]
+        },
+        {
+            "name": "listbox-virtual",
+            "type": "registry:ui",
+            "title": "Listbox Virtual",
+            "description": "A Listbox of thousands of options that renders only the ones in view: the keys, typeahead, ranges and form value reach every option, each with its place in the set. Primitives-backed, Listbox's twin: the same menu.list Root and Listbox.Item rows.",
+            "registryDependencies": [
+                "@fragiola/listbox",
+                "@fragiola/menu",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/listbox-virtual.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/listbox-virtual.ts"
+                }
+            ]
+        },
+        {
+            "name": "cascade-select",
+            "type": "registry:ui",
+            "title": "Cascade Select",
+            "description": "One path through a tree of options from a button whose popup shows a list per level, side by side (the APG select-only combobox): Right opens a parent's level, Left goes back, mirrored in RTL; it submits the path. Primitives-backed: Base UI has no cascader. Select's recombination: field.row trigger, popup.content, menu.selectableItem items with a chevron on parents. CascadeSelect.Template.Simple renders every level.",
+            "registryDependencies": [
+                "@fragiola/field",
+                "@fragiola/popup",
+                "@fragiola/menu",
+                "@fragiola/cn",
+                "@fragiola/base",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/cascade-select.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/cascade-select.ts"
+                }
+            ]
+        },
+        {
             "name": "layer",
             "type": "registry:lib",
             "title": "layer family + parts factory",
