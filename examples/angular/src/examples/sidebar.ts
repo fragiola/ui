@@ -11,9 +11,10 @@ import {
     LucideSettings,
 } from "@lucide/angular";
 import { Input } from "#/components/atoms/fields";
-import { foundation } from "#/components/families/foundation";
 import { CollapsiblePrimitive } from "#/components/lib/base";
-import { cn } from "#/components/lib/cn";
+import { AVATAR } from "#/components/ui/avatar";
+import { BREADCRUMB } from "#/components/ui/breadcrumb";
+import { COLLAPSIBLE } from "#/components/ui/collapsible";
 import { DROPDOWN_MENU } from "#/components/ui/dropdown-menu";
 import { Separator } from "#/components/ui/separator";
 import { SIDEBAR } from "#/components/ui/sidebar";
@@ -36,15 +37,15 @@ import { SIDEBAR } from "#/components/ui/sidebar";
 // The sidebar collapses to icons (Ctrl/⌘+B, the trigger, or the rail); the
 // icons then show their label in a tooltip. Narrower than 42rem, it becomes
 // a Drawer.
-//
-// Avatar, Breadcrumb and Collapsible.Panel are their markup (React's
-// classes) until those items are ported to Angular.
 
 const PROJECTS = ["Design system", "Marketing site", "Mobile app"];
 
 @Component({
     selector: "example-sidebar",
     imports: [
+        AVATAR,
+        BREADCRUMB,
+        COLLAPSIBLE,
         CollapsiblePrimitive,
         DROPDOWN_MENU,
         Input,
@@ -118,7 +119,7 @@ const PROJECTS = ["Design system", "Marketing site", "Mobile app"];
                                             class="ms-auto transition-transform rtl:-scale-x-100 in-data-panel-open:rotate-90 rtl:in-data-panel-open:-rotate-90"
                                         ></svg>
                                     </button>
-                                    <div *collapsiblePanel data-slot="collapsible-panel" [class]="panel">
+                                    <div fuiCollapsiblePanel>
                                         <ul fuiSidebarMenuSub>
                                             @for (page of pages; track page) {
                                                 <li fuiSidebarMenuSubItem>
@@ -181,12 +182,8 @@ const PROJECTS = ["Design system", "Marketing site", "Mobile app"];
                         <li fuiSidebarMenuItem>
                             <ng-container fuiDropdownMenuRoot>
                                 <button fuiDropdownMenuTrigger fuiSidebarMenuButton size="lg">
-                                    <span data-slot="avatar" class="relative flex shrink-0 overflow-hidden size-8 rounded-md">
-                                        <span
-                                            data-slot="avatar-fallback"
-                                            class="absolute inset-0 flex size-full items-center justify-center bg-palette-soft text-sm font-medium text-palette-contrast rounded-md"
-                                            >AL</span
-                                        >
+                                    <span fuiAvatarRoot class="size-8 rounded-md">
+                                        <span fuiAvatarFallback class="rounded-md">AL</span>
                                     </span>
                                     <span class="flex min-w-0 flex-col leading-tight">
                                         <span class="truncate font-medium text-palette-contrast">Ada Lovelace</span>
@@ -211,22 +208,16 @@ const PROJECTS = ["Design system", "Marketing site", "Mobile app"];
                 <header class="flex h-14 shrink-0 items-center gap-2 border-b border-palette-line px-3">
                     <button fuiSidebarTrigger></button>
                     <div fuiSeparator orientation="vertical" class="h-4"></div>
-                    <nav data-slot="breadcrumb" aria-label="breadcrumb">
-                        <ol data-slot="breadcrumb-list" class="flex flex-wrap items-center gap-1.5 text-sm text-palette-accent/85">
-                            <li data-slot="breadcrumb-item" class="inline-flex items-center gap-1.5">
-                                <a data-slot="breadcrumb-link" [class]="breadcrumbLink" href="#platform">Platform</a>
+                    <nav fuiBreadcrumbRoot>
+                        <ol fuiBreadcrumbList>
+                            <li fuiBreadcrumbItem>
+                                <a fuiBreadcrumbLink href="#platform">Platform</a>
                             </li>
-                            <li data-slot="breadcrumb-separator" aria-hidden="true" [class]="breadcrumbSeparator">
+                            <li fuiBreadcrumbSeparator>
                                 <svg lucideChevronRight class="rtl:-scale-x-100"></svg>
                             </li>
-                            <li data-slot="breadcrumb-item" class="inline-flex items-center gap-1.5">
-                                <span
-                                    data-slot="breadcrumb-page"
-                                    aria-current="page"
-                                    aria-disabled="true"
-                                    class="rounded-md px-1 py-0.5 font-normal text-palette-contrast"
-                                    >Home</span
-                                >
+                            <li fuiBreadcrumbItem>
+                                <span fuiBreadcrumbPage>Home</span>
                             </li>
                         </ol>
                     </nav>
@@ -244,21 +235,4 @@ const PROJECTS = ["Design system", "Marketing site", "Mobile app"];
 export default class SidebarExample {
     protected readonly projects = PROJECTS;
     protected readonly pages = ["Introduction", "Get started", "Tutorials"];
-    // Collapsible.Panel's look (the disclosure family's panel), restated.
-    protected readonly panel = cn(
-        "overflow-hidden h-(--accordion-panel-height,var(--collapsible-panel-height))",
-        "transition-[height,opacity] duration-200 ease-out motion-reduce:transition-none",
-        "data-starting-style:h-0 data-starting-style:opacity-0",
-        "data-ending-style:h-0 data-ending-style:opacity-0",
-    );
-    protected readonly breadcrumbLink = cn(
-        foundation.secondary(),
-        foundation.hover(),
-        foundation.focus(),
-        "rounded-md px-1 py-0.5 transition-colors duration-150 hover:text-palette-contrast",
-    );
-    protected readonly breadcrumbSeparator = cn(
-        foundation.secondary(),
-        "inline-flex items-center [&_svg]:size-icon-sm",
-    );
 }
