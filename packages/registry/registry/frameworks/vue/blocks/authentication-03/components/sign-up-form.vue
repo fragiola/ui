@@ -150,9 +150,7 @@ function select(label: string) {
                 <Text.Error v-if="errors.terms" :id="termsErrorId">{{ errors.terms }}</Text.Error>
             </div>
             <Clickable.Button type="submit" class="palette-neutral w-full" :disabled="pending">
-                <Spinner v-if="pending" aria-hidden />
-                {{ pending ? "Creating account…" : "Create account" }}
-            </Clickable.Button>
+                <Spinner v-if="pending" aria-hidden />{{ pending ? "Creating account…" : "Create account" }}</Clickable.Button>
         </Form>
         <ProviderButtons @select="select" />
     </div>

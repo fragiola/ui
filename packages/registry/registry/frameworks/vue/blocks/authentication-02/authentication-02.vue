@@ -34,9 +34,7 @@ const titleId = useId();
                 <p class="flex items-center gap-2 font-semibold">
                     <FeaturedIcon class="size-8">
                         <CommandIcon class="size-icon" />
-                    </FeaturedIcon>
-                    Acme
-                </p>
+                    </FeaturedIcon>Acme</p>
                 <div class="flex flex-1 items-center justify-center">
                     <div class="flex w-full max-w-sm flex-col gap-6">
                         <div class="flex flex-col gap-1.5">
@@ -44,9 +42,7 @@ const titleId = useId();
                             <p class="text-sm text-palette-accent/85">Sign in with your work email.</p>
                         </div>
                         <SignInForm :labelled-by="titleId" />
-                        <p class="text-center text-sm text-palette-accent/85">
-                            New to Acme? <Link href="#sign-up">Create an account</Link>
-                        </p>
+                        <p class="text-center text-sm text-palette-accent/85">New to Acme? <Link href="#sign-up">Create an account</Link></p>
                     </div>
                 </div>
             </div>

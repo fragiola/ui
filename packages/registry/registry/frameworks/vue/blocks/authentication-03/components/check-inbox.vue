@@ -21,9 +21,7 @@ onMounted(() => (heading.value?.$el as HTMLElement | undefined)?.focus());
             <MailCheckIcon />
         </FeaturedIcon>
         <Text.Heading ref="heading" :tabindex="-1" class="outline-none">Check your inbox</Text.Heading>
-        <p class="text-sm text-palette-accent/85">
-            We sent a link to <span class="font-medium text-palette-contrast">{{ props.email }}</span>. Open it to finish creating your account.
-        </p>
+        <p class="text-sm text-palette-accent/85">We sent a link to <span class="font-medium text-palette-contrast">{{ props.email }}</span>. Open it to finish creating your account.</p>
         <Clickable.Button variant="outline" @click="emit('back')">Use another email</Clickable.Button>
     </div>
 </template>

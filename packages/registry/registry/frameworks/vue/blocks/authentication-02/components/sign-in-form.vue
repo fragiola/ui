@@ -118,9 +118,7 @@ function select(label: string) {
                 <Field.Label :for="rememberId">Remember me for 30 days</Field.Label>
             </Field.ChoiceRoot>
             <Clickable.Button type="submit" class="palette-neutral w-full" :disabled="pending">
-                <Spinner v-if="pending" aria-hidden />
-                {{ pending ? "Signing in…" : "Sign in" }}
-            </Clickable.Button>
+                <Spinner v-if="pending" aria-hidden />{{ pending ? "Signing in…" : "Sign in" }}</Clickable.Button>
         </Form>
         <ProviderButtons @select="select" />
     </div>

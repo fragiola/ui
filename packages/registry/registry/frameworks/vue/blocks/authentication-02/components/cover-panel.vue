@@ -15,9 +15,7 @@ import { HIGHLIGHTS, TESTIMONIAL } from "#/blocks/authentication-02/data";
     >
         <ul class="flex flex-col gap-3 text-sm font-medium">
             <li v-for="highlight in HIGHLIGHTS" :key="highlight" class="flex items-center gap-2">
-                <CheckIcon aria-hidden="true" class="size-icon" />
-                {{ highlight }}
-            </li>
+                <CheckIcon aria-hidden="true" class="size-icon" />{{ highlight }}</li>
         </ul>
         <figure class="flex flex-col gap-4">
             <blockquote class="text-lg font-medium leading-relaxed">

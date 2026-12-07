@@ -24,9 +24,7 @@ const emit = defineEmits<{ select: [label: string] }>();
                 variant="outline"
                 @click="emit('select', provider.label)"
             >
-                <component :is="provider.icon" aria-hidden="true" />
-                {{ provider.label }}
-            </Clickable.Button>
+                <component :is="provider.icon" aria-hidden="true" />{{ provider.label }}</Clickable.Button>
         </div>
     </div>
 </template>
