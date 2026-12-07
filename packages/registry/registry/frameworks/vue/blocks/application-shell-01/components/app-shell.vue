@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { ChevronRightIcon } from "@lucide/vue";
-import { computed, type HTMLAttributes, ref, shallowRef, watch } from "vue";
+import {
+    computed,
+    type HTMLAttributes,
+    nextTick,
+    ref,
+    shallowRef,
+    watch,
+} from "vue";
 import AppSidebar from "#/blocks/application-shell-01/components/app-sidebar.vue";
 import {
     type Page,
@@ -32,13 +39,14 @@ const page = computed(() => pageOf(current.value));
 // The focus follows the page: a new one moves it to its title, once the
 // page is drawn. The first render moves nothing.
 const content = shallowRef<HTMLDivElement | null>(null);
-watch(
-    current,
-    () => {
-        content.value?.querySelector<HTMLElement>("h1")?.focus();
-    },
-    { flush: "post" },
-);
+watch(current, async () => {
+    // Once the whole update is done: an overlay the same choice closed (a
+    // menu, the drawer, the command search) gives the focus back to its
+    // trigger in a watcher of its own, which Vue runs after this one (React
+    // runs a child's effects first).
+    await nextTick();
+    content.value?.querySelector<HTMLElement>("h1")?.focus();
+});
 
 function navigate(id: PageId) {
     current.value = id;
