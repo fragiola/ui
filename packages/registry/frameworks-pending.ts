@@ -27,7 +27,6 @@ export const PENDING: Record<string, readonly string[]> = {
         "data-grid",
         "dnd",
         "query-builder",
-        "flow",
         "event-calendar",
         "gantt",
         "authentication-01",

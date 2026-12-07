@@ -2420,6 +2420,74 @@
                     "target": "components/ui/pivot-table.ts"
                 }
             ]
+        },
+        {
+            "name": "flow",
+            "type": "registry:ui",
+            "title": "Flow",
+            "description": "Node-based editors and diagrams — nodes, edges, handles and connections on a pannable, zoomable canvas, with selection, drag, reconnection, sub-flows, node resizing, the keyboard and a minimap — from @fragiola/flow-angular, styled by the graph family. A special component: the package's parts under the same names (Root, Viewport, Background, Nodes, Node, Handle, Edges, Edge, EdgePath, EdgeLabel, ConnectionLine, ReconnectAnchor, Controls, ZoomIn, ZoomOut, FitView, ToggleInteractive, NodeToolbar, EdgeToolbar, SelectionBox, NodesSelection) and its feature entries' (MiniMap, MiniMapNode, MiniMapMask, NodeResizer, ResizeHandle), each wearing its graph member, plus the pieces the package leaves to the app (EdgeHit, Group, GroupLabel, Panel); the controls are a Button Group of icon Clickables. Grid Layout's sibling: nodes are its raised cards, the canvas a panel with line dots, edges stroke line and turn ring when selected, a refused connection turns danger, the resize marks are the handle family's. No tokens of its own. Flow.Template.Simple renders a whole node editor from its nodes and edges. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-raised",
+                "@fragiola/palette-danger",
+                "@fragiola/foundation",
+                "@fragiola/handle",
+                "@fragiola/clickable",
+                "@fragiola/button-group"
+            ],
+            "dependencies": [
+                "@fragiola/flow-angular@^0.1.1",
+                "@lucide/angular",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/graph.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/graph.ts"
+                },
+                {
+                    "path": "registry/ui/flow/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/parts.ts"
+                },
+                {
+                    "path": "registry/ui/flow/controls.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/controls.ts"
+                },
+                {
+                    "path": "registry/ui/flow/layout.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/layout.ts"
+                },
+                {
+                    "path": "registry/ui/flow/features/minimap.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/features/minimap.ts"
+                },
+                {
+                    "path": "registry/ui/flow/features/resize.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/features/resize.ts"
+                },
+                {
+                    "path": "registry/ui/flow/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/flow/templates/simple.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/templates/simple.ts"
+                },
+                {
+                    "path": "registry/ui/flow.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow.ts"
+                }
+            ]
         }
     ]
 }
