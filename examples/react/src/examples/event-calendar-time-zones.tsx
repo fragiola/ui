@@ -25,12 +25,21 @@ type Zone = keyof typeof ZONES;
 
 // A wall-clock time in São Paulo (UTC−3) on a day of this week, Monday first.
 function saoPaulo(offset: number, time: string): string {
-    const today = new Date();
+    // Today's date in São Paulo, the calendar's opening zone (not the
+    // browser's): near midnight UTC the two are on different days, and the
+    // week the calendar opens on would not hold the events.
+    const [year = 0, month = 1, date = 1] = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Sao_Paulo",
+    })
+        .format(new Date())
+        .split("-")
+        .map(Number);
+    const today = new Date(Date.UTC(year, month - 1, date));
     const day = new Date(
         Date.UTC(
-            today.getFullYear(),
-            today.getMonth(),
-            today.getDate() - ((today.getDay() + 6) % 7) + offset,
+            year,
+            month - 1,
+            date - ((today.getUTCDay() + 6) % 7) + offset,
         ),
     );
     return `${day.toISOString().slice(0, 10)}T${time}:00-03:00`;
