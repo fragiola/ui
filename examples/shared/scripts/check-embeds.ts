@@ -3327,6 +3327,8 @@ const BLOCK_USES: Record<
         if (!(await bar.getByText("1 selected").isVisible()))
             found.push("selecting a row shows no bulk action bar");
         await bar.getByRole("button", { name: "Delete" }).click();
+        // Angular renders the opened confirmation a frame later.
+        await page.waitForTimeout(200);
         const confirm = frame.getByRole("alertdialog");
         if (!(await confirm.isVisible()))
             found.push("the bulk delete asks for no confirmation");
@@ -3350,6 +3352,8 @@ const BLOCK_USES: Record<
         await drawer.waitFor({ state: "visible", timeout: 3000 });
         await drawer.getByLabel("Name").fill("");
         await drawer.getByRole("button", { name: "Save changes" }).click();
+        // Angular renders the messages a frame later.
+        await page.waitForTimeout(200);
         if ((await errorsShown(frame)) !== 1)
             found.push("an empty name shows no error in the drawer");
         await drawer.getByLabel("Name").fill("Grace Brewster Hopper");
@@ -3378,27 +3382,33 @@ const BLOCK_USES: Record<
     },
     "data-02": async (page, frame) => {
         const found: string[] = [];
+        // Angular renders a click a frame later.
+        const settle = () => page.waitForTimeout(150);
         const current = () =>
             frame
                 .locator('[data-slot="breadcrumb-page"]')
                 .textContent()
                 .then((text) => text ?? "");
         await frame.getByRole("treeitem", { name: "Design" }).click();
+        await settle();
         if ((await current()) !== "Design")
             found.push("the tree does not move the breadcrumb");
         await frame
             .getByRole("navigation", { name: "Folder path" })
             .getByRole("link", { name: "My drive" })
             .click();
+        await settle();
         if ((await current()) !== "My drive")
             found.push("the breadcrumb does not go back up");
         await frame.getByRole("button", { name: "Photos" }).click();
+        await settle();
         if ((await current()) !== "Photos")
             found.push("a folder in the list does not open");
         const grid = frame.getByRole("button", { name: "Grid" });
         if (!(await tipShown(page, frame, grid, "Grid view")))
             found.push("the grid view toggle shows no tooltip");
         await grid.click();
+        await settle();
         if ((await grid.getAttribute("aria-pressed")) !== "true")
             found.push("the grid view does not toggle on");
         const chooser = page.waitForEvent("filechooser");
@@ -3412,6 +3422,7 @@ const BLOCK_USES: Record<
         if (!(await toastTitles(frame)).includes("File uploaded"))
             found.push("an upload ends in no toast");
         await frame.getByRole("button", { name: "Notes.txt" }).click();
+        await settle();
         const details = frame.getByRole("complementary", { name: "Details" });
         if (!(await details.getByText("Notes.txt").isVisible()))
             found.push("the details do not show the selected file");
@@ -3443,6 +3454,7 @@ const BLOCK_USES: Record<
         const before = await rule.getAttribute("aria-valuenow");
         await rule.focus();
         await page.keyboard.press("ArrowRight");
+        await settle();
         if ((await rule.getAttribute("aria-valuenow")) === before)
             found.push("the splitter does not resize");
         // On a phone: one pane at a time, with a way back.
@@ -3457,9 +3469,11 @@ const BLOCK_USES: Record<
             found.push("narrow, the folders view does not take the focus");
         await phone.getByRole("treeitem", { name: "Finance" }).click();
         await phone.getByRole("button", { name: "Payroll.xlsx" }).click();
+        await settle();
         if ((await focused()) !== "Details")
             found.push("narrow, a file does not open its details view");
         await phone.getByRole("button", { name: "Finance" }).click();
+        await settle();
         if ((await focused()) !== "Finance")
             found.push("narrow, the details do not lead back to the files");
         return found;

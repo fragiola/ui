@@ -626,6 +626,18 @@ export const IDIOMS: FrameworkIdiom[] = [
         ],
         reason: "React's `colorPickerParts.Controls` (its local `ColorPickerControls`, the popover's building block) is the `ColorPickerControls` component (`[fuiColorPickerControls]`, its host `contents` as React's fragment) in the COLOR_PICKER_PARTS array: a class keeps React's component name, not the lower-case object's member path.",
     },
+    {
+        framework: "angular",
+        item: "data-02",
+        omits: reactHelpers("KIND_ICONS", [
+            "image",
+            "document",
+            "sheet",
+            "archive",
+            "code",
+        ]).slice(1),
+        reason: "React's KIND_ICONS (file-list.tsx) maps each file kind to a lucide component, an object of identifiers the guard reads as a namespace of parts; Angular's is the same map of `@lucide/angular` icon classes (`LucideFileImage`…, rendered by `[lucideIcon]`), a plain value exported as KIND_ICONS (components/file-format.ts, as Vue's), with no members of its own.",
+    },
     // Epic #280 anchor: splitter (its angularSpecial entry goes right below this line).
     angularSpecial("splitter", "Splitter", [
         "Grip",
