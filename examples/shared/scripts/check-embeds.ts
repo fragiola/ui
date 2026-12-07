@@ -2954,6 +2954,8 @@ const BLOCK_USES: Record<
             found.push("the remove button did not remove its card");
         const edit = frame.getByRole("button", { name: "Edit layout" });
         await edit.click();
+        // Angular (zoneless) renders a click's change in a macrotask.
+        await page.waitForTimeout(200);
         if (
             (await frame
                 .locator("[data-grid-layout-part=drag-handle]")
