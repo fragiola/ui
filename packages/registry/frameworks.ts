@@ -155,6 +155,41 @@ export type FrameworkIdiom = {
     reason: string;
 };
 
+/**
+ * An Angular namespace array and its classes, in the guard's terms
+ * (`CALENDAR`, `CalendarRoot`, `CALENDAR[CalendarRoot]`, …): what Angular
+ * exports for a React namespace the guard reads as a plain value.
+ */
+function angularNamespace(array: string, classes: string[]): string[] {
+    return [array, ...classes, ...classes.map((name) => `${array}[${name}]`)];
+}
+
+/**
+ * The names the guard expects from a React object of helpers it reads as a
+ * namespace of parts (`calendarParts = { create, rootClass }` →
+ * `CALENDAR_PARTS`, `CALENDAR_PARTS[calendarPartscreate]`,
+ * `calendarPartscreate`, …).
+ */
+function reactHelpers(object: string, members: string[]): string[] {
+    const array = object
+        .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
+        .replace(/([A-Z])([A-Z][a-z])/g, "$1_$2")
+        .toUpperCase();
+    return [
+        array,
+        ...members.map((member) => `${object}${member}`),
+        ...members.map((member) => `${array}[${object}${member}]`),
+    ];
+}
+
+/** A React namespace the guard reads as a plain value: the parts it spreads come from a factory local to the file. */
+const SPREAD_NAMESPACE =
+    "React's namespace spreads the parts of a factory its own file calls (`const parts = calendarParts.create(…)`, `{ Root, ...parts }`), so the guard reads it as a plain value; Angular's is the namespace's array of directives and components, each named after its member (`Calendar.Root` → `CalendarRoot`, `Calendar.Template.Simple` → `CalendarTemplateSimple`).";
+
+/** React's parts factory as an exported object of helpers, which Angular's ahead-of-time compilation cannot return directives from. */
+const PARTS_FACTORY =
+    "No function can return Angular directives (ahead-of-time compilation, a decorated class at a module's top level), so React's object of helpers around its parts factory becomes abstract part classes (each part's look and its `data-slot` from the namespace's `slot`) that each namespace's directives extend over their primitive, the templates of the parts that render markup (from the namespace's selector prefix), the primitives and inputs each part forwards, and the helpers as plain functions.";
+
 export const IDIOMS: FrameworkIdiom[] = [
     {
         framework: "vue",
@@ -234,5 +269,69 @@ export const IDIOMS: FrameworkIdiom[] = [
         item: "base",
         adds: ["TemplatePart"],
         reason: "A Content or a Portal is a directive on the consumer's <ng-template>, so its children are created when the primitive opens, as React mounts them: TemplatePart is that part's base, which creates the component rendering its markup (portal, positioner, popup) in the template's place, with the part's injector.",
+    },
+    {
+        framework: "angular",
+        item: "calendar",
+        omits: [
+            "Calendar",
+            ...reactHelpers("calendarParts", [
+                "create",
+                "renderCell",
+                "rootClass",
+                "pageButtonClass",
+                "PageIcon",
+                "Months",
+                "Month",
+                "Header",
+            ]),
+        ],
+        adds: [
+            ...angularNamespace("CALENDAR", [
+                "CalendarRoot",
+                "CalendarMonths",
+                "CalendarMonth",
+                "CalendarHeader",
+                "CalendarHeading",
+                "CalendarPrevButton",
+                "CalendarNextButton",
+                "CalendarGrid",
+                "CalendarGridHeader",
+                "CalendarHeaderCell",
+                "CalendarGridBody",
+                "CalendarRow",
+                "CalendarCell",
+                "CalendarTemplateSimple",
+            ]),
+            "CALENDAR_INPUTS",
+            "DAY_CALENDAR_PRIMITIVES",
+            "CalendarStyledPart",
+            "CalendarSlotPart",
+            "CalendarRootPart",
+            "DayCalendarTemplatePart",
+            "CalendarMonthsPart",
+            "CalendarMonthPart",
+            "CalendarHeaderPart",
+            "CalendarHeadingPart",
+            "DayCalendarHeadingPart",
+            "CalendarPageButtonPart",
+            "CalendarPrevButtonPart",
+            "CalendarNextButtonPart",
+            "DayCalendarPrevButtonPart",
+            "DayCalendarNextButtonPart",
+            "CalendarGridPart",
+            "CalendarGridHeaderPart",
+            "CalendarHeaderCellPart",
+            "CalendarGridBodyPart",
+            "CalendarRowPart",
+            "CalendarCellPart",
+            "DayCalendarCellPart",
+            "calendarTemplates",
+            "calendarCellMarks",
+            "calendarRootClass",
+            "pageButtonClass",
+            "dateKey",
+        ],
+        reason: `${SPREAD_NAMESPACE} ${PARTS_FACTORY} The cell's markup (React's renderCell) is calendarCellMarks plus the cell template; the page icons are the page buttons' default content; Months, Month and Header are the namespace's own directives.`,
     },
 ];

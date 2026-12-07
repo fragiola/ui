@@ -567,6 +567,32 @@
             ]
         },
         {
+            "name": "calendar",
+            "type": "registry:ui",
+            "title": "Calendar",
+            "description": "A month grid for choosing one date (the APG date grid): arrows by a day, Up and Down by a week, Page Up and Down by a month (Shift: a year), RTL swapping Left and Right; visibleMonths shows months side by side. Primitives-backed: Base UI has no calendar, so one shared file wraps Fragiola Primitives' on every base. Ships the calendar family: every cell state is a foundation member (the chosen date checked, today current, unavailable disabled, a range's middle one soft band joined to its ends, logical in RTL). Calendar.Template.Simple is the whole calendar. No variants.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular", "tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/calendar.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/calendar.ts"
+                },
+                {
+                    "path": "registry/ui/calendar.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/calendar.ts"
+                }
+            ]
+        },
+        {
             "name": "skeleton",
             "type": "registry:ui",
             "title": "Skeleton",
