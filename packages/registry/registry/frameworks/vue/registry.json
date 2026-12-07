@@ -5114,6 +5114,61 @@
                     "target": "components/blocks/authentication-04/data.ts"
                 }
             ]
+        },
+        {
+            "name": "authentication-05",
+            "type": "registry:block",
+            "title": "Authentication 05",
+            "description": "Reset a password in one block with three states: request a link by email, set a new password (rules and confirmation), then a success view back to sign in; the focus follows each step's heading. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/alert",
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/link",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/password-input",
+                "@fragiola/spinner"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/blocks/authentication-05/authentication-05.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-05/authentication-05.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-05/components/done-step.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-05/components/done-step.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-05/components/new-password-step.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-05/components/new-password-step.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-05/components/request-step.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-05/components/request-step.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-05/components/step-title.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-05/components/step-title.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-05/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/authentication-05/data.ts"
+                }
+            ]
         }
     ]
 }
