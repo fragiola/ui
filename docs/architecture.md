@@ -949,7 +949,12 @@ first framework's). `packages/registry/frameworks.ts` lists them.
 - **Special components and blocks too.** Vue's special items wrap the libraries' Vue
   adapters (`@fragiola/<library>-vue`), S1–S8 in Vue's terms (`tests/special.test.ts`);
   Vue's blocks are `blocks/<name>/<name>.vue` under B1–B6 (`scripts/blocks.ts` with
-  `framework: "vue"`). Epic #277 emptied Vue's pending list.
+  `framework: "vue"`). Epic #277 emptied Vue's pending list. Angular's special items
+  wrap `@fragiola/<library>-angular` in React's module layout, each part named after
+  its namespace member (`SplitterGroup`: one selector scope for every special), and
+  its blocks are `blocks/<name>/<name>.ts` exporting one component (`framework:
+  "angular"`). Epic #280 ported them all except the five blocks that compose a date
+  picker, which wait with the date pickers on a Fragiola Primitives release.
 - **Parity is tested.** `tests/frameworks.test.ts` compares every ported item's public
   names (in the framework's terms), `data-slot` names and family members with React's;
   a difference decided on purpose is an `IDIOMS` entry with its reason. The class,

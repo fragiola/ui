@@ -638,14 +638,12 @@ export const IDIOMS: FrameworkIdiom[] = [
         ]).slice(1),
         reason: "React's KIND_ICONS (file-list.tsx) maps each file kind to a lucide component, an object of identifiers the guard reads as a namespace of parts; Angular's is the same map of `@lucide/angular` icon classes (`LucideFileImage`…, rendered by `[lucideIcon]`), a plain value exported as KIND_ICONS (components/file-format.ts, as Vue's), with no members of its own.",
     },
-    // Epic #280 anchor: splitter (its angularSpecial entry goes right below this line).
     angularSpecial("splitter", "Splitter", [
         "Grip",
         "Group",
         "Panel",
         "Separator",
     ]),
-    // Epic #280 anchor: tree (its angularSpecial entry goes right below this line).
     angularSpecial("tree", "Tree", [
         "Checkbox",
         "DropIndicator",
@@ -664,7 +662,6 @@ export const IDIOMS: FrameworkIdiom[] = [
         "Toggle",
         "VirtualItems",
     ]),
-    // Epic #280 anchor: dockable (its angularSpecial entry goes right below this line).
     angularSpecial("dockable", "Dockable", [
         "BorderContent",
         "Border",
@@ -694,7 +691,6 @@ export const IDIOMS: FrameworkIdiom[] = [
         "TabSet",
         "Tab",
     ]),
-    // Epic #280 anchor: grid-layout (its angularSpecial entry goes right below this line).
     angularSpecial("grid-layout", "GridLayout", [
         "Cells",
         "Content",
@@ -709,7 +705,6 @@ export const IDIOMS: FrameworkIdiom[] = [
         "Root",
         "Title",
     ]),
-    // Epic #280 anchor: data-grid (its angularSpecial entry goes right below this line).
     angularSpecial("data-grid", "DataGrid", [
         "Body",
         "CellEditor",
@@ -734,7 +729,6 @@ export const IDIOMS: FrameworkIdiom[] = [
         "SelectCell",
         "SortIndicator",
     ]),
-    // Epic #280 anchor: dnd (its angularSpecial entry goes right below this line).
     angularSpecial("dnd", "Dnd", [
         "DragHandle",
         "DragOverlay",
@@ -746,7 +740,6 @@ export const IDIOMS: FrameworkIdiom[] = [
         "Sortable",
         "Swappable",
     ]),
-    // Epic #280 anchor: query-builder (its angularSpecial entry goes right below this line).
     angularSpecial(
         "query-builder",
         "QueryBuilder",
@@ -790,7 +783,6 @@ export const IDIOMS: FrameworkIdiom[] = [
             reason: "React's value pieces (values/*: BooleanValue, ListValue, MultiselectValue, SelectValue, TextValue) are components QueryBuilder.Value renders; in Angular's one flat selector scope `[fuiSelectValue]` is Select's own Value, so the five carry the namespace as the parts do (QueryBuilderSelectValue, `[fuiQueryBuilderSelectValue]`), outside the QUERY_BUILDER array as React's are outside its namespace.",
         },
     ),
-    // Epic #280 anchor: pivot-table (its angularSpecial entry goes right below this line).
     angularSpecial("pivot-table", "PivotTable", [
         "AreaEmpty",
         "AreaLabel",
@@ -818,7 +810,6 @@ export const IDIOMS: FrameworkIdiom[] = [
         "Value",
         "Zone",
     ]),
-    // Epic #280 anchor: flow (its angularSpecial entry goes right below this line).
     angularSpecial("flow", "Flow", [
         "Background",
         "ConnectionLine",
@@ -851,7 +842,6 @@ export const IDIOMS: FrameworkIdiom[] = [
         "ZoomIn",
         "ZoomOut",
     ]),
-    // Epic #280 anchor: event-calendar (its angularSpecial entry goes right below this line).
     angularSpecial("event-calendar", "EventCalendar", [
         "AllDayLabel",
         "AllDayRow",
@@ -904,7 +894,6 @@ export const IDIOMS: FrameworkIdiom[] = [
         "Week",
         "Weeks",
     ]),
-    // Epic #280 anchor: gantt (its angularSpecial entry goes right below this line).
     angularSpecial(
         "gantt",
         "Gantt",
