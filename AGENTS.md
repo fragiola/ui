@@ -179,9 +179,14 @@ only (architecture §5, "Frameworks"). Do not "fix" these:
     calls `ApplicationRef.tick()`. A class string in a component template is a bound
     field, and no field is named after a family (the parity guard reads `menu.set` as
     a member).
-  - Angular's pending list holds only the date pickers and Color Picker Popover (a
-    Fragiola Primitives 0.3.1 trigger-id bug, fixed by fragiola/primitives#157, not
-    released) and the five blocks that compose a date picker (Epic #280).
+  - A Steps Back/Next trigger takes `disabled` (React's button prop): Fragiola
+    Primitives' Angular trigger has no input for it, so the wrapper adds the look and
+    writes `disabled`/`data-disabled` in an `afterRenderEffect`, after the primitive's
+    own bindings.
+  - Every pending list is empty (Epic #290, on Fragiola Primitives 0.3.2, which keeps
+    a picker trigger's consumer id and lets a consumer's `role`, `type` and ARIA name
+    win over a part's host bindings): Vue and Angular have strict parity with React,
+    and `tests/frameworks.test.ts` pins it.
 - Each framework's examples are `examples/<framework>/src/examples/<id>.<ext>`, at
   React's ids; they render pixel-identical to React's (light, dark, RTL, every
   design axis level). `examples/shared` holds the gallery metadata, the host
