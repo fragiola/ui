@@ -425,4 +425,10 @@ export const IDIOMS: FrameworkIdiom[] = [
         "YearRangeCalendar",
         MONTH_CALENDAR_MEMBERS,
     ),
+    spreadNamespace(
+        "calendar-view",
+        "CalendarView",
+        ["Root", "Trigger", "TemplateSimple"],
+        "React's namespace holds the primitive's Root itself (`Root: CalendarViewPrimitive.Root`, a member expression), so the guard reads it as a plain value. Angular's is the namespace's array: CalendarViewRoot (the primitive in hostDirectives, its `view()` read through `#views=\"fuiCalendarViewRoot\"`, Angular's counterpart of the children function), CalendarViewTrigger and CalendarViewTemplateSimple (Template.Simple, its element `contents`).",
+    ),
 ];

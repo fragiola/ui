@@ -699,6 +699,45 @@
             ]
         },
         {
+            "name": "calendar-preset",
+            "type": "registry:ui",
+            "title": "Calendar Preset",
+            "description": "A button that sets a calendar's value to a known date or range (Today, Last 7 days), inline or in a picker's popup, where a press is a choice. Primitives-backed: one shared file on every base. List is a column beside the calendar; Item a ghost row, selected while its value is the calendar's.",
+            "registryDependencies": [
+                "@fragiola/calendar",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/calendar-preset.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/calendar-preset.ts"
+                }
+            ]
+        },
+        {
+            "name": "calendar-view",
+            "type": "registry:ui",
+            "title": "Calendar View",
+            "description": "A day calendar switched between days, months and years: the Trigger (the heading as a button) goes one view up, a choice goes back down, and the new view's focused cell takes the focus. Primitives-backed: one shared file on every base. CalendarView.Template.Simple is the three views.",
+            "registryDependencies": [
+                "@fragiola/calendar",
+                "@fragiola/month-calendar",
+                "@fragiola/year-calendar",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/calendar-view.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/calendar-view.ts"
+                }
+            ]
+        },
+        {
             "name": "skeleton",
             "type": "registry:ui",
             "title": "Skeleton",
