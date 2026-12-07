@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { type AnyTypes, type ItemOf, useTree, useTreeItem } from "@fragiola/tree-vue";
 import type { CheckboxesFeature } from "@fragiola/tree-vue/checkboxes";
-import type { HTMLAttributes } from "vue";
 import { Checkbox as CheckboxBox } from "#/ui/checkbox";
 
 // An item's check (the checkboxes() feature): the registry's Checkbox,
@@ -14,7 +13,6 @@ import { Checkbox as CheckboxBox } from "#/ui/checkbox";
 const props = defineProps<{
     /** The item whose check it shows and toggles. */
     item: ItemOf<AnyTypes>;
-    class?: HTMLAttributes["class"];
 }>();
 
 const { model } = useTree<AnyTypes, readonly [CheckboxesFeature]>();
@@ -41,7 +39,7 @@ function box(attributes: Record<string, unknown>): Record<string, unknown> {
         :checked="state.checked"
         :indeterminate="state.indeterminate"
         :disabled="state.disabled"
-        :class="props.class"
+       
         @checked-change="toggle"
     >
         <template #render="{ props: attributes, children }">

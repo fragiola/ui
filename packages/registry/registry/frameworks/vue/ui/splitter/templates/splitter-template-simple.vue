@@ -1,6 +1,6 @@
 <script setup lang="ts" generic="T extends SplitterTypes = AnyTypes">
 import type { AnyTypes, GroupProps, SplitterTypes } from "@fragiola/splitter-vue";
-import { Comment, Fragment, type HTMLAttributes, type VNode } from "vue";
+import { Comment, Fragment, type VNode } from "vue";
 import SplitterGrip from "../splitter-grip.vue";
 import SplitterGroup from "../splitter-group.vue";
 import SplitterSeparator from "../splitter-separator.vue";
@@ -33,7 +33,6 @@ import SplitterSeparator from "../splitter-separator.vue";
 // needs one name per separator composes the parts.
 const props = defineProps<{
     id?: GroupProps<T>["id"];
-    class?: HTMLAttributes["class"];
 }>();
 
 const slots = defineSlots<{
@@ -54,7 +53,7 @@ function flatten(nodes: VNode[]): VNode[] {
 </script>
 
 <template>
-    <SplitterGroup :id="props.id" :class="props.class">
+    <SplitterGroup :id="props.id">
         <template v-for="(panel, index) in flatten(slots.default?.() ?? [])" :key="panel.key ?? index">
             <SplitterSeparator v-if="index > 0">
                 <SplitterGrip />

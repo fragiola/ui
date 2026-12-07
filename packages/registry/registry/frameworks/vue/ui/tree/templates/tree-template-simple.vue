@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { AnyTypes, ItemOf } from "@fragiola/tree-vue";
-import type { HTMLAttributes } from "vue";
 import TreeRoot from "../tree-root.vue";
 import TreeTemplateSimpleBody from "./tree-template-simple-body.vue";
 
@@ -42,7 +41,6 @@ import TreeTemplateSimpleBody from "./tree-template-simple-body.vue";
 const props = defineProps<{
     /** What an empty tree shows: "No items" unless given. */
     empty?: string;
-    class?: HTMLAttributes["class"];
 }>();
 
 defineSlots<{
@@ -56,7 +54,7 @@ defineSlots<{
 </script>
 
 <template>
-    <TreeRoot :class="props.class">
+    <TreeRoot>
         <TreeTemplateSimpleBody :empty="props.empty">
             <template v-if="$slots.icon" #icon="scope"><slot name="icon" v-bind="scope" /></template>
             <template v-if="$slots.label" #label="scope"><slot name="label" v-bind="scope" /></template>
