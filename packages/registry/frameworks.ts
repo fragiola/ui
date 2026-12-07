@@ -454,6 +454,12 @@ export const IDIOMS: FrameworkIdiom[] = [
     },
     {
         framework: "angular",
+        item: "builder-04",
+        omits: ["nextSteps()"],
+        reason: "The block's nextSteps (components/workflow-model.ts) returns an object literal (`{ next, skipped }`), which the parity reads as a function returning parts and Angular's shape as a `nextSteps()` namespace no export can spell. Angular's workflow-model.ts is React's file on @fragiola/flow-angular and exports the same nextSteps.",
+    },
+    {
+        framework: "angular",
         item: "calendar",
         omits: [
             "Calendar",
