@@ -3862,15 +3862,22 @@ const BLOCK_USES: Record<
         if ((await cards.count()) !== 3)
             found.push("the people filter does not narrow the cards");
         await frame.getByRole("button", { name: "Sam Okafor" }).click();
+        // Angular (zoneless) renders a click's change in a macrotask.
+        await page.waitForTimeout(150);
         if ((await cards.count()) !== every)
             found.push("the people filter does not let every card back");
         // Added at a column's foot.
         await column("Backlog")
             .getByRole("button", { name: "Add a card" })
             .click();
+        // Angular (zoneless) renders a click's change in a macrotask: the
+        // title's field takes the focus once it has.
+        await page.waitForTimeout(150);
         await page.keyboard.type("Write the release notes");
         await page.keyboard.press("Enter");
         await page.keyboard.press("Escape");
+        // Angular (zoneless) renders a keypress's change in a macrotask.
+        await page.waitForTimeout(150);
         if (!(await card("Write the release notes").count()))
             found.push("a card typed at a column's foot was not added");
         // The menu: moved to In progress (over its limit), duplicated,
@@ -3926,6 +3933,8 @@ const BLOCK_USES: Record<
         await dialog.waitFor({ state: "visible", timeout: 3000 });
         await dialog.getByLabel("Title").fill("");
         await dialog.getByRole("button", { name: "Save card" }).click();
+        // Angular (zoneless) renders a submit's errors in a macrotask.
+        await page.waitForTimeout(150);
         if ((await errorsShown(frame)) !== 1)
             found.push("an empty title shows no error in the dialog");
         await dialog.getByLabel("Title").fill("First-run checklist");
