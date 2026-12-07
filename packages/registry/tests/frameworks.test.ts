@@ -130,44 +130,17 @@ describe("frameworks", () => {
         expect(problems).toEqual([]);
     });
 
-    it("has ported the whole catalog to Vue: its pending list is empty", () => {
-        // Epics E4 (#270) and E6 (#277) ported every item, the special
-        // components and the blocks included; a new React item is ported
-        // to Vue in the same change.
-        expect(PENDING.vue).toEqual([]);
-    });
-
-    it("keeps on Angular's pending list only what waits on a Fragiola Primitives release", () => {
-        // Epics E5 (#274) and E7 (#280) ported the rest of the catalog to
-        // Angular, the special components and the blocks included. The date
-        // pickers and Color Picker Popover wait on @fragiola/primitives-angular
-        // with fragiola/primitives#157 (trigger ids), and the blocks that compose
-        // a date picker wait with them; strict parity follows that release.
-        const blocked = [
-            "date-picker",
-            "date-picker-input",
-            "date-range-picker",
-            "date-range-picker-input",
-            "month-picker",
-            "month-range-picker",
-            "year-picker",
-            "year-range-picker",
-            "color-picker-popover",
-        ];
-        const dependsOnBlocked = (
-            name: string,
-            seen = new Set<string>(),
-        ): boolean =>
-            (byName.get(name)?.registryDependencies ?? []).some((dep) => {
-                const local = dep.replace(/^@fragiola\//, "");
-                if (seen.has(local)) return false;
-                seen.add(local);
-                return blocked.includes(local) || dependsOnBlocked(local, seen);
-            });
-        const expected = items
-            .map((item) => item.name)
-            .filter((name) => blocked.includes(name) || dependsOnBlocked(name));
-        expect([...(PENDING.angular ?? [])]).toEqual(expected);
+    it("has strict parity: every framework's pending list is empty", () => {
+        // Epics E4 (#270) and E6 (#277) ported the whole catalog to Vue, E5
+        // (#274), E7 (#280) and #290 (on Fragiola Primitives 0.3.2) to
+        // Angular, the special components and the blocks included. A new
+        // React item is ported to every framework in the same change.
+        for (const framework of OTHER_FRAMEWORKS) {
+            expect([...(PENDING[framework.name] ?? [])]).toEqual([]);
+            expect(
+                (ported.get(framework.name) ?? []).map((i) => i.name),
+            ).toEqual(items.map((item) => item.name));
+        }
     });
 
     it("keeps a ported item's type and registryDependencies, and ports what it depends on", () => {

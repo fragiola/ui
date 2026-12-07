@@ -448,30 +448,6 @@ export const IDIOMS: FrameworkIdiom[] = [
     },
     {
         framework: "angular",
-        item: "chart",
-        omits: ["mergeTheme()"],
-        reason: "React's mergeTheme returns an object literal, which the parity reads as a function returning parts (`mergeTheme().color`, …) and Angular's shape as a `mergeTheme()` namespace no export can spell. Angular exports the same function, mergeTheme (ui/chart-merge-theme.ts, re-exported by ui/chart.ts), and tests/chart.test.ts holds it to React's output.",
-    },
-    {
-        framework: "angular",
-        item: "builder-04",
-        omits: ["nextSteps()"],
-        reason: "The block's nextSteps (components/workflow-model.ts) returns an object literal (`{ next, skipped }`), which the parity reads as a function returning parts and Angular's shape as a `nextSteps()` namespace no export can spell. Angular's workflow-model.ts is React's file on @fragiola/flow-angular and exports the same nextSteps.",
-    },
-    {
-        framework: "angular",
-        item: "builder-02",
-        omits: ["newField()", "schemaOf()"],
-        reason: "The block's newField and schemaOf (data.ts) return object literals (a field, the schema), which the parity reads as functions returning parts and Angular's shape as `newField()` and `schemaOf()` namespaces no export can spell. Angular's data.ts is React's file on @fragiola/grid-layout-angular and exports the same newField and schemaOf.",
-    },
-    {
-        framework: "angular",
-        item: "scheduling-02",
-        omits: ["draftOf()", "spanOfDraft()"],
-        reason: "The block's draftOf and spanOfDraft (data.ts) return object literals (an event's draft, a span's `{ allDay, start, end }`), which the parity reads as functions returning parts and Angular's shape as `draftOf()` and `spanOfDraft()` namespaces no export can spell. Angular's data.ts is React's file on @fragiola/calendar-angular and exports the same draftOf and spanOfDraft.",
-    },
-    {
-        framework: "angular",
         item: "calendar",
         omits: [
             "Calendar",
