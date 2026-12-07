@@ -7270,6 +7270,46 @@
             ]
         },
         {
+            "name": "application-shell-04",
+            "type": "registry:block",
+            "title": "Application Shell 04",
+            "description": "An explorer: the project's files in a Tree, in a resizable Splitter pane beside the open files in tabs. Choosing a file opens it in a tab; the separator resizes by pointer and keyboard; under 40rem the panes stack. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/empty",
+                "@fragiola/palette-surface",
+                "@fragiola/splitter",
+                "@fragiola/tabs",
+                "@fragiola/text",
+                "@fragiola/tooltip",
+                "@fragiola/tree"
+            ],
+            "dependencies": ["@fragiola/tree-vue@^0.1.2", "@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/blocks/application-shell-04/application-shell-04.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-04/application-shell-04.vue"
+                },
+                {
+                    "path": "registry/blocks/application-shell-04/components/editor-tabs.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-04/components/editor-tabs.vue"
+                },
+                {
+                    "path": "registry/blocks/application-shell-04/components/file-tree.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-04/components/file-tree.vue"
+                },
+                {
+                    "path": "registry/blocks/application-shell-04/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/application-shell-04/data.ts"
+                }
+            ]
+        },
+        {
             "name": "dashboard-01",
             "type": "registry:block",
             "title": "Dashboard 01",
@@ -7460,6 +7500,147 @@
                     "path": "registry/blocks/data-01/data.ts",
                     "type": "registry:lib",
                     "target": "components/blocks/data-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "data-02",
+            "type": "registry:block",
+            "title": "Data 02",
+            "description": "A file manager: the folders in a Tree, the folder's files as a list or a grid with a drop zone that adds files and a context menu on each file, the breadcrumb that follows the folder, and the selected file's details with its share link to copy, in three resizable Splitter panes; narrower than 720px the panes become one view at a time with a way back. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/breadcrumb",
+                "@fragiola/clickable",
+                "@fragiola/clipboard",
+                "@fragiola/cn",
+                "@fragiola/context-menu",
+                "@fragiola/drop-zone",
+                "@fragiola/empty",
+                "@fragiola/featured-icon",
+                "@fragiola/foundation",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-surface",
+                "@fragiola/splitter",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toggle",
+                "@fragiola/toggle-group",
+                "@fragiola/tooltip",
+                "@fragiola/tree"
+            ],
+            "dependencies": ["@fragiola/tree-vue@^0.1.2", "@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/blocks/data-02/data-02.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-02/data-02.vue"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/file-details.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-02/components/file-details.vue"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/file-format.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/data-02/components/file-format.ts"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/file-list.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-02/components/file-list.vue"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/folder-breadcrumb.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-02/components/folder-breadcrumb.vue"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/folder-tree.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-02/components/folder-tree.vue"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/data-02/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/data-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/data-02/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "communication-01",
+            "type": "registry:block",
+            "title": "Communication 01",
+            "description": "An inbox in three resizable Splitter panes: the mailboxes with their unread counts, the mailbox's messages with a search and the All and Unread tabs, and the open message with its replies and a reply composer that sends into the thread; narrower than 860px one pane at a time with a way back. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/empty",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/menu",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/search-field",
+                "@fragiola/separator",
+                "@fragiola/spinner",
+                "@fragiola/splitter",
+                "@fragiola/tabs",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/blocks/communication-01/communication-01.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-01/communication-01.vue"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/mailbox-nav.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-01/components/mailbox-nav.vue"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/message-format.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/communication-01/components/message-format.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/message-list.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-01/components/message-list.vue"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/message-reader.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-01/components/message-reader.vue"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/reply-composer.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-01/components/reply-composer.vue"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/communication-01/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/communication-01/data.ts"
                 }
             ]
         },
