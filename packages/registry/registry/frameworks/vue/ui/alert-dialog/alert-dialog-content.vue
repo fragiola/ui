@@ -11,7 +11,9 @@ import { cn } from "#/lib/cn";
 
 // Content — the factory's panel, centred, with no close button: an alert
 // dialog is dismissed by an explicit action, not a corner X. `z-50` lifts
-// the wrapper over the backdrop's z-40.
+// the wrapper over the backdrop's z-40. Every other attribute
+// (`final-focus`, `initial-focus`, …) goes to the panel, not the wrapper.
+defineOptions({ inheritAttrs: false });
 const props = defineProps<{ class?: HTMLAttributes["class"] }>();
 </script>
 
@@ -21,6 +23,7 @@ const props = defineProps<{ class?: HTMLAttributes["class"] }>();
             data-slot="alert-dialog-content"
             :show-close="false"
             :class="cn('w-full max-w-lg', props.class)"
+            v-bind="$attrs"
         >
             <template v-for="(_, name) in $slots" #[name]="scope">
                 <slot :name="name" v-bind="scope ?? {}" />
