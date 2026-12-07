@@ -7372,6 +7372,76 @@
             ]
         },
         {
+            "name": "data-02",
+            "type": "registry:block",
+            "title": "Data 02",
+            "description": "A file manager: the folders in a Tree, the folder's files as a list or a grid with a drop zone that adds files and a context menu on each file, the breadcrumb that follows the folder, and the selected file's details with its share link to copy, in three resizable Splitter panes; narrower than 720px the panes become one view at a time with a way back. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/breadcrumb",
+                "@fragiola/clickable",
+                "@fragiola/clipboard",
+                "@fragiola/cn",
+                "@fragiola/context-menu",
+                "@fragiola/drop-zone",
+                "@fragiola/empty",
+                "@fragiola/featured-icon",
+                "@fragiola/foundation",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-surface",
+                "@fragiola/splitter",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toggle",
+                "@fragiola/toggle-group",
+                "@fragiola/tooltip",
+                "@fragiola/tree"
+            ],
+            "dependencies": ["@fragiola/tree-vue@^0.1.2", "@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/blocks/data-02/data-02.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-02/data-02.vue"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/file-details.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-02/components/file-details.vue"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/file-format.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/data-02/components/file-format.ts"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/file-list.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-02/components/file-list.vue"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/folder-breadcrumb.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-02/components/folder-breadcrumb.vue"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/folder-tree.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-02/components/folder-tree.vue"
+                },
+                {
+                    "path": "registry/blocks/data-02/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/data-02/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/data-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/data-02/data.ts"
+                }
+            ]
+        },
+        {
             "name": "communication-02",
             "type": "registry:block",
             "title": "Communication 02",
