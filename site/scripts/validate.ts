@@ -12,13 +12,15 @@ import { unified } from "unified";
 import { visit } from "unist-util-visit";
 import { LineCounter, parseDocument, parse as parseYaml } from "yaml";
 
-// Checks a site export against the contract (v1.9, ../www/CONTRACT.md) — the
+// Checks a site export against the contract (v1.10, ../www/CONTRACT.md) — the
 // same things `www` checks on every build (§8), so a violation fails here,
 // in this repo, instead of in the site's deploy:
 //
-//   project.json     contract version, frameworks, registry namespace ⇔ r/,
-//                    repository, description length, keywords, the Create
-//                    page, the Blocks page (v1.9)
+//   project.json     contract version, frameworks, adapters, registry
+//                    namespace ⇔ r/, the registry's frameworks and their
+//                    commands (v1.10), repository, description length,
+//                    keywords, the Create page, the Blocks page (v1.9), the
+//                    bases' framework (v1.10)
 //   docs/            config.json ⇔ files (and collapsible sections),
 //                    frontmatter (and its lengths, the landing's title),
 //                    vocabulary, props and nesting, code fences, links
@@ -29,25 +31,30 @@ import { LineCounter, parseDocument, parse as parseYaml } from "yaml";
 //   embed/<fw>/      index.html, noindex on every HTML file, manifest.json:
 //                    ids, levels, files, docs links, registry items, blocks
 //   r/               index ⇔ files, namespaced dependencies, duplicates
+//   r/<fw>/          every framework but the first: the same items as r/,
+//                    each listed once, every block's item (validateFrameworks)
 //
 // `validateExport(dir)` reads an export from disk; `validate(input)` takes
 // it in memory, which is what the tests use. Both return the problems found,
 // one line each; empty means the export is valid.
 //
-// v1.1 to v1.9 keep `"contract": 1` (CONTRACT.md, the changelog), so CONTRACT
-// stays 1 while the rules are v1.9's: CONTRACT_REVISION. v1.4 and v1.5 add
-// optional fields this project does not use (sidebar icons, adapters); v1.6
+// v1.1 to v1.10 keep `"contract": 1` (CONTRACT.md, the changelog), so CONTRACT
+// stays 1 while the rules are v1.10's: CONTRACT_REVISION. v1.4 adds sidebar
+// icons, which this project does not use; v1.5 the adapters row; v1.6
 // adds the Create page (`create` in project.json, embed/<fw>/create.html,
 // the `/create` link), which it does; v1.7 reserves the `/ai` link (the
 // site's AI agents docs), which the landing's Hero uses; v1.8 adds the
 // bases (validateBases); v1.9 the Blocks page (`blocks` in project.json, a
 // manifest example's `block`, the `/blocks` links), the same rules as www's
-// checkBlocksPage, checkExampleBlock and checkBlocks.
+// checkBlocksPage, checkExampleBlock and checkBlocks; v1.10 a registry per
+// framework (`registry.frameworks`, r/<framework>/: validateFrameworks) and
+// the bases scoped to the first one, www's checkRegistryFrameworks,
+// checkBasesFramework and checkFrameworkRegistries.
 // v1.3 adds runtime messages only (overlay promotion, §5.4) — nothing in an
 // export to check; `check:embeds` drives them in a real browser.
 
 export const CONTRACT = 1;
-export const CONTRACT_REVISION = "1.9";
+export const CONTRACT_REVISION = "1.10";
 
 /** v1.2: the lengths of titles, descriptions and keywords (§2, §3.2). */
 export const LIMITS = {
@@ -65,7 +72,13 @@ export type ProjectJson = {
     description: string;
     frameworks: string[];
     defaultFramework: string;
-    registry?: { namespace: string };
+    /** v1.5: the landing's adapters row (§2). */
+    adapters?: string[];
+    registry?: {
+        namespace: string;
+        /** v1.10: a registry per framework, the first at r/ (§2, §7). */
+        frameworks?: Record<string, { command: string }>;
+    };
     /** v1.1: the header and footer links. */
     repository?: string;
     /** v1.2: topics for the project's structured data only. */
@@ -73,7 +86,13 @@ export type ProjectJson = {
     /** v1.6: a full-page tool served at /<slug>/create/ (§2). */
     create?: { title: string; description: string; framework: string };
     /** v1.8: the primitive libraries the components are offered on (§2). */
-    bases?: { name: string; title: string; default?: boolean }[];
+    bases?: {
+        name: string;
+        title: string;
+        default?: boolean;
+        /** v1.10: the registry's first framework, the only one with bases (§2). */
+        framework?: string;
+    }[];
     /** v1.9: a Blocks page served at /<slug>/blocks/ (§2). */
     blocks?: {
         title: string;
@@ -1231,6 +1250,24 @@ export function validate(input: ExportInput): string[] {
         }
     }
 
+    // v1.5 (§2): the adapters, every framework among them.
+    if (project.adapters !== undefined) {
+        problems.push(...adaptersProblems(project, projectAt));
+    }
+    // v1.10 (§2, §7): the registry's frameworks and their commands, and the
+    // bases' framework.
+    if (project.registry?.frameworks !== undefined) {
+        problems.push(...registryFrameworksProblems(project, projectAt));
+    }
+    for (const entry of project.bases ?? []) {
+        const expected = registryFrameworkNames(project)[0];
+        if (entry.framework !== undefined && entry.framework !== expected) {
+            problems.push(
+                `${projectAt("bases")}: bases: "${entry.name}"'s framework "${entry.framework}" is not the registry's first framework, "${expected}": the bases are its (§2)`,
+            );
+        }
+    }
+
     // v1.6 (§2): the Create page — its shape, its framework, its file.
     if (project.create !== undefined) {
         const where = projectAt("create");
@@ -1433,6 +1470,144 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
     typeof value === "object" && value !== null && !Array.isArray(value);
 
 /** A manifest example's `block` (§5.3): exactly `{ category, item }`. */
+/** v1.5 (§2): 1–12 unique adapter ids, every framework among them. */
+function adaptersProblems(
+    project: ProjectJson,
+    projectAt: (key: string) => string,
+): string[] {
+    const where = projectAt("adapters");
+    const { adapters } = project;
+    if (
+        !Array.isArray(adapters) ||
+        adapters.length < 1 ||
+        adapters.length > 12
+    ) {
+        return [`${where}: adapters must list 1–12 frameworks (§2)`];
+    }
+    const problems: string[] = [];
+    const seen = new Set<string>();
+    for (const adapter of adapters as unknown[]) {
+        if (
+            typeof adapter !== "string" ||
+            !/^[a-z0-9][a-z0-9-]*$/.test(adapter)
+        ) {
+            problems.push(
+                `${where}: adapters: ${JSON.stringify(adapter)} is not an id: lowercase letters, digits and dashes (§2)`,
+            );
+        } else if (seen.has(adapter)) {
+            problems.push(
+                `${where}: adapters: "${adapter}" is listed twice (§2)`,
+            );
+        } else {
+            seen.add(adapter);
+        }
+    }
+    for (const framework of project.frameworks ?? []) {
+        if (!seen.has(framework)) {
+            problems.push(
+                `${where}: adapters: the framework "${framework}" is missing: every framework is an adapter (§2)`,
+            );
+        }
+    }
+    return problems;
+}
+
+/**
+ * v1.10 (§2): the registry's frameworks, the first first; without
+ * `registry.frameworks`, the project's first framework alone.
+ */
+export function registryFrameworkNames(project: ProjectJson): string[] {
+    const declared = project.registry?.frameworks;
+    if (
+        typeof declared === "object" &&
+        declared !== null &&
+        !Array.isArray(declared) &&
+        Object.keys(declared).length > 0
+    ) {
+        return Object.keys(declared);
+    }
+    return project.frameworks?.slice(0, 1) ?? [];
+}
+
+/** The placeholders an install command may hold (v1.10, §7). */
+const COMMAND_PLACEHOLDER = /\{([^{}]*)\}/g;
+
+/**
+ * v1.10 (§2, §7): `registry.frameworks` is 1–12 frameworks of `frameworks`,
+ * none named like a base, each `{ command }`: an `npx` command of words
+ * separated by single spaces, with `{name}` exactly once and no placeholder
+ * but `{name}` and `{namespace}`.
+ */
+function registryFrameworksProblems(
+    project: ProjectJson,
+    projectAt: (key: string) => string,
+): string[] {
+    const where = projectAt("registry");
+    const frameworks: unknown = project.registry?.frameworks;
+    if (
+        typeof frameworks !== "object" ||
+        frameworks === null ||
+        Array.isArray(frameworks)
+    ) {
+        return [
+            `${where}: registry.frameworks is ${JSON.stringify(frameworks)}: an object of { "<framework>": { "command" } } (§7)`,
+        ];
+    }
+    const problems: string[] = [];
+    const entries = Object.entries(frameworks);
+    if (entries.length < 1 || entries.length > 12) {
+        problems.push(
+            `${where}: registry.frameworks lists ${entries.length} frameworks: 1–12 (§7)`,
+        );
+    }
+    const baseNames = new Set((project.bases ?? []).map((base) => base.name));
+    for (const [framework, entry] of entries) {
+        if (!project.frameworks?.includes(framework)) {
+            problems.push(
+                `${where}: registry.frameworks: "${framework}" is not in frameworks: a registry framework has its embed app and docs (§7)`,
+            );
+        }
+        if (baseNames.has(framework)) {
+            problems.push(
+                `${where}: registry.frameworks: "${framework}" is also a base's name: both would be r/${framework}/ (§7)`,
+            );
+        }
+        const value = entry as Record<string, unknown> | null;
+        if (
+            typeof value !== "object" ||
+            value === null ||
+            typeof value.command !== "string" ||
+            Object.keys(value).some((key) => key !== "command")
+        ) {
+            problems.push(
+                `${where}: registry.frameworks: "${framework}" is ${JSON.stringify(entry)}, not { "command" } (§7)`,
+            );
+            continue;
+        }
+        const command = value.command;
+        const placeholders = [...command.matchAll(COMMAND_PLACEHOLDER)].map(
+            (match) => match[1] ?? "",
+        );
+        const unknown = placeholders.filter(
+            (name) => name !== "name" && name !== "namespace",
+        );
+        const names = placeholders.filter((name) => name === "name").length;
+        const problem = !/^npx \S+( \S+)+$/.test(command)
+            ? "is not an npx command of words separated by single spaces"
+            : names !== 1
+              ? `names {name} ${names} times, not once`
+              : unknown.length > 0
+                ? `has ${unknown.map((name) => `{${name}}`).join(", ")}: only {name} and {namespace} are replaced`
+                : undefined;
+        if (problem) {
+            problems.push(
+                `${where}: registry.frameworks: "${framework}"'s command "${command}" ${problem} (§7)`,
+            );
+        }
+    }
+    return problems;
+}
+
 function isBlock(value: unknown): value is ManifestBlock {
     return (
         isObject(value) &&
@@ -1725,8 +1900,9 @@ export async function validateExport(dir: string): Promise<string[]> {
 /**
  * The bases of an export (v1.8, §2, §5.6, §7): for every non-default base
  * project.json declares, `r/<base>/` lists the same items as `r/`, and
- * `embed/react/<base>/` holds the app built for its own base, with the same
- * examples as `embed/react/`.
+ * `embed/<framework>/<base>/` holds the app built for its own base, with the
+ * same examples as `embed/<framework>/`, in the bases' framework only (v1.10:
+ * the registry's first, React).
  */
 export async function validateBases(dir: string): Promise<string[]> {
     const problems: string[] = [];
@@ -1754,8 +1930,13 @@ export async function validateBases(dir: string): Promise<string[]> {
             (value[key] ?? []).map((entry) => entry.name ?? entry.id),
         );
     };
+    // v1.10: the bases are the registry's first framework's (§2, §5.6)
+    const framework = registryFrameworkNames(project)[0] ?? "react";
     const items = await names("r/index.json", "items");
-    const examples = await names("embed/react/manifest.json", "examples");
+    const examples = await names(
+        `embed/${framework}/manifest.json`,
+        "examples",
+    );
     // v1.9: every base declares the same blocks (§5.6), their items in every
     // base's registry (§5.3, §7)
     const blocksOf = async (file: string) => {
@@ -1768,7 +1949,7 @@ export async function validateBases(dir: string): Promise<string[]> {
             (manifest.examples ?? []).map((entry) => [entry.id, entry.block]),
         );
     };
-    const blocks = await blocksOf("embed/react/manifest.json");
+    const blocks = await blocksOf(`embed/${framework}/manifest.json`);
     const same = (a: Set<unknown> | undefined, b: Set<unknown> | undefined) =>
         !a || !b || (a.size === b.size && [...a].every((name) => b.has(name)));
     for (const base of bases.filter((entry) => !entry.default)) {
@@ -1778,11 +1959,11 @@ export async function validateBases(dir: string): Promise<string[]> {
                 `r/${base.name}/index.json: the base "${base.name}" has other items than r/index.json (§7)`,
             );
         }
-        const app = `embed/react/${base.name}`;
+        const app = `embed/${framework}/${base.name}`;
         const baseExamples = await names(`${app}/manifest.json`, "examples");
         if (!same(examples, baseExamples)) {
             problems.push(
-                `${app}/manifest.json: the base "${base.name}" has other examples than embed/react/ (§5.6)`,
+                `${app}/manifest.json: the base "${base.name}" has other examples than embed/${framework}/ (§5.6)`,
             );
         }
         const baseBlocks = await blocksOf(`${app}/manifest.json`);
@@ -1813,15 +1994,118 @@ export async function validateBases(dir: string): Promise<string[]> {
                 .find(
                     (url) =>
                         !url.startsWith("//") &&
-                        !url.includes(`/embed/react/${base.name}/`),
+                        !url.includes(`/embed/${framework}/${base.name}/`),
                 );
             if (outside) {
                 problems.push(
-                    `${app}/index.html: "${outside}" is outside the base's app: build it for embed/react/${base.name}/ (§5.6)`,
+                    `${app}/index.html: "${outside}" is outside the base's app: build it for embed/${framework}/${base.name}/ (§5.6)`,
                 );
             }
         } else {
             problems.push(`${app}/index.html: is missing (§5.6)`);
+        }
+    }
+    return problems;
+}
+
+/**
+ * The frameworks of an export (v1.10, §2, §5.3, §7): for every framework of
+ * `registry.frameworks` but the first, `r/<framework>/index.json` lists the
+ * same items as `r/index.json`, each once, each with its file, and every
+ * block's item. And, this project's own rule (strict parity, AGENTS.md
+ * "Frameworks"), every framework's manifest lists the default's example ids.
+ */
+export async function validateFrameworks(dir: string): Promise<string[]> {
+    const problems: string[] = [];
+    const project = JSON.parse(
+        await readFile(path.join(dir, "project.json"), "utf-8"),
+    ) as ProjectJson;
+    const others = registryFrameworkNames(project).slice(1);
+    const readNames = async (file: string, key: "items" | "examples") => {
+        const full = path.join(dir, file);
+        if (!existsSync(full)) {
+            problems.push(`${file}: is missing (§5, §7)`);
+            return undefined;
+        }
+        const value = JSON.parse(await readFile(full, "utf-8")) as Record<
+            string,
+            { name?: string; id?: string; block?: ManifestBlock }[]
+        >;
+        return value[key] ?? [];
+    };
+    const items = new Set(
+        (await readNames("r/index.json", "items"))?.map((item) => item.name),
+    );
+    const examples = await readNames(
+        `embed/${project.defaultFramework}/manifest.json`,
+        "examples",
+    );
+    const blockItems = new Map(
+        (examples ?? []).flatMap((entry) =>
+            entry.block ? [[entry.id ?? "", entry.block.item] as const] : [],
+        ),
+    );
+    for (const framework of others) {
+        const root = `r/${framework}`;
+        const listed = await readNames(`${root}/index.json`, "items");
+        if (!listed) continue;
+        const own = new Set<string>();
+        for (const item of listed) {
+            const name = item.name ?? "";
+            if (own.has(name)) {
+                problems.push(
+                    `${root}/index.json: "${name}" is listed twice (§7)`,
+                );
+            }
+            own.add(name);
+            if (!existsSync(path.join(dir, root, `${name}.json`))) {
+                problems.push(
+                    `${root}/${name}.json: is missing: ${root}/index.json lists it (§7)`,
+                );
+            }
+        }
+        for (const name of items) {
+            if (!own.has(name ?? "")) {
+                problems.push(
+                    `${root}/index.json: the framework "${framework}" has no item "${name}": every framework has r/'s items (§7)`,
+                );
+            }
+        }
+        for (const name of own) {
+            if (!items.has(name)) {
+                problems.push(
+                    `${root}/index.json: the framework "${framework}" has an item r/ lacks, "${name}" (§7)`,
+                );
+            }
+        }
+        for (const [id, item] of blockItems) {
+            if (!own.has(item)) {
+                problems.push(
+                    `${root}/index.json: example "${id}": block item "${item}" is not in ${root}/: the install command names it (§5.3, §7)`,
+                );
+            }
+        }
+    }
+    const ids = new Set((examples ?? []).map((entry) => entry.id));
+    for (const framework of project.frameworks ?? []) {
+        if (framework === project.defaultFramework) continue;
+        const own = await readNames(
+            `embed/${framework}/manifest.json`,
+            "examples",
+        );
+        if (!own) continue;
+        const theirs = new Set(own.map((entry) => entry.id));
+        const missing = [...ids].filter((id) => !theirs.has(id));
+        const extra = [...theirs].filter((id) => !ids.has(id));
+        if (missing.length > 0 || extra.length > 0) {
+            problems.push(
+                `embed/${framework}/manifest.json: other examples than embed/${project.defaultFramework}/ (${[
+                    ...missing.map((id) => `missing "${id}"`),
+                    ...extra.map((id) => `extra "${id}"`),
+                ].join(
+                    ", ",
+                )}): every framework has every example (AGENTS.md "Frameworks")`,
+            );
         }
     }
     return problems;

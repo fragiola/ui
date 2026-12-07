@@ -20,6 +20,7 @@ import {
     validate,
     validateBases,
     validateExport,
+    validateFrameworks,
 } from "../scripts/validate.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
@@ -127,6 +128,28 @@ describe("site/docs", () => {
                         manifest,
                     },
                 ],
+                // v1.10: Vue and Angular, every example (strict parity)
+                ...(["vue", "angular"] as const).map(
+                    (framework) =>
+                        [
+                            framework,
+                            {
+                                html: new Map([
+                                    [
+                                        "index.html",
+                                        readFileSync(
+                                            path.join(
+                                                ROOT,
+                                                `examples/${framework}/index.html`,
+                                            ),
+                                            "utf-8",
+                                        ),
+                                    ],
+                                ]),
+                                manifest,
+                            },
+                        ] as const,
+                ),
             ]),
             registry: {
                 index: registryJson.items,
@@ -291,6 +314,18 @@ function fixture(): ExportInput {
                     manifest,
                 },
             ],
+            // v1.10: Vue and Angular, the same examples (one manifest
+            // object: a case that changes React's changes theirs)
+            ...(["vue", "angular"] as const).map(
+                (framework) =>
+                    [
+                        framework,
+                        {
+                            html: new Map([["index.html", EMBED_HTML]]),
+                            manifest,
+                        },
+                    ] as const,
+            ),
         ]),
         registry: {
             index: [{ name: "button" }, { name: "cn" }],
@@ -396,10 +431,13 @@ describe("validate", () => {
             content: "",
         };
         entry.files = ["button.tsx", "components/blocks/login-01/login-01.tsx"];
-        expect(validate(input)).toEqual([
-            'embed/react/manifest.json: "button": file "components/blocks/login-01/login-01.tsx" is not in files',
-            'embed/react/manifest.json: file "components/blocks/login-01/data.ts" is shown by no example',
-        ]);
+        // the three frameworks share the fixture's manifest
+        expect(validate(input)).toEqual(
+            ["react", "vue", "angular"].flatMap((framework) => [
+                `embed/${framework}/manifest.json: "button": file "components/blocks/login-01/login-01.tsx" is not in files`,
+                `embed/${framework}/manifest.json: file "components/blocks/login-01/data.ts" is shown by no example`,
+            ]),
+        );
     });
 
     const cases: Array<[string, (i: ExportInput) => void, RegExp]> = [
@@ -747,12 +785,12 @@ describe("validate (v1.6)", () => {
             create: {
                 title: "Create",
                 description: input.project.create?.description ?? "",
-                framework: "vue",
+                framework: "svelte",
             },
         };
         expect(validate(input)).toContainEqual(
             expect.stringContaining(
-                'create.framework "vue" is not in frameworks',
+                'create.framework "svelte" is not in frameworks',
             ),
         );
     });
@@ -1723,5 +1761,220 @@ describe("validateBases (v1.8, §2, §5.6, §7)", () => {
         expect(await validateBases(dir)).toContain(
             'r/base/index.json: example "login-01": block item "login-01" is not in r/base/: the install command names it (§5.3, §7)',
         );
+    });
+});
+
+describe("validate (v1.10, §2, §7)", () => {
+    it("declares the three frameworks, their commands and React's bases", () => {
+        expect(PROJECT.frameworks).toEqual(["react", "vue", "angular"]);
+        expect(PROJECT.defaultFramework).toBe("react");
+        expect(PROJECT.adapters).toEqual(["react", "vue", "angular"]);
+        expect(PROJECT.registry).toEqual({
+            namespace: "@fragiola",
+            frameworks: {
+                react: { command: "npx shadcn@latest add {namespace}/{name}" },
+                vue: {
+                    command: "npx shadcn-vue@latest add {namespace}/{name}",
+                },
+                angular: { command: "npx fragiola@latest add {name}" },
+            },
+        });
+        expect(PROJECT.bases?.map((base) => base.framework)).toEqual([
+            "react",
+            "react",
+        ]);
+        expect(PROJECT.create?.framework).toBe("react");
+    });
+
+    const cases: Array<[string, (i: ExportInput) => void, string]> = [
+        [
+            "a registry framework that is not a framework",
+            (i) => {
+                i.project.registry = {
+                    namespace: "@fragiola",
+                    frameworks: {
+                        react: {
+                            command: "npx shadcn@latest add {namespace}/{name}",
+                        },
+                        svelte: { command: "npx x add {name}" },
+                    },
+                };
+            },
+            'registry.frameworks: "svelte" is not in frameworks',
+        ],
+        [
+            "a registry framework named like a base",
+            (i) => {
+                i.project.frameworks = [...i.project.frameworks, "base"];
+                i.project.adapters = undefined;
+                i.project.registry = {
+                    namespace: "@fragiola",
+                    frameworks: {
+                        react: {
+                            command: "npx shadcn@latest add {namespace}/{name}",
+                        },
+                        base: { command: "npx x add {name}" },
+                    },
+                };
+                i.embeds.set("base", {
+                    html: new Map([["index.html", EMBED_HTML]]),
+                    manifest: i.embeds.get("react")?.manifest ?? null,
+                });
+            },
+            'registry.frameworks: "base" is also a base\'s name',
+        ],
+        [
+            "a command without {name}",
+            (i) => {
+                i.project.registry = {
+                    namespace: "@fragiola",
+                    frameworks: { react: { command: "npx shadcn@latest add" } },
+                };
+            },
+            "names {name} 0 times, not once",
+        ],
+        [
+            "a command that is not npx",
+            (i) => {
+                i.project.registry = {
+                    namespace: "@fragiola",
+                    frameworks: { react: { command: "pnpm dlx x add {name}" } },
+                };
+            },
+            "is not an npx command",
+        ],
+        [
+            "an unknown placeholder",
+            (i) => {
+                i.project.registry = {
+                    namespace: "@fragiola",
+                    frameworks: {
+                        react: { command: "npx x add {base}/{name}" },
+                    },
+                };
+            },
+            "has {base}: only {name} and {namespace} are replaced",
+        ],
+        [
+            "an entry with more than a command",
+            (i) => {
+                i.project.registry = {
+                    namespace: "@fragiola",
+                    frameworks: {
+                        react: {
+                            command: "npx x add {name}",
+                            url: "x",
+                        } as unknown as { command: string },
+                    },
+                };
+            },
+            'not { "command" }',
+        ],
+        [
+            "bases in another framework than the registry's first",
+            (i) => {
+                i.project.bases = i.project.bases?.map((base) => ({
+                    ...base,
+                    framework: "vue",
+                }));
+            },
+            'framework "vue" is not the registry\'s first framework, "react"',
+        ],
+        [
+            "adapters without a framework",
+            (i) => {
+                i.project.adapters = ["react", "vue"];
+            },
+            'adapters: the framework "angular" is missing',
+        ],
+        [
+            "an adapter listed twice",
+            (i) => {
+                i.project.adapters = ["react", "vue", "angular", "vue"];
+            },
+            'adapters: "vue" is listed twice',
+        ],
+    ];
+
+    it.each(cases)("rejects %s", (_name, mutate, message) => {
+        const input = fixture();
+        input.project = structuredClone(input.project);
+        mutate(input);
+        expect(validate(input)).toContainEqual(
+            expect.stringContaining(message),
+        );
+    });
+});
+
+describe("validateFrameworks (v1.10, §2, §5.3, §7)", () => {
+    async function exportWithFrameworks() {
+        const dir = await mkdtemp(path.join(tmpdir(), "ui-frameworks-"));
+        const write = async (file: string, value: unknown) => {
+            await mkdir(path.dirname(path.join(dir, file)), {
+                recursive: true,
+            });
+            await writeFile(path.join(dir, file), JSON.stringify(value));
+        };
+        await write("project.json", PROJECT);
+        const items = (names: string[]) => ({
+            items: names.map((name) => ({ name })),
+        });
+        const examples = {
+            examples: [
+                { id: "dialog" },
+                {
+                    id: "login-01",
+                    block: { category: "login", item: "login-01" },
+                },
+            ],
+        };
+        for (const root of ["r", "r/vue", "r/angular"]) {
+            await write(`${root}/index.json`, items(["dialog", "login-01"]));
+            for (const name of ["dialog", "login-01"]) {
+                await write(`${root}/${name}.json`, { name });
+            }
+        }
+        for (const framework of ["react", "vue", "angular"]) {
+            await write(`embed/${framework}/manifest.json`, examples);
+        }
+        return { dir, write, items };
+    }
+
+    it("passes every framework with r/'s items and the same examples", async () => {
+        const { dir } = await exportWithFrameworks();
+        try {
+            expect(await validateFrameworks(dir)).toEqual([]);
+        } finally {
+            await rm(dir, { recursive: true, force: true });
+        }
+    });
+
+    it("fails on a missing, an extra, a twice-listed or a file-less item, a missing block item and other examples", async () => {
+        const { dir, write, items } = await exportWithFrameworks();
+        try {
+            await write(
+                "r/vue/index.json",
+                items(["dialog", "dialog", "extra"]),
+            );
+            await rm(path.join(dir, "r/angular/dialog.json"));
+            await write("embed/angular/manifest.json", {
+                examples: [{ id: "dialog" }, { id: "other" }],
+            });
+            expect(await validateFrameworks(dir)).toEqual([
+                'r/vue/index.json: "dialog" is listed twice (§7)',
+                "r/vue/extra.json: is missing: r/vue/index.json lists it (§7)",
+                'r/vue/index.json: the framework "vue" has no item "login-01": every framework has r/\'s items (§7)',
+                'r/vue/index.json: the framework "vue" has an item r/ lacks, "extra" (§7)',
+                'r/vue/index.json: example "login-01": block item "login-01" is not in r/vue/: the install command names it (§5.3, §7)',
+                "r/angular/dialog.json: is missing: r/angular/index.json lists it (§7)",
+                'embed/angular/manifest.json: other examples than embed/react/ (missing "login-01", extra "other"): every framework has every example (AGENTS.md "Frameworks")',
+            ]);
+            await rm(path.join(dir, "r/angular/index.json"));
+            expect(await validateFrameworks(dir)).toContain(
+                "r/angular/index.json: is missing (§5, §7)",
+            );
+        } finally {
+            await rm(dir, { recursive: true, force: true });
+        }
     });
 });
