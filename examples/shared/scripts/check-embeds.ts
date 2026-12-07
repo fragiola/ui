@@ -4496,6 +4496,8 @@ const BLOCK_USES: Record<
         const dialog = frame.getByRole("dialog", { name: "New event" });
         await dialog.waitFor({ state: "visible", timeout: 3000 });
         await dialog.getByRole("button", { name: "Create event" }).click();
+        // Angular (zoneless) renders a submit's errors in a macrotask.
+        await page.waitForTimeout(200);
         if ((await errorsShown(frame)) !== 1)
             found.push("an untitled event shows no error");
         await dialog.getByLabel("Title").fill("Design review");

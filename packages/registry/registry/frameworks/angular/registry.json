@@ -4951,6 +4951,87 @@
                     "target": "components/blocks/scheduling-01/data.ts"
                 }
             ]
+        },
+        {
+            "name": "scheduling-02",
+            "type": "registry:block",
+            "title": "Scheduling 02",
+            "description": "A team calendar on the Event Calendar: a side panel with New event, a month that moves the view and the team's calendars as check boxes in their palettes that show or hide their events; month, week, day and list views; events selected, moved and resized by pointer and keyboard (announced, each ending in a toast), and a validated dialog that creates, edits and deletes an event (title, calendar, all day, days, times, repeat), recurring and multi-day ones included. Narrow, the side panel goes behind a drawer and the calendar opens on the list. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/alert-dialog",
+                "@fragiola/button-group",
+                "@fragiola/calendar",
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/date-range-picker",
+                "@fragiola/dialog",
+                "@fragiola/drawer",
+                "@fragiola/event-calendar",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/kbd",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-purple",
+                "@fragiola/palette-surface",
+                "@fragiola/range-calendar",
+                "@fragiola/select",
+                "@fragiola/switch",
+                "@fragiola/text",
+                "@fragiola/time-range-field",
+                "@fragiola/toast"
+            ],
+            "dependencies": [
+                "@fragiola/calendar-angular@^0.1.1",
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/scheduling-02/scheduling-02.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/scheduling-02/scheduling-02.ts"
+                },
+                {
+                    "path": "registry/blocks/scheduling-02/components/calendar-sidebar.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/scheduling-02/components/calendar-sidebar.ts"
+                },
+                {
+                    "path": "registry/blocks/scheduling-02/components/calendars-drawer.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/scheduling-02/components/calendars-drawer.ts"
+                },
+                {
+                    "path": "registry/blocks/scheduling-02/components/delete-event-dialog.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/scheduling-02/components/delete-event-dialog.ts"
+                },
+                {
+                    "path": "registry/blocks/scheduling-02/components/event-dialog.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/scheduling-02/components/event-dialog.ts"
+                },
+                {
+                    "path": "registry/blocks/scheduling-02/components/team-calendar-view.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/scheduling-02/components/team-calendar-view.ts"
+                },
+                {
+                    "path": "registry/blocks/scheduling-02/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/scheduling-02/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/scheduling-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/scheduling-02/data.ts"
+                }
+            ]
         }
     ]
 }
