@@ -628,6 +628,33 @@ export const IDIOMS: FrameworkIdiom[] = [
     // Epic #280 anchor: dnd (its angularSpecial entry goes right below this line).
     // Epic #280 anchor: query-builder (its angularSpecial entry goes right below this line).
     // Epic #280 anchor: pivot-table (its angularSpecial entry goes right below this line).
+    angularSpecial("pivot-table", "PivotTable", [
+        "AreaEmpty",
+        "AreaLabel",
+        "Area",
+        "Areas",
+        "Body",
+        "Cell",
+        "Cols",
+        "Corner",
+        "DragPreview",
+        "DropIndicator",
+        "FieldFilter",
+        "FieldLabel",
+        "Field",
+        "Frame",
+        "Head",
+        "HeaderCell",
+        "HeaderLabel",
+        "Root",
+        "Row",
+        "Rows",
+        "Table",
+        "Toggle",
+        "ValueMenu",
+        "Value",
+        "Zone",
+    ]),
     // Epic #280 anchor: flow (its angularSpecial entry goes right below this line).
     // Epic #280 anchor: event-calendar (its angularSpecial entry goes right below this line).
     // Epic #280 anchor: gantt (its angularSpecial entry goes right below this line).
