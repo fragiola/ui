@@ -10,8 +10,6 @@
 
 export const PENDING: Record<string, readonly string[]> = {
     vue: [
-        "builder-03",
-        "builder-04",
         "data-03",
         "data-04",
         "project-01",
