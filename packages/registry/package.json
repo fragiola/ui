@@ -70,7 +70,7 @@
         "@types/node": "^26.3.0",
         "@types/react": "^19.2.18",
         "@types/react-dom": "^19.2.5",
-        "fragiola": "0.3.0",
+        "fragiola": "0.3.1",
         "react": "^19.2.8",
         "react-dom": "19.2.8",
         "rolldown": "1.2.5",
