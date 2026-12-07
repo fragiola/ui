@@ -3373,6 +3373,7 @@ const BLOCK_USES: Record<
                 .textContent()
                 .then((text) => text ?? "");
         await frame.getByRole("treeitem", { name: "Design" }).click();
+        await settle();
         if ((await current()) !== "Design")
             found.push("the tree does not move the breadcrumb");
         await frame
