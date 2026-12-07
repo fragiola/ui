@@ -5000,6 +5000,64 @@
                     "target": "components/blocks/authentication-02/data.ts"
                 }
             ]
+        },
+        {
+            "name": "authentication-03",
+            "type": "registry:block",
+            "title": "Authentication 03",
+            "description": "A sign-up card: name, email, a password with a live checklist of its rules, the terms to accept and the other ways in. Every rule must pass; submitting ends in a check-your-inbox view. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/card",
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/link",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/password-input",
+                "@fragiola/separator",
+                "@fragiola/spinner",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/blocks/authentication-03/authentication-03.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-03/authentication-03.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-03/components/check-inbox.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-03/components/check-inbox.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-03/components/password-rules.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-03/components/password-rules.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-03/components/provider-buttons.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-03/components/provider-buttons.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-03/components/sign-up-form.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-03/components/sign-up-form.vue"
+                },
+                {
+                    "path": "registry/blocks/authentication-03/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/authentication-03/data.ts"
+                }
+            ]
         }
     ]
 }

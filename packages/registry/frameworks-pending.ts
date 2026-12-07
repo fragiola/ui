@@ -21,7 +21,6 @@ export const PENDING: Record<string, readonly string[]> = {
         "flow",
         "event-calendar",
         "gantt",
-        "authentication-03",
         "authentication-04",
         "authentication-05",
         "application-shell-01",
