@@ -9,9 +9,7 @@
 // In registry.json's order. Erasable syntax only (Node type stripping).
 
 export const PENDING: Record<string, readonly string[]> = {
-    vue: [
-        "scheduling-02",
-    ],
+    vue: [],
     angular: [
         "date-picker",
         "date-picker-input",
