@@ -638,6 +638,28 @@
             ]
         },
         {
+            "name": "slider",
+            "type": "registry:ui",
+            "title": "Slider",
+            "description": "A field control — the thesis test of the control/body rule for a non-text control. Carries no border, background, height, focus ring or invalid state of its own; all of that arrives from field.row. The Control carries the field-control marker so the row's outline fires on focus. The thumb's own focus ring uses palette-ring. Range sliders work with the same component. Uses the track family (rail + fill). Installing after progress writes exactly one file.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/track",
+                "@fragiola/text",
+                "@fragiola/field",
+                "@fragiola/foundation",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/slider.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/slider.ts"
+                }
+            ]
+        },
+        {
             "name": "toggle",
             "type": "registry:ui",
             "title": "Toggle",
@@ -714,6 +736,42 @@
                     "path": "registry/ui/checkbox-group.ts",
                     "type": "registry:ui",
                     "target": "components/ui/checkbox-group.ts"
+                }
+            ]
+        },
+        {
+            "name": "fieldset",
+            "type": "registry:ui",
+            "title": "Fieldset",
+            "description": "A group of fields under one name: a native fieldset named by its Legend, disabling every field inside when disabled. The legend is a label (field.label); the root draws no box, only a column of fields.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/fieldset.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/fieldset.ts"
+                }
+            ]
+        },
+        {
+            "name": "form",
+            "type": "registry:ui",
+            "title": "Form",
+            "description": "A native form its Fields validate together: validationMode for every Field, and errors (a server's answer, by Field name) shown on those Fields until their value changes. The Fields show them — data-invalid applies palette-danger by inheritance and Field.Error the message — the form only lays them out.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/form.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/form.ts"
                 }
             ]
         },
