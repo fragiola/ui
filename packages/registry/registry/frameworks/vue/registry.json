@@ -6306,6 +6306,224 @@
                     "target": "components/ui/pivot-table/templates/pivot-table-template-simple.vue"
                 }
             ]
+        },
+        {
+            "name": "flow",
+            "type": "registry:ui",
+            "title": "Flow",
+            "description": "Node-based editors and diagrams — nodes, edges, handles and connections on a pannable, zoomable canvas, with selection, drag, reconnection, sub-flows, node resizing, the keyboard and a minimap — from @fragiola/flow-vue, styled by the graph family. A special component: the package's parts under the same names (Root, Viewport, Background, Nodes, Node, Handle, Edges, Edge, EdgePath, EdgeLabel, ConnectionLine, ReconnectAnchor, Controls, ZoomIn, ZoomOut, FitView, ToggleInteractive, NodeToolbar, EdgeToolbar, SelectionBox, NodesSelection) and its feature entries' (MiniMap, MiniMapNode, MiniMapMask, NodeResizer, ResizeHandle), each wearing its graph member, plus the pieces the package leaves to the app (EdgeHit, Group, GroupLabel, Panel); the controls are a Button Group of icon Clickables. Grid Layout's sibling: nodes are its raised cards, the canvas a panel with line dots, edges stroke line and turn ring when selected, a refused connection turns danger, the resize marks are the handle family's. No tokens of its own. Flow.Template.Simple renders a whole node editor from its nodes and edges. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-raised",
+                "@fragiola/palette-danger",
+                "@fragiola/foundation",
+                "@fragiola/handle",
+                "@fragiola/clickable",
+                "@fragiola/button-group"
+            ],
+            "dependencies": [
+                "@fragiola/flow-vue@^0.1.1",
+                "@lucide/vue",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/graph.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/graph.ts"
+                },
+                {
+                    "path": "registry/ui/flow/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/parts.ts"
+                },
+                {
+                    "path": "registry/ui/flow/controls.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/controls.ts"
+                },
+                {
+                    "path": "registry/ui/flow/layout.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/layout.ts"
+                },
+                {
+                    "path": "registry/ui/flow/features/minimap.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/features/minimap.ts"
+                },
+                {
+                    "path": "registry/ui/flow/features/resize.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/features/resize.ts"
+                },
+                {
+                    "path": "registry/ui/flow/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/flow/flow-background.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-background.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-connection-line.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-connection-line.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-controls.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-controls.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-edge-hit.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-edge-hit.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-edge-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-edge-label.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-edge-path.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-edge-path.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-edge-toolbar.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-edge-toolbar.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-edge.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-edge.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-edges.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-edges.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-fit-view.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-fit-view.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-group-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-group-label.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-group.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-group.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-handle.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-handle.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-minimap-mask.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-minimap-mask.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-minimap-node.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-minimap-node.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-minimap.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-minimap.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-node-resizer.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-node-resizer.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-node-toolbar.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-node-toolbar.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-node.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-node.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-nodes-selection.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-nodes-selection.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-nodes.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-nodes.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-panel.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-panel.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-reconnect-anchor.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-reconnect-anchor.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-resize-handle.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-resize-handle.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-root.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-selection-box.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-selection-box.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-template-simple.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-toggle-interactive.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-toggle-interactive.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-viewport.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-viewport.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-zoom-in.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-zoom-in.vue"
+                },
+                {
+                    "path": "registry/ui/flow/flow-zoom-out.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/flow-zoom-out.vue"
+                },
+                {
+                    "path": "registry/ui/flow/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/flow/index.ts"
+                }
+            ]
         }
     ]
 }
