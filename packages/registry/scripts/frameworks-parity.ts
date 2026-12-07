@@ -515,6 +515,26 @@ export function coverageProblems(input: {
 }
 
 /**
+ * A block's Vue components (`registry/blocks/<name>/**.vue`): an SFC is its
+ * file's default export, imported under its name in PascalCase, the name
+ * React's file exports (`components/sign-in-form.tsx` → `SignInForm`,
+ * the entry `authentication-01.vue` → `Authentication01`). An item's parts
+ * are reached through its namespace instead, so only a block's count.
+ */
+export function blockComponents(files: ItemFile[]): string[] {
+    return files.flatMap(({ path }) => {
+        const match = /^registry\/blocks\/.+\/([a-z0-9-]+)\.vue$/.exec(path);
+        if (!match?.[1]) return [];
+        return [
+            match[1]
+                .split("-")
+                .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+                .join(""),
+        ];
+    });
+}
+
+/**
  * One item's differences between React's files and another framework's:
  * its public names (with the framework's idioms for that item), its
  * `data-slot` names and the family members it composes.
@@ -549,7 +569,7 @@ export function itemParityProblems(input: {
     const actual = (
         input.framework === "angular"
             ? angularExports(input.other)
-            : valueShape(input.other)
+            : [...valueShape(input.other), ...blockComponents(input.other)]
     ).filter((entry) => !(input.adds ?? []).includes(entry));
     compare("export", expected, actual);
     const union = (files: ItemFile[], read: (file: ItemFile) => string[]) =>

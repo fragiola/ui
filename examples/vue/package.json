@@ -10,6 +10,17 @@
         "check:embeds": "node ../shared/scripts/check-embeds.ts"
     },
     "dependencies": {
+        "@fragiola/calendar-vue": "^0.1.1",
+        "@fragiola/data-grid-vue": "^0.1.1",
+        "@fragiola/dnd-vue": "^0.1.3",
+        "@fragiola/dockable-vue": "^0.4.1",
+        "@fragiola/flow-vue": "^0.1.1",
+        "@fragiola/gantt-vue": "^0.1.1",
+        "@fragiola/grid-layout-vue": "^0.1.0",
+        "@fragiola/pivot-table-vue": "^0.1.1",
+        "@fragiola/query-builder-vue": "^0.1.1",
+        "@fragiola/splitter-vue": "^0.2.1",
+        "@fragiola/tree-vue": "^0.1.2",
         "@lucide/vue": "^1.88.0",
         "echarts": "^6.1.0",
         "registry": "workspace:*",

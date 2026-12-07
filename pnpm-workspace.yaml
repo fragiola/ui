@@ -26,7 +26,8 @@ allowBuilds:
 # Query Builder 0.1.0: Epic #204; Pivot Table 0.1.0: Epic #207;
 # Flow 0.1.0: Epic #211; Calendar 0.1.0: Epic #215;
 # Gantt 0.1.0: Epic #219; Primitives 0.3.1 for Vue and Angular, the
-# frameworks: Epic #266); exact versions, so the guard still covers anything else.
+# frameworks: Epic #266; the eleven Vue adapters and their cores: Epic #277);
+# exact versions, so the guard still covers anything else.
 minimumReleaseAgeExclude:
   - '@fragiola/dockable-react@0.4.0'
   - '@fragiola/dockable@0.4.0'
@@ -55,6 +56,27 @@ minimumReleaseAgeExclude:
   - '@fragiola/primitives-vue@0.3.1'
   - '@fragiola/primitives-angular@0.3.1'
   - '@fragiola/primitives@0.3.1'
+  - '@fragiola/dockable-vue@0.4.1'
+  - '@fragiola/dockable@0.4.1'
+  - '@fragiola/data-grid-vue@0.1.1'
+  - '@fragiola/data-grid@0.1.1'
+  - '@fragiola/grid-layout-vue@0.1.0'
+  - '@fragiola/tree-vue@0.1.2'
+  - '@fragiola/tree@0.1.2'
+  - '@fragiola/splitter-vue@0.2.1'
+  - '@fragiola/splitter@0.2.1'
+  - '@fragiola/flow-vue@0.1.1'
+  - '@fragiola/flow@0.1.1'
+  - '@fragiola/calendar-vue@0.1.1'
+  - '@fragiola/calendar@0.1.1'
+  - '@fragiola/gantt-vue@0.1.1'
+  - '@fragiola/gantt@0.1.1'
+  - '@fragiola/query-builder-vue@0.1.1'
+  - '@fragiola/query-builder@0.1.1'
+  - '@fragiola/pivot-table-vue@0.1.1'
+  - '@fragiola/pivot-table@0.1.1'
+  - '@fragiola/dnd-vue@0.1.3'
+  - '@fragiola/dnd@0.1.3'
 verifyDepsBeforeRun: false
 # @analogjs/vite-plugin-angular imports `typescript` without declaring it: as a
 # peer, it gets the TypeScript of the app that installs it (examples/angular's

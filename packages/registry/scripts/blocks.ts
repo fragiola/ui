@@ -23,6 +23,12 @@ import { importSpecifiers, packageOf } from "./base-imports.ts";
 // - The entry exports exactly one thing, the block's component, named after
 //   the item in PascalCase (`authentication-01` → `Authentication01`).
 //
+// Vue (frameworks.ts) holds its blocks to the same rules in its own terms:
+// the entry is `<name>.vue`, every `.vue` file a `registry:component`, a
+// target the path shadcn-vue writes (`components/blocks/<name>/…`, no
+// placeholder), the SFC its file's one default export, and Fragiola
+// Primitives' Vue package refused like React's.
+//
 // Pure: the test feeds it the registry's items and files, and planted ones.
 // Erasable syntax only (Node type stripping).
 
@@ -38,7 +44,23 @@ export type BlockInput = {
     files: Map<string, string>;
     /** The primitives-backed list (default: bases.ts's). */
     primitivesBacked?: { file: string }[];
+    /** The framework whose manifest and files these are (default: React). */
+    framework?: "react" | "vue";
 };
+
+/** What a block looks like in each framework: its entry, component files and targets. */
+const SHAPES = {
+    react: {
+        component: ".tsx",
+        target: "@components/blocks/",
+        primitives: "@fragiola/primitives-react",
+    },
+    vue: {
+        component: ".vue",
+        target: "components/blocks/",
+        primitives: "@fragiola/primitives-vue",
+    },
+} as const;
 
 const BLOCKS = "registry/blocks/";
 
@@ -73,6 +95,13 @@ export function exportedNames(source: string): string[] {
     return names;
 }
 
+/** A single-file component's `<script>` blocks, where its exports would be. */
+function vueScript(source: string): string {
+    return [...source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]
+        .map(([, body]) => body ?? "")
+        .join("\n");
+}
+
 function code(source: string): string {
     return source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
 }
@@ -81,8 +110,10 @@ export function blockProblems({
     items,
     files,
     primitivesBacked = PRIMITIVES_BACKED,
+    framework = "react",
 }: BlockInput): string[] {
     const problems: string[] = [];
+    const shape = SHAPES[framework];
 
     for (const item of items) {
         const shipped = item.files ?? [];
@@ -96,7 +127,7 @@ export function blockProblems({
             continue;
         }
         const folder = `${BLOCKS}${item.name}/`;
-        const entry = `${folder}${item.name}.tsx`;
+        const entry = `${folder}${item.name}${shape.component}`;
         if (shipped[0]?.path !== entry) {
             problems.push(`${item.name}: its first file is not ${entry}`);
         }
@@ -108,7 +139,7 @@ export function blockProblems({
                 continue;
             }
             const rest = file.path.slice(BLOCKS.length);
-            const types = file.path.endsWith(".tsx")
+            const types = file.path.endsWith(shape.component)
                 ? ["registry:component"]
                 : file.path.endsWith(".ts")
                   ? ["registry:lib"]
@@ -118,14 +149,20 @@ export function blockProblems({
                     `${item.name}: ${file.path} is a ${file.type}, not a ${types.join(" or ")}`,
                 );
             }
-            if (file.target !== `@components/blocks/${rest}`) {
+            if (file.target !== `${shape.target}${rest}`) {
                 problems.push(
-                    `${item.name}: ${file.path} targets ${file.target ?? "nothing"}, not @components/blocks/${rest}`,
+                    `${item.name}: ${file.path} targets ${file.target ?? "nothing"}, not ${shape.target}${rest}`,
                 );
             }
         }
         const source = files.get(entry.slice("registry/".length));
-        if (source !== undefined) {
+        if (source !== undefined && framework === "vue") {
+            if (/^\s*export\b/m.test(vueScript(code(source)))) {
+                problems.push(
+                    `${entry} exports a name: a Vue block is its SFC, the file's one default export`,
+                );
+            }
+        } else if (source !== undefined) {
             const exported = exportedNames(code(source));
             const expected = blockComponentName(item.name);
             if (exported.length !== 1 || exported[0] !== expected) {
@@ -172,7 +209,7 @@ export function blockProblems({
                 continue;
             }
             const name = packageOf(specifier);
-            if (BASE_PACKAGES.has(name)) {
+            if (BASE_PACKAGES.has(name) || name === shape.primitives) {
                 problems.push(
                     `registry/${relative} imports ${name}: a block composes the registry's components (#/…), never a base library`,
                 );

@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { PENDING } from "../frameworks-pending";
 import { dock } from "../registry/families/dock";
 import { drag } from "../registry/families/drag";
 import { file } from "../registry/families/file";
@@ -283,6 +284,103 @@ describe("every special item follows S1–S8", () => {
         ).map((i) => i.name);
         expect(shipped.sort()).toEqual(SPECIALS.map((s) => s.item).sort());
     });
+});
+
+// Vue (frameworks.ts) ships each special item over the library's Vue
+// adapter (`@fragiola/<library>-vue`), with React's name, family and one
+// template; the namespace is `registry/ui/<item>/index.ts`, the parts its
+// SFCs (registry/frameworks/vue/ui/<item>/). A special item still pending in
+// Vue (frameworks-pending.ts) is skipped here; tests/frameworks.test.ts
+// holds the pending list.
+const VUE_ITEMS: Item[] = JSON.parse(
+    read(path.join(REGISTRY, "frameworks/vue/registry.json")),
+).items;
+const VUE_UI = path.join(REGISTRY, "frameworks/vue/ui");
+
+describe("every special item follows S1–S8 in Vue", () => {
+    it("ports every special item to Vue, or keeps it pending", () => {
+        const pending = new Set(PENDING.vue ?? []);
+        expect(
+            SPECIALS.filter(
+                (special) =>
+                    !pending.has(special.item) &&
+                    !VUE_ITEMS.some((i) => i.name === special.item),
+            ).map((special) => special.item),
+        ).toEqual([]);
+    });
+
+    for (const special of SPECIALS) {
+        const item = VUE_ITEMS.find((i) => i.name === special.item);
+        if (!item) continue;
+        const adapter = special.adapter.replace(/-react$/, "-vue");
+        const folder = path.join(VUE_UI, special.item);
+        const sources = readdirSync(folder, { recursive: true })
+            .map(String)
+            .filter((f) => /\.(?:vue|ts)$/.test(f))
+            .map((f) => read(path.join(folder, f)));
+
+        describe(special.item, () => {
+            it("is one registry:ui item, its namespace at ui/<item>/index.ts (S1)", () => {
+                expect(item.type).toBe("registry:ui");
+                expect(item.files.map((f) => f.path)).toContain(
+                    `registry/ui/${special.item}/index.ts`,
+                );
+            });
+
+            it("depends on the Vue adapter only, at the pinned range (S2)", () => {
+                const range = RANGES[adapter];
+                expect(range, "packages/registry/package.json").toMatch(
+                    /^\^0\.\d+\.\d+$/,
+                );
+                const ecosystem = (item.dependencies ?? []).filter(
+                    (d) =>
+                        d.startsWith("@fragiola/") &&
+                        !d.startsWith("@fragiola/primitives-vue"),
+                );
+                expect(ecosystem).toEqual([`${adapter}@${range}`]);
+            });
+
+            it("is excluded from the release-age guard at that version (S8)", () => {
+                const version = RANGES[adapter]?.slice(1);
+                expect(WORKSPACE).toContain(`'${adapter}@${version}'`);
+            });
+
+            it("exports one namespace over the package's aliased one (S3)", () => {
+                const source = code(read(path.join(folder, "index.ts")));
+                expect(source.match(/^export\b.*$/gm)).toEqual([
+                    `export const ${special.namespace} = {`,
+                ]);
+                expect(
+                    sources.some((source) =>
+                        /import \{[^}]*\b\w+ as \w+Primitive\b/.test(source),
+                    ),
+                ).toBe(true);
+            });
+
+            it("is styled by React's one family (S4)", () => {
+                expect(
+                    item.files
+                        .map((f) => f.path)
+                        .filter((p) => p.startsWith("registry/families/")),
+                ).toEqual([`registry/families/${special.family}`]);
+            });
+
+            it("has exactly one template, Template.Simple (S6)", () => {
+                const source = code(
+                    read(path.join(folder, "templates/index.ts")),
+                );
+                const template = source.match(
+                    /const Template = \{([^}]*)\}/,
+                )?.[1];
+                expect(
+                    template
+                        ?.split(",")
+                        .map((entry) => entry.trim().split(":")[0])
+                        .filter(Boolean),
+                ).toEqual(["Simple"]);
+            });
+        });
+    }
 });
 
 describe("one design across Special", () => {
