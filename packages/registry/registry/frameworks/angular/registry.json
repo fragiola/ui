@@ -2390,6 +2390,107 @@
                     "target": "components/ui/dnd.ts"
                 }
             ]
+        },
+        {
+            "name": "query-builder",
+            "type": "registry:ui",
+            "title": "Query Builder",
+            "description": "A headless, accessible query builder — nested groups of rules joined by AND/OR with NOT, one tab stop and the arrows between the nodes, drag and drop, validation as data, SQL, MongoDB, JsonLogic and CEL exports — from @fragiola/query-builder-angular, styled by the query family. A special component: the package's parts under the same names (Root, Group, Rules, Rule, Combinator, Not, Handle, Empty) and its drag and drop entry's DropIndicator, each wearing its query member, plus a group's Header and the Actions; then the controls the package leaves to the app, composed from the registry and wired by its injection functions: FieldSelect, OperatorSelect and ValueSourceSelect (Select), CombinatorControl (SegmentedControl), Value (Input, Tags Input, Select, Combobox or Switch, by the editor the rule calls for) and AddRule, AddGroup, Clone and Remove (Clickable). It reads as a form: a group is a bordered block whose children step in one tree level, a rule a row of controls, an invalid rule red strokes and red text by palette inheritance, the handle a grip button, a drop the ring line or outline. No tokens of its own. QueryBuilderTemplateSimple (React's QueryBuilder.Template.Simple) renders a whole builder from its fields. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/field",
+                "@fragiola/input",
+                "@fragiola/select",
+                "@fragiola/segmented-control",
+                "@fragiola/tags-input",
+                "@fragiola/combobox",
+                "@fragiola/switch"
+            ],
+            "dependencies": [
+                "@fragiola/query-builder-angular@^0.1.1",
+                "@lucide/angular",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/query.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/query.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/parts.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/labels.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/labels.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/controls/selects.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/controls/selects.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/controls/combinator-control.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/controls/combinator-control.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/controls/actions.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/controls/actions.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/text-value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/text-value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/list-value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/list-value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/select-value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/select-value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/multiselect-value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/multiselect-value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/boolean-value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/boolean-value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/templates/simple.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/templates/simple.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder.ts"
+                }
+            ]
         }
     ]
 }
