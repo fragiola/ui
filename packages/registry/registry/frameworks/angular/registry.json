@@ -641,6 +641,28 @@
             ]
         },
         {
+            "name": "file-upload",
+            "type": "registry:ui",
+            "title": "File Upload",
+            "description": "A form control holding a list of files: picked in the dialog (the Trigger, the Label, the Dropzone), dropped or pasted; each file checked by accept, maxFiles, minFileSize, maxFileSize and validate into the value or the rejected list with its reasons; the hidden file input submits them. It does not upload: the app sends the files and shows their progress. Primitives-backed: Base UI has no file upload, so one shared file wraps Fragiola Primitives' on every base. The file family dresses it after Untitled UI's: the Dropzone with the dashed ring drop outline, each file a row with its preview, name, size or error (palette-danger) and delete button. FileUpload.Template.Simple is the label, the dropzone with a hint and every file.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/file",
+                "@fragiola/clickable",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/file-upload.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/file-upload.ts"
+                }
+            ]
+        },
+        {
             "name": "button-group",
             "type": "registry:ui",
             "title": "Button Group",
