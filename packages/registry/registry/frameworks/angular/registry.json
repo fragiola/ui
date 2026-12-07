@@ -2345,6 +2345,90 @@
                     "target": "components/ui/sidebar.ts"
                 }
             ]
+        },
+        {
+            "name": "data-grid",
+            "type": "registry:ui",
+            "title": "Data Grid",
+            "description": "A virtualized data grid — rows and columns windowed on both axes, the keys and the active cell, column groups, loading rows, RTL — with its common features (sorting, column resizing, column pinning, row selection, filtering, editing, pagination), from @fragiola/data-grid-angular, in Angular, styled by the sheet family. A special component, one DATA_GRID array for a component's imports: the package's directives under the same names (DataGridRoot `[fuiDataGridRoot]`, Grid, Header, HeaderRows, HeaderRow, HeaderCells, HeaderCell, Body, Rows, Row, Cells, Cell, Empty), the Root applying the common features' directives, each wearing its sheet member, plus a header cell's Label and Title, and a piece per feature that renders nothing unless the grid installed it: SortIndicator, ColumnResizer, SelectCell and SelectAllCell on the registry's Checkbox, HeaderFilter on Field + Input or Select, CellEditor on Field + Input, Pagination on the registry's Pagination. The registry's Table made interactive: its cell padding, line dividers and header type; a sticky soft header, an inset ring on the active cell, soft selected rows, opaque pinned columns with an elevation shadow, row heights from the spacing scale through the engine. Parts paint from the palette in scope. No tokens of its own. DataGridTemplateSimple renders a whole grid with the pieces of the features installed. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/icon-size",
+                "@fragiola/checkbox",
+                "@fragiola/field",
+                "@fragiola/input",
+                "@fragiola/select",
+                "@fragiola/pagination",
+                "@fragiola/foundation"
+            ],
+            "dependencies": [
+                "@fragiola/data-grid-angular@^0.1.1",
+                "@lucide/angular",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/sheet.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/sheet.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/parts.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/installed.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/installed.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/sort-indicator.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/sort-indicator.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/column-resizer.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/column-resizer.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/row-selection.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/row-selection.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/header-filter.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/header-filter.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/cell-editor.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/cell-editor.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/features/pagination.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/features/pagination.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid/templates/simple.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid/templates/simple.ts"
+                },
+                {
+                    "path": "registry/ui/data-grid.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/data-grid.ts"
+                }
+            ]
         }
     ]
 }
