@@ -94,8 +94,6 @@ export const PENDING: Record<string, readonly string[]> = {
         "tag-group",
         "editable",
         "rating",
-        "file",
-        "drop-zone",
         "file-upload",
         "clipboard",
         "calendar",

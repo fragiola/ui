@@ -235,4 +235,19 @@ export const IDIOMS: FrameworkIdiom[] = [
         adds: ["TemplatePart"],
         reason: "A Content or a Portal is a directive on the consumer's <ng-template>, so its children are created when the primitive opens, as React mounts them: TemplatePart is that part's base, which creates the component rendering its markup (portal, positioner, popup) in the template's place, with the part's injector.",
     },
+    {
+        framework: "angular",
+        item: "drop-zone",
+        omits: ["DropZone"],
+        adds: [
+            "DROP_ZONE",
+            "DropZoneRoot",
+            "DropZoneIcon",
+            "DropZoneTemplateSimple",
+            "DROP_ZONE[DropZoneRoot]",
+            "DROP_ZONE[DropZoneIcon]",
+            "DROP_ZONE[DropZoneTemplateSimple]",
+        ],
+        reason: "React's DropZone object nests its template (`DropZone.Template.Simple`), so the parity reads it as a plain value. Angular has no namespace object a template can use: its parts are the DROP_ZONE array of directives and components, the template DropZoneTemplateSimple (`[fuiDropZoneTemplateSimple]`), as every other namespace.",
+    },
 ];
