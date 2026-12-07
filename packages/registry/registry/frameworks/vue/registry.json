@@ -4901,6 +4901,208 @@
                     "target": "components/ui/sidebar/sidebar-trigger.vue"
                 }
             ]
+        },
+        {
+            "name": "gantt",
+            "type": "registry:ui",
+            "title": "Gantt",
+            "description": "An accessible Gantt chart — a task treegrid beside a virtualized timeline; summaries, milestones and links; moving, resizing and setting a bar's progress by pointer and keyboard, drawing links, zoom levels, working time, automatic scheduling, the critical path, baselines and reordering rows — from @fragiola/gantt-vue, styled by the timeline family. A special component: the package's parts under the same names (Root, Scale, ScaleRow, ScaleCell, Rows, Row, Cell, Toggle, TimelineCell, Bar, Progress, Links, Link) and its feature entries' (ResizeHandle, ProgressHandle, DragPreview, LinkHandle, LinkPreview, Baseline, DropIndicator), each wearing its timeline member, plus the pieces the package leaves to the app (ListHeader, ListSpacer, TaskName, and ZoomControl, the Button Group of two outline Clickables). Data Grid's sibling: the list reads as its rows, the scale as its header, bars soft chips with an accent progress, summaries thinner accent bars, milestones diamonds, links line strokes, the critical path danger, baselines a line ghost under the bar, non-working scale cells striped. The row height follows the density. No tokens of its own. Gantt.Template.Simple renders a whole chart from its document. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-danger",
+                "@fragiola/icon-size",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/button-group"
+            ],
+            "dependencies": [
+                "@fragiola/gantt-vue@^0.1.1",
+                "@lucide/vue",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/timeline.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/timeline.ts"
+                },
+                {
+                    "path": "registry/ui/gantt/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/index.ts"
+                },
+                {
+                    "path": "registry/ui/gantt/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/parts.ts"
+                },
+                {
+                    "path": "registry/ui/gantt/layout.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/layout.ts"
+                },
+                {
+                    "path": "registry/ui/gantt/features/bar-drag.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/features/bar-drag.ts"
+                },
+                {
+                    "path": "registry/ui/gantt/features/linking.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/features/linking.ts"
+                },
+                {
+                    "path": "registry/ui/gantt/features/baselines.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/features/baselines.ts"
+                },
+                {
+                    "path": "registry/ui/gantt/features/reorder.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/features/reorder.ts"
+                },
+                {
+                    "path": "registry/ui/gantt/features/zoom.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/features/zoom.ts"
+                },
+                {
+                    "path": "registry/ui/gantt/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-bar.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-bar.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-baseline.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-baseline.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-cell.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-cell.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-drag-preview.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-drag-preview.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-drop-indicator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-drop-indicator.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-link-handle.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-link-handle.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-link-preview.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-link-preview.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-link.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-link.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-links.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-links.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-list-header.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-list-header.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-list-spacer.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-list-spacer.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-part.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-part.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-progress-handle.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-progress-handle.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-progress.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-progress.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-resize-handle.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-resize-handle.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-root.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-row.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-row.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-rows.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-rows.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-scale-cell.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-scale-cell.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-scale-row.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-scale-row.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-scale.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-scale.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-task-name.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-task-name.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-template-simple.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-timeline-cell.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-timeline-cell.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-toggle.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-toggle.vue"
+                },
+                {
+                    "path": "registry/ui/gantt/gantt-zoom-control.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/gantt/gantt-zoom-control.vue"
+                }
+            ]
         }
     ]
 }

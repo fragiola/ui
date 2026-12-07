@@ -20,7 +20,6 @@ export const PENDING: Record<string, readonly string[]> = {
         "pivot-table",
         "flow",
         "event-calendar",
-        "gantt",
         "authentication-01",
         "authentication-02",
         "authentication-03",
