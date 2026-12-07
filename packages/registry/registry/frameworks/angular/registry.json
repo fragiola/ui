@@ -2345,6 +2345,51 @@
                     "target": "components/ui/sidebar.ts"
                 }
             ]
+        },
+        {
+            "name": "dnd",
+            "type": "registry:ui",
+            "title": "DnD",
+            "description": "Headless drag and drop — drag sources, drop targets, sortable and swappable lists, a drag handle and an overlay; pointer, touch and the keyboard; RTL; no provider — from @fragiola/dnd-angular, styled by the drag family. A special component: the package's parts under the same names (Draggable, Droppable, Sortable, SortableGroup, Swappable, DragHandle, DragOverlay), each a directive imported from its own entry and wearing its drag member on the consumer's element, plus a List and an Item for a page that has none of its own. A held source lifts (a deep shadow, a slight scale) with the grabbing cursor; a sort's neighbours glide aside; a drop target shows the dashed ring outline over a ring fill, half strength while a drag it accepts runs, danger when it refuses; an empty list keeps a dashed drop area; the handle is a grip button; the overlay is a card on the overlay tier. No tokens of its own. DndTemplateSimple (React's Dnd.Template.Simple) renders a whole sortable list from items and a reorder event. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-raised",
+                "@fragiola/palette-danger",
+                "@fragiola/foundation"
+            ],
+            "dependencies": [
+                "@fragiola/dnd-angular@^0.1.3",
+                "@lucide/angular",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/drag.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/drag.ts"
+                },
+                {
+                    "path": "registry/ui/dnd/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dnd/parts.ts"
+                },
+                {
+                    "path": "registry/ui/dnd/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dnd/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/dnd/templates/simple.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dnd/templates/simple.ts"
+                },
+                {
+                    "path": "registry/ui/dnd.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dnd.ts"
+                }
+            ]
         }
     ]
 }
