@@ -41,7 +41,6 @@ export const PENDING: Record<string, readonly string[]> = {
         "application-shell-03",
         "application-shell-04",
         "dashboard-01",
-        "dashboard-02",
         "builder-01",
         "builder-02",
         "builder-03",
