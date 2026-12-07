@@ -7270,6 +7270,58 @@
             ]
         },
         {
+            "name": "dashboard-01",
+            "type": "registry:block",
+            "title": "Dashboard 01",
+            "description": "Analytics in Application Shell 01: stat cards with trend badges, daily visitors as an area chart with a 7, 30 or 90-day toggle or a custom range from a Date Range Picker, and the recent orders in a Data Grid that sorts. Stacks on a phone, the grid scrolling inside itself. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/application-shell-01",
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/chart",
+                "@fragiola/data-grid",
+                "@fragiola/date-range-picker",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-orange",
+                "@fragiola/range-calendar",
+                "@fragiola/segmented-control"
+            ],
+            "dependencies": [
+                "@fragiola/data-grid-vue@^0.1.1",
+                "echarts",
+                "@lucide/vue"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/dashboard-01/dashboard-01.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/dashboard-01/dashboard-01.vue"
+                },
+                {
+                    "path": "registry/blocks/dashboard-01/components/recent-orders.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/dashboard-01/components/recent-orders.vue"
+                },
+                {
+                    "path": "registry/blocks/dashboard-01/components/stat-cards.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/dashboard-01/components/stat-cards.vue"
+                },
+                {
+                    "path": "registry/blocks/dashboard-01/components/visitors-chart.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/dashboard-01/components/visitors-chart.vue"
+                },
+                {
+                    "path": "registry/blocks/dashboard-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/dashboard-01/data.ts"
+                }
+            ]
+        },
+        {
             "name": "dashboard-02",
             "type": "registry:block",
             "title": "Dashboard 02",
