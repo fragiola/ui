@@ -1,10 +1,13 @@
 # Fragiola UI
 
 A copy-paste component library (shadcn-style distribution: the CLI ships source
-files, there is no `@fragiola/ui` package to install). Built on headless
-primitives and Tailwind v4, on two **bases** as shadcn/ui offers several:
-Fragiola Primitives (`@fragiola/primitives-react`, the default) and Base UI
-(architecture §5, "Bases").
+files, there is no `@fragiola/ui` package to install) for **React, Vue and
+Angular** (architecture §5, "Frameworks"). Built on headless primitives and
+Tailwind v4; in React on two **bases** as shadcn/ui offers several: Fragiola
+Primitives (`@fragiola/primitives-react`, the default) and Base UI (architecture
+§5, "Bases"); Vue and Angular on Fragiola Primitives only. Installed with
+`npx shadcn@latest add @fragiola/<x>` (React), `npx shadcn-vue@latest add
+@fragiola/<x>` (Vue) and `npx fragiola@latest add <x>` (Angular).
 
 Fragiola exists because of three specific problems with shadcn/ui, each measured:
 
@@ -192,8 +195,26 @@ only (architecture §5, "Frameworks"). Do not "fix" these:
   design axis level). `examples/shared` holds the gallery metadata, the host
   messages, the theme, overlay promotion and the manifest and `check:embeds`
   scripts, which take the framework from the app they run in.
-- The export does not declare Vue or Angular yet (E8, ui#283): `site:export` builds
-  React only.
+- **The export declares the three frameworks** (fragiola/www `CONTRACT.md` v1.10, Epic
+  #283): `project.json` `frameworks` and `adapters` come from `frameworks.ts`, and
+  `registry.frameworks` maps each to its `command` (a `Framework`'s `command`); the bases
+  carry `framework: "react"`. `site:export` builds the three embed apps at once
+  (`embed/react/` and its bases one after the other, `embed/vue/`, `embed/angular/`) and
+  `validateFrameworks` checks that every framework's `r/<framework>/` lists `r/`'s items,
+  each once, every block's item, and that every framework's manifest has React's example
+  ids. `site:dev` runs a Vite server for each base and each framework behind its proxy.
+- **The docs switch per framework** with `<Framework name="…">` blocks: getting started
+  (each framework's set-up and command; `site/tests/validate.test.ts` checks the
+  commands), the components' usage snippets (React's `tsx`, Vue's `vue`, Angular's `html`
+  or `ts`), and every page's `## Bases` section, which is React's (wrapped whole in a
+  React block). A new usage snippet gets its three versions; a new Bases note goes in a
+  React block.
+- **The Angular smoke** (`pnpm registry:smoke --framework angular`) installs every
+  Angular item with the released `fragiola add`, pinned exactly in
+  `packages/registry/package.json` (bump it by hand, with its `minimumReleaseAgeExclude`
+  entry), into a fresh Angular 22 app (`ng new`'s strict options, so
+  `noPropertyAccessFromIndexSignature`: read an index signature with brackets) and builds
+  it with `ng build`.
 
 ## Secondary text
 
@@ -307,7 +328,7 @@ gives them room. `check:embeds` checks both.
 
 `.github/workflows/ci.yml` (its comment header describes every job) runs on pull requests and on
 a manual run: Checks (Biome, `typecheck`, `test`, `build`), Bases, Frameworks, Registry smoke
-(one per base, and Vue's) and Site export.
+(one per base, and Vue's and Angular's) and Site export.
 A push to `main` runs no tests, only the Trigger www build job (main is what its PR tested;
 `guidelines/repository.md#ci`). Until Epic #255 a run took ~16 min, almost all of it
 `check:embeds` (~16 min per base, one example at a time) and the smoke test (~5 min in Checks);
@@ -322,11 +343,13 @@ both are now spread over jobs:
 - **Frameworks** is a matrix of framework × shard the same way (`check:embeds --shard n/4`, Epic
   #280: one job per framework took ~15 min once the specials and blocks were ported).
 - **Registry smoke** is one job per base (`pnpm registry:smoke --base <base>`), the four
-  scaffolds installed at once.
+  scaffolds installed at once, and one per other framework (`--framework vue`, `--framework
+  angular`).
 - The Playwright jobs run in `mcr.microsoft.com/playwright:v<version>-noble` (`--user 1001`),
   its tag the `playwright` version of `examples/react`; no job runs `playwright install`.
 - `site/tests/ci-workflow.test.ts` pins all of it: the image tag, every base in both matrices,
-  the shard list against the count, no test job on a push.
+  every other framework in the Frameworks and framework smoke matrices, the exact `fragiola`
+  version the Angular smoke runs, the shard list against the count, no test job on a push.
 - Pushing a change under `.github/workflows/` needs a token with the `workflow` scope, or a
   push over SSH.
 
@@ -343,9 +366,10 @@ both are now spread over jobs:
 | `pnpm build` | `pnpm -r build` (production build) |
 | `pnpm registry:build` | build the registry JSON files of every base (`packages/registry/dist/r`, `dist/r/<base>`) |
 | `pnpm registry:smoke [--base <base>]` | install every registry item of every base (or of one) with the real shadcn CLI |
-| `pnpm site:export --base /ui --out <dir>` | the export fragiola.com builds from, every base included, validated against its contract (v1.9, fragiola/www `CONTRACT.md`) |
+| `pnpm site:export --base /ui --out <dir>` | the export fragiola.com builds from, every base and framework included, validated against its contract (v1.10, fragiola/www `CONTRACT.md`) |
 | `pnpm site:dev --base /ui --port <n>` | the examples app of every base with hot reload, for fragiola.com's dev server (a proxy on `<n>`, one Vite server per base on the next ports) |
 | `pnpm --filter examples-vue typecheck` / `examples-angular typecheck` | the framework's registry sources and examples with its own checker (vue-tsc; ngc, strict templates) |
 | `pnpm --filter examples-vue build && pnpm --filter examples-vue check:embeds` | the Vue embed app and its examples in a real iframe (the same for `examples-angular`) |
 | `pnpm registry:smoke --framework vue` | install every Vue item with the real shadcn-vue CLI into a Vite + Vue project, then vue-tsc and vite build it |
+| `pnpm registry:smoke --framework angular` | install every Angular item with the pinned `fragiola add` into a fresh Angular 22 app, then `ng build` it |
 | `pnpm --filter examples-react check:embeds [--shard n/N]` | every example (or a shard of them) in a real iframe, as a v1.2 host shows it, and every modal example promoted by a v1.3 host (needs `playwright install chromium` locally; CI runs it in Playwright's image, see `.github/workflows/ci.yml`) |

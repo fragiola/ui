@@ -964,7 +964,15 @@ first framework's). `packages/registry/frameworks.ts` lists them.
   messages as React's; `examples/shared` holds what they share), typechecked by its own
   checker (`vue-tsc`, `ngc` with strict templates, on TypeScript 6.0), and checked by
   `check:embeds` in CI's Frameworks job; the Vue registry is installed with the real
-  shadcn-vue CLI by `registry:smoke --framework vue`.
+  shadcn-vue CLI by `registry:smoke --framework vue`, and the Angular registry with the
+  released `fragiola add` into a fresh Angular 22 app by `registry:smoke --framework
+  angular`.
+- **Published on fragiola.com** (Epic #283, www contract v1.10): `project.json` declares
+  the three frameworks, each with its install command (`registry.frameworks`: shadcn,
+  shadcn-vue, `fragiola add`), and the bases as React's; `site:export` builds the three
+  embed apps and the three registries, and the docs switch per framework
+  (`<Framework>` blocks: the installation page, the components' usage snippets, the
+  "Bases" notes, which are React's).
 
 ### Special components
 
