@@ -30,12 +30,16 @@ variant reads `aria-pressed="true"` (`global.css`), so neither base's attribute 
 translation. It is not the `checked` fill: a pressed toggle marks where you are in a set of
 tools, not a value that is on.
 
+<Framework name="react">
+
 ## Bases
 
 Both bases' `Toggle` (`@fragiola/primitives-react/toggle`, `@base-ui/react/toggle`) behave the
 same. Base UI's `onPressedChange` details can be cancelled, and Base UI gives a toggle inside a
 group a generated `value` when it has none; on Fragiola Primitives a change cannot be cancelled
 and a toggle inside a group needs its `value` (give it one on both).
+
+</Framework>
 
 ## Parts
 

@@ -20,6 +20,8 @@ The model, the commands and the hooks (`useSplitterRef`, `useSplitterState`, `cr
 
 `Splitter.Template.Simple` puts a separator, with its grip, between the panels it is given:
 
+<Framework name="react">
+
 ```tsx
 <Splitter.Template.Simple className="h-80">
     <Splitter.Panel id="files" defaultSize="25%" minSize="10rem" collapsible>
@@ -28,6 +30,36 @@ The model, the commands and the hooks (`useSplitterRef`, `useSplitterState`, `cr
     <Splitter.Panel id="editor">…</Splitter.Panel>
 </Splitter.Template.Simple>
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<Splitter.Template.Simple class="h-80">
+    <Splitter.Panel id="files" default-size="25%" min-size="10rem" collapsible>
+        …
+    </Splitter.Panel>
+    <Splitter.Panel id="editor">…</Splitter.Panel>
+</Splitter.Template.Simple>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<div fuiSplitterTemplateSimple class="h-80">
+    <ng-template>
+        <div fuiSplitterPanel id="files" defaultSize="25%" minSize="10rem" collapsible>…</div>
+    </ng-template>
+    <ng-template>
+        <div fuiSplitterPanel id="editor">…</div>
+    </ng-template>
+</div>
+```
+
+</Framework>
 
 Every direct child is a panel, and `false`, `null` and `undefined` are skipped, so a conditional panel just works. A panel that holds another Template.Simple nests it. It takes two props of its own: the panels, and `className`, which goes to the group. Everything else is forwarded to `Splitter.Group`: `orientation`, `layout`, `defaultLayout`, `onLayoutChange`, `onLayoutCommit`, `disabled`, `model`, `splitterRef`… Sizes, limits and collapsing are the panels' own props (`defaultSize`, `minSize`, `maxSize`, `collapsible`, `collapsedSize`).
 
@@ -41,6 +73,8 @@ Template.Simple is one arrangement. This editor layout is written from the parts
 
 <Example id="splitter-ide" />
 
+<Framework name="react">
+
 ```tsx
 <Splitter.Group className="h-full">
     <Splitter.Panel id="sidebar" defaultSize="24%" minSize="11rem" collapsible collapsedSize="3rem">
@@ -53,6 +87,42 @@ Template.Simple is one arrangement. This editor layout is written from the parts
     <Splitter.Panel id="main">…</Splitter.Panel>
 </Splitter.Group>
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<Splitter.Group class="h-full">
+    <Splitter.Panel id="sidebar" default-size="24%" min-size="11rem" collapsible collapsed-size="3rem">
+        …
+        <span :class="split.expanded()">Explorer</span>
+    </Splitter.Panel>
+    <Splitter.Separator aria-label="Resize the sidebar">
+        <Splitter.Grip />
+    </Splitter.Separator>
+    <Splitter.Panel id="main">…</Splitter.Panel>
+</Splitter.Group>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<div fuiSplitterGroup class="h-full">
+    <div fuiSplitterPanel id="sidebar" defaultSize="24%" minSize="11rem" collapsible collapsedSize="3rem">
+        …
+        <span [class]="expanded">Explorer</span>  <!-- expanded = split.expanded() -->
+    </div>
+    <div fuiSplitterSeparator aria-label="Resize the sidebar">
+        <span fuiSplitterGrip></span>
+    </div>
+    <div fuiSplitterPanel id="main">…</div>
+</div>
+```
+
+</Framework>
 
 | Part | Source |
 |---|---|
@@ -86,9 +156,29 @@ Two members help a panel's content follow its state: `split.expanded()` hides an
 
 The parts paint from the palette in scope and declare none of their own, so a palette class on a group re-tints its panels, its rules, the ring and the grip, nested groups included:
 
+<Framework name="react">
+
 ```tsx
 <Splitter.Template.Simple className="h-80 palette-surface-blue">
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<Splitter.Template.Simple class="h-80 palette-surface-blue">
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<div fuiSplitterTemplateSimple class="h-80 palette-surface-blue">
+```
+
+</Framework>
 
 A surface-ring palette (`surface-*`) colours only the ring, the hover and focus; a chromatic palette (`palette-blue`) paints the panels too.
 

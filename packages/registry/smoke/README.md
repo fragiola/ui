@@ -62,5 +62,24 @@ shadcn-vue CLI, offline, into a Vite + Vue project with `src/`, under
 no external request, no registry 404, every file at `src/<target>` and nowhere
 else, the emitted `@/` imports unchanged, only the pinned ranges installed —
 and then builds the project: every installed module imported once, `vue-tsc`
-and `vite build`, with the toolchain of examples/vue linked in. Angular has no
-shadcn CLI: `fragiola add` installs it (fragiola/cli).
+and `vite build`, with the toolchain of examples/vue linked in.
+
+## Angular
+
+Angular has no shadcn CLI: `fragiola add` (fragiola/cli) installs it, the
+command fragiola.com shows. `pnpm registry:smoke --framework angular`
+(smoke/angular.ts) installs every Angular item (`r/angular/`, built from
+`registry/frameworks/angular/registry.json`) with the released `fragiola`
+(the exact version in `package.json`, bumped by hand like the shadcn CLIs),
+offline, into a fresh Angular 22 project under `~/.cache`: what `ng new`
+writes for a standalone, zoneless app (its strict compiler options included),
+Tailwind v4 through `@tailwindcss/postcss`, and the one path mapping the
+installation page asks for (`"#/*": ["./src/*"]`). `FRAGIOLA_URL` points the
+CLI at a local site serving a minimal agent index and `r/angular/`; Node's
+fetch goes through the refusing proxy (`NODE_USE_ENV_PROXY`). It checks the
+same things — no external request, no registry 404, every file at
+`src/<target>` (or the root for `~/`) and nowhere else, the emitted `#/`
+imports unchanged, no install beyond the pinned ranges — and then imports the
+stylesheets into `src/styles.css` and runs `ng build` with the toolchain of
+examples/angular linked in (the Angular CLI and builder, the compiler on
+TypeScript 6.0): every installed file compiles with strict templates.

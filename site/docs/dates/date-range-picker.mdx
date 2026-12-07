@@ -13,6 +13,8 @@ sets it, closes the popup and returns the focus to the trigger. A [preset](/docs
 in the popup is a choice too. `name` submits one entry, the ISO 8601 interval (`start/end`).
 The example shows Untitled UI's layout: presets in a column beside two months.
 
+<Framework name="react">
+
 ## Bases
 
 **Primitives-backed.** Base UI has no date range picker, so this is one shared file (`ui/date-range-picker.tsx`) that wraps
@@ -31,6 +33,8 @@ dialog's focus trap never takes it back (Fragiola Primitives' own Dialog, or Bas
 `scenarios/overlays/date-picker-in-dialog` checks that the popup takes the focus, that Escape and
 an outside press close only the popup, returning the focus to the trigger, and that the next
 Escape closes the dialog.
+
+</Framework>
 
 ## Parts
 

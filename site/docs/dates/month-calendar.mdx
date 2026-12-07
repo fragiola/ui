@@ -17,12 +17,16 @@ Its cells are the [Calendar](/docs/dates/calendar)'s, wider (`calendar.monthCell
 and the same states — the chosen month `checked`, this month `current`, a disabled or unavailable
 month `disabled`. A page has no cells outside it.
 
+<Framework name="react">
+
 ## Bases
 
 **Primitives-backed.** Base UI has no month calendar, so this is one shared file (`ui/month-calendar.tsx`) that wraps
 Fragiola Primitives' `MonthCalendar` on **both** bases, and the item depends on
 `@fragiola/primitives-react@0.3.0` on both. It follows the direction of the base's
 `DirectionProvider` on Base UI too, and `dir="rtl"` without one.
+
+</Framework>
 
 
 ## Parts

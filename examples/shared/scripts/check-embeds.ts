@@ -4415,6 +4415,12 @@ const BLOCK_USES: Record<
         const options = frame.locator(
             '[data-slot="listbox-item"]:not([aria-disabled="true"])',
         );
+        // Zoneless Angular lists the slots a frame after the click (Epic
+        // #283 saw the count read too soon in CI): wait for the first one.
+        await options
+            .first()
+            .waitFor({ timeout: 2000 })
+            .catch(() => {});
         if ((await options.count()) === 0)
             found.push("picking a date lists no slot");
         const first = (await options.first().textContent()) ?? "";

@@ -33,17 +33,61 @@ It behaves the same full-page, in an iframe (this page's example is one) and in 
 
 `sticky` needs nothing between the Provider and the scrolling element to clip with `overflow: hidden` (use `overflow: clip`). The column is `h-svh` tall, which fits a page that scrolls the viewport. If the sidebar sits under a fixed header, or the box that scrolls is not the viewport, give the Root its height through `className`:
 
+<Framework name="react">
+
 ```tsx
 <Sidebar.Root className="top-12 h-[calc(100svh-3rem)]">
 ```
 
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<Sidebar.Root class="top-12 h-[calc(100svh-3rem)]">
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<div fuiSidebarRoot class="top-12 h-[calc(100svh-3rem)]">
+```
+
+</Framework>
+
 A Provider in a fixed-height box takes the box's height, and the column stops there:
+
+<Framework name="react">
 
 ```tsx
 <div className="h-96">
     <Sidebar.Provider className="h-full min-h-0">…</Sidebar.Provider>
 </div>
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<div class="h-96">
+    <Sidebar.Provider class="h-full min-h-0">…</Sidebar.Provider>
+</div>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<div class="h-96">
+    <div fuiSidebarProvider class="h-full min-h-0">…</div>
+</div>
+```
+
+</Framework>
 
 ## Collapse modes and variants
 
@@ -53,15 +97,37 @@ A Provider in a fixed-height box takes the box's height, and the column stops th
 
 The sidebar is `palette-raised`; the page beside it (`Sidebar.Inset`) is `palette-surface`. To swap the sidebar's palette, put a surface-tier palette class on the Root. It reaches the mobile Drawer too, which is portalled and would not inherit it:
 
+<Framework name="react">
+
 ```tsx
 <Sidebar.Root className="palette-surface-blue">
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<Sidebar.Root class="palette-surface-blue">
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<div fuiSidebarRoot class="palette-surface-blue">
+```
+
+</Framework>
 
 Use a surface-tier palette (`surface`, `raised`, `surface-*`), not a chromatic one. The items are the menu family's, whose resting text is secondary text (`accent` at 85%), guaranteed readable on neutral surfaces only, the same limit a dropdown menu has. With `variant="inset"`, the floor around the page card is the Provider's palette: pass the same class to the Provider.
 
 ## Persistence
 
 The sidebar stores nothing: no cookie, no storage. It takes `defaultOpen`, or `open` and `onOpenChange` to be controlled, and the app persists where its stack reads the value back. With a server that renders the first paint, a cookie:
+
+<Framework name="react">
 
 ```tsx
 // On the server: read the cookie into the first render.
@@ -76,7 +142,52 @@ const defaultOpen = cookies().get("sidebar_state")?.value !== "false";
 >
 ```
 
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+// On the server: read the cookie into the first render (Nuxt: useCookie).
+const defaultOpen = useCookie("sidebar_state").value !== false;
+
+// On the client: write it back on every change.
+function persist(open: boolean) {
+    document.cookie = `sidebar_state=${open}; path=/; max-age=604800`;
+}
+</script>
+
+<template>
+    <Sidebar.Provider :default-open="defaultOpen" @open-change="persist">…</Sidebar.Provider>
+</template>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```ts
+@Component({
+    selector: "app-shell",
+    imports: [SIDEBAR],
+    template: `<div fuiSidebarProvider [defaultOpen]="defaultOpen" (openChange)="persist($event)">…</div>`,
+})
+export class AppShell {
+    // On the server: read the cookie into the first render (Angular SSR: the REQUEST token).
+    readonly defaultOpen = !(inject(REQUEST)?.headers.get("cookie") ?? document.cookie).includes("sidebar_state=false");
+
+    // On the client: write it back on every change.
+    persist(open: boolean) {
+        document.cookie = `sidebar_state=${open}; path=/; max-age=604800`;
+    }
+}
+```
+
+</Framework>
+
 Without one, `localStorage`:
+
+<Framework name="react">
 
 ```tsx
 const [open, setOpen] = useState(
@@ -87,11 +198,44 @@ useEffect(() => localStorage.setItem("sidebar_state", String(open)), [open]);
 <Sidebar.Provider open={open} onOpenChange={setOpen}>
 ```
 
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+const open = ref(localStorage.getItem("sidebar_state") !== "false");
+watch(open, (value) => localStorage.setItem("sidebar_state", String(value)));
+</script>
+
+<template>
+    <Sidebar.Provider v-model:open="open">…</Sidebar.Provider>
+</template>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```ts
+readonly open = signal(localStorage.getItem("sidebar_state") !== "false");
+
+constructor() {
+    effect(() => localStorage.setItem("sidebar_state", String(this.open())));
+}
+
+// template: <div fuiSidebarProvider [(open)]="open">…</div>
+```
+
+</Framework>
+
 `onOpenChange` fires for the desktop column only. The mobile Drawer's state is separate and is not meant to persist.
 
 ## Collapsible groups and sub-menus
 
 The base's unstyled `Collapsible` (`CollapsiblePrimitive` from the `base` item, `npx shadcn@latest add @fragiola/base`) gives the behaviour, the sidebar part is its trigger through `render`, and `Collapsible.Panel` brings the height animation:
+
+<Framework name="react">
 
 ```tsx
 import { CollapsiblePrimitive } from "@/lib/base";
@@ -107,6 +251,49 @@ import { CollapsiblePrimitive } from "@/lib/base";
     </Collapsible.Panel>
 </CollapsiblePrimitive.Root>
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+import { CollapsiblePrimitive } from "@/lib/base";
+</script>
+
+<template>
+    <CollapsiblePrimitive.Root default-open :as="Sidebar.MenuItem">
+        <CollapsiblePrimitive.Trigger :as="Sidebar.MenuButton">
+            <BookOpenIcon />
+            <span>Documentation</span>
+            <ChevronRightIcon class="ms-auto transition-transform rtl:-scale-x-100 in-data-panel-open:rotate-90 rtl:in-data-panel-open:-rotate-90" />
+        </CollapsiblePrimitive.Trigger>
+        <Collapsible.Panel>
+            <Sidebar.MenuSub>…</Sidebar.MenuSub>
+        </Collapsible.Panel>
+    </CollapsiblePrimitive.Root>
+</template>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<!-- imports: [SIDEBAR, COLLAPSIBLE, CollapsiblePrimitive] (CollapsiblePrimitive from "@/lib/base") -->
+<li fuiSidebarMenuItem collapsibleRoot [defaultOpen]="true">
+    <button collapsibleTrigger fuiSidebarMenuButton>
+        <svg lucideBookOpen></svg>
+        <span>Documentation</span>
+        <svg lucideChevronRight class="ms-auto transition-transform rtl:-scale-x-100 in-data-panel-open:rotate-90 rtl:in-data-panel-open:-rotate-90"></svg>
+    </button>
+    <div fuiCollapsiblePanel>
+        <ul fuiSidebarMenuSub>…</ul>
+    </div>
+</li>
+```
+
+</Framework>
 
 The styled `Collapsible.Root` and `Collapsible.Trigger` are not used here. They draw a bordered disclosure row, and the `MenuButton` already is the row, so wearing them would mean cancelling their classes. A collapsible group works the same way with `Sidebar.GroupLabel` as the trigger.
 

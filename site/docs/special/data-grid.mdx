@@ -22,6 +22,8 @@ The model, the features, rows in memory and the hooks (`useDataGrid`, `useDataGr
 
 `DataGrid.Template.Simple` renders a whole grid: the header (a row per level of column groups), the virtualized body and the empty state, plus the piece of each feature the grid installs.
 
+<Framework name="react">
+
 ```tsx
 const features = [navigation(), sorting(), rowSelection(), pagination()];
 
@@ -37,6 +39,63 @@ const local = useLocalRows(invoices, columns, { features, pageSize: 20 });
     className="h-80"
 />
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+const features = [navigation(), sorting(), rowSelection(), pagination()];
+
+const local = useLocalRows(invoices, columns, { features, pageSize: 20 });
+</script>
+
+<template>
+    <DataGrid.Template.Simple
+        :features="features"
+        v-bind="local.props"
+        :columns="columns"
+        :row-key="(invoice: Invoice) => invoice.id"
+        row-selection="multiple"
+        aria-label="Invoices"
+        class="h-80"
+    />
+</template>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```ts
+const features = [navigation(), sorting(), rowSelection(), pagination()];
+
+@Component({
+    selector: "app-invoices",
+    imports: [DATA_GRID],
+    template: `
+        <div
+            fuiDataGridTemplateSimple
+            [features]="features"
+            [localRows]="local"
+            [columns]="columns"
+            [rowKey]="rowKey"
+            rowSelection="multiple"
+            aria-label="Invoices"
+            class="h-80"
+        ></div>
+    `,
+})
+export class Invoices {
+    protected readonly features = features;
+    protected readonly columns = columns;
+    protected readonly local = injectLocalRows(invoices, columns, { features, pageSize: 20 });
+    protected readonly rowKey = (invoice: Invoice) => invoice.id;
+}
+```
+
+</Framework>
 
 It takes five props of its own: `aria-label` and `aria-labelledby` (the grid's name: the package sets none), `empty` (what an empty grid shows; "No rows" unless given), `pageSizes` (with `pagination()`, the page sizes to choose from) and `className`, which goes to the root. Give the root a height: it is the scroll container, and the grid inside is as large as the dataset. Everything else is forwarded to `DataGrid.Root`: `features`, `columns`, `rows`, `rowKey`, `getRow`, `rowCount`, each feature's state and callbacks (`sortColumns`, `rowSelection`, `onCellEdit`, `pageIndex`…), `gridRef`…
 
@@ -56,6 +115,8 @@ What it renders follows the features installed, read from the grid's model:
 Template.Simple is one arrangement. This people directory is written from the parts: a toolbar outside the grid, pinned columns, a filter in each header, resizers, and two columns edited in place.
 
 <Example id="data-grid-people-directory" />
+
+<Framework name="react">
 
 ```tsx
 function HeaderCell({ cell }: { cell: HeaderCellInfo<Person> }) {
@@ -91,6 +152,93 @@ function HeaderCell({ cell }: { cell: HeaderCellInfo<Person> }) {
     </DataGrid.Grid>
 </DataGrid.Root>
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+// headerCellContent(cell) is a VNodeChild: a functional component renders it
+const Content: FunctionalComponent<{ node: VNodeChild }> = (props) => props.node;
+Content.props = ["node"];
+</script>
+
+<template>
+    <DataGrid.Root :features="features" v-bind="local.props" :columns="columns" :row-key="(p: Person) => p.id" class="h-96" @cell-edit="write">
+        <DataGrid.Grid aria-label="People">
+            <DataGrid.Header>
+                <DataGrid.HeaderRow>
+                    <DataGrid.HeaderCells v-slot="{ cell }">
+                        <DataGrid.HeaderCell :cell="cell">
+                            <DataGrid.HeaderLabel>
+                                <DataGrid.HeaderTitle><Content :node="headerCellContent(cell)" /></DataGrid.HeaderTitle>
+                                <DataGrid.SortIndicator :cell="cell" />
+                            </DataGrid.HeaderLabel>
+                            <DataGrid.HeaderFilter :cell="cell" />
+                            <DataGrid.ColumnResizer :cell="cell" />
+                        </DataGrid.HeaderCell>
+                    </DataGrid.HeaderCells>
+                </DataGrid.HeaderRow>
+            </DataGrid.Header>
+            <DataGrid.Body>
+                <DataGrid.Rows v-slot="{ row }">
+                    <DataGrid.Row :row="row">
+                        <DataGrid.Cells v-slot="{ cell }">
+                            <DataGrid.Cell :cell="cell" />
+                        </DataGrid.Cells>
+                    </DataGrid.Row>
+                </DataGrid.Rows>
+            </DataGrid.Body>
+            <DataGrid.Empty>No one matches these filters.</DataGrid.Empty>
+        </DataGrid.Grid>
+    </DataGrid.Root>
+</template>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```ts
+@Component({
+    selector: "app-people",
+    imports: [DATA_GRID, DataGridCellContent],
+    template: `
+        <div fuiDataGridRoot [features]="features" [localRows]="local" [columns]="columns" [rowKey]="rowKey" (cellEdit)="write($event)" class="h-96">
+            <div fuiDataGridGrid aria-label="People">
+                <div fuiDataGridHeader>
+                    <div fuiDataGridHeaderRow>
+                        <ng-template [fuiDataGridHeaderCells]="columns" let-cell>
+                            <div [fuiDataGridHeaderCell]="cell">
+                                <span fuiDataGridHeaderLabel>
+                                    <span fuiDataGridHeaderTitle><ng-container *dataGridCellContent /></span>
+                                    <span fuiDataGridSortIndicator [cell]="cell"></span>
+                                </span>
+                                <div fuiDataGridHeaderFilter [cell]="cell"></div>
+                                <div fuiDataGridColumnResizer [cell]="cell"></div>
+                            </div>
+                        </ng-template>
+                    </div>
+                </div>
+                <div fuiDataGridBody>
+                    <ng-template [fuiDataGridRows]="columns" let-row>
+                        <div [fuiDataGridRow]="row">
+                            <ng-template [fuiDataGridCells]="columns" let-cell>
+                                <div [fuiDataGridCell]="cell"></div>
+                            </ng-template>
+                        </div>
+                    </ng-template>
+                </div>
+                <div fuiDataGridEmpty>No one matches these filters.</div>
+            </div>
+        </div>
+    `,
+})
+export class People { … }
+```
+
+</Framework>
 
 | Part | Source |
 |---|---|
@@ -147,9 +295,29 @@ The root also carries `data-overflow-start` and `data-overflow-end` while conten
 
 The grid declares no palette: it paints from the one in scope, so a palette class on the root (or around it) re-tints the frame, the header, the rows, the active ring and the check boxes.
 
+<Framework name="react">
+
 ```tsx
 <DataGrid.Template.Simple className="h-80 palette-surface-blue" … />
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<DataGrid.Template.Simple class="h-80 palette-surface-blue" … />
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<div fuiDataGridTemplateSimple class="h-80 palette-surface-blue" …></div>
+```
+
+</Framework>
 
 The template's pages render after the root, outside it: they take the palette in scope around the template, so put the palette class on a container to tint both.
 

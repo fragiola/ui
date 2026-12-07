@@ -28,12 +28,16 @@ The target is the `file` family's `dropZone`: a dashed `line` box with secondary
 fill, the Grid Layout placeholder's. A disabled zone is dimmed. **Icon** is the featured icon at
 its top (`file.icon`), an upload cloud by default.
 
+<Framework name="react">
+
 ## Bases
 
 **Primitives-backed.** Base UI has no drop zone, so this is one shared file
 (`ui/drop-zone.tsx`) that wraps Fragiola Primitives' `DropZone` on **both** bases, and the item
 depends on `@fragiola/primitives-react@0.3.0` on both. It is native file drag only; dragging the
 page's own elements is another library's.
+
+</Framework>
 
 ## Parts
 

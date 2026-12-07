@@ -18,12 +18,16 @@ The preset whose value is the calendar's is `selected` (`soft`, `contrast` text)
 `data-selected`, read by the foundation's member as a tree's or a grid's selected row is. A preset
 is no toggle: pressing it again keeps the value.
 
+<Framework name="react">
+
 ## Bases
 
 **Primitives-backed.** Base UI has no calendar preset, so this is one shared file (`ui/calendar-preset.tsx`) that wraps
 Fragiola Primitives' `CalendarPreset` on **both** bases, and the item depends on
 `@fragiola/primitives-react@0.3.0` on both. It follows the direction of the base's
 `DirectionProvider` on Base UI too, and `dir="rtl"` without one.
+
+</Framework>
 
 
 ## Parts

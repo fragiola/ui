@@ -34,6 +34,8 @@ with the `field-control` marker, so its focus ring is the field's. The popup is
 `popup.content`, the overlay every menu and popover uses, with no surface of its own, and the
 calendar inside is the `calendar` family's.
 
+<Framework name="react">
+
 ## Bases
 
 **Primitives-backed.** Base UI has no date picker, so this is one shared file (`ui/date-picker.tsx`) that wraps
@@ -52,6 +54,8 @@ dialog's focus trap never takes it back (Fragiola Primitives' own Dialog, or Bas
 `scenarios/overlays/date-picker-in-dialog` checks that the popup takes the focus, that Escape and
 an outside press close only the popup, returning the focus to the trigger, and that the next
 Escape closes the dialog.
+
+</Framework>
 
 ## Parts
 

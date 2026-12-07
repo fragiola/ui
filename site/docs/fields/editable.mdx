@@ -34,6 +34,8 @@ The **Input** is the bare control (`field.control`). The triggers are ghost squa
 [Clickables](/docs/atoms/clickable), as tall as the box (a pencil, a check, a cross by default),
 each hidden while it does not apply. A disabled editable is dimmed once, on the Root.
 
+<Framework name="react">
+
 ## Bases
 
 **Primitives-backed.** Base UI has no editable, so this is one shared file (`ui/editable.tsx`)
@@ -45,6 +47,8 @@ name the input with `aria-labelledby` (a label's `id`), `aria-label`, or give th
 and a label `htmlFor`, and pass `name`, `required` and `disabled` to the Root. On Fragiola
 Primitives the input is also a `Field` control. A label's press never starts an edit: its `for`
 names the input, hidden while the preview shows.
+
+</Framework>
 
 ## Parts
 

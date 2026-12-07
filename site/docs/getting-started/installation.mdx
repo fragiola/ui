@@ -1,15 +1,24 @@
 ---
 title: "Installation"
-description: "Install Fragiola UI with the shadcn CLI: there is no `@fragiola/ui` package, the CLI copies the source into your project, and it is yours."
+description: "Install Fragiola UI in React, Vue or Angular: a command copies the source into your project, and it is yours. There is no `@fragiola/ui` package."
 ---
 
-Fragiola distributes through shadcn's registry format and CLI. There is no
-`@fragiola/ui` package to install — the CLI copies source files into your
-project, and you own them from that point on.
+Fragiola UI is published for React, Vue and Angular, under the same item
+names: the same parts, classes, `data-slot` names and palettes in each. There
+is no `@fragiola/ui` package to install — a CLI copies source files into your
+project, and you own them from that point on. React's items install with the
+shadcn CLI, Vue's with shadcn-vue, and Angular's with
+[`fragiola add`](https://www.npmjs.com/package/fragiola). The framework switch
+at the top of the docs shows this page, the examples and every install command
+for the framework you choose.
 
-## Add the registry
+## Set up the project
 
-Add the `@fragiola` namespace to your `components.json`:
+<Framework name="react">
+
+A React project with Tailwind CSS v4 and shadcn's `components.json` (Next, or
+Vite with an `@/*` path alias). Add the `@fragiola` namespace to
+`components.json`:
 
 ```json
 {
@@ -35,10 +44,145 @@ and point at any static server rooted at `packages/registry/dist`:
 }
 ```
 
+</Framework>
+
+<Framework name="vue">
+
+A Vue 3 project with Tailwind CSS v4 (Vite, with an `@/*` path alias to
+`src/`) and shadcn-vue's `components.json`. Add the `@fragiola` namespace,
+pointed at the Vue registry:
+
+```json
+{
+  "$schema": "https://shadcn-vue.com/schema.json",
+  "style": "new-york",
+  "typescript": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/style.css",
+    "baseColor": "",
+    "cssVariables": true
+  },
+  "aliases": {
+    "components": "@/components",
+    "composables": "@/composables",
+    "utils": "@/lib/utils",
+    "ui": "@/components/ui",
+    "lib": "@/lib"
+  },
+  "registries": {
+    "@fragiola": "https://fragiola.com/r/vue/{name}.json"
+  }
+}
+```
+
+The Vue components are built on Fragiola Primitives
+(`@fragiola/primitives-vue`), which the CLI installs with the first component
+that needs it. Locally, `pnpm registry:build` writes the Vue items to
+`packages/registry/dist/r/vue/`.
+
+</Framework>
+
+<Framework name="angular">
+
+An Angular 22 project (`ng new`, standalone) with Tailwind CSS v4 through
+PostCSS, as Angular's guide sets it up:
+
+```bash
+npm install tailwindcss @tailwindcss/postcss postcss
+```
+
+```json title=".postcssrc.json"
+{
+  "plugins": {
+    "@tailwindcss/postcss": {}
+  }
+}
+```
+
+The items import each other through `#/` (`#/components/ui/button`,
+`#/lib/cn`), and `fragiola add` writes them under `src/`. Map the alias in
+`tsconfig.json`:
+
+```json title="tsconfig.json"
+{
+  "compilerOptions": {
+    "paths": {
+      "#/*": ["./src/*"]
+    }
+  }
+}
+```
+
+That is all: `fragiola add` finds the Angular registry on fragiola.com by
+itself and, the first time, writes a `components.json` with the aliases. The
+Angular components are directives on your own elements, built on Fragiola
+Primitives (`@fragiola/primitives-angular`), which it installs with the first
+component that needs it. They work zoneless; there is no `ngModel` binding
+(two-way values are `[(value)]`). Locally, `pnpm registry:build` writes the
+Angular items to `packages/registry/dist/r/angular/`, and `fragiola add` reads
+another site when `FRAGIOLA_URL` points at it.
+
+</Framework>
+
+## Install an item
+
+<Framework name="react">
+
+```bash
+npx shadcn@latest add @fragiola/text
+```
+
+</Framework>
+
+<Framework name="vue">
+
+```bash
+npx shadcn-vue@latest add @fragiola/text
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```bash
+npx fragiola@latest add text
+```
+
+`fragiola add` never asks anything: it detects the framework (`angular.json`),
+the package manager (your lockfile) and the Tailwind file (`src/styles.css`),
+and `--dry-run` lists what it would write and install. A file you have edited
+is kept unless you pass `--overwrite`.
+
+</Framework>
+
+The CLI resolves the dependency graph recursively. Installing `text` pulls
+`cn`; installing a component that depends on `text` afterwards writes only the
+files that are missing. Every dependency resolves inside `@fragiola` — the CLI
+never reaches the default shadcn registry for a Fragiola item.
+
 ## Bases
 
-Fragiola UI offers every component on two primitive libraries, its **bases**,
-as shadcn/ui does with Base UI, Radix and React Aria:
+<Framework name="vue">
+
+The bases are React's. Vue's components are built on one primitive library,
+Fragiola Primitives (`@fragiola/primitives-vue`): there is nothing to choose.
+
+</Framework>
+
+<Framework name="angular">
+
+The bases are React's. Angular's components are built on one primitive
+library, Fragiola Primitives (`@fragiola/primitives-angular`): there is
+nothing to choose.
+
+</Framework>
+
+<Framework name="react">
+
+In React, Fragiola UI offers every component on two primitive libraries, its
+**bases**, as shadcn/ui does with Base UI, Radix and React Aria (Vue and
+Angular are built on Fragiola Primitives only):
 
 | base | primitives | registry URL |
 |---|---|---|
@@ -80,21 +224,13 @@ point the namespace at the Base UI URL above before adding anything else. To
 move to Fragiola Primitives, add the items again with the default URL: the
 CLI asks before it overwrites a file you have edited.
 
-## Install an item
-
-```bash
-npx shadcn@latest add @fragiola/text
-```
-
-The CLI resolves the dependency graph recursively. Installing `text` pulls
-`cn`; installing a component that depends on `text` afterwards writes only the
-files that are missing. Every dependency resolves inside `@fragiola` — the CLI
-never reaches the default shadcn registry for a Fragiola item.
+</Framework>
 
 ## What you get
 
 Files land under your `components.json` aliases, so with the defaults they go
-to `src/` when the project has one and to the project root otherwise:
+to `src/` when the project has one and to the project root otherwise (in
+Angular, always under `src/`, where `#/` points):
 
 | what | lands in | with default aliases and `src/` |
 |---|---|---|
@@ -105,21 +241,53 @@ to `src/` when the project has one and to the project root otherwise:
 | `global.css` and palettes | `styles/`, under `src/` when it exists | `src/styles/`, `src/styles/palettes/` |
 
 Imports inside the files are rewritten to your aliases, so they resolve
-wherever your aliases point.
+wherever your aliases point. React's and Vue's files are `.tsx` and `.vue`
+(a component's parts reached through its folder's `index.ts`); Angular's are
+`.ts` directives and components, each namespace exported as one array to put
+in `imports` (`DIALOG`, `SPLITTER`).
 
 ## Wire the CSS
 
 The CLI writes `styles/global.css` and each palette as a separate file; it
 does not edit your CSS entry. Import them once — paths are relative to your
-entry, here a Next app's `src/app/globals.css`. `global.css` brings Tailwind
+entry (in React, here a Next app's `src/app/globals.css`). `global.css` brings Tailwind
 itself (its first line is `@import "tailwindcss";`), so the entry does not
 import it again: a second import emits Tailwind's base styles twice.
+
+<Framework name="react">
 
 ```css
 @import "../styles/global.css";
 @import "../styles/palettes/surface.css";
 @import "../styles/palettes/raised.css";
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+In a Vite + Vue app the entry is `src/style.css`:
+
+```css
+@import "./styles/global.css";
+@import "./styles/palettes/surface.css";
+@import "./styles/palettes/raised.css";
+```
+
+</Framework>
+
+<Framework name="angular">
+
+In Angular the entry is `src/styles.css`, which replaces its own
+`@import "tailwindcss";` with `global.css`:
+
+```css
+@import "./styles/global.css";
+@import "./styles/palettes/surface.css";
+@import "./styles/palettes/raised.css";
+```
+
+</Framework>
 
 Add a palette's `@import` when you install it. Adding an item again does not
 overwrite a file you have edited — the CLI asks first.
@@ -128,9 +296,7 @@ overwrite a file you have edited — the CLI asks first.
 
 The registry format has no `version` field. Whoever installs keeps a frozen
 copy. That is inherent to copy-paste distribution, and it is accepted
-deliberately — pretending otherwise would be worse than saying it plainly. If
-it becomes a real problem, that is when a custom CLI would be worth building,
-not before.
+deliberately — pretending otherwise would be worse than saying it plainly.
 
 ## Using an AI agent
 

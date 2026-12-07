@@ -12,6 +12,8 @@ across both, as the [Date Range Field](/docs/dates/date-range-field)'s — with 
 opens a bound [Range Calendar](/docs/dates/range-calendar). Each end is a `Segments` group with
 `range="start"` or `"end"` and a name of its own; a choice in the calendar fills both ends.
 
+<Framework name="react">
+
 ## Bases
 
 **Primitives-backed.** Base UI has no typed date range picker, so this is one shared file (`ui/date-range-picker-input.tsx`) that wraps
@@ -27,6 +29,8 @@ to the Root. On Fragiola Primitives the picker is also a `Field` control.
 (`scenarios/overlays/date-picker-in-dialog`) checks it inside the base's Dialog: the popup takes
 the focus, Escape and a choice close only the popup and return the focus to the trigger, and the
 next Escape closes the dialog.
+
+</Framework>
 
 ## Parts
 

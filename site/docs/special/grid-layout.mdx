@@ -22,6 +22,8 @@ The model, the compactors, the constraints and the hooks (`useGridLayoutRef`, `u
 
 `GridLayout.Template.Simple` renders a whole dashboard: the grid's background, each item of the layout as a card (a header with its drag handle and its title, your content, a resize handle on every side and corner), the placeholder, and the preview of an item dragged in from outside.
 
+<Framework name="react">
+
 ```tsx
 const layout: Layout = [
     { id: "revenue", x: 0, y: 0, w: 3, h: 2 },
@@ -38,6 +40,61 @@ const layout: Layout = [
 </GridLayout.Template.Simple>
 ```
 
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+const layout: Layout = [
+    { id: "revenue", x: 0, y: 0, w: 3, h: 2 },
+    { id: "traffic", x: 3, y: 0, w: 9, h: 3, minW: 4 },
+];
+</script>
+
+<template>
+    <GridLayout.Template.Simple
+        :default-layout="layout"
+        :row-height="56"
+        :item-title="(item) => widgets[item.id].title"
+        aria-label="Dashboard"
+    >
+        <template #default="{ item }"><Widget :id="item.id" /></template>
+    </GridLayout.Template.Simple>
+</template>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```ts
+@Component({
+    selector: "app-dashboard",
+    imports: [GRID_LAYOUT, Widget],
+    template: `
+        <div
+            fuiGridLayoutTemplateSimple
+            [defaultLayout]="layout"
+            [rowHeight]="56"
+            [itemTitle]="titleOf"
+            aria-label="Dashboard"
+        >
+            <ng-template let-item><app-widget [id]="item.id" /></ng-template>
+        </div>
+    `,
+})
+export class Dashboard {
+    protected readonly layout: Layout = [
+        { id: "revenue", x: 0, y: 0, w: 3, h: 2 },
+        { id: "traffic", x: 3, y: 0, w: 9, h: 3, minW: 4 },
+    ];
+    protected readonly titleOf = (item: LayoutItem) => widgets[item.id].title;
+}
+```
+
+</Framework>
+
 It takes four props of its own: `children` (what an item shows, from its place in the layout), `itemTitle` (an item's name, its header's text and its accessible name; its id unless given), `resizeHandles` (the sides and corners an item is resized from; all eight unless given) and `className`, which goes to the root. Everything else is forwarded to `GridLayout.Root`: `layout`, `defaultLayout`, `layouts`, `onLayoutChange`, `breakpoints`, `cols`, `rowHeight`, `gap`, `compactor`, `preventCollision`, `constraints`, `draggable`, `resizable`, `gridLayoutRef`, `onDrop`…
 
 The layout holds an item's id and its box, never what it shows: keep each id's content in your own state, as the examples do. An item dragged in from a drag source shows the source's `data` in the preview when it is a string, its new id otherwise. A static item gets no drag handle.
@@ -47,6 +104,8 @@ The layout holds an item's id and its box, never what it shows: keep each id's c
 Template.Simple is one arrangement. This dashboard builder is written from the parts: a sidebar of widgets to drag in, a remove button in each card's header, a corner handle only, and announcements in the app's own words.
 
 <Example id="grid-layout-dashboard-builder" />
+
+<Framework name="react">
 
 ```tsx
 const gridLayoutRef = useGridLayoutRef();
@@ -76,6 +135,84 @@ const gridLayoutRef = useGridLayoutRef();
 
 <GridLayout.DragPreview gridLayoutRef={gridLayoutRef}>{(state) => titleOf(state.data)}</GridLayout.DragPreview>
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+const gridLayoutRef = useGridLayoutRef();
+</script>
+
+<template>
+    <GridLayout.DragSource :grid-layout-ref="gridLayoutRef" :item="{ w: 3, h: 2 }" data="metric">
+        <Gauge aria-hidden="true" />
+        Metric
+    </GridLayout.DragSource>
+
+    <GridLayout.Root :grid-layout-ref="gridLayoutRef" :default-layout="start" aria-label="Your dashboard" @drop="add">
+        <GridLayout.Cells />
+        <GridLayout.Items v-slot="{ item }">
+            <GridLayout.Item :item-id="item.id" :aria-label="nameOf(item.id)">
+                <GridLayout.Header>
+                    <GridLayout.DragHandle :aria-label="`Move ${nameOf(item.id)}`" />
+                    <GridLayout.Title>{{ nameOf(item.id) }}</GridLayout.Title>
+                    <Clickable.Button variant="icon" size="sm" shape="square" aria-label="Remove">…</Clickable.Button>
+                </GridLayout.Header>
+                <GridLayout.Content>…</GridLayout.Content>
+                <GridLayout.ResizeHandle side="bottom-end" />
+            </GridLayout.Item>
+        </GridLayout.Items>
+        <GridLayout.Placeholder />
+    </GridLayout.Root>
+
+    <GridLayout.DragPreview :grid-layout-ref="gridLayoutRef" v-slot="{ state }">{{ titleOf(state.data) }}</GridLayout.DragPreview>
+</template>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```ts
+@Component({
+    selector: "app-dashboard-builder",
+    imports: [GRID_LAYOUT, CLICKABLE, LucideGauge],
+    template: `
+        <div [fuiGridLayoutDragSource]="{ w: 3, h: 2 }" [gridLayoutRef]="gridLayoutRef" data="metric">
+            <svg lucideGauge aria-hidden="true"></svg>
+            Metric
+        </div>
+
+        <div fuiGridLayoutRoot [gridLayoutRef]="gridLayoutRef" [defaultLayout]="start" (dropped)="add($event)" aria-label="Your dashboard">
+            <div fuiGridLayoutCells></div>
+            <ng-template fuiGridLayoutItems let-item>
+                <div [fuiGridLayoutItem]="item.id" [attr.aria-label]="nameOf(item.id)">
+                    <div fuiGridLayoutHeader>
+                        <div fuiGridLayoutDragHandle [aria-label]="'Move ' + nameOf(item.id)"></div>
+                        <span fuiGridLayoutTitle>{{ nameOf(item.id) }}</span>
+                        <button fuiClickableButton variant="icon" size="sm" shape="square" aria-label="Remove">…</button>
+                    </div>
+                    <div fuiGridLayoutContent>…</div>
+                    <div fuiGridLayoutResizeHandle side="bottom-end"></div>
+                </div>
+            </ng-template>
+            <div fuiGridLayoutPlaceholder></div>
+        </div>
+
+        <div fuiGridLayoutDragPreview [gridLayoutRef]="gridLayoutRef">
+            <ng-template let-state>{{ titleOf(state.data) }}</ng-template>
+        </div>
+    `,
+})
+export class DashboardBuilder {
+    protected readonly gridLayoutRef = createGridLayoutRef();
+    …
+}
+```
+
+</Framework>
 
 | Part | Source |
 |---|---|
@@ -120,9 +257,29 @@ Items glide to their new places (`transform`, `width`, `height`) and the placeho
 
 The cards are on the `raised` palette, like a dialog or a popover, so they stand above the page in both themes. The grid itself declares none: a palette class on the root tints the dots, the placeholder and the drop outline.
 
+<Framework name="react">
+
 ```tsx
 <GridLayout.Template.Simple className="palette-surface-blue" … />
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<GridLayout.Template.Simple class="palette-surface-blue" … />
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<div fuiGridLayoutTemplateSimple class="palette-surface-blue" …></div>
+```
+
+</Framework>
 
 A card's palette is its own: a palette class on `GridLayout.Item` replaces `raised` (compose the parts to give one).
 

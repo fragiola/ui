@@ -22,6 +22,8 @@ The model, the features, the commands and the hooks (`createTreeModel`, `selecti
 
 `Tree.Template.Simple` renders a whole tree: every item with its toggle and its children, the live region, and the UI of each feature the model has installed.
 
+<Framework name="react">
+
 ```tsx
 import { selection } from "@fragiola/tree-react/selection";
 import { dragAndDrop } from "@fragiola/tree-react/drag-and-drop";
@@ -35,6 +37,54 @@ const features = [selection({ mode: "multiple" }), dragAndDrop({ indicatorInset:
     icon={(item) => (item.kind === "folder" ? <FolderIcon aria-hidden="true" /> : <FileIcon aria-hidden="true" />)}
 />
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+import { selection } from "@fragiola/tree-vue/selection";
+import { dragAndDrop } from "@fragiola/tree-vue/drag-and-drop";
+
+const features = [selection({ mode: "multiple" }), dragAndDrop({ indicatorInset: 36 })] as const;
+</script>
+
+<template>
+    <Tree.Template.Simple :default-tree="json" :features="features" aria-label="Project files">
+        <template #icon="{ item }">
+            <FolderIcon v-if="item.kind === 'folder'" aria-hidden="true" />
+            <FileIcon v-else aria-hidden="true" />
+        </template>
+    </Tree.Template.Simple>
+</template>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```ts
+import { selection } from "@fragiola/tree-angular/selection";
+import { dragAndDrop } from "@fragiola/tree-angular/drag-and-drop";
+
+const features = [selection({ mode: "multiple" }), dragAndDrop({ indicatorInset: 36 })] as const;
+
+@Component({
+    selector: "app-files",
+    imports: [TREE, LucideFile, LucideFolder],
+    template: `
+        <div fuiTreeTemplateSimple [defaultTree]="json" [features]="features" aria-label="Project files" [icon]="icon"></div>
+        <ng-template #icon let-item>
+            @if (item.kind === "folder") { <svg lucideFolder aria-hidden="true"></svg> }
+            @else { <svg lucideFile aria-hidden="true"></svg> }
+        </ng-template>
+    `,
+})
+export class Files { … }
+```
+
+</Framework>
 
 What it renders follows the model's features (`model.get("features")`), never a prop:
 
@@ -53,6 +103,8 @@ Selection, type-ahead and the keyboard need no part: they are the package's. It 
 Template.Simple is one arrangement. This file explorer is written from the parts: an icon per kind, a file's size as its description, rename by double click as well as F2, and announcements in the app's words.
 
 <Example id="tree-file-explorer" />
+
+<Framework name="react">
 
 ```tsx
 function FileItem({ item }: { item: ItemOf<Types> }) {
@@ -75,6 +127,63 @@ function FileItem({ item }: { item: ItemOf<Types> }) {
     <Tree.LiveRegion />
 </Tree.Root>
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<!-- file-item.vue: an SFC renders itself by its file's name -->
+<script setup lang="ts">
+defineProps<{ item: ItemOf<Types> }>();
+</script>
+
+<template>
+    <Tree.Item :item="item" :aria-label="item.label">
+        <Tree.ItemContent>
+            <Tree.Toggle />
+            <FileIcon aria-hidden="true" />
+            <Tree.Label>{{ item.label }}</Tree.Label>
+            <Tree.Rename :item="item" />
+        </Tree.ItemContent>
+        <Tree.Group v-slot="{ item: child }"><FileItem :item="child" /></Tree.Group>
+    </Tree.Item>
+</template>
+
+<!-- the tree -->
+<template>
+    <Tree.Root :model="model" :announce="announce" aria-label="Project files">
+        <Tree.Items v-slot="{ item }"><FileItem :item="item" /></Tree.Items>
+        <Tree.DropIndicator />
+        <Tree.LiveRegion />
+    </Tree.Root>
+</template>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<!-- an item's Group renders its children with the enclosing fuiTreeItems template -->
+<div fuiTreeRoot [model]="model" [announce]="announce" aria-label="Project files">
+    <ng-template [fuiTreeItems]="model" let-item>
+        <div [fuiTreeItem]="item" [attr.aria-label]="item.label">
+            <div fuiTreeItemContent>
+                <span fuiTreeToggle></span>
+                <svg lucideFile aria-hidden="true"></svg>
+                <span fuiTreeLabel>{{ item.label }}</span>
+                <span fuiTreeRename [item]="item"></span>
+            </div>
+            <div fuiTreeGroup></div>
+        </div>
+    </ng-template>
+    <div fuiTreeDropIndicator></div>
+    <div fuiTreeLiveRegion></div>
+</div>
+```
+
+</Framework>
 
 | Part | Source |
 |---|---|
@@ -127,9 +236,29 @@ The drop indicator is placed by the package in pixels, from `dragAndDrop({ inden
 
 The parts paint from the palette in scope and declare none of their own, so a palette class on the root, or on any element around it, re-tints the selected rows, the hover, the checks, the focus ring and the drop indicator:
 
+<Framework name="react">
+
 ```tsx
 <Tree.Template.Simple className="palette-surface-blue" … />
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<Tree.Template.Simple class="palette-surface-blue" … />
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<div fuiTreeTemplateSimple class="palette-surface-blue" …></div>
+```
+
+</Framework>
 
 Use a surface-tier palette (`surface-*`): the rows' resting text is secondary text, which is only legible on a neutral surface, as in the Sidebar. The one palette the family writes is semantic: a load error is `danger`.
 

@@ -17,8 +17,10 @@ Fragiola has two kinds of components, and the server always says which one an
 item is:
 
 - **Fragiola UI**: components as source code, installed with
-  `npx shadcn@latest add @fragiola/<name>`. The code is copied into your project,
-  which owns it.
+  `npx shadcn@latest add @fragiola/<name>` in React,
+  `npx shadcn-vue@latest add @fragiola/<name>` in Vue and
+  `npx fragiola@latest add <name>` in Angular. The code is copied into your
+  project, which owns it.
 - **Libraries**: headless npm packages, a core `@fragiola/<x>` and adapters such as
   `@fragiola/<x>-react`. You install the adapter for your framework and import
   from it. The [special components](/docs/special/overview) are the styled layer

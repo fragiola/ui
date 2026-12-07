@@ -39,6 +39,11 @@ export type Framework = {
     packages: RegExp;
     /** The extensions of the framework's own source files. */
     extensions: string[];
+    /**
+     * The command that installs one item (fragiola/www CONTRACT.md v1.10 §2,
+     * `registry.frameworks`): `{name}` the item, `{namespace}` `@fragiola`.
+     */
+    command: string;
 };
 
 export const FRAMEWORKS: Framework[] = [
@@ -49,6 +54,7 @@ export const FRAMEWORKS: Framework[] = [
         packages:
             /^(?:react|react-dom|@base-ui\/react|@fragiola\/primitives-react|lucide-react|echarts-for-react|@fragiola\/[\w-]+-react)(?:\/|$)/,
         extensions: [".tsx", ".ts"],
+        command: "npx shadcn@latest add {namespace}/{name}",
     },
     {
         name: "vue",
@@ -57,6 +63,7 @@ export const FRAMEWORKS: Framework[] = [
         packages:
             /^(?:vue|vue-echarts|@fragiola\/primitives-vue|@lucide\/vue|@fragiola\/[\w-]+-vue)(?:\/|$)/,
         extensions: [".vue", ".ts"],
+        command: "npx shadcn-vue@latest add {namespace}/{name}",
     },
     {
         name: "angular",
@@ -65,6 +72,8 @@ export const FRAMEWORKS: Framework[] = [
         packages:
             /^(?:@angular\/[\w-]+|rxjs|ngx-echarts|@fragiola\/primitives-angular|@lucide\/angular|@fragiola\/[\w-]+-angular)(?:\/|$)/,
         extensions: [".ts"],
+        // Angular has no shadcn CLI: fragiola/cli's `add` knows its registry.
+        command: "npx fragiola@latest add {name}",
     },
 ];
 

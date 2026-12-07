@@ -15,9 +15,13 @@ The card is the floating box every popup shares (`popup.content`), with a card's
 
 Hovering the link, or reaching it with Tab, opens the card after `delay` (600ms); leaving both the link and the card closes it after `closeDelay` (300ms). The pointer can cross the gap to the card without closing it, so a link inside the card can be followed. Escape and a press outside close it; the focus stays where it was.
 
+<Framework name="react">
+
 ## Bases
 
 The component is Base UI's Preview Card on the Base UI base and Fragiola Primitives' Hover Card on the default one. `delay` and `closeDelay` are the Root's on both bases (Fragiola Primitives' API): Base UI takes them on its Trigger, so the Base UI file hands them down, and a Trigger's own value still wins there. On Fragiola Primitives, focus leaving the card for an element outside it also closes it. Parts, classes and `data-slot` names are the same on both bases.
+
+</Framework>
 
 ## Parts
 

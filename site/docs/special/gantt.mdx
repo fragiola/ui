@@ -23,6 +23,8 @@ The model and everything around it are the package's: `createGanttModel`, `creat
 
 `Gantt.Template.Simple` renders a whole chart from its document: the scale (the document's scale rows, months over days unless it says otherwise) above the task list — each task's name, a summary's toggle, indented by level — beside the timeline, with each task's bar and progress, a summary's and a milestone's own shape, and the links between them. Drag a bar to move it, pull an edge to resize it, its knob to set its progress, a ring past its end to link it; press a task to select it.
 
+<Framework name="react">
+
 ```tsx
 const PLAN = {
     version: 1,
@@ -37,6 +39,54 @@ const PLAN = {
 <Gantt.Template.Simple defaultDocument={PLAN} aria-label="Plan" />
 ```
 
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+const PLAN = {
+    version: 1,
+    tasks: [
+        { id: "design", type: "task", start: "2026-12-01", end: "2026-12-04",
+          progress: 0.6, data: { name: "Design" } },
+        { id: "release", type: "milestone", start: "2026-12-04", data: { name: "Release" } },
+    ],
+    links: [{ id: "l1", fromTaskId: "design", toTaskId: "release", type: "finish-to-start" }],
+};
+</script>
+
+<template>
+    <Gantt.Template.Simple :default-document="PLAN" aria-label="Plan" />
+</template>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```ts
+const PLAN = {
+    version: 1,
+    tasks: [
+        { id: "design", type: "task", start: "2026-12-01", end: "2026-12-04",
+          progress: 0.6, data: { name: "Design" } },
+        { id: "release", type: "milestone", start: "2026-12-04", data: { name: "Release" } },
+    ],
+    links: [{ id: "l1", fromTaskId: "design", toTaskId: "release", type: "finish-to-start" }],
+};
+
+@Component({
+    imports: [GANTT],
+    template: `<div fuiGanttTemplateSimple [defaultDocument]="plan" aria-label="Plan"></div>`,
+})
+export class Plan {
+    protected readonly plan = PLAN;
+}
+```
+
+</Framework>
+
 It takes three props of its own: `listLabel`, the list's header ("Task" unless given); `taskName`, a task's name in the list and its timeline cell's label (its `data.name`, else its id); and `onDocumentChange`, called with the document after every change, to save it. Everything else is forwarded to `Gantt.Root`: `defaultDocument` (read once), `selected` and `onSelectedChange`, the engine's callbacks (`onTaskClick`, `onLinkClick`, `onAnnounce`) and `className`, which goes to the root. Its features are fixed: selection, drag and linking.
 
 The root has a default height (`h-96`); give it yours with `className`, or a flex layout. A chart with more columns, a bar's palette per task, zoom, working time, the critical path, baselines, reorder or another language copies the template and edits the parts.
@@ -47,6 +97,8 @@ Composed from the parts, a chart is a `Scale` of `ScaleRow`s (each calling its c
 
 <Example id="gantt-project-plan" />
 
+<Framework name="react">
+
 ```tsx
 const PALETTES = { discovery: "palette-blue", design: "palette-purple", build: "palette-green" };
 
@@ -55,6 +107,34 @@ const PALETTES = { discovery: "palette-blue", design: "palette-purple", build: "
 </Gantt.Bar>
 ```
 
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+const PALETTES = { discovery: "palette-blue", design: "palette-purple", build: "palette-green" };
+</script>
+
+<!-- task: the row's task -->
+<Gantt.Bar :class="PALETTES[task.parentId ?? task.id]">
+    <Gantt.Progress />
+</Gantt.Bar>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<!-- barPalette = (state: BarState) => PALETTES[state.task.parentId ?? state.task.id], a field of the component -->
+<div fuiGanttBar [class]="barPalette">
+    <div fuiGanttProgress></div>
+</div>
+```
+
+</Framework>
+
 The list's widths are the family's, from the spacing scale: the name column `--gantt-name` (56 steps) and every other `--gantt-column` (24 steps). Give the root a class of yours to change them (`[--gantt-name:--spacing(72)]`).
 
 ## Moving and resizing bars
@@ -62,6 +142,8 @@ The list's widths are the family's, from the spacing scale: the name column `--g
 With `drag()`, a press on a bar moves it, on a `ResizeHandle` moves its edge, on the `ProgressHandle` (put it inside the `Progress`: it sits at its end) sets the progress. The `DragPreview` shows where the bar lands — render the candidate dates in it. By keyboard, Space on a bar's cell holds it (dashed), the arrows move it, Shift and the arrows resize it, Enter drops it; the root's `onAnnounce` tells what happened, for your live region.
 
 <Example id="gantt-drag" />
+
+<Framework name="react">
 
 ```tsx
 <Gantt.Bar>
@@ -74,6 +156,42 @@ With `drag()`, a press on a bar moves it, on a `ResizeHandle` moves its edge, on
 
 <Gantt.DragPreview>{({ preview }) => <Dates start={preview.start} end={preview.end} />}</Gantt.DragPreview>
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<Gantt.Bar>
+    <Gantt.Progress>
+        <Gantt.ProgressHandle />
+    </Gantt.Progress>
+    <Gantt.ResizeHandle edge="start" />
+    <Gantt.ResizeHandle edge="end" />
+</Gantt.Bar>
+
+<Gantt.DragPreview v-slot="{ preview }"><Dates :start="preview.start" :end="preview.end" /></Gantt.DragPreview>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<div fuiGanttBar>
+    <div fuiGanttProgress>
+        <div fuiGanttProgressHandle></div>
+    </div>
+    <div fuiGanttResizeHandle edge="start"></div>
+    <div fuiGanttResizeHandle edge="end"></div>
+</div>
+
+<div fuiGanttDragPreview>
+    <ng-template let-state>{{ dates(state.preview.start, state.preview.end) }}</ng-template>
+</div>
+```
+
+</Framework>
 
 ## Linking tasks
 
@@ -152,9 +270,29 @@ The package emits its state as `data-*` attributes and the family reads them wit
 
 The chart is a panel on the floor, its list ruled by `line` like Data Grid's rows, its scale on `soft` like Data Grid's header. A bar is a soft chip (the Badge's soft: `soft` behind `accent`) with its progress in `accent`, in the palette the app gives it; links are `line` strokes. Everything else paints from the palette in scope, so a palette class on the root (`Template.Simple`'s `className`) re-tints the rules, the bars, the links, the selection and the focus.
 
+<Framework name="react">
+
 ```tsx
 <Gantt.Template.Simple defaultDocument={PLAN} className="palette-surface-blue" />
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<Gantt.Template.Simple :default-document="PLAN" class="palette-surface-blue" />
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<div fuiGanttTemplateSimple [defaultDocument]="plan" class="palette-surface-blue"></div>
+```
+
+</Framework>
 
 ## Density and RTL
 

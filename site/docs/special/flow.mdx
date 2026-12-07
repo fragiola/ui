@@ -23,6 +23,8 @@ The model and everything around it are the package's: `createFlowModel`, `create
 
 `Flow.Template.Simple` renders a whole node editor from its nodes and edges: the dots, the nodes as cards with a target handle on top and a source one at the bottom (an `input` node with its source only, an `output` node with its target only, a `group` node as a dashed region holding its children), the edges with their labels and the anchors that move their ends, the connection line, the box selection, the controls and the minimap. Drag a node, draw a box with Shift, connect a bottom handle to a top one; Tab walks the flow.
 
+<Framework name="react">
+
 ```tsx
 const NODES = [
     { id: "start", type: "input", position: { x: 0, y: 0 }, data: { label: "Start" } },
@@ -37,6 +39,55 @@ const EDGES = [
 <Flow.Template.Simple defaultNodes={NODES} defaultEdges={EDGES} aria-label="Release" />
 ```
 
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+const NODES = [
+    { id: "start", type: "input", position: { x: 0, y: 0 }, data: { label: "Start" } },
+    { id: "build", type: "step", position: { x: 0, y: 120 }, data: { label: "Build" } },
+    { id: "ship", type: "output", position: { x: 0, y: 240 }, data: { label: "Ship" } },
+];
+const EDGES = [
+    { id: "e1", source: "start", target: "build" },
+    { id: "e2", source: "build", target: "ship", data: { label: "on green" } },
+];
+</script>
+
+<template>
+    <Flow.Template.Simple :default-nodes="NODES" :default-edges="EDGES" aria-label="Release" />
+</template>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```ts
+const NODES = [
+    { id: "start", type: "input", position: { x: 0, y: 0 }, data: { label: "Start" } },
+    { id: "build", type: "step", position: { x: 0, y: 120 }, data: { label: "Build" } },
+    { id: "ship", type: "output", position: { x: 0, y: 240 }, data: { label: "Ship" } },
+];
+const EDGES = [
+    { id: "e1", source: "start", target: "build" },
+    { id: "e2", source: "build", target: "ship", data: { label: "on green" } },
+];
+
+@Component({
+    imports: [FLOW],
+    template: `<div fuiFlowTemplateSimple [defaultNodes]="nodes" [defaultEdges]="edges" aria-label="Release"></div>`,
+})
+class Release {
+    protected readonly nodes = NODES;
+    protected readonly edges = EDGES;
+}
+```
+
+</Framework>
+
 It takes seven props of its own: `defaultNodes` and `defaultEdges` (the document, read once), `renderNode` (what a node shows; its `data.label` when that is text), `controls` and `minimap` (shown unless `false`), `aria-label` (the flow's name, "Flow" unless given) and `className`, which goes to the root. Everything else is forwarded to `Flow.Root`: a `model` of your own, controlled `nodes` and `edges` with `onNodesChange` and `onEdgesChange`, `fitView` (on unless given), the engine's options and every event callback, and `features` — selection, drag, connection, reconnection, sub-flows, the keyboard and the minimap unless given; with features of your own, include `minimap()` or pass `minimap={false}`.
 
 The root has a default height (`h-96`); give it yours with `className`, or a flex layout. An edge's label is its `data.label` when that is text. Its words are English defaults: the controls "Zoom in", "Zoom out", "Fit view" and "Lock", the handles "Input" and "Output", the minimap "Minimap". A flow in another language, with node types of its own or handles on other sides, copies the template and edits the parts.
@@ -46,6 +97,8 @@ The root has a default height (`h-96`); give it yours with `className`, or a fle
 Composed from the parts, a node is anything you draw inside `Flow.Node`, and its handles are `Flow.Handle`s on any side, placed along it with a `style`. The rules of what may connect are a middleware on the model: it refuses an edge the same way for a drag, a paste or an import, and while a connection is drawn the handle it would end at fills with `ring`, or turns danger when the rules refuse it.
 
 <Example id="flow-node-editor" />
+
+<Framework name="react">
 
 ```tsx
 const rules: Middleware<Types, typeof features> = (ctx, next) => {
@@ -68,11 +121,81 @@ model.use(rules);
 </Flow.Root>
 ```
 
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+const rules: Middleware<Types, typeof features> = (ctx, next) => {
+    if (ctx.command !== "edge.add") return next();
+    if (portType(ctx.payload.sourceHandle) !== portType(ctx.payload.targetHandle))
+        return veto("a port only joins a port of its own type");
+    return next();
+};
+
+const model = createFlowModel<Types, typeof features>(document, { features });
+model.use(rules);
+</script>
+
+<template>
+    <Flow.Root :model="model" aria-label="Report pipeline">
+        <Flow.Background />
+        <Flow.Viewport>
+            <Flow.Edges v-slot="{ edge }">…</Flow.Edges>
+            <Flow.Nodes v-slot="{ node }">…</Flow.Nodes>
+            <Flow.ConnectionLine />
+        </Flow.Viewport>
+    </Flow.Root>
+</template>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```ts
+const rules: Middleware<Types, typeof features> = (ctx, next) => {
+    if (ctx.command !== "edge.add") return next();
+    if (portType(ctx.payload.sourceHandle) !== portType(ctx.payload.targetHandle))
+        return veto("a port only joins a port of its own type");
+    return next();
+};
+
+const model = createFlowModel<Types, typeof features>(document, { features });
+model.use(rules);
+
+@Component({
+    imports: [FLOW, FlowEdgesItemDirective, FlowNodesItemDirective],
+    template: `
+        <div fuiFlowRoot [model]="model" aria-label="Report pipeline">
+            <svg fuiFlowBackground></svg>
+            <div fuiFlowViewport>
+                <div fuiFlowEdges>
+                    <ng-template [flowEdgesItem]="model" let-edge>…</ng-template>
+                </div>
+                <div fuiFlowNodes>
+                    <ng-template [flowNodesItem]="model" let-node>…</ng-template>
+                </div>
+                <svg fuiFlowConnectionLine></svg>
+            </div>
+        </div>
+    `,
+})
+class ReportPipeline {
+    protected readonly model = model;
+}
+```
+
+</Framework>
+
 ## Sub-flows
 
 With `subflows()`, a node with a `parentId` lives in another one: its position relative to its parent, moving with it, kept inside it with `extent: "parent"`. No element says a node is a parent, so draw it with `Flow.Group` — the package's `Node` as a dashed region — and name it with `Flow.GroupLabel`. Draw the group before its children.
 
 <Example id="flow-sub-flows" />
+
+<Framework name="react">
 
 ```tsx
 function renderNode(node: FlowNode<Types>) {
@@ -86,11 +209,46 @@ function renderNode(node: FlowNode<Types>) {
 }
 ```
 
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<Flow.Nodes v-slot="{ node }">
+    <Flow.Group v-if="node.type === 'group'" :node="node" :aria-label="node.data.label">
+        <Flow.GroupLabel>{{ node.data.label }}</Flow.GroupLabel>
+    </Flow.Group>
+    <Flow.Node v-else :node="node">{{ node.data.label }}</Flow.Node>
+</Flow.Nodes>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<div fuiFlowNodes>
+    <ng-template flowNodesItem let-node>
+        @if (node.type === "group") {
+            <div [fuiFlowGroup]="node" [attr.aria-label]="node.data.label">
+                <span fuiFlowGroupLabel>{{ node.data.label }}</span>
+            </div>
+        } @else {
+            <div [fuiFlowNode]="node">{{ node.data.label }}</div>
+        }
+    </ng-template>
+</div>
+```
+
+</Framework>
+
 ## Minimap and controls
 
 `Flow.MiniMap` (with `minimap()`) draws every node small, veils what the canvas does not show, and pans and zooms the flow from there; it sits at the canvas's bottom end corner. `Flow.Controls` is a column of icon buttons at the bottom start corner: `Flow.ZoomIn`, `Flow.ZoomOut`, `Flow.FitView` and `Flow.ToggleInteractive`, which locks dragging, connecting and selecting (pan and zoom stay). Each is disabled while its action cannot run.
 
 <Example id="flow-minimap" />
+
+<Framework name="react">
 
 ```tsx
 <Flow.Controls>
@@ -102,11 +260,49 @@ function renderNode(node: FlowNode<Types>) {
 <Flow.MiniMap width={180} height={120} />
 ```
 
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<Flow.Controls>
+    <Flow.ZoomIn />
+    <Flow.ZoomOut />
+    <Flow.FitView />
+    <Flow.ToggleInteractive />
+</Flow.Controls>
+<Flow.MiniMap :width="180" :height="120" />
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<div fuiFlowControls>
+    <button fuiFlowZoomIn></button>
+    <button fuiFlowZoomOut></button>
+    <button fuiFlowFitView></button>
+    <button fuiFlowToggleInteractive></button>
+</div>
+<svg fuiFlowMiniMap [width]="180" [height]="120"></svg>
+```
+
+</Framework>
+
 ## Resizing and toolbars
 
 `Flow.NodeResizer` (with `resize()`) puts a mark on each corner and a line along each side of its node; render it while the node may be resized. `Flow.NodeToolbar` and `Flow.EdgeToolbar` stand beside a selected node and at a selected edge's middle, raised like the registry's Toolbar: put Clickables in them, and run the model's commands through `useFlow()`.
 
+<Framework name="angular">
+
+In Angular, the package's `injectFlow()` (or a flow ref, `injectFlowRef()`) gives the model to run them on.
+
+</Framework>
+
 <Example id="flow-resize-toolbars" />
+
+<Framework name="react">
 
 ```tsx
 <Flow.Node node={node}>
@@ -119,6 +315,42 @@ function renderNode(node: FlowNode<Types>) {
     {node.data.text}
 </Flow.Node>
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<Flow.Node :node="node">
+    <Flow.NodeResizer v-if="node.selected" :min-width="140" :min-height="64" />
+    <Flow.NodeToolbar aria-label="Note actions">
+        <Clickable.Button variant="ghost" size="sm" @click="model.run('node.remove', { nodeId: node.id })">
+            Delete
+        </Clickable.Button>
+    </Flow.NodeToolbar>
+    {{ node.data.text }}
+</Flow.Node>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<div [fuiFlowNode]="node">
+    @if (node.selected) {
+        <div fuiFlowNodeResizer [minWidth]="140" [minHeight]="64"></div>
+    }
+    <div fuiFlowNodeToolbar aria-label="Note actions">
+        <button fuiClickableButton variant="ghost" size="sm" (click)="model.run('node.remove', { nodeId: node.id })">
+            Delete
+        </button>
+    </div>
+    {{ node.data.text }}
+</div>
+```
+
+</Framework>
 
 ## Keyboard
 
@@ -167,9 +399,29 @@ The package emits its state as `data-*` attributes and the family reads them wit
 
 A node is a card in the canvas's palette, standing apart by its border and its shadow; the controls, the toolbars, a panel and the minimap float on `palette-raised`. Everything else paints from the palette in scope, so a palette class on the root (`Template.Simple`'s `className`) re-tints the canvas, its dots, the nodes' selection, the edges, the handles and the selection box. The SVG parts take their colours from the palette's roles, so they follow both themes and a palette swap.
 
+<Framework name="react">
+
 ```tsx
 <Flow.Template.Simple defaultNodes={NODES} defaultEdges={EDGES} className="palette-surface-blue" />
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<Flow.Template.Simple :default-nodes="NODES" :default-edges="EDGES" class="palette-surface-blue" />
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<div fuiFlowTemplateSimple [defaultNodes]="nodes" [defaultEdges]="edges" class="palette-surface-blue"></div>
+```
+
+</Framework>
 
 ## Density and RTL
 

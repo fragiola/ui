@@ -4,18 +4,22 @@ import { connect } from "node:net";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { BASES, baseOutputDir } from "../../packages/registry/bases.ts";
+import { OTHER_FRAMEWORKS } from "../../packages/registry/frameworks.ts";
 
-// `pnpm site:dev --base /<slug> --port <n>` — serves the embed app with hot
-// reload under `<base>/embed/react/`, so fragiola.com's dev server can proxy
-// `/<slug>/embed/**` to it (contract §1). The pages are read by the site
-// from an export; only the examples need a live server.
+// `pnpm site:dev --base /<slug> --port <n>` — serves the embed apps with hot
+// reload under `<base>/embed/<framework>/`, so fragiola.com's dev server can
+// proxy `/<slug>/embed/**` to them (contract §1). The pages are read by the
+// site from an export; only the examples need a live server.
 //
-// Every base of the registry gets its embed app where a v1.8 export puts it
-// (§5.6): the default base at `<base>/embed/react/`, another at
-// `<base>/embed/react/<name>/`. One Vite server resolves `#/` against one
-// base, so each base runs its own on a port of its own (`--port` + 1, + 2,
-// …), and the port given is a proxy in front of them that sends a request,
-// and its websocket (hot reload), to the server of the base its path names.
+// Every base of the registry gets its React embed app where a v1.8 export
+// puts it (§5.6): the default base at `<base>/embed/react/`, another at
+// `<base>/embed/react/<name>/`; Vue and Angular get theirs at
+// `<base>/embed/vue/` and `<base>/embed/angular/` (v1.10: the bases are
+// React's). One Vite server resolves `#/` against one base and one
+// framework, so each app runs its own on a port of its own (`--port` + 1,
+// + 2, …), and the port given is a proxy in front of them that sends a
+// request, and its websocket (hot reload), to the server of the app its path
+// names.
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 
@@ -28,25 +32,34 @@ const { values } = parseArgs({
 const base = `/${values.base.replace(/^\/+|\/+$/g, "")}`.replace(/^\/$/, "");
 const port = Number(values.port);
 
-// the default base first: the longest prefixes (the others') are tried first
+// React's default base first: it is the fallback; the longest prefix wins
 const servers = [
-    ...BASES.filter((entry) => entry.default),
-    ...BASES.filter((entry) => !entry.default),
-].map((entry, index) => {
-    const dir = baseOutputDir(entry);
-    return {
-        name: entry.name,
-        prefix: `${base}/embed/react/${dir ? `${dir}/` : ""}`,
-        port: port + 1 + index,
-    };
-});
+    ...[
+        ...BASES.filter((entry) => entry.default),
+        ...BASES.filter((entry) => !entry.default),
+    ].map((entry) => {
+        const dir = baseOutputDir(entry);
+        return {
+            name: `react${dir ? `/${entry.name}` : ""}`,
+            app: "examples-react",
+            env: { FRAGIOLA_BASE: entry.name },
+            prefix: `${base}/embed/react/${dir ? `${dir}/` : ""}`,
+        };
+    }),
+    ...OTHER_FRAMEWORKS.map((framework) => ({
+        name: framework.name,
+        app: `examples-${framework.name}`,
+        env: {} as Record<string, string>,
+        prefix: `${base}/embed/${framework.name}/`,
+    })),
+].map((server, index) => ({ ...server, port: port + 1 + index }));
 
 const children: ChildProcess[] = servers.map((server) =>
     spawn(
         "pnpm",
         [
             "--filter",
-            "examples-react",
+            server.app,
             "exec",
             "vite",
             "--port",
@@ -58,14 +71,14 @@ const children: ChildProcess[] = servers.map((server) =>
             stdio: "inherit",
             env: {
                 ...process.env,
-                FRAGIOLA_BASE: server.name,
+                ...server.env,
                 EMBED_BASE: server.prefix,
             },
         },
     ),
 );
 
-/** The server of the base a path names: the longest matching prefix. */
+/** The server of the app a path names: the longest matching prefix. */
 function serverFor(url = "/") {
     return (
         [...servers]

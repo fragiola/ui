@@ -11,9 +11,34 @@ description: "The typography primitive other components wear through `render`, s
 
 A component part that needs a heading does not declare one — it wears `Text.Heading` through `render`, keeping the behaviour library's a11y wiring (the ids for `aria-labelledby` / `aria-describedby`) while taking Text's typography:
 
+<Framework name="react">
+
 ```tsx
 <DialogPrimitive.Title render={<Text.Heading as="h2" />} {...props} />
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<DialogPrimitive.Title>
+    <template #render="{ props: part, children }">
+        <Text.Heading v-bind="part" as="h2"><component :is="children" /></Text.Heading>
+    </template>
+</DialogPrimitive.Title>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<!-- the primitive's directive and Text's on one element: the level is the element -->
+<h2 dialogTitle fuiTextHeading>…</h2>
+```
+
+</Framework>
 
 `Dialog.Title`, `Field.Label` and `Menu.Label` all resolve to a `Text` member this way. If any of them grows its own typography class, the composition rule has been broken. Seventeen title classes is exactly the duplication this project exists to remove.
 

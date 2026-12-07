@@ -38,6 +38,8 @@ control (`field.control`, monospace). The **Trigger** is a ghost square
 For a button with text, give the Trigger `className="aspect-auto px-3"` and a function of the
 state as its children: the Indicator, then the text that follows the status.
 
+<Framework name="react">
+
 ```tsx
 <Clipboard.Trigger className="aspect-auto px-3">
   {({ copied }) => (
@@ -49,16 +51,46 @@ state as its children: the Indicator, then the text that follows the status.
 </Clipboard.Trigger>
 ```
 
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<Clipboard.Trigger class="aspect-auto px-3">
+  <template #default="{ state }">
+    <Clipboard.Indicator />
+    {{ state.copied ? "Copied" : "Copy link" }}
+  </template>
+</Clipboard.Trigger>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<button fuiClipboardTrigger #trigger="fuiClipboardTrigger" class="aspect-auto px-3">
+  <span fuiClipboardIndicator></span>
+  {{ trigger.state().copied ? "Copied" : "Copy link" }}
+</button>
+```
+
+</Framework>
+
 The button is named by its visible text in both states, "Copy link" and then "Copied", so give
 it no `aria-label` (WCAG 2.5.3, Label in Name). The Indicator stays hidden from assistive
 technology, and the Root's `announcement` still speaks the copy. An icon-only Trigger is the one
 you name with `aria-label`, as `Template.Simple` does ("Copy").
+
+<Framework name="react">
 
 ## Bases
 
 **Primitives-backed.** Base UI has no clipboard, so this is one shared file
 (`ui/clipboard.tsx`) that wraps Fragiola Primitives' `Clipboard` on **both** bases, and the item
 depends on `@fragiola/primitives-react@0.3.0` on both. It is no form control.
+
+</Framework>
 
 ## Parts
 

@@ -1,20 +1,27 @@
 ---
 title: "Registry"
-description: "Fragiola UI's registry, in shadcn's format: a static directory of JSON that the shadcn CLI reads, with no server and no compute."
+description: "Fragiola UI's registry, in shadcn's format: a static directory of JSON per framework that the CLIs read, with no server and no compute."
 ---
 
-Fragiola publishes a registry in shadcn's format, consumed by their CLI. The
-registry is a static directory of JSON on a CDN: no server, no compute,
-edge-cacheable.
+Fragiola publishes a registry in shadcn's format, one per framework, under the
+same item names: React's at `https://fragiola.com/r/` (read by the shadcn CLI),
+Vue's at `https://fragiola.com/r/vue/` (shadcn-vue) and Angular's at
+`https://fragiola.com/r/angular/` (`fragiola add`). The registry is a static
+directory of JSON on a CDN: no server, no compute, edge-cacheable.
 
 ## Two formats
 
 | | lives at | has `content`? | read by |
 |---|---|---|---|
-| source | `registry.json` | no — only `path` | the build |
-| served | `https://fragiola.com/r/<name>.json` (Fragiola Primitives), `https://fragiola.com/r/base/<name>.json` (Base UI) | yes, inlined | the CLI |
+| source | `registry.json` (React), `registry/frameworks/<framework>/registry.json` (Vue, Angular) | no — only `path` | the build |
+| served | `https://fragiola.com/r/<name>.json` (React on Fragiola Primitives), `https://fragiola.com/r/base/<name>.json` (React on Base UI), `https://fragiola.com/r/vue/<name>.json`, `https://fragiola.com/r/angular/<name>.json` | yes, inlined | the CLI |
 
-`registry.json` is one list for both [bases](/docs/getting-started/installation#bases).
+Vue's and Angular's manifests list the same items under React's names and
+`registryDependencies`, each file read from the framework's own copy
+(`registry/frameworks/<framework>/…`), else the shared one (the families, the
+styles and palettes, `cn`).
+
+In React, `registry.json` is one list for both [bases](/docs/getting-started/installation#bases).
 A file that imports a primitive library is written once per base
 (`registry/bases/<base>/…`), and the build writes every item once per base,
 reading the base's copy of each file and adding the base's primitive package

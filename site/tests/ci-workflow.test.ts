@@ -72,9 +72,28 @@ describe("the CI workflow", () => {
         ).toBe(true);
     });
 
-    it("installs the Vue registry with shadcn-vue in its own smoke job", () => {
-        expect(runs(workflow().jobs["registry-smoke-vue"] ?? {})).toContain(
-            "pnpm registry:smoke --framework vue",
+    // Vue's registry with shadcn-vue, Angular's with `fragiola add` (Epic
+    // #283): one smoke job per other framework.
+    it("installs every other framework's registry in its own smoke job", () => {
+        const job = workflow().jobs["registry-smoke-frameworks"];
+        const listed = job?.strategy?.matrix?.framework;
+        expect([...(listed ?? [])].sort()).toEqual(
+            OTHER_FRAMEWORKS.map((framework) => framework.name).sort(),
+        );
+        expect(runs(job ?? {})).toContain(
+            "pnpm registry:smoke --framework $" + "{{ matrix.framework }}",
+        );
+    });
+
+    // The Angular smoke runs the released CLI, pinned like the Playwright
+    // image: an exact version, never a range or `latest`.
+    it("pins the fragiola CLI the Angular smoke installs with", () => {
+        const version = JSON.parse(read("packages/registry/package.json"))
+            .devDependencies.fragiola;
+        expect(version).toMatch(/^\d+\.\d+\.\d+$/);
+        expect(read("pnpm-workspace.yaml")).toContain(`fragiola@${version}`);
+        expect(read("packages/registry/smoke/angular.ts")).toContain(
+            '"node_modules", ".bin", "fragiola"',
         );
     });
 

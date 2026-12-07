@@ -17,9 +17,13 @@ The focus stays on the trigger (the APG select-only combobox). Up and Down move 
 
 Select's recombination, field + popup + menu: the trigger is a field row (`field.row`) with the chevron, the popup `popup.content` with its levels side by side (a `line` rule between them, on the inline axis), and an item `menu.selectableItem`. The chosen path and an open parent are lit like a submenu's trigger; a parent shows a chevron at the inline end (mirrored in RTL), a chosen leaf the check.
 
+<Framework name="react">
+
 ## Bases
 
 Primitives-backed: Base UI has no cascader, so this one shared file wraps Fragiola Primitives' on every base. On Base UI, name the trigger with `aria-labelledby` (Base UI's `Field` does not reach it).
+
+</Framework>
 
 ## Parts
 

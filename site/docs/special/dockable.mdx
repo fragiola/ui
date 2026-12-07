@@ -21,6 +21,8 @@ It is the first of the special components: a styled layer and one template over 
 
 The model is the package's, imported from it: a JSON layout, created once and passed to the layout. Each tab names a component and carries its data, typed by a registry you declare:
 
+<Framework name="react">
+
 ```tsx
 import { createModel, type LayoutJson } from "@fragiola/dockable-react";
 
@@ -40,17 +42,79 @@ const json: LayoutJson<Types> = {
 const [model] = useState(() => createModel<Types>(json));
 ```
 
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+import { createModel, type LayoutJson } from "@fragiola/dockable-vue";
+
+type Types = { tabs: { note: { text: string } } };
+
+const json: LayoutJson<Types> = { version: 1, root: { type: "row", children: [/* … */] } };
+
+// Created once, outside Vue's reactivity (never in a ref or reactive).
+const model = createModel<Types>(json);
+</script>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```ts
+import { createModel, type LayoutJson } from "@fragiola/dockable-angular";
+
+type Types = { tabs: { note: { text: string } } };
+
+const json: LayoutJson<Types> = { version: 1, root: { type: "row", children: [/* … */] } };
+
+@Component({ /* … */ })
+export class Notes {
+    protected readonly model = createModel<Types>(json);
+}
+```
+
+</Framework>
+
 Every change is a named command (`model.run("tab.close", { tabId })`), and every rule — a tab that may not close, a middleware veto — is the model's. Saving and restoring, commands, middleware and the full JSON format are in [Dockable's documentation](https://fragiola.com/dockable).
 
 ## Template.Simple
 
 `Dockable.Template.Simple` renders the whole layout from the model and a tab's content:
 
+<Framework name="react">
+
 ```tsx
 <Dockable.Template.Simple model={model} className="h-full">
     {(tab) => <p>{tab.data.text}</p>}
 </Dockable.Template.Simple>
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<Dockable.Template.Simple :model="model" class="h-full" v-slot="{ tab }">
+    <p>{{ tab.data.text }}</p>
+</Dockable.Template.Simple>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<div fuiDockableTemplateSimple [model]="model" class="h-full">
+    <ng-template let-tab>
+        <p>{{ tab.data.text }}</p>
+    </ng-template>
+</div>
+```
+
+</Framework>
 
 It assembles the rows and tabsets, the splitters, every tab's panel, the drop indicator, the borders the model declares and the popout windows. Each tabset's header has its tabs, with a close button on every tab that may close, the overflow menu, a popout button and maximize; each border's strip has its tabs, the overflow menu and a popout button for its open tab. Each button renders only while the model allows its command, so a pinned tab, a tab with `closable: false` or a vetoed command shows no button instead of one that does nothing.
 
@@ -81,9 +145,29 @@ The package's primitives emit their state as `data-*` attributes (`data-selected
 
 The whole layout paints from one palette, the root's: `palette-surface` by default. A palette class on the root re-tints every part. Tabsets stand apart from the floor by their line, not by a second palette (they are structure: square at every `data-radius` level, with flat tabs, so a rounder theme never turns the layout into pills), so a surface-ring palette on the root also colours the marker under the active tabset's selected tab, the focus rings, the splitters' highlight and the drop outline:
 
+<Framework name="react">
+
 ```tsx
 <Dockable.Template.Simple model={model} className="h-full palette-surface-blue">
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<Dockable.Template.Simple :model="model" class="h-full palette-surface-blue">
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<div fuiDockableTemplateSimple [model]="model" class="h-full palette-surface-blue">
+```
+
+</Framework>
 
 Use a surface-tier palette (`surface`, `raised`, `surface-*`): resting tabs are secondary text, readable on neutral surfaces only, the same limit the menu family has.
 
@@ -99,9 +183,31 @@ The layout is logical. Under `dir="rtl"` rows run from the right, the start bord
 
 The popout button moves the selected tab into a native browser window, and in the window the same button docks it back. The content keeps its state: it is moved, not re-rendered. The window loads `public/popout.html`, which the item installs at your project's root and the root requests at `/popout.html`. Under a base path, pass your own:
 
+<Framework name="react">
+
 ```tsx
 <Dockable.Template.Simple model={model} popoutURL={`${import.meta.env.BASE_URL}popout.html`}>
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<!-- popoutURL = `${import.meta.env.BASE_URL}popout.html`, from <script setup> -->
+<Dockable.Template.Simple :model="model" :popoutURL="popoutURL">
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```html
+<!-- popoutURL = `${import.meta.env.BASE_URL}popout.html`, a field of the component -->
+<div fuiDockableTemplateSimple [model]="model" [popoutURL]="popoutURL">
+```
+
+</Framework>
 
 A border's strip has the same button: it pops the border's open tab out, and renders nothing while the border is closed. Docked back, the tab joins the main layout's tabsets. Allow it per tab (`poppable: true`) or for every tab (`defaults: { tab: { poppable: true } }`). Template.Simple turns on `popoutMirrorRoot`, which copies the `<html>` and `<body>` attributes into each window and keeps them in sync: the theme (`data-theme`) follows into open windows. A window's floor repeats the root's palette class.
 
@@ -116,6 +222,8 @@ Tabs follow the APG tabs pattern with manual activation: the arrow keys move bet
 ## Renaming a tab
 
 Dockable leaves the rename UI to the app: F2 on a tab calls the tab's `onRenameRequest` when the model allows renaming it (tabset tabs with `renamable` not `false`). `Dockable.TabRename` is the editor, the registry's `Input` in a `Field` frame. Render it in the tab in place of its label while the tab renames:
+
+<Framework name="react">
 
 ```tsx
 function FileTab({ tab }: { tab: TabOf<Types> }) {
@@ -135,6 +243,60 @@ function FileTab({ tab }: { tab: TabOf<Types> }) {
     );
 }
 ```
+
+</Framework>
+
+<Framework name="vue">
+
+```vue
+<script setup lang="ts">
+import { type TabOf, useDockable } from "@fragiola/dockable-vue";
+import { ref } from "vue";
+
+const props = defineProps<{ tab: TabOf<Types> }>();
+const { model } = useDockable<Types>();
+const renaming = ref(false);
+const rename = () => {
+    if (model.can("tab.rename", { tabId: props.tab.id, label: props.tab.label })) renaming.value = true;
+};
+</script>
+
+<template>
+    <Dockable.Tab :node="tab" @rename-request="rename" @dblclick="rename">
+        <Dockable.TabRename v-if="renaming" :node="tab" @done="renaming = false" />
+        <Dockable.TabLabel v-else>{{ tab.label }}</Dockable.TabLabel>
+    </Dockable.Tab>
+</template>
+```
+
+</Framework>
+
+<Framework name="angular">
+
+```ts
+@Component({
+    imports: [DOCKABLE],
+    template: `
+        <!-- inside a fuiDockableTabList's <ng-template let-tab> -->
+        <div [fuiDockableTab]="tab" (renameRequest)="rename(tab)" (dblclick)="rename(tab)">
+            @if (renaming() === tab.id) {
+                <div fuiDockableTabRename [node]="tab" (done)="renaming.set(undefined)"></div>
+            } @else {
+                <span fuiDockableTabLabel>{{ tab.label }}</span>
+            }
+        </div>
+    `,
+})
+export class Workbench {
+    readonly model = input.required<Model<Types>>();
+    protected readonly renaming = signal<string | undefined>(undefined);
+    protected rename(tab: TabOf<Types>): void {
+        if (this.model().can("tab.rename", { tabId: tab.id, label: tab.label })) this.renaming.set(tab.id);
+    }
+}
+```
+
+</Framework>
 
 It opens with the label, focused and selected. Enter runs `tab.rename` and Escape cancels, both giving focus back to the tab; leaving the field keeps the name. An empty name, or one the model refuses, marks the field invalid and keeps it open. Keys and presses inside it are its own: they neither move between tabs nor drag the tab.
 

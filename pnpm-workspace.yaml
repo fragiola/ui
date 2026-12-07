@@ -89,6 +89,9 @@ minimumReleaseAgeExclude:
   - '@fragiola/query-builder-angular@0.1.1'
   - '@fragiola/splitter-angular@0.2.1'
   - '@fragiola/tree-angular@0.1.2'
+  # The CLI whose `add` installs Angular's items, pinned for the Angular
+  # smoke (Epic #283)
+  - 'fragiola@0.3.0'
 verifyDepsBeforeRun: false
 # @analogjs/vite-plugin-angular imports `typescript` without declaring it: as a
 # peer, it gets the TypeScript of the app that installs it (examples/angular's

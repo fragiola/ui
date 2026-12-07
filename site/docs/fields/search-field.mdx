@@ -19,6 +19,8 @@ bare control (`field.control`, without the browser's own clear button), and **Cl
 small ghost [Clickable](/docs/atoms/clickable) at the inline end, hidden while the field is
 empty. Name the input and the clear button (`aria-label`).
 
+<Framework name="react">
+
 ## Bases
 
 **Primitives-backed.** Base UI has no search field, so this is one shared file
@@ -28,6 +30,8 @@ item depends on `@fragiola/primitives-react@0.3.0` on both.
 On Base UI, the registry's `Field` is Base UI's and does not reach a Fragiola Primitives control:
 name the input with `aria-label`, or give the Root an `id` and a label `htmlFor`. On Fragiola
 Primitives the input is also a `Field` control.
+
+</Framework>
 
 ## Parts
 

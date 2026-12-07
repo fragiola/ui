@@ -28,6 +28,8 @@ height and the focus ring. The field family gains three members for every date a
   placeholder and a literal (`/`, `:`) are secondary text, as every placeholder.
 - `separator` — the dash between a range's ends, secondary.
 
+<Framework name="react">
+
 ## Bases
 
 **Primitives-backed.** Base UI has no date field, so this is one shared file (`ui/date-field.tsx`) that wraps
@@ -44,6 +46,8 @@ the Field's description, `disabled` and validation reach it.
 **Invalid.** The field's own invalid state (`data-invalid` on its parts) turns its segments
 `palette-danger` by inheritance; the row's stroke follows when the `Field` itself is invalid —
 pass `invalid` to `Field.Root`, which works on both bases.
+
+</Framework>
 
 ## Parts
 

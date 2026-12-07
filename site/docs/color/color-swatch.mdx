@@ -21,11 +21,15 @@ never a palette role) over the checkerboard, a 32px tile with `rounded-md` and a
 its edge, so a white swatch stands apart from a white floor. Resize it with a class
 (`size-5`, `size-full`). The checkerboard is drawn in the palette's `line` and `base`.
 
+<Framework name="react">
+
 ## Bases
 
 **Primitives-backed.** Base UI has no color swatch, so this is one shared file
 (`ui/color-swatch.tsx`) that wraps Fragiola Primitives' `ColorSwatch` on **both** bases, and the
 item depends on `@fragiola/primitives-react@0.3.0` on both. It behaves the same on both.
+
+</Framework>
 
 ## Parts
 

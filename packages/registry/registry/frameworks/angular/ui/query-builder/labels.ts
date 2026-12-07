@@ -80,7 +80,6 @@ export function flatOptions(
 
 /** An option's label (its `label`), else its value. */
 export function optionLabel(option: FieldOption): string {
-    return typeof option.label === "string"
-        ? option.label
-        : String(option.value);
+    const { label } = option;
+    return typeof label === "string" ? label : String(option.value);
 }
