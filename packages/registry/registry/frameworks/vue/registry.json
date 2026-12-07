@@ -7779,6 +7779,130 @@
                     "target": "components/blocks/settings-02/data.ts"
                 }
             ]
+        },
+        {
+            "name": "onboarding-01",
+            "type": "registry:block",
+            "title": "Onboarding 01",
+            "description": "A workspace setup wizard on Steps: the details (a name, the URL it suggests, the team's size), the team to invite (a Tags Input of addresses and their role), the plan, then a done view. A step moves on only when it is valid; Back keeps every value. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/radio",
+                "@fragiola/select",
+                "@fragiola/spinner",
+                "@fragiola/steps",
+                "@fragiola/tags-input",
+                "@fragiola/text"
+            ],
+            "dependencies": [
+                "@lucide/vue"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/onboarding-01/onboarding-01.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/onboarding-01/onboarding-01.vue"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/components/details-step.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/onboarding-01/components/details-step.vue"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/components/done-view.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/onboarding-01/components/done-view.vue"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/components/invite-step.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/onboarding-01/components/invite-step.vue"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/components/plan-step.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/onboarding-01/components/plan-step.vue"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/components/step-heading.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/onboarding-01/components/step-heading.vue"
+                },
+                {
+                    "path": "registry/blocks/onboarding-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/onboarding-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "scheduling-01",
+            "type": "registry:block",
+            "title": "Scheduling 01",
+            "description": "Booking a meeting: a calendar of the next 60 days (weekends closed), the chosen date's time slots in the guest's time zone (a searchable Combobox of cities), a validated details form and a confirmation that sums it up. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/calendar",
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/combobox",
+                "@fragiola/featured-icon",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/listbox",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/spinner",
+                "@fragiola/text"
+            ],
+            "dependencies": [
+                "@lucide/vue"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/scheduling-01/scheduling-01.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/scheduling-01/scheduling-01.vue"
+                },
+                {
+                    "path": "registry/blocks/scheduling-01/components/confirmation.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/scheduling-01/components/confirmation.vue"
+                },
+                {
+                    "path": "registry/blocks/scheduling-01/components/details-form.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/scheduling-01/components/details-form.vue"
+                },
+                {
+                    "path": "registry/blocks/scheduling-01/components/meeting-summary.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/scheduling-01/components/meeting-summary.vue"
+                },
+                {
+                    "path": "registry/blocks/scheduling-01/components/slot-picker.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/scheduling-01/components/slot-picker.vue"
+                },
+                {
+                    "path": "registry/blocks/scheduling-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/scheduling-01/data.ts"
+                }
+            ]
         }
     ]
 }
