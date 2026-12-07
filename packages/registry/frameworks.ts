@@ -190,6 +190,51 @@ const SPREAD_NAMESPACE =
 const PARTS_FACTORY =
     "No function can return Angular directives (ahead-of-time compilation, a decorated class at a module's top level), so React's object of helpers around its parts factory becomes abstract part classes (each part's look and its `data-slot` from the namespace's `slot`) that each namespace's directives extend over their primitive, the templates of the parts that render markup (from the namespace's selector prefix), the primitives and inputs each part forwards, and the helpers as plain functions.";
 
+/** The members of a day calendar's namespace (Calendar, RangeCalendar, MultipleCalendar). */
+const DAY_CALENDAR_MEMBERS = [
+    "Root",
+    "Months",
+    "Month",
+    "Header",
+    "Heading",
+    "PrevButton",
+    "NextButton",
+    "Grid",
+    "GridHeader",
+    "HeaderCell",
+    "GridBody",
+    "Row",
+    "Cell",
+    "TemplateSimple",
+];
+
+/**
+ * An Angular item whose one React export is a namespace the guard reads as
+ * a plain value (SPREAD_NAMESPACE): React's name left out, the array and
+ * its classes (`Namespace` + member) added.
+ */
+function spreadNamespace(
+    item: string,
+    namespace: string,
+    members: string[],
+    reason = SPREAD_NAMESPACE,
+): FrameworkIdiom {
+    const array = namespace
+        .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
+        .replace(/([A-Z])([A-Z][a-z])/g, "$1_$2")
+        .toUpperCase();
+    return {
+        framework: "angular",
+        item,
+        omits: [namespace],
+        adds: angularNamespace(
+            array,
+            members.map((member) => `${namespace}${member}`),
+        ),
+        reason,
+    };
+}
+
 export const IDIOMS: FrameworkIdiom[] = [
     {
         framework: "vue",
@@ -287,22 +332,10 @@ export const IDIOMS: FrameworkIdiom[] = [
             ]),
         ],
         adds: [
-            ...angularNamespace("CALENDAR", [
-                "CalendarRoot",
-                "CalendarMonths",
-                "CalendarMonth",
-                "CalendarHeader",
-                "CalendarHeading",
-                "CalendarPrevButton",
-                "CalendarNextButton",
-                "CalendarGrid",
-                "CalendarGridHeader",
-                "CalendarHeaderCell",
-                "CalendarGridBody",
-                "CalendarRow",
-                "CalendarCell",
-                "CalendarTemplateSimple",
-            ]),
+            ...angularNamespace(
+                "CALENDAR",
+                DAY_CALENDAR_MEMBERS.map((member) => `Calendar${member}`),
+            ),
             "CALENDAR_INPUTS",
             "DAY_CALENDAR_PRIMITIVES",
             "CalendarStyledPart",
@@ -334,4 +367,10 @@ export const IDIOMS: FrameworkIdiom[] = [
         ],
         reason: `${SPREAD_NAMESPACE} ${PARTS_FACTORY} The cell's markup (React's renderCell) is calendarCellMarks plus the cell template; the page icons are the page buttons' default content; Months, Month and Header are the namespace's own directives.`,
     },
+    spreadNamespace("range-calendar", "RangeCalendar", DAY_CALENDAR_MEMBERS),
+    spreadNamespace(
+        "multiple-calendar",
+        "MultipleCalendar",
+        DAY_CALENDAR_MEMBERS,
+    ),
 ];

@@ -101,8 +101,6 @@ export const PENDING: Record<string, readonly string[]> = {
         "drop-zone",
         "file-upload",
         "clipboard",
-        "range-calendar",
-        "multiple-calendar",
         "month-calendar",
         "year-calendar",
         "month-range-calendar",
