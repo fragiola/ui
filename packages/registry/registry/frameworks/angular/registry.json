@@ -2547,6 +2547,68 @@
                     "target": "components/blocks/settings-01/data.ts"
                 }
             ]
+        },
+        {
+            "name": "settings-02",
+            "type": "registry:block",
+            "title": "Settings 02",
+            "description": "Billing: the plans as radio cards (a switch confirmed by a toast), the usage against the plan as meters, the card on file with an edit dialog (a validated form) and a year of invoices in a paginated table, each downloadable. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/dialog",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/meter",
+                "@fragiola/pagination",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-surface",
+                "@fragiola/radio",
+                "@fragiola/spinner",
+                "@fragiola/table",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/tooltip"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/blocks/settings-02/settings-02.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-02/settings-02.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-02/components/invoices-table.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-02/components/invoices-table.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-02/components/payment-method.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-02/components/payment-method.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-02/components/plan-picker.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-02/components/plan-picker.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-02/components/usage-card.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/settings-02/components/usage-card.ts"
+                },
+                {
+                    "path": "registry/blocks/settings-02/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/settings-02/data.ts"
+                }
+            ]
         }
     ]
 }
