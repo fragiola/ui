@@ -258,6 +258,39 @@
             ]
         },
         {
+            "name": "get-token",
+            "type": "registry:lib",
+            "title": "getToken helper",
+            "description": "Reads a CSS custom property from the document, with px/rem formatting and a fallback.",
+            "registryDependencies": [],
+            "files": [
+                {
+                    "path": "registry/lib/get-token/index.ts",
+                    "type": "registry:lib",
+                    "target": "lib/get-token/index.ts"
+                }
+            ]
+        },
+        {
+            "name": "colour",
+            "type": "registry:lib",
+            "title": "colour helpers",
+            "description": "generatePalette: a complete Fragiola palette pair (palette-<name> and palette-surface-<name>, both themes, six roles) from one hue, contrast-checked with the registry guard's own OKLCH → WCAG maths; serializePalette writes it in the palette files' shape. No colour library.",
+            "registryDependencies": [],
+            "files": [
+                {
+                    "path": "registry/lib/colour/contrast.ts",
+                    "type": "registry:lib",
+                    "target": "lib/colour/contrast.ts"
+                },
+                {
+                    "path": "registry/lib/colour/palette.ts",
+                    "type": "registry:lib",
+                    "target": "lib/colour/palette.ts"
+                }
+            ]
+        },
+        {
             "name": "text",
             "type": "registry:ui",
             "title": "Text atom",
@@ -553,6 +586,26 @@
             ]
         },
         {
+            "name": "meter",
+            "type": "registry:ui",
+            "title": "Meter",
+            "description": "A value within a known range — a quota, a storage, a score — with the meter role, its bounds and its text formatted for the locale. The track family like Progress: the rail is line, the fill ring, from the inline start (inverted under RTL). A field label and a secondary value. Tone is a palette class, not a prop.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/track",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/meter.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/meter.ts"
+                }
+            ]
+        },
+        {
             "name": "button-group",
             "type": "registry:ui",
             "title": "Button Group",
@@ -563,6 +616,24 @@
                     "path": "registry/ui/button-group.ts",
                     "type": "registry:ui",
                     "target": "components/ui/button-group.ts"
+                }
+            ]
+        },
+        {
+            "name": "table",
+            "type": "registry:ui",
+            "title": "Table",
+            "description": "Semantic HTML with palette roles. No primitive, no family. border-palette-line for the grid, bg-palette-soft for the header and hover, text-palette-contrast for header text, text-palette-accent/85 for body text. The wrapper handles horizontal scroll on small screens.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/table.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/table.ts"
                 }
             ]
         },
@@ -601,6 +672,38 @@
             ]
         },
         {
+            "name": "alert",
+            "type": "registry:ui",
+            "title": "Alert",
+            "description": "A message that stays in the page: Root (no live role by default; role alert for one inserted after an action), Icon, Title, Description, Actions. No primitive, no family of its own: the box is the control box (foundation.box: a line stroke, transparent, its text in accent), so its colour is only the palette class it carries: palette-danger makes it a red stroke with red text, never a red block; a palette class on the Icon alone colours the mark, the toast's look. No colour variant. Markup only, the same file on every base.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/alert.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/alert.ts"
+                }
+            ]
+        },
+        {
+            "name": "featured-icon",
+            "type": "registry:ui",
+            "title": "Featured Icon",
+            "description": "An icon in a tinted shape: a circle in the palette's soft tint with the icon in its accent, the soft badge's roles. Its colour is only the palette class it carries or inherits; its size is a class. Decorative unless labelled (then role img). No primitive, no family, no variants. Markup only, the same file on every base.",
+            "registryDependencies": ["@fragiola/theme", "@fragiola/cn"],
+            "files": [
+                {
+                    "path": "registry/ui/featured-icon.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/featured-icon.ts"
+                }
+            ]
+        },
+        {
             "name": "spinner",
             "type": "registry:ui",
             "title": "Spinner",
@@ -626,6 +729,44 @@
                     "path": "registry/ui/kbd.ts",
                     "type": "registry:ui",
                     "target": "components/ui/kbd.ts"
+                }
+            ]
+        },
+        {
+            "name": "aspect-ratio",
+            "type": "registry:ui",
+            "title": "Aspect Ratio",
+            "description": "Keeps its content at a width-to-height ratio (ratio, 1 by default): an image, a video, a map. It clips its content, so a radius on it rounds the image inside. Primitives-backed: Base UI has no aspect ratio, so one shared file wraps Fragiola Primitives' on every base. No family.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/aspect-ratio.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/aspect-ratio.ts"
+                }
+            ]
+        },
+        {
+            "name": "empty",
+            "type": "registry:ui",
+            "title": "Empty",
+            "description": "What a list, a table or a search shows when it has nothing to show: Root (a centred column, no box of its own), Header, Icon (a Featured Icon), Title (Text.Heading), Description (secondary text) and Actions. No primitive, no family of its own. Markup only, the same file on every base.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/text",
+                "@fragiola/featured-icon"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/empty.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/empty.ts"
                 }
             ]
         },
