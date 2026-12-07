@@ -2613,6 +2613,58 @@
                     "target": "components/blocks/authentication-05/data.ts"
                 }
             ]
+        },
+        {
+            "name": "application-shell-01",
+            "type": "registry:block",
+            "title": "Application Shell 01",
+            "description": "A sidebar that collapses to icons (its trigger, the rail or Ctrl/⌘+B), a header with the breadcrumb of the current page and the user menu at the foot of the column; a drawer in its place on a narrow page. Choosing a page updates the breadcrumb and moves the focus to its title. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/breadcrumb",
+                "@fragiola/cn",
+                "@fragiola/dropdown-menu",
+                "@fragiola/foundation",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/separator",
+                "@fragiola/sidebar",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/blocks/application-shell-01/application-shell-01.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-01/application-shell-01.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-01/components/app-shell.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-01/components/app-shell.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-01/components/app-sidebar.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-01/components/app-sidebar.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-01/components/page-placeholder.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-01/components/page-placeholder.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-01/components/user-menu.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-01/components/user-menu.ts"
+                },
+                {
+                    "path": "registry/blocks/application-shell-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/application-shell-01/data.ts"
+                }
+            ]
         }
     ]
 }

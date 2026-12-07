@@ -31,7 +31,6 @@ export const PENDING: Record<string, readonly string[]> = {
         "flow",
         "event-calendar",
         "gantt",
-        "application-shell-01",
         "application-shell-02",
         "application-shell-03",
         "application-shell-04",
