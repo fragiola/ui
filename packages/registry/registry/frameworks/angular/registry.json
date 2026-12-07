@@ -635,6 +635,49 @@
             ]
         },
         {
+            "name": "editable",
+            "type": "registry:ui",
+            "title": "Editable",
+            "description": "A text edited in place: a focus, a press or a double press on the preview (activationMode), or the edit button, shows the field with the text selected; Enter, leaving it or the save button commits (submitMode), Escape or the cancel button reverts, and the focus returns where the edit started. The Input is the form control. Primitives-backed: Base UI has no editable, so one shared file wraps Fragiola Primitives' on every base. The Area is the field's box (field.row), stroked only while editing, so the text does not move; the Preview takes the hover fill, the Input is the bare field control, the triggers are ghost square Clickables. Editable.Template.Simple is the area and its three buttons.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/clickable",
+                "@fragiola/foundation",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/editable.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/editable.ts"
+                }
+            ]
+        },
+        {
+            "name": "clipboard",
+            "type": "registry:ui",
+            "title": "Clipboard",
+            "description": "A button that copies a text and shows for a while that it did: every part carries data-copied, the Indicator turns its copy icon into a check, the trigger turns ring, and the app's announcement is written into a polite live region; a failed copy focuses the read-only Input with its text selected. Primitives-backed: Base UI has no clipboard, so one shared file wraps Fragiola Primitives' on every base. Control is the field's box around the Input and the Trigger, a ghost square Clickable. Clipboard.Template.Simple is the value with its copy button, announcing Copied to clipboard.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/clickable",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/clipboard.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/clipboard.ts"
+                }
+            ]
+        },
+        {
             "name": "button-group",
             "type": "registry:ui",
             "title": "Button Group",
@@ -645,6 +688,21 @@
                     "path": "registry/ui/button-group.ts",
                     "type": "registry:ui",
                     "target": "components/ui/button-group.ts"
+                }
+            ]
+        },
+        {
+            "name": "chip",
+            "type": "registry:lib",
+            "title": "chip family",
+            "description": "A value shown as a small tag: a Combobox's chosen items, a Tags Input's tags, a Tag Group's tags. Five members, zero variants: group (the wrapping row), item (a soft badge with the badge's type, the standalone focus ring, and the nested ring while a Tags Input edits it in place), tag (an item a Tag Group selects: checked when chosen, disabled), remove (what a chip's remove button adds to the ghost square Clickable: the inline end, the chip's text colour) and input (the in-place edit).",
+            "registryDependencies": ["@fragiola/theme", "@fragiola/foundation"],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/chip.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/chip.ts"
                 }
             ]
         },
