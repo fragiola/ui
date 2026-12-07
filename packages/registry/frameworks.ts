@@ -717,7 +717,61 @@ export const IDIOMS: FrameworkIdiom[] = [
         "SortIndicator",
     ]),
     // Epic #280 anchor: dnd (its angularSpecial entry goes right below this line).
+    angularSpecial("dnd", "Dnd", [
+        "DragHandle",
+        "DragOverlay",
+        "Draggable",
+        "Droppable",
+        "Item",
+        "List",
+        "SortableGroup",
+        "Sortable",
+        "Swappable",
+    ]),
     // Epic #280 anchor: query-builder (its angularSpecial entry goes right below this line).
+    angularSpecial(
+        "query-builder",
+        "QueryBuilder",
+        [
+            "Actions",
+            "AddGroup",
+            "AddRule",
+            "Clone",
+            "CombinatorControl",
+            "Combinator",
+            "DropIndicator",
+            "Empty",
+            "FieldSelect",
+            "Group",
+            "Handle",
+            "Header",
+            "Not",
+            "OperatorSelect",
+            "Remove",
+            "Root",
+            "Rule",
+            "Rules",
+            "ValueSourceSelect",
+            "Value",
+        ],
+        {
+            omits: [
+                "BooleanValue",
+                "ListValue",
+                "MultiselectValue",
+                "SelectValue",
+                "TextValue",
+            ],
+            adds: [
+                "QueryBuilderBooleanValue",
+                "QueryBuilderListValue",
+                "QueryBuilderMultiselectValue",
+                "QueryBuilderSelectValue",
+                "QueryBuilderTextValue",
+            ],
+            reason: "React's value pieces (values/*: BooleanValue, ListValue, MultiselectValue, SelectValue, TextValue) are components QueryBuilder.Value renders; in Angular's one flat selector scope `[fuiSelectValue]` is Select's own Value, so the five carry the namespace as the parts do (QueryBuilderSelectValue, `[fuiQueryBuilderSelectValue]`), outside the QUERY_BUILDER array as React's are outside its namespace.",
+        },
+    ),
     // Epic #280 anchor: pivot-table (its angularSpecial entry goes right below this line).
     // Epic #280 anchor: flow (its angularSpecial entry goes right below this line).
     // Epic #280 anchor: event-calendar (its angularSpecial entry goes right below this line).

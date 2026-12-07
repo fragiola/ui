@@ -20,8 +20,6 @@ export const PENDING: Record<string, readonly string[]> = {
         "year-picker",
         "year-range-picker",
         "color-picker-popover",
-        "dnd",
-        "query-builder",
         "pivot-table",
         "flow",
         "event-calendar",

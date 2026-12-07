@@ -2823,6 +2823,152 @@
                     "target": "components/ui/data-grid.ts"
                 }
             ]
+        },
+        {
+            "name": "dnd",
+            "type": "registry:ui",
+            "title": "DnD",
+            "description": "Headless drag and drop — drag sources, drop targets, sortable and swappable lists, a drag handle and an overlay; pointer, touch and the keyboard; RTL; no provider — from @fragiola/dnd-angular, styled by the drag family. A special component: the package's parts under the same names (Draggable, Droppable, Sortable, SortableGroup, Swappable, DragHandle, DragOverlay), each a directive imported from its own entry and wearing its drag member on the consumer's element, plus a List and an Item for a page that has none of its own. A held source lifts (a deep shadow, a slight scale) with the grabbing cursor; a sort's neighbours glide aside; a drop target shows the dashed ring outline over a ring fill, half strength while a drag it accepts runs, danger when it refuses; an empty list keeps a dashed drop area; the handle is a grip button; the overlay is a card on the overlay tier. No tokens of its own. DndTemplateSimple (React's Dnd.Template.Simple) renders a whole sortable list from items and a reorder event. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-raised",
+                "@fragiola/palette-danger",
+                "@fragiola/foundation"
+            ],
+            "dependencies": [
+                "@fragiola/dnd-angular@^0.1.3",
+                "@lucide/angular",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/drag.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/drag.ts"
+                },
+                {
+                    "path": "registry/ui/dnd/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dnd/parts.ts"
+                },
+                {
+                    "path": "registry/ui/dnd/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dnd/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/dnd/templates/simple.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dnd/templates/simple.ts"
+                },
+                {
+                    "path": "registry/ui/dnd.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dnd.ts"
+                }
+            ]
+        },
+        {
+            "name": "query-builder",
+            "type": "registry:ui",
+            "title": "Query Builder",
+            "description": "A headless, accessible query builder — nested groups of rules joined by AND/OR with NOT, one tab stop and the arrows between the nodes, drag and drop, validation as data, SQL, MongoDB, JsonLogic and CEL exports — from @fragiola/query-builder-angular, styled by the query family. A special component: the package's parts under the same names (Root, Group, Rules, Rule, Combinator, Not, Handle, Empty) and its drag and drop entry's DropIndicator, each wearing its query member, plus a group's Header and the Actions; then the controls the package leaves to the app, composed from the registry and wired by its injection functions: FieldSelect, OperatorSelect and ValueSourceSelect (Select), CombinatorControl (SegmentedControl), Value (Input, Tags Input, Select, Combobox or Switch, by the editor the rule calls for) and AddRule, AddGroup, Clone and Remove (Clickable). It reads as a form: a group is a bordered block whose children step in one tree level, a rule a row of controls, an invalid rule red strokes and red text by palette inheritance, the handle a grip button, a drop the ring line or outline. No tokens of its own. QueryBuilderTemplateSimple (React's QueryBuilder.Template.Simple) renders a whole builder from its fields. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/field",
+                "@fragiola/input",
+                "@fragiola/select",
+                "@fragiola/segmented-control",
+                "@fragiola/tags-input",
+                "@fragiola/combobox",
+                "@fragiola/switch"
+            ],
+            "dependencies": [
+                "@fragiola/query-builder-angular@^0.1.1",
+                "@lucide/angular",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/query.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/query.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/parts.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/labels.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/labels.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/controls/selects.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/controls/selects.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/controls/combinator-control.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/controls/combinator-control.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/controls/actions.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/controls/actions.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/text-value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/text-value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/list-value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/list-value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/select-value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/select-value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/multiselect-value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/multiselect-value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/boolean-value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/boolean-value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/templates/simple.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/templates/simple.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder.ts"
+                }
+            ]
         }
     ]
 }
