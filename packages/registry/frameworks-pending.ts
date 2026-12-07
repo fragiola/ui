@@ -12,24 +12,11 @@
 export const PENDING: Record<string, readonly string[]> = {
     vue: [],
     angular: [
-        // `@fragiola/primitives-angular` 0.3.1's DatePickerTrigger and
-        // ColorPickerPopoverTrigger replace the consumer's id with a generated
-        // one (React keeps it). Fixed by fragiola/primitives#157, not released
-        // yet: ported at d69d540 (Epic #274), restored with the pin's bump.
-        "date-picker",
-        "date-picker-input",
-        "date-range-picker",
-        "date-range-picker-input",
-        "month-picker",
-        "month-range-picker",
-        "year-picker",
-        "year-range-picker",
-        "color-picker-popover",
-        // Blocks that compose a date picker above (Epic #280): ported with it.
-        "dashboard-01", // date-range-picker, date-picker
-        "builder-02", // date-picker
-        "project-01", // date-picker, date-range-picker
-        "project-02", // date-picker
-        "scheduling-02", // date-range-picker, date-picker
+        // Blocks that compose a date picker (Epic #280), ported next.
+        "dashboard-01",
+        "builder-02",
+        "project-01",
+        "project-02",
+        "scheduling-02",
     ],
 };
