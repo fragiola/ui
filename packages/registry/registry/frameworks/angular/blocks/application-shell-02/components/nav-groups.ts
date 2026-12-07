@@ -1,8 +1,6 @@
 import {
-    ApplicationRef,
     Component,
     effect,
-    inject,
     input,
     output,
     signal,
@@ -91,7 +89,6 @@ let next = 0;
 export class NavGroups {
     readonly current = input.required<string>();
     readonly navigate = output<string>();
-    private readonly app = inject(ApplicationRef);
     private readonly sidebar = injectSidebar();
     private readonly id = next++;
     protected readonly groups = GROUPS;
@@ -133,9 +130,6 @@ export class NavGroups {
             if (!next.delete(id)) next.add(id);
             return next;
         });
-        // Rendered at once, as React renders a discrete event's update: the
-        // list is shown or hidden when the handler returns.
-        this.app.tick();
     }
 
     protected go(page: string): void {

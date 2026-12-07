@@ -1,10 +1,4 @@
-import {
-    ApplicationRef,
-    Component,
-    inject,
-    input,
-    signal,
-} from "@angular/core";
+import { Component, input, signal } from "@angular/core";
 import { LucideCircleCheck } from "@lucide/angular";
 import { CLICKABLE } from "#/atoms/clickable";
 import { Input } from "#/atoms/fields";
@@ -108,10 +102,6 @@ let next = 0;
 export class SignInForm {
     readonly labelledBy = input.required<string>();
 
-    // Rendered at once, as React renders a discrete event's update: the
-    // errors are on the page, and the focus can move, when the handler
-    // returns.
-    private readonly app = inject(ApplicationRef);
     private readonly toasts = injectToastManager<ToastData>();
     protected readonly emailId = `authentication-02-email-${next}`;
     protected readonly passwordId = `authentication-02-password-${next}`;
@@ -139,7 +129,6 @@ export class SignInForm {
         const values = this.values();
         const found = validateSignIn({ ...values, email: values.email.trim() });
         this.errors.set(found);
-        this.app.tick();
         if (found.email || found.password) {
             document
                 .getElementById(found.email ? this.emailId : this.passwordId)

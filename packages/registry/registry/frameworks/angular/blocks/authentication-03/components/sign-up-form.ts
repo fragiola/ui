@@ -1,11 +1,4 @@
-import {
-    ApplicationRef,
-    Component,
-    inject,
-    input,
-    output,
-    signal,
-} from "@angular/core";
+import { Component, input, output, signal } from "@angular/core";
 import { CLICKABLE } from "#/atoms/clickable";
 import { Input } from "#/atoms/fields";
 import { TEXT } from "#/atoms/text";
@@ -144,10 +137,6 @@ export class SignUpForm {
     readonly labelledBy = input.required<string>();
     readonly created = output<string>();
 
-    // Rendered at once, as React renders a discrete event's update: the
-    // errors are on the page, and the focus can move, when the handler
-    // returns.
-    private readonly app = inject(ApplicationRef);
     private readonly toasts = injectToastManager<ToastData>();
     private readonly id = next++;
     protected readonly ids: Record<keyof SignUpValues, string> = {
@@ -187,7 +176,6 @@ export class SignUpForm {
         const values = this.values();
         const found = validateSignUp(values);
         this.errors.set(found);
-        this.app.tick();
         const first = ORDER.find((key) => found[key]);
         if (first) {
             document.getElementById(this.ids[first])?.focus();

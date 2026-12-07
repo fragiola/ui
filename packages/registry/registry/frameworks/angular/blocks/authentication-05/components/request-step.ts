@@ -1,8 +1,6 @@
 import {
-    ApplicationRef,
     booleanAttribute,
     Component,
-    inject,
     input,
     output,
     signal,
@@ -64,10 +62,6 @@ let next = 0;
 export class RequestStep {
     readonly focus = input(false, { transform: booleanAttribute });
     readonly sent = output<string>();
-    // Rendered at once, as React renders a discrete event's update: the
-    // errors are on the page, and the focus can move, when the handler
-    // returns.
-    private readonly app = inject(ApplicationRef);
     private readonly id = next++;
     protected readonly titleId = `authentication-05-request-${this.id}`;
     protected readonly emailId = `authentication-05-email-${this.id}`;
@@ -87,7 +81,6 @@ export class RequestStep {
         const value = this.email().trim();
         const found = validateEmail(value);
         this.error.set(found);
-        this.app.tick();
         if (found) {
             document.getElementById(this.emailId)?.focus();
             return;
