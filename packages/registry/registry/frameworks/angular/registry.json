@@ -3824,6 +3824,116 @@
             ]
         },
         {
+            "name": "builder-01",
+            "type": "registry:block",
+            "title": "Builder 01",
+            "description": "A dashboard builder: a catalog of widgets to drag onto a Grid Layout canvas (or bring in from the keyboard), cards to move, resize and remove, an edit mode that shows the handles and a view mode that hides them, and a reset. One column on a phone. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/badge",
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/grid-layout",
+                "@fragiola/kbd",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-surface",
+                "@fragiola/text",
+                "@fragiola/toggle",
+                "@fragiola/tooltip"
+            ],
+            "dependencies": [
+                "@fragiola/grid-layout-angular@^0.1.0",
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/builder-01/builder-01.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-01/builder-01.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-01/components/announcer.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-01/components/announcer.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-01/components/widget-body.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-01/components/widget-body.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-01/components/widget-catalog.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-01/components/widget-catalog.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-01/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "builder-03",
+            "type": "registry:block",
+            "title": "Builder 03",
+            "description": "A workspace on Dockable: a Tree explorer that opens files as editor tabs, tabs to move, split and close, a properties panel that follows the active tab and a console border to toggle. Borders closed and over the editor on a phone. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/dockable",
+                "@fragiola/empty",
+                "@fragiola/foundation",
+                "@fragiola/palette-surface",
+                "@fragiola/text",
+                "@fragiola/toggle",
+                "@fragiola/tree"
+            ],
+            "dependencies": [
+                "@fragiola/dockable-angular@^0.4.1",
+                "@fragiola/tree-angular@^0.1.2",
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/builder-03/builder-03.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-03/builder-03.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/console-output.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-03/components/console-output.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/explorer.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-03/components/explorer.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/file-editor.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-03/components/file-editor.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/properties-panel.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-03/components/properties-panel.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/use-wide.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-03/components/use-wide.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-03/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-03/data.ts"
+                }
+            ]
+        },
+        {
             "name": "builder-04",
             "type": "registry:block",
             "title": "Builder 04",
@@ -4213,6 +4323,74 @@
                     "path": "registry/blocks/data-04/data.ts",
                     "type": "registry:lib",
                     "target": "components/blocks/data-04/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "communication-01",
+            "type": "registry:block",
+            "title": "Communication 01",
+            "description": "An inbox in three resizable Splitter panes: the mailboxes with their unread counts, the mailbox's messages with a search and the All and Unread tabs, and the open message with its replies and a reply composer that sends into the thread; narrower than 860px one pane at a time with a way back. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/avatar",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/empty",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/menu",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/search-field",
+                "@fragiola/separator",
+                "@fragiola/spinner",
+                "@fragiola/splitter",
+                "@fragiola/tabs",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": [
+                "@lucide/angular"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/communication-01/communication-01.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-01/communication-01.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/mailbox-nav.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-01/components/mailbox-nav.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/message-list.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-01/components/message-list.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/message-reader.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-01/components/message-reader.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/reply-composer.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/communication-01/components/reply-composer.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-01/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/communication-01/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/communication-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/communication-01/data.ts"
                 }
             ]
         },

@@ -2969,6 +2969,8 @@ const BLOCK_USES: Record<
             found.push("the remove button did not remove its card");
         const edit = frame.getByRole("button", { name: "Edit layout" });
         await edit.click();
+        // Angular (zoneless) renders a click's change in a macrotask.
+        await page.waitForTimeout(200);
         if (
             (await frame
                 .locator("[data-grid-layout-part=drag-handle]")
@@ -3952,6 +3954,8 @@ const BLOCK_USES: Record<
             const before = await rule.getAttribute("aria-valuenow");
             await rule.focus();
             await page.keyboard.press("ArrowRight");
+            // Angular (zoneless) renders a keypress's change in a macrotask.
+            await page.waitForTimeout(100);
             if ((await rule.getAttribute("aria-valuenow")) === before)
                 found.push(`“${name}” does not resize`);
         }
@@ -3973,6 +3977,7 @@ const BLOCK_USES: Record<
         if ((await settled(3)) !== 3)
             found.push("the Unread tab does not keep the unread messages");
         await messages.first().click();
+        await page.waitForTimeout(200);
         const subject = frame.getByRole("heading", {
             name: "Compiler review on Thursday",
         });
@@ -3982,6 +3987,7 @@ const BLOCK_USES: Record<
             found.push("an opened message stays unread");
         const send = frame.getByRole("button", { name: "Send" });
         await send.click();
+        await page.waitForTimeout(200);
         if ((await errorsShown(frame)) !== 1)
             found.push("an empty reply shows no error");
         await frame.getByLabel("Reply to Grace Hopper").fill("Thursday works.");
@@ -4004,15 +4010,19 @@ const BLOCK_USES: Record<
         const focused = () =>
             phone.evaluate(() => document.activeElement?.textContent ?? "");
         await phone.getByRole("button", { name: /Alan Turing/ }).click();
+        await page.waitForTimeout(200);
         if (!(await focused()).includes("Puzzle for the newsletter"))
             found.push("narrow, a message does not open its own view");
         await phone.getByRole("button", { name: "Inbox" }).click();
+        await page.waitForTimeout(200);
         if ((await focused()) !== "Inbox")
             found.push("narrow, the message does not lead back to the list");
         await phone.getByRole("button", { name: "Mailboxes" }).click();
+        await page.waitForTimeout(200);
         if ((await focused()) !== "Mailboxes")
             found.push("narrow, the mailboxes view does not take the focus");
         await phone.getByRole("button", { name: /^Starred/ }).click();
+        await page.waitForTimeout(200);
         if ((await focused()) !== "Starred")
             found.push("narrow, a mailbox does not lead back to its list");
         return found;

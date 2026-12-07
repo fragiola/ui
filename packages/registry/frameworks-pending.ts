@@ -21,12 +21,9 @@ export const PENDING: Record<string, readonly string[]> = {
         "year-range-picker",
         "color-picker-popover",
         "dashboard-01",
-        "builder-01",
         "builder-02",
-        "builder-03",
         "project-01",
         "project-02",
-        "communication-01",
         "scheduling-02",
     ],
 };
