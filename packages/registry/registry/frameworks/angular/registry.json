@@ -2345,6 +2345,52 @@
                     "target": "components/ui/sidebar.ts"
                 }
             ]
+        },
+        {
+            "name": "authentication-01",
+            "type": "registry:block",
+            "title": "Authentication 01",
+            "description": "A sign-in card: email, password with its visibility toggle and the forgot link, remember me, and single sign-on or a passkey as the other ways in. Validates on submit with a message under each field and ends in a toast. A block: a composition of registry items, installed to components/blocks/authentication-01/, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/card",
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/link",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/password-input",
+                "@fragiola/separator",
+                "@fragiola/spinner",
+                "@fragiola/toast"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/blocks/authentication-01/authentication-01.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-01/authentication-01.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-01/components/provider-buttons.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-01/components/provider-buttons.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-01/components/sign-in-form.ts",
+                    "type": "registry:component",
+                    "target": "components/blocks/authentication-01/components/sign-in-form.ts"
+                },
+                {
+                    "path": "registry/blocks/authentication-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/authentication-01/data.ts"
+                }
+            ]
         }
     ]
 }
