@@ -2883,6 +2883,9 @@ const BLOCK_USES: Record<
         if ((await frame.locator("[_echarts_instance_] svg").count()) < 1)
             found.push("the chart is not drawn");
         await frame.getByRole("button", { name: /Show all/ }).click();
+        // Angular (zoneless) renders a click's change in a macrotask, later
+        // still while a chart animates: let the frame catch up.
+        await page.waitForTimeout(200);
         if (
             (await frame
                 .getByRole("listitem")
@@ -2901,6 +2904,7 @@ const BLOCK_USES: Record<
         if (filled < 1) found.push("the sprint's progress bars are empty");
         const team = frame.getByRole("navigation", { name: "Team pages" });
         await team.getByRole("button", { name: "Page 2" }).click();
+        await page.waitForTimeout(200);
         const cell = (name: string) =>
             frame.getByRole("cell", { name, exact: true }).count();
         if (!(await cell("RP Radia Perlman")))
@@ -4000,6 +4004,8 @@ const BLOCK_USES: Record<
         if (!(await box.inputValue()).includes("\n"))
             found.push("Shift+Enter does not start a new line");
         await page.keyboard.press("Enter");
+        // Angular (zoneless) renders a change in a macrotask.
+        await page.waitForTimeout(200);
         const thread = frame.getByRole("list", { name: "Messages" });
         if (!(await thread.getByText("line two").isVisible()))
             found.push("Enter does not send the message");
@@ -4030,6 +4036,7 @@ const BLOCK_USES: Record<
             });
         };
         await attach();
+        await page.waitForTimeout(200);
         const remove = frame.getByRole("button", { name: "Remove Notes.txt" });
         if (!(await remove.isVisible()))
             found.push("an attached file shows no chip");
@@ -4037,6 +4044,7 @@ const BLOCK_USES: Record<
         if (await remove.count()) found.push("a chip is not removed");
         await attach();
         await frame.getByRole("button", { name: "Send" }).click();
+        await page.waitForTimeout(200);
         if (
             !(await thread
                 .getByRole("list", { name: "Attachments" })
@@ -4057,6 +4065,7 @@ const BLOCK_USES: Record<
         await phone
             .getByRole("button", { name: "Back to conversations" })
             .click();
+        await page.waitForTimeout(200);
         if ((await focused()) !== "Conversations")
             found.push("narrow, the thread does not lead back to the list");
         return found;
@@ -4099,6 +4108,9 @@ const BLOCK_USES: Record<
         await name.fill("");
         const save = frame.getByRole("button", { name: "Save profile" });
         await save.click();
+        // Angular (zoneless) renders a click's change in a macrotask: let
+        // the frame catch up before each read that follows one.
+        await page.waitForTimeout(200);
         if ((await errorsShown(frame)) !== 1)
             found.push("an empty name shows no error");
         await name.fill("Ada King");
@@ -4109,11 +4121,13 @@ const BLOCK_USES: Record<
         // Notifications: a switch toggles.
         const digest = frame.getByRole("switch", { name: "Weekly digest" });
         await digest.click();
+        await page.waitForTimeout(200);
         if ((await digest.getAttribute("aria-checked")) !== "true")
             found.push("a notification switch does not toggle");
         // Security: the password is checked, then changed.
         const update = frame.getByRole("button", { name: "Update password" });
         await update.click();
+        await page.waitForTimeout(200);
         if ((await errorsShown(frame)) !== 2)
             found.push("an empty password change shows no errors");
         const [current, next, confirm] = await frame
@@ -4123,6 +4137,7 @@ const BLOCK_USES: Record<
         await next?.fill("Lovelace1815");
         await confirm?.fill("Lovelace1816");
         await update.click();
+        await page.waitForTimeout(200);
         if (!(await frame.getByText("The passwords do not match.").isVisible()))
             found.push("a mismatched confirmation is not reported");
         await confirm?.fill("Lovelace1815");
@@ -4211,6 +4226,9 @@ const BLOCK_USES: Record<
         await dialog.waitFor({ state: "visible" });
         const save = dialog.getByRole("button", { name: "Save card" });
         await save.click();
+        // Angular (zoneless) renders a click's change in a macrotask: let
+        // the frame catch up before each read that follows one.
+        await page.waitForTimeout(200);
         if ((await errorsShown(frame)) !== 3)
             found.push("an empty card shows no error under its fields");
         await dialog.getByLabel("Card number").fill("4111 1111 1111 1111");
@@ -4233,10 +4251,12 @@ const BLOCK_USES: Record<
         const pages = frame.getByRole("navigation", { name: "Invoice pages" });
         const next = pages.getByRole("button", { name: "Go to next page" });
         await next.click();
+        await page.waitForTimeout(200);
         if (!(await frame.getByText("INV-1822").isVisible()))
             found.push("the invoices' next page is not shown");
         await next.click();
         await page.keyboard.press("Enter");
+        await page.waitForTimeout(200);
         if (
             (await pages
                 .getByRole("button", { name: "Page 3" })
@@ -4305,6 +4325,8 @@ const BLOCK_USES: Record<
         await page.waitForTimeout(200);
         const create = frame.getByRole("button", { name: "Create workspace" });
         await create.click();
+        // Angular (zoneless) renders a submit's errors in a macrotask.
+        await page.waitForTimeout(200);
         if (
             !(await frame.getByText("Choose a plan to start with.").isVisible())
         )
@@ -4361,6 +4383,8 @@ const BLOCK_USES: Record<
             found.push("Next does not open the details");
         const confirm = frame.getByRole("button", { name: "Confirm booking" });
         await confirm.click();
+        // Angular (zoneless) renders a submit's errors in a macrotask.
+        await page.waitForTimeout(200);
         if ((await errorsShown(frame)) !== 2)
             found.push("empty details show no error under each field");
         await frame.getByLabel("Name").fill("Ada Lovelace");
