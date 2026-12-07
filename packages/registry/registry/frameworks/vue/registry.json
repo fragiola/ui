@@ -9,7 +9,9 @@
             "title": "Fragiola theme",
             "description": "The global stylesheet: @theme inline with the six palette roles, the highlighted and field-focus custom variants, chart token axes, density, radius and --height-control. The chart categorical derivation block lives here (theme machinery, not a palette).",
             "registryDependencies": [],
-            "dependencies": ["tw-animate-css"],
+            "dependencies": [
+                "tw-animate-css"
+            ],
             "files": [
                 {
                     "path": "registry/styles/global.css",
@@ -23,7 +25,9 @@
             "type": "registry:file",
             "title": "Surface palette",
             "description": "The neutral floor palette. Both themes, all six roles.",
-            "registryDependencies": ["@fragiola/theme"],
+            "registryDependencies": [
+                "@fragiola/theme"
+            ],
             "files": [
                 {
                     "path": "registry/styles/palettes/surface.css",
@@ -37,7 +41,9 @@
             "type": "registry:file",
             "title": "Raised palette",
             "description": "Elevated surface (card, popover, dialog). Both themes, all six roles.",
-            "registryDependencies": ["@fragiola/theme"],
+            "registryDependencies": [
+                "@fragiola/theme"
+            ],
             "files": [
                 {
                     "path": "registry/styles/palettes/raised.css",
@@ -51,7 +57,9 @@
             "type": "registry:file",
             "title": "Neutral palette",
             "description": "The default action palette: a near-black solid in light, near-white in dark, no hue. Both themes, all six roles.",
-            "registryDependencies": ["@fragiola/theme"],
+            "registryDependencies": [
+                "@fragiola/theme"
+            ],
             "files": [
                 {
                     "path": "registry/styles/palettes/neutral.css",
@@ -65,7 +73,9 @@
             "type": "registry:file",
             "title": "Blue palette",
             "description": "Chromatic palette, hue ~250. The colour IS the element: CTA, badge, marked control. Both themes, all six roles.",
-            "registryDependencies": ["@fragiola/theme"],
+            "registryDependencies": [
+                "@fragiola/theme"
+            ],
             "files": [
                 {
                     "path": "registry/styles/palettes/blue.css",
@@ -79,7 +89,9 @@
             "type": "registry:file",
             "title": "Green palette",
             "description": "Chromatic palette, hue ~150. Both themes, all six roles.",
-            "registryDependencies": ["@fragiola/theme"],
+            "registryDependencies": [
+                "@fragiola/theme"
+            ],
             "files": [
                 {
                     "path": "registry/styles/palettes/green.css",
@@ -93,7 +105,9 @@
             "type": "registry:file",
             "title": "Orange palette",
             "description": "Chromatic palette, hue ~55. Distinct from danger (hue ~25). Both themes, all six roles.",
-            "registryDependencies": ["@fragiola/theme"],
+            "registryDependencies": [
+                "@fragiola/theme"
+            ],
             "files": [
                 {
                     "path": "registry/styles/palettes/orange.css",
@@ -107,7 +121,9 @@
             "type": "registry:file",
             "title": "Purple palette",
             "description": "Chromatic palette, hue ~300. Both themes, all six roles.",
-            "registryDependencies": ["@fragiola/theme"],
+            "registryDependencies": [
+                "@fragiola/theme"
+            ],
             "files": [
                 {
                     "path": "registry/styles/palettes/purple.css",
@@ -121,7 +137,9 @@
             "type": "registry:file",
             "title": "Rose palette",
             "description": "Chromatic palette, hue ~345. Distinct from danger (hue ~25) — reads as pink, not as an error state. Both themes, all six roles.",
-            "registryDependencies": ["@fragiola/theme"],
+            "registryDependencies": [
+                "@fragiola/theme"
+            ],
             "files": [
                 {
                     "path": "registry/styles/palettes/rose.css",
@@ -135,7 +153,9 @@
             "type": "registry:file",
             "title": "Surface-blue palette",
             "description": "Neutral surface with a blue focus ring (~250). Neutrals identical to surface; only --palette-ring is chromatic. Both themes, all six roles.",
-            "registryDependencies": ["@fragiola/theme"],
+            "registryDependencies": [
+                "@fragiola/theme"
+            ],
             "files": [
                 {
                     "path": "registry/styles/palettes/surface-blue.css",
@@ -149,7 +169,9 @@
             "type": "registry:file",
             "title": "Surface-purple palette",
             "description": "Neutral surface with a purple focus ring (~300). Neutrals identical to surface; only --palette-ring is chromatic. Both themes, all six roles.",
-            "registryDependencies": ["@fragiola/theme"],
+            "registryDependencies": [
+                "@fragiola/theme"
+            ],
             "files": [
                 {
                     "path": "registry/styles/palettes/surface-purple.css",
@@ -163,7 +185,9 @@
             "type": "registry:file",
             "title": "Surface-green palette",
             "description": "Neutral surface with a green focus ring (~150). Neutrals identical to surface; only --palette-ring is chromatic. Both themes, all six roles.",
-            "registryDependencies": ["@fragiola/theme"],
+            "registryDependencies": [
+                "@fragiola/theme"
+            ],
             "files": [
                 {
                     "path": "registry/styles/palettes/surface-green.css",
@@ -177,7 +201,9 @@
             "type": "registry:file",
             "title": "Surface-orange palette",
             "description": "Neutral surface with an orange focus ring (~55). Neutrals identical to surface; only --palette-ring is chromatic. Both themes, all six roles.",
-            "registryDependencies": ["@fragiola/theme"],
+            "registryDependencies": [
+                "@fragiola/theme"
+            ],
             "files": [
                 {
                     "path": "registry/styles/palettes/surface-orange.css",
@@ -191,7 +217,9 @@
             "type": "registry:file",
             "title": "Surface-rose palette",
             "description": "Neutral surface with a rose focus ring (~345). Neutrals identical to surface; only --palette-ring is chromatic. Both themes, all six roles.",
-            "registryDependencies": ["@fragiola/theme"],
+            "registryDependencies": [
+                "@fragiola/theme"
+            ],
             "files": [
                 {
                     "path": "registry/styles/palettes/surface-rose.css",
@@ -205,7 +233,9 @@
             "type": "registry:file",
             "title": "Danger palette",
             "description": "Error, destructive action. Hue ~25. Applied automatically by [data-invalid]. Both themes, all six roles.",
-            "registryDependencies": ["@fragiola/theme"],
+            "registryDependencies": [
+                "@fragiola/theme"
+            ],
             "files": [
                 {
                     "path": "registry/styles/palettes/danger.css",
@@ -233,7 +263,9 @@
             "type": "registry:lib",
             "title": "Primitives-backed bridge",
             "description": "What a component only Fragiola Primitives has needs on every base: PrimitivesDirection, which hands the base's DirectionProvider direction to the Fragiola Primitives component inside it (on the Base UI base too), and PrimitivesProps, its wrapper's props typed alike on every base. Depends on @fragiola/primitives-react on every base.",
-            "registryDependencies": ["@fragiola/base"],
+            "registryDependencies": [
+                "@fragiola/base"
+            ],
             "files": [
                 {
                     "path": "registry/lib/primitives-backed.ts",
@@ -248,7 +280,10 @@
             "title": "cn helper",
             "description": "clsx + extendTailwindMerge with a palette class group so cn(\"palette-blue\", \"palette-danger\") resolves to one.",
             "registryDependencies": [],
-            "dependencies": ["clsx", "tailwind-merge"],
+            "dependencies": [
+                "clsx",
+                "tailwind-merge"
+            ],
             "files": [
                 {
                     "path": "registry/lib/cn.ts",
@@ -295,8 +330,13 @@
             "type": "registry:ui",
             "title": "Text atom",
             "description": "Heading, Paragraph, Link, Small, Label, Error, Strong, Highlight, Clickable. No react-twc, no router coupling. Text.Link is a plain <a>; consumers wire Next's or TanStack's Link through render.",
-            "registryDependencies": ["@fragiola/cn", "@fragiola/foundation"],
-            "dependencies": ["tailwind-variants"],
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/foundation"
+            ],
+            "dependencies": [
+                "tailwind-variants"
+            ],
             "files": [
                 {
                     "path": "registry/atoms/text/index.ts",
@@ -366,7 +406,9 @@
                 "@fragiola/foundation",
                 "@fragiola/base"
             ],
-            "dependencies": ["tailwind-variants"],
+            "dependencies": [
+                "tailwind-variants"
+            ],
             "files": [
                 {
                     "path": "registry/atoms/clickable/index.ts",
@@ -414,8 +456,12 @@
             "type": "registry:lib",
             "title": "foundation family",
             "description": "The visual language every family composes: focus (outside, inset, field, nested), the control box, the panel, raised and overlay tiers, hover, highlighted, checked, rail, knob, disabled, secondary text and the drag handle's grip. One member per idea, zero variants.",
-            "registryDependencies": ["@fragiola/theme"],
-            "dependencies": ["tailwind-variants"],
+            "registryDependencies": [
+                "@fragiola/theme"
+            ],
+            "dependencies": [
+                "tailwind-variants"
+            ],
             "files": [
                 {
                     "path": "registry/families/foundation.ts",
@@ -429,8 +475,12 @@
             "type": "registry:lib",
             "title": "handle family",
             "description": "The resize handle Splitter, Dockable and Grid Layout share: the target a pointer grabs (cursors, stacking, a ring rule on hover, drag and focus) and its mark, drawn by the data-handle axis (line, grip, dots, ide: a 1px seam with no gap and no mark, brightening on hover, a 3px ring bar while dragged). Zero variants.",
-            "registryDependencies": ["@fragiola/theme"],
-            "dependencies": ["tailwind-variants"],
+            "registryDependencies": [
+                "@fragiola/theme"
+            ],
+            "dependencies": [
+                "tailwind-variants"
+            ],
             "files": [
                 {
                     "path": "registry/families/handle.ts",
@@ -444,8 +494,13 @@
             "type": "registry:lib",
             "title": "popup family",
             "description": "The floating box family — one member, content. Zero variants. Carries the box (raised palette, border, radius, shadow), sizing from Base UI's positioner, open/close animations and per-side slide-in including logical inline-start/inline-end with rtl counterparts. Shared by dropdown-menu, context-menu, select and combobox.",
-            "registryDependencies": ["@fragiola/theme", "@fragiola/foundation"],
-            "dependencies": ["tailwind-variants"],
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/foundation"
+            ],
+            "dependencies": [
+                "tailwind-variants"
+            ],
             "files": [
                 {
                     "path": "registry/families/popup.ts",
@@ -466,7 +521,10 @@
                 "@fragiola/foundation",
                 "@fragiola/base"
             ],
-            "dependencies": ["tailwind-variants", "@lucide/vue"],
+            "dependencies": [
+                "tailwind-variants",
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/families/menu.ts",
@@ -485,7 +543,10 @@
             "type": "registry:ui",
             "title": "Dropdown Menu",
             "description": "A menu of actions triggered by a button. Declares only Root, Trigger, Content and SubContent with its own positioning defaults — everything else comes from the menu parts factory. No tone/variant/destructive prop; tone arrives as a palette class.",
-            "registryDependencies": ["@fragiola/menu", "@fragiola/base"],
+            "registryDependencies": [
+                "@fragiola/menu",
+                "@fragiola/base"
+            ],
             "files": [
                 {
                     "path": "registry/ui/dropdown-menu/index.ts",
@@ -519,7 +580,10 @@
             "type": "registry:ui",
             "title": "Context Menu",
             "description": "A menu of actions triggered by right-click. Declares only Root, Trigger (with select-none — behavioural, not visual), Content and SubContent. Installing after dropdown-menu writes exactly one file — the shared families are already on disk.",
-            "registryDependencies": ["@fragiola/menu", "@fragiola/base"],
+            "registryDependencies": [
+                "@fragiola/menu",
+                "@fragiola/base"
+            ],
             "files": [
                 {
                     "path": "registry/ui/context-menu/index.ts",
@@ -603,7 +667,9 @@
                 "@fragiola/cn",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/command/index.ts",
@@ -707,7 +773,9 @@
                 "@fragiola/foundation",
                 "@fragiola/base"
             ],
-            "dependencies": ["tailwind-variants"],
+            "dependencies": [
+                "tailwind-variants"
+            ],
             "files": [
                 {
                     "path": "registry/families/field.ts",
@@ -771,7 +839,10 @@
             "type": "registry:ui",
             "title": "Input / Textarea / Numeric",
             "description": "One input component — Input, Textarea and Numeric. None carry a border, background, height, radius, focus ring, invalid state or theme; the box comes from the row. Numeric is the thesis test: a control written from scratch with no box styling. Includes Input.Template.Simple — a composition template with at most 7 props, no appearance props.",
-            "registryDependencies": ["@fragiola/field", "@fragiola/base"],
+            "registryDependencies": [
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
             "files": [
                 {
                     "path": "registry/atoms/fields/index.ts",
@@ -810,8 +881,13 @@
             "type": "registry:lib",
             "title": "choice family",
             "description": "The checkable controls family. Zero variants. Shared by Checkbox, Radio and Switch: mark (box or circle), indicator, track and thumb (the switch), label, description. Composes the foundation: a control box unchecked, filled with ring when checked.",
-            "registryDependencies": ["@fragiola/theme", "@fragiola/foundation"],
-            "dependencies": ["tailwind-variants"],
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/foundation"
+            ],
+            "dependencies": [
+                "tailwind-variants"
+            ],
             "files": [
                 {
                     "path": "registry/families/choice.ts",
@@ -830,7 +906,9 @@
                 "@fragiola/field",
                 "@fragiola/base"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/checkbox/index.ts",
@@ -921,7 +999,9 @@
                 "@fragiola/menu",
                 "@fragiola/base"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/select/index.ts",
@@ -983,7 +1063,9 @@
                 "@fragiola/base",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/select-virtual/index.ts",
@@ -1032,7 +1114,9 @@
                 "@fragiola/cn",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/listbox/index.ts",
@@ -1103,7 +1187,9 @@
                 "@fragiola/base",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/cascade-select/index.ts",
@@ -1160,7 +1246,10 @@
                 "@fragiola/foundation",
                 "@fragiola/base"
             ],
-            "dependencies": ["tailwind-variants", "@lucide/vue"],
+            "dependencies": [
+                "tailwind-variants",
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/families/layer.ts",
@@ -1179,7 +1268,10 @@
             "type": "registry:ui",
             "title": "Dialog",
             "description": "A modal layer — a centred panel over a scrim. Consumes the layer family through createLayerParts; declares only Root, Trigger, Portal and the centring transform. Title renders Text.Heading as=\"h2\" through render; Description renders Text.Paragraph. The close affordance is Clickable.Button variant=\"icon\" shape=\"square\" size=\"sm\" with an sr-only label, positioned with logical properties.",
-            "registryDependencies": ["@fragiola/layer", "@fragiola/base"],
+            "registryDependencies": [
+                "@fragiola/layer",
+                "@fragiola/base"
+            ],
             "files": [
                 {
                     "path": "registry/ui/dialog/index.ts",
@@ -1213,7 +1305,10 @@
             "type": "registry:ui",
             "title": "Alert Dialog",
             "description": "A modal layer that requires an explicit action to dismiss — no backdrop click, no close button. This file is the proof that layer is a family: it declares only what genuinely differs from dialog (the namespace, showClose={false}, the action/cancel pair). Installing after dialog writes exactly one file. A destructive confirmation is className=\"palette-danger\" on the action button.",
-            "registryDependencies": ["@fragiola/layer", "@fragiola/base"],
+            "registryDependencies": [
+                "@fragiola/layer",
+                "@fragiola/base"
+            ],
             "files": [
                 {
                     "path": "registry/ui/alert-dialog/index.ts",
@@ -1253,7 +1348,9 @@
                 "@fragiola/clickable",
                 "@fragiola/base"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/drawer/index.ts",
@@ -1342,7 +1439,10 @@
                 "@fragiola/cn",
                 "@fragiola/get-token"
             ],
-            "dependencies": ["echarts", "vue-echarts"],
+            "dependencies": [
+                "echarts",
+                "vue-echarts"
+            ],
             "files": [
                 {
                     "path": "registry/hooks/use-theme-tokens.ts",
@@ -1415,7 +1515,9 @@
                 "@fragiola/clickable",
                 "@fragiola/base"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/popover/index.ts",
@@ -1499,7 +1601,10 @@
                 "@fragiola/clickable",
                 "@fragiola/base"
             ],
-            "dependencies": ["@lucide/vue", "tailwind-variants"],
+            "dependencies": [
+                "@lucide/vue",
+                "tailwind-variants"
+            ],
             "files": [
                 {
                     "path": "registry/families/toast.ts",
@@ -1626,8 +1731,13 @@
             "type": "registry:lib",
             "title": "disclosure family",
             "description": "The expand/collapse family — trigger, panel, content. Zero variants. trigger is the toggle button (group for chevron rotation, w-full, justify-between, logical padding, hover on soft, focus ring). panel is the animated container (overflow-hidden, data-starting-style/data-ending-style fade). content is the inner padded content (p-4 pt-0). Shared by accordion and collapsible.",
-            "registryDependencies": ["@fragiola/theme", "@fragiola/foundation"],
-            "dependencies": ["tailwind-variants"],
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/foundation"
+            ],
+            "dependencies": [
+                "tailwind-variants"
+            ],
             "files": [
                 {
                     "path": "registry/families/disclosure.ts",
@@ -1729,8 +1839,13 @@
             "type": "registry:ui",
             "title": "Badge",
             "description": "A small status indicator. One axis (variant: soft / solid / outline), none of which is colour. Tone arrives as a palette class (palette-danger, palette-blue, etc.) — no variant=\"destructive\", no tone prop. The palette class overrides the six roles, so bg-palette-soft becomes the danger soft tint and text-palette-contrast becomes the danger contrast.",
-            "registryDependencies": ["@fragiola/theme", "@fragiola/cn"],
-            "dependencies": ["tailwind-variants"],
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn"
+            ],
+            "dependencies": [
+                "tailwind-variants"
+            ],
             "files": [
                 {
                     "path": "registry/atoms/badge/index.ts",
@@ -1759,7 +1874,9 @@
                 "@fragiola/cn",
                 "@fragiola/foundation"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/breadcrumb/index.ts",
@@ -1832,8 +1949,13 @@
             "type": "registry:lib",
             "title": "track family",
             "description": "A rail with a filled portion — the two things slider and progress genuinely share. Two members (rail, fill), zero variants. Orientation is data-orientation from the primitive, not a style axis. The fill's geometry comes from the primitive's inline styles (logical properties, so RTL inverts automatically); the family carries only the visual treatment. Installing slider after progress writes exactly one file.",
-            "registryDependencies": ["@fragiola/theme", "@fragiola/foundation"],
-            "dependencies": ["tailwind-variants"],
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/foundation"
+            ],
+            "dependencies": [
+                "tailwind-variants"
+            ],
             "files": [
                 {
                     "path": "registry/families/track.ts",
@@ -2080,7 +2202,9 @@
                 "@fragiola/clickable",
                 "@fragiola/base"
             ],
-            "dependencies": ["tailwind-variants"],
+            "dependencies": [
+                "tailwind-variants"
+            ],
             "files": [
                 {
                     "path": "registry/ui/toggle/index.ts",
@@ -2261,7 +2385,9 @@
                 "@fragiola/foundation",
                 "@fragiola/base"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/number-field/index.ts",
@@ -2351,7 +2477,9 @@
                 "@fragiola/clickable",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/password-input/index.ts",
@@ -2387,7 +2515,9 @@
                 "@fragiola/clickable",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/search-field/index.ts",
@@ -2430,7 +2560,9 @@
                 "@fragiola/clickable",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/tags-input/index.ts",
@@ -2498,7 +2630,9 @@
                 "@fragiola/foundation",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/tag-group/index.ts",
@@ -2555,7 +2689,9 @@
                 "@fragiola/foundation",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/editable/index.ts",
@@ -2615,7 +2751,9 @@
                 "@fragiola/foundation",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/rating/index.ts",
@@ -2649,8 +2787,13 @@
             "type": "registry:lib",
             "title": "file family",
             "description": "Dropping and listing files, after Untitled UI's file upload: the drop target (a dashed line box, the hover fill and focus ring; while files are dragged over it the libraries' drop outline, a dashed ring stroke over a ring/15 fill), its featured icon, the list, a file's row (a control box, so a rejected file under palette-danger is a red stroke with red text), the rejected member the wrapper adds from state, the preview square and image, and the name, size and error text. Zero variants.",
-            "registryDependencies": ["@fragiola/theme", "@fragiola/foundation"],
-            "dependencies": ["tailwind-variants"],
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/foundation"
+            ],
+            "dependencies": [
+                "tailwind-variants"
+            ],
             "files": [
                 {
                     "path": "registry/families/file.ts",
@@ -2670,7 +2813,9 @@
                 "@fragiola/file",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/drop-zone/index.ts",
@@ -2707,7 +2852,9 @@
                 "@fragiola/clickable",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/file-upload/index.ts",
@@ -2823,7 +2970,9 @@
                 "@fragiola/clickable",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/clipboard/index.ts",
@@ -2867,7 +3016,10 @@
             "type": "registry:ui",
             "title": "Button Group",
             "description": "Clickables joined into one row (or a column): every child but the first loses its start radius and start border, every child but the last its end radius, with logical properties, so the join mirrors in RTL; a focused child rises above its neighbours. Separator is a line rule between solid buttons. A role group with no keyboard behaviour: each button stays a tab stop (a Toolbar is one tab stop with arrow keys). No primitive, no family. Markup only, the same file on every base.",
-            "registryDependencies": ["@fragiola/theme", "@fragiola/cn"],
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn"
+            ],
             "files": [
                 {
                     "path": "registry/ui/button-group/index.ts",
@@ -2898,7 +3050,10 @@
                 "@fragiola/clickable",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue", "tailwind-variants"],
+            "dependencies": [
+                "@lucide/vue",
+                "tailwind-variants"
+            ],
             "files": [
                 {
                     "path": "registry/families/calendar.ts",
@@ -3108,7 +3263,9 @@
                 "@fragiola/cn",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/calendar-view/index.ts",
@@ -3246,7 +3403,9 @@
                 "@fragiola/base",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/date-picker/index.ts",
@@ -3268,7 +3427,9 @@
                 "@fragiola/date-picker",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/date-picker-input/index.ts",
@@ -3306,7 +3467,9 @@
                 "@fragiola/date-picker-input",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/date-range-picker-input/index.ts",
@@ -3388,8 +3551,13 @@
             "type": "registry:lib",
             "title": "color family",
             "description": "The colour controls: the 2D area and its thumb, the hue wheel's ring, a channel slider's gradient track and thumb, a swatch over its transparency checkerboard and a swatch picker's option. The grounds are the colour being picked, read from the CSS variables each Fragiola Primitives part sets, never a palette role. Thumbs are the foundation's knob with the colour inside and a contrast hairline, readable over white, black and saturated colours; the area's thumb takes focusNested, the slider's and the wheel's focus. Zero variants.",
-            "registryDependencies": ["@fragiola/theme", "@fragiola/foundation"],
-            "dependencies": ["tailwind-variants"],
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/foundation"
+            ],
+            "dependencies": [
+                "tailwind-variants"
+            ],
             "files": [
                 {
                     "path": "registry/families/color.ts",
@@ -3634,7 +3802,9 @@
                 "@fragiola/color-swatch-picker",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/color-picker/index.ts",
@@ -3719,7 +3889,9 @@
                 "@fragiola/clickable",
                 "@fragiola/base"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/autocomplete/index.ts",
@@ -3807,7 +3979,9 @@
                 "@fragiola/base",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/autocomplete-virtual/index.ts",
@@ -3877,7 +4051,9 @@
                 "@fragiola/foundation",
                 "@fragiola/base"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/navigation-menu/index.ts",
@@ -3957,7 +4133,9 @@
                 "@fragiola/cn",
                 "@fragiola/foundation"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/pagination/index.ts",
@@ -4012,7 +4190,9 @@
                 "@fragiola/cn",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/steps/index.ts",
@@ -4107,7 +4287,9 @@
                 "@fragiola/cn",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/carousel/index.ts",
@@ -4166,8 +4348,13 @@
             "type": "registry:lib",
             "title": "chip family",
             "description": "A value shown as a small tag: a Combobox's chosen items, a Tags Input's tags, a Tag Group's tags. Five members, zero variants: group (the wrapping row), item (a soft badge with the badge's type, the standalone focus ring, and the nested ring while a Tags Input edits it in place), tag (an item a Tag Group selects: checked when chosen, disabled), remove (what a chip's remove button adds to the ghost square Clickable: the inline end, the chip's text colour) and input (the in-place edit).",
-            "registryDependencies": ["@fragiola/theme", "@fragiola/foundation"],
-            "dependencies": ["tailwind-variants"],
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/foundation"
+            ],
+            "dependencies": [
+                "tailwind-variants"
+            ],
             "files": [
                 {
                     "path": "registry/families/chip.ts",
@@ -4190,7 +4377,9 @@
                 "@fragiola/text",
                 "@fragiola/base"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/combobox/index.ts",
@@ -4305,7 +4494,9 @@
                 "@fragiola/base",
                 "@fragiola/primitives-backed"
             ],
-            "dependencies": ["@lucide/vue"],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/combobox-virtual/index.ts",
@@ -4485,7 +4676,10 @@
             "type": "registry:ui",
             "title": "Skeleton",
             "description": "A placeholder for loading content. No primitive, no family. bg-palette-soft (a role) + animate-pulse (Tailwind built-in, respects prefers-reduced-motion automatically). Shape controlled by consumer via className.",
-            "registryDependencies": ["@fragiola/theme", "@fragiola/cn"],
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn"
+            ],
             "files": [
                 {
                     "path": "registry/ui/skeleton/index.ts",
@@ -4602,7 +4796,10 @@
             "type": "registry:ui",
             "title": "Featured Icon",
             "description": "An icon in a tinted shape: a circle in the palette's soft tint with the icon in its accent, the soft badge's roles. Its colour is only the palette class it carries or inherits; its size is a class. Decorative unless labelled (then role img). No primitive, no family, no variants. Markup only, the same file on every base.",
-            "registryDependencies": ["@fragiola/theme", "@fragiola/cn"],
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn"
+            ],
             "files": [
                 {
                     "path": "registry/ui/featured-icon/index.ts",
@@ -4621,8 +4818,13 @@
             "type": "registry:ui",
             "title": "Spinner",
             "description": "Something is loading and its length is unknown: a circle with a gap that turns, role status named Loading. It follows the motion axis (animate-spin is one turn per second times --motion-scale, still at none and under prefers-reduced-motion) and takes the text colour and the icon size it sits in. No primitive, no family. Markup only, the same file on every base.",
-            "registryDependencies": ["@fragiola/theme", "@fragiola/cn"],
-            "dependencies": ["@lucide/vue"],
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn"
+            ],
+            "dependencies": [
+                "@lucide/vue"
+            ],
             "files": [
                 {
                     "path": "registry/ui/spinner/index.ts",
@@ -4641,7 +4843,10 @@
             "type": "registry:ui",
             "title": "Kbd",
             "description": "A key, or a combination of keys, to press: Kbd and KbdGroup. The visual language's keyboard-hint type (text-xs font-medium) on a key cap drawn with roles: a line stroke around a soft adornment, its text in accent. A menu's or a Command's shortcut stays the menu family's shortcut. No primitive, no family. Markup only, the same file on every base.",
-            "registryDependencies": ["@fragiola/theme", "@fragiola/cn"],
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn"
+            ],
             "files": [
                 {
                     "path": "registry/ui/kbd/index.ts",
@@ -4778,7 +4983,10 @@
                 "@fragiola/foundation",
                 "@fragiola/base"
             ],
-            "dependencies": ["@lucide/vue", "tailwind-variants"],
+            "dependencies": [
+                "@lucide/vue",
+                "tailwind-variants"
+            ],
             "files": [
                 {
                     "path": "registry/ui/sidebar/index.ts",
@@ -4899,6 +5107,181 @@
                     "path": "registry/ui/sidebar/sidebar-trigger.vue",
                     "type": "registry:ui",
                     "target": "components/ui/sidebar/sidebar-trigger.vue"
+                }
+            ]
+        },
+        {
+            "name": "dockable",
+            "type": "registry:ui",
+            "title": "Dockable",
+            "description": "A docking layout — tabs, splitters, drag and drop, borders and popout windows — from @fragiola/dockable-vue, styled by the dock family. The first special component: the package's primitives under the same names, each wearing its dock member, plus what the package leaves to the app (a tab's close button, maximize, the overflow menu on DropdownMenu, the popout trigger on Clickable, a tab's rename field on Field and Input), each shown only while the model allows its command. Painted from one palette on the root (palette-surface by default); no tokens of its own. Ships the popout host page at public/popout.html. Dockable.Template.Simple renders the whole layout from a model and a tab's content. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-surface",
+                "@fragiola/clickable",
+                "@fragiola/icon-size",
+                "@fragiola/dropdown-menu",
+                "@fragiola/field",
+                "@fragiola/input",
+                "@fragiola/foundation",
+                "@fragiola/handle"
+            ],
+            "dependencies": [
+                "@fragiola/dockable-vue@^0.4.1",
+                "@lucide/vue",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/dock.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/dock.ts"
+                },
+                {
+                    "path": "registry/ui/dockable/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/index.ts"
+                },
+                {
+                    "path": "registry/ui/dockable/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/parts.ts"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-border-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-border-content.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-border.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-border.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-borders.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-borders.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-drop-indicator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-drop-indicator.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-edge-indicator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-edge-indicator.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-maximize-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-maximize-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-panel.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-panel.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-popout-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-popout-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-popout.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-popout.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-root.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-row.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-row.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-splitter.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-splitter.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-tab-close.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-tab-close.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-tab-label.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-tab-label.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-tab-list.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-tab-list.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-tab-overflow-menu.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-tab-overflow-menu.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-tab-overflow-trigger.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-tab-overflow-trigger.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-tab-rename.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-tab-rename.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-tab-set-actions.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-tab-set-actions.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-tab-set-content.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-tab-set-content.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-tab-set-header.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-tab-set-header.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-tab-set.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-tab-set.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/dockable-tab.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/dockable-tab.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/dockable/templates/dockable-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/templates/dockable-template-simple.vue"
+                },
+                {
+                    "path": "registry/ui/dockable/templates/dockable-template-simple-node.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/dockable/templates/dockable-template-simple-node.vue"
+                },
+                {
+                    "path": "registry/public/popout.html",
+                    "type": "registry:file",
+                    "target": "~/public/popout.html"
                 }
             ]
         },

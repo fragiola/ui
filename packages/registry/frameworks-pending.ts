@@ -10,7 +10,6 @@
 
 export const PENDING: Record<string, readonly string[]> = {
     vue: [
-        "dockable",
         "data-grid",
         "dnd",
         "query-builder",

@@ -1,9 +1,11 @@
+import path from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import vue from "@vitejs/plugin-vue";
 import { defineConfig } from "vite";
 import {
     exampleThemes,
     frameworkRegistry,
+    REGISTRY,
 } from "../shared/src/vite/framework-registry.ts";
 
 // The Vue embed app (contract §5), served at `<base>/embed/vue/`: the same
@@ -37,6 +39,9 @@ export default defineConfig({
             "@fragiola/tree-vue",
         ],
     },
+    // The registry's static files, as a reader's project serves them from
+    // its public/: Dockable's popout host page (popout.html).
+    publicDir: path.join(REGISTRY, "public"),
     build: {
         outDir: process.env.EMBED_OUT_DIR ?? "dist",
         emptyOutDir: true,
