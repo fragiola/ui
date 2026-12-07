@@ -622,6 +622,24 @@ export const IDIOMS: FrameworkIdiom[] = [
     },
     // Epic #280 anchor: splitter (its angularSpecial entry goes right below this line).
     // Epic #280 anchor: tree (its angularSpecial entry goes right below this line).
+    angularSpecial("tree", "Tree", [
+        "Checkbox",
+        "DropIndicator",
+        "Empty",
+        "Group",
+        "ItemContent",
+        "Item",
+        "Items",
+        "Label",
+        "LiveRegion",
+        "LoadError",
+        "Loading",
+        "Rename",
+        "Retry",
+        "Root",
+        "Toggle",
+        "VirtualItems",
+    ]),
     // Epic #280 anchor: dockable (its angularSpecial entry goes right below this line).
     // Epic #280 anchor: grid-layout (its angularSpecial entry goes right below this line).
     // Epic #280 anchor: data-grid (its angularSpecial entry goes right below this line).
