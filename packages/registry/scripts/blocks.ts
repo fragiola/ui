@@ -157,7 +157,11 @@ export function blockProblems({
         }
         const source = files.get(entry.slice("registry/".length));
         if (source !== undefined && framework === "vue") {
-            if (/^\s*export\b/m.test(vueScript(code(source)))) {
+            if (
+                /^\s*export\s+(?!default\b|type\b|interface\b)/m.test(
+                    vueScript(code(source)),
+                )
+            ) {
                 problems.push(
                     `${entry} exports a name: a Vue block is its SFC, the file's one default export`,
                 );

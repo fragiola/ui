@@ -17,7 +17,9 @@ import TabOverflowTrigger from "./dockable-tab-overflow-trigger.vue";
 
 // TabOverflowMenu — the overflow trigger as a DropdownMenu of the hidden
 // tabs, of a tabset or a border (`node`). Choosing one runs `tab.select`,
-// which brings it into the strip. Every attribute goes to the trigger.
+// which brings it into the strip. Every attribute goes to the trigger; the
+// default slot (`{ state }`) is the trigger's content, the count and a
+// chevron unless given, as React's `children`.
 //
 // React nests the other way round (DropdownMenu.Trigger renders
 // TabOverflowTrigger). In Vue a part's template ref is its component, whose
@@ -57,7 +59,7 @@ function asMenuTrigger(button: Record<string, unknown>) {
                         (button['aria-label'] as string | undefined) ??
                         `${state.hiddenTabs.length} more tabs`
                     "
-                >{{ state.hiddenTabs.length }}<ChevronDownIcon :class="iconSize.buttonSm" /></DropdownMenu.Trigger>
+                ><slot :state="state">{{ state.hiddenTabs.length }}<ChevronDownIcon :class="iconSize.buttonSm" /></slot></DropdownMenu.Trigger>
             </template>
         </TabOverflowTrigger>
         <DropdownMenu.Content align="end">

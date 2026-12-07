@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { type AnyTypes, useCalendar } from "@fragiola/calendar-vue";
 import type { EventSourcesFeature } from "@fragiola/calendar-vue/event-sources";
-import { onScopeDispose, shallowRef, watch } from "vue";
+import { onBeforeUnmount, onMounted, shallowRef, watch } from "vue";
 import { Spinner } from "#/ui/spinner";
 
 // Loading — the registry's Spinner while a source (`source-id`, else any)
@@ -18,12 +18,18 @@ const read = () =>
         "event-source-loading",
         props.sourceId === undefined ? {} : { sourceId: props.sourceId },
     );
-const loading = shallowRef(read());
-onScopeDispose(
-    model.subscribe(() => {
+// Nothing until mounted, then the model's answer and every change of it:
+// on a server render nothing subscribes, as React's store reads no server
+// state.
+const loading = shallowRef(false);
+let unsubscribe: (() => void) | undefined;
+onMounted(() => {
+    loading.value = read();
+    unsubscribe = model.subscribe(() => {
         loading.value = read();
-    }),
-);
+    });
+});
+onBeforeUnmount(() => unsubscribe?.());
 watch(
     () => props.sourceId,
     () => {

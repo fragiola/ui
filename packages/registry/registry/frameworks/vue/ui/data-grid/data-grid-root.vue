@@ -60,9 +60,12 @@ type Overflow = { start: boolean; end: boolean };
 // `scrollLeft` is negative right to left; its size is what counts.
 const overflow = shallowRef<Overflow>({ start: false, end: false });
 
+// The root element: the primitive's, or, drawn through a `#render` slot
+// (whose component root is a fragment), the probe's parent.
 function frame(): HTMLElement | null {
     const element = primitive.value?.$el;
-    return element instanceof HTMLElement ? element : null;
+    if (element instanceof HTMLElement) return element;
+    return probe.value?.parentElement ?? null;
 }
 
 function updateOverflow() {
