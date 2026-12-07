@@ -941,7 +941,11 @@ first framework's). `packages/registry/frameworks.ts` lists them.
   selectors `[fui<ClassName>]`), a namespace is an array of them for `imports`
   (`CARD`), the consumer's `class` an input aliased `class` merged with `cn()` on the
   host, a primitive composed through `hostDirectives`. Classes, families and
-  `data-slot` names are React's.
+  `data-slot` names are React's. Because Angular compiles its directives ahead of
+  time, a React parts factory is abstract part classes the items extend, and an
+  overlay's Content is a directive on the consumer's `<ng-template>` (`TemplatePart`)
+  whose frame component renders the portal, positioner and popup around it while it
+  is open.
 - **Parity is tested.** `tests/frameworks.test.ts` compares every ported item's public
   names (in the framework's terms), `data-slot` names and family members with React's;
   a difference decided on purpose is an `IDIOMS` entry with its reason. The class,

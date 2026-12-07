@@ -25,7 +25,7 @@ import { cn } from "#/lib/cn";
 // overlay's content is: the items are created when the menu opens, inside
 // the popup, as React mounts them, and never while it is closed.
 //
-//   <ng-template fuiDropdownMenuContent class="w-56">
+//   <ng-template fuiDropdownMenuContent [class]="'w-56'">
 //       <div fuiDropdownMenuItem>Profile</div>
 //   </ng-template>
 

@@ -39,7 +39,7 @@ import { cn } from "#/lib/cn";
 //
 //   <ng-container fuiPopoverRoot>                  renders no element
 //     <button fuiPopoverTrigger fuiClickableButton variant="outline">Open</button>
-//     <ng-template fuiPopoverContent class="w-80">
+//     <ng-template fuiPopoverContent [class]="'w-80'">
 //       <h2 fuiPopoverTitle>Dimensions</h2>
 //       <p fuiPopoverDescription>…</p>
 //       <button fuiPopoverClose>Done</button>
