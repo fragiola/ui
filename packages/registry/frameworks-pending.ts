@@ -10,7 +10,6 @@
 
 export const PENDING: Record<string, readonly string[]> = {
     vue: [
-        "event-calendar",
         "gantt",
         "authentication-01",
         "authentication-02",
