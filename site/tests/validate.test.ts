@@ -159,6 +159,32 @@ describe("site/docs", () => {
         expect(problems).toEqual([]);
     });
 
+    // v1.10: the installation page shows each framework's own command, the
+    // one project.json declares, inside that framework's block.
+    it("shows each framework's install command on the installation page", async () => {
+        const page = (await readPages()).get("getting-started/installation");
+        const blocks = [
+            ...(page ?? "").matchAll(
+                /<Framework name="([a-z]+)">([\s\S]*?)<\/Framework>/g,
+            ),
+        ].map(([, name = "", body = ""]) => ({ name, body }));
+        const commands = PROJECT.registry?.frameworks ?? {};
+        expect(Object.keys(commands)).toEqual(["react", "vue", "angular"]);
+        for (const [framework, { command }] of Object.entries(commands)) {
+            const text = command
+                .replace("{namespace}", "@fragiola")
+                .replace("{name}", "text");
+            const own = blocks.filter((block) => block.name === framework);
+            expect(
+                own.some((block) => block.body.includes(text)),
+                `${framework}: ${text}`,
+            ).toBe(true);
+            for (const block of blocks.filter((b) => b.name !== framework)) {
+                expect(block.body, `${block.name}`).not.toContain(text);
+            }
+        }
+    });
+
     // A block is on fragiola.com's Blocks page (v1.9 §2), not in the
     // gallery: no docs page has to embed it.
     it("has one example per component page, and uses every gallery example", async () => {
