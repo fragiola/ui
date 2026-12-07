@@ -39,9 +39,9 @@ const ICONS: Record<MailboxId, LucideIcon> = {
                 >
                     <svg [lucideIcon]="icons[box.id]" aria-hidden="true"></svg>
                     <span [class]="label">{{ box.label }}</span>
-                    @if (unread(box.id); as count) {
+                    @if (unread(box.id); as unreadCount) {
                         <span [class]="count"
-                            >{{ count }}<span [class]="hidden"> unread</span></span
+                            >{{ unreadCount }}<span [class]="hidden"> unread</span></span
                         >
                     }
                 </button>
