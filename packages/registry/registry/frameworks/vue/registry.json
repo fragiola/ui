@@ -7332,6 +7332,64 @@
             ]
         },
         {
+            "name": "builder-03",
+            "type": "registry:block",
+            "title": "Builder 03",
+            "description": "A workspace on Dockable: a Tree explorer that opens files as editor tabs, tabs to move, split and close, a properties panel that follows the active tab and a console border to toggle. Borders closed and over the editor on a phone. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/dockable",
+                "@fragiola/empty",
+                "@fragiola/foundation",
+                "@fragiola/palette-surface",
+                "@fragiola/text",
+                "@fragiola/toggle",
+                "@fragiola/tree"
+            ],
+            "dependencies": [
+                "@fragiola/dockable-vue@^0.4.1",
+                "@fragiola/tree-vue@^0.1.2",
+                "@lucide/vue"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/builder-03/builder-03.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-03/builder-03.vue"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/console-output.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-03/components/console-output.vue"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/explorer.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-03/components/explorer.vue"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/file-editor.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-03/components/file-editor.vue"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/properties-panel.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-03/components/properties-panel.vue"
+                },
+                {
+                    "path": "registry/blocks/builder-03/components/use-wide.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-03/components/use-wide.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-03/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-03/data.ts"
+                }
+            ]
+        },
+        {
             "name": "communication-02",
             "type": "registry:block",
             "title": "Communication 02",
