@@ -16,8 +16,12 @@ import {
 export default defineConfig({
     base: process.env.EMBED_BASE ?? "/",
     plugins: [frameworkRegistry("vue"), vue(), tailwindcss(), exampleThemes()],
-    // The registry's Vue resolves from its own package; one runtime.
-    resolve: { dedupe: ["vue"] },
+    // The registry's Vue resolves from its own package; one runtime. An
+    // adapter whose context an example reads too (Gantt's useGanttValue) is
+    // one copy as well: the registry's and the app's resolve to two (their
+    // TypeScript peers differ), and an injection key of one is not the
+    // other's.
+    resolve: { dedupe: ["vue", "@fragiola/gantt-vue"] },
     build: {
         outDir: process.env.EMBED_OUT_DIR ?? "dist",
         emptyOutDir: true,
