@@ -6,11 +6,7 @@ import {
     LucideInfo,
 } from "@lucide/angular";
 import { CLICKABLE } from "#/components/atoms/clickable";
-import {
-    createToastManager,
-    TOAST,
-    type ToastData,
-} from "#/components/ui/toast";
+import { createToastManager, TOAST } from "#/components/ui/toast";
 
 // An editor's notifications: saving shows a toast with an Undo action,
 // publishing shows one that waits for the upload and then says how it went,
@@ -59,7 +55,9 @@ const STATUSES = [
     `,
 })
 export default class ToastExample {
-    protected readonly toasts = createToastManager<ToastData>();
+    // Untyped: the Provider's [toastManager] takes a ToastManager<unknown>,
+    // which a createToastManager<ToastData>() is not assignable to.
+    protected readonly toasts = createToastManager();
     protected readonly statuses = STATUSES;
 
     protected saveDraft(): void {
