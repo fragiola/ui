@@ -7390,6 +7390,99 @@
             ]
         },
         {
+            "name": "builder-04",
+            "type": "registry:block",
+            "title": "Builder 04",
+            "description": "A workflow automation editor on Flow: a searchable palette of triggers, actions, conditions and delays to drag onto the canvas or add from the keyboard; steps as cards with an icon, a status badge and handles; connections to draw, move and delete; selection, pan, zoom, the controls and the minimap; the selected step's properties by its kind; and a toolbar to tidy the steps, validate the workflow, run it step by step and export it as JSON. Three Splitter panes when wide, one view at a time on a phone. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/badge",
+                "@fragiola/clickable",
+                "@fragiola/clipboard",
+                "@fragiola/cn",
+                "@fragiola/dialog",
+                "@fragiola/empty",
+                "@fragiola/field",
+                "@fragiola/flow",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/kbd",
+                "@fragiola/menu",
+                "@fragiola/number-field",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-purple",
+                "@fragiola/palette-surface",
+                "@fragiola/search-field",
+                "@fragiola/select",
+                "@fragiola/spinner",
+                "@fragiola/splitter",
+                "@fragiola/switch",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toolbar"
+            ],
+            "dependencies": ["@fragiola/flow-vue@^0.1.1", "@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/blocks/builder-04/builder-04.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-04/builder-04.vue"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/export-dialog.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-04/components/export-dialog.vue"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/step-format.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-04/components/step-format.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/step-icon.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-04/components/step-icon.vue"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/step-palette.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-04/components/step-palette.vue"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/step-properties.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-04/components/step-properties.vue"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-04/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/workflow-canvas.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-04/components/workflow-canvas.vue"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/workflow-model.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-04/components/workflow-model.ts"
+                },
+                {
+                    "path": "registry/blocks/builder-04/components/workflow-toolbar.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-04/components/workflow-toolbar.vue"
+                },
+                {
+                    "path": "registry/blocks/builder-04/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-04/data.ts"
+                }
+            ]
+        },
+        {
             "name": "communication-02",
             "type": "registry:block",
             "title": "Communication 02",
