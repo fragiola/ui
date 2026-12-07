@@ -3310,6 +3310,8 @@ const BLOCK_USES: Record<
         if (!(await bar.getByText("1 selected").isVisible()))
             found.push("selecting a row shows no bulk action bar");
         await bar.getByRole("button", { name: "Delete" }).click();
+        // Angular renders the opened confirmation a frame later.
+        await page.waitForTimeout(200);
         const confirm = frame.getByRole("alertdialog");
         if (!(await confirm.isVisible()))
             found.push("the bulk delete asks for no confirmation");
@@ -3333,6 +3335,8 @@ const BLOCK_USES: Record<
         await drawer.waitFor({ state: "visible", timeout: 3000 });
         await drawer.getByLabel("Name").fill("");
         await drawer.getByRole("button", { name: "Save changes" }).click();
+        // Angular renders the messages a frame later.
+        await page.waitForTimeout(200);
         if ((await errorsShown(frame)) !== 1)
             found.push("an empty name shows no error in the drawer");
         await drawer.getByLabel("Name").fill("Grace Brewster Hopper");
