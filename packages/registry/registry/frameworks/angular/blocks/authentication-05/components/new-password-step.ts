@@ -1,11 +1,4 @@
-import {
-    ApplicationRef,
-    Component,
-    inject,
-    input,
-    output,
-    signal,
-} from "@angular/core";
+import { Component, input, output, signal } from "@angular/core";
 import { LucideMailCheck } from "@lucide/angular";
 import { CLICKABLE } from "#/atoms/clickable";
 import { StepTitle } from "#/blocks/authentication-05/components/step-title";
@@ -115,10 +108,6 @@ export class NewPasswordStep {
     readonly back = output();
     readonly done = output();
 
-    // Rendered at once, as React renders a discrete event's update: the
-    // errors are on the page, and the focus can move, when the handler
-    // returns.
-    private readonly app = inject(ApplicationRef);
     private readonly id = next++;
     protected readonly titleId = `authentication-05-set-${this.id}`;
     protected readonly ids = {
@@ -160,7 +149,6 @@ export class NewPasswordStep {
         const { password, confirm } = this.values();
         const found = validateNewPassword(password, confirm);
         this.errors.set(found);
-        this.app.tick();
         if (found.password || found.confirm) {
             document
                 .getElementById(

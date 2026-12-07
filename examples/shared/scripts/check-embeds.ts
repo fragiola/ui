@@ -2536,6 +2536,7 @@ async function copied(page: Page, frame: Frame, trigger: Locator) {
 async function signIn(page: Page, frame: Frame): Promise<string[]> {
     const found: string[] = [];
     await frame.getByRole("button", { name: "Sign in", exact: true }).click();
+    await page.waitForTimeout(150);
     if ((await errorsShown(frame)) !== 2)
         found.push("an empty sign-in shows no error under both fields");
     if (
@@ -2549,6 +2550,7 @@ async function signIn(page: Page, frame: Frame): Promise<string[]> {
     const password = frame.locator('[data-slot="password-input-input"]');
     await password.fill("analytical-engine");
     await frame.getByRole("button", { name: "Show password" }).click();
+    await page.waitForTimeout(150);
     if ((await password.getAttribute("type")) !== "text")
         found.push("the password is not shown by its toggle");
     await frame.getByRole("button", { name: "Sign in", exact: true }).click();
@@ -2584,19 +2586,23 @@ const BLOCK_USES: Record<
         const found: string[] = [];
         const create = frame.getByRole("button", { name: "Create account" });
         await create.click();
+        await page.waitForTimeout(150);
         if ((await errorsShown(frame)) !== 3)
             found.push("an empty sign-up shows no error under each field");
         const password = frame.locator('[data-slot="password-input-input"]');
         const met = () => frame.locator("li", { hasText: "(met)" }).count();
         await password.fill("abcdefgh");
+        await page.waitForTimeout(150);
         if ((await met()) !== 1)
             found.push("“abcdefgh” does not meet one rule");
         await password.fill("Abcdefg1!");
+        await page.waitForTimeout(150);
         if ((await met()) !== 4)
             found.push("“Abcdefg1!” does not meet every rule");
         await frame.getByLabel("Name").fill("Ada Lovelace");
         await frame.getByLabel("Email").fill("ada@example.com");
         await create.click();
+        await page.waitForTimeout(150);
         if (
             !(await frame
                 .getByText("Accept the terms to create an account.")
@@ -2619,6 +2625,7 @@ const BLOCK_USES: Record<
         if (!(await resend.isDisabled()))
             found.push("resend is enabled before its countdown ends");
         await frame.getByRole("button", { name: "Verify email" }).click();
+        await page.waitForTimeout(150);
         if ((await errorsShown(frame)) !== 1)
             found.push("an incomplete code shows no error");
         await page.waitForTimeout(1100);
@@ -2634,6 +2641,7 @@ const BLOCK_USES: Record<
     "authentication-05": async (page, frame) => {
         const found: string[] = [];
         await frame.getByRole("button", { name: "Send reset link" }).click();
+        await page.waitForTimeout(150);
         if ((await errorsShown(frame)) !== 1)
             found.push("an empty request shows no error");
         await frame.getByLabel("Email").fill("ada@example.com");
@@ -2648,6 +2656,7 @@ const BLOCK_USES: Record<
         await confirm?.fill("Lovelace1816");
         const reset = frame.getByRole("button", { name: "Reset password" });
         await reset.click();
+        await page.waitForTimeout(150);
         if (!(await frame.getByText("The passwords do not match").isVisible()))
             found.push("a mismatch is not reported");
         await confirm?.fill("Lovelace1815");
@@ -2656,6 +2665,7 @@ const BLOCK_USES: Record<
         if (!(await focusedHeading(frame)).includes("Password reset"))
             found.push("a valid password does not end in the success view");
         await frame.getByRole("button", { name: "Back to sign in" }).click();
+        await page.waitForTimeout(150);
         if (!(await focusedHeading(frame)).includes("Forgot your password"))
             found.push("the success view does not lead back");
         return found;
@@ -2707,11 +2717,14 @@ const BLOCK_USES: Record<
         const found: string[] = [];
         const group = frame.getByRole("button", { name: "Workspace" });
         await group.click();
+        await page.waitForTimeout(150);
         if (await frame.getByRole("button", { name: "Inbox" }).isVisible())
             found.push("a folded group still shows its pages");
         await group.click();
+        await page.waitForTimeout(150);
         const projects = frame.getByRole("button", { name: "Projects" });
         await projects.click();
+        await page.waitForTimeout(150);
         if ((await projects.getAttribute("aria-expanded")) !== "true")
             found.push("an item does not open the pages under it");
         await frame.getByRole("button", { name: "Mobile app" }).click();

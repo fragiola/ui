@@ -1,11 +1,4 @@
-import {
-    ApplicationRef,
-    Component,
-    computed,
-    inject,
-    input,
-    signal,
-} from "@angular/core";
+import { Component, computed, input, signal } from "@angular/core";
 import { DoneStep } from "#/blocks/authentication-05/components/done-step";
 import { NewPasswordStep } from "#/blocks/authentication-05/components/new-password-step";
 import { RequestStep } from "#/blocks/authentication-05/components/request-step";
@@ -57,7 +50,6 @@ type ClassValue = Parameters<typeof cn>[number];
 })
 export class Authentication05 {
     readonly userClass = input<ClassValue>("", { alias: "class" });
-    private readonly app = inject(ApplicationRef);
     protected readonly step = signal<Step>({ name: "request", moved: false });
     protected readonly moved = computed(() => {
         const step = this.step();
@@ -69,11 +61,8 @@ export class Authentication05 {
     });
     protected readonly card = "w-full max-w-sm";
 
-    // Rendered at once, as React renders a discrete event's update: the new
-    // step's heading has the focus when the handler returns.
     protected go(step: Step): void {
         this.step.set(step);
-        this.app.tick();
     }
 
     protected readonly classes = computed(() =>

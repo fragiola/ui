@@ -1,5 +1,4 @@
 import {
-    ApplicationRef,
     Component,
     DestroyRef,
     type ElementRef,
@@ -62,10 +61,6 @@ export class VerifyForm {
     readonly labelledBy = input.required<string>();
     readonly verified = output();
 
-    // Rendered at once, as React renders a discrete event's update: the
-    // errors are on the page, and the focus can move, when the handler
-    // returns.
-    private readonly app = inject(ApplicationRef);
     private readonly slotsRoot =
         viewChild.required<ElementRef<HTMLElement>>("otp");
     // A request that answers after the form is gone (the address changed
@@ -101,7 +96,6 @@ export class VerifyForm {
         if (this.pending()) return;
         if (value.length < CODE_LENGTH) {
             this.error.set(`Enter all ${CODE_LENGTH} digits of the code.`);
-            this.app.tick();
             this.slotsRoot()
                 .nativeElement.querySelectorAll("input")
                 [value.length]?.focus();

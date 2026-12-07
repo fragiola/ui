@@ -1,11 +1,4 @@
-import {
-    ApplicationRef,
-    Component,
-    inject,
-    input,
-    output,
-    signal,
-} from "@angular/core";
+import { Component, input, output, signal } from "@angular/core";
 import { CLICKABLE } from "#/atoms/clickable";
 import { Input } from "#/atoms/fields";
 import { validateEmail } from "#/blocks/authentication-04/data";
@@ -65,10 +58,6 @@ import { Form } from "#/ui/form";
 export class ChangeEmailDialog {
     readonly email = input.required<string>();
     readonly change = output<string>();
-    // Rendered at once, as React renders a discrete event's update: the
-    // errors are on the page, and the focus can move, when the handler
-    // returns.
-    private readonly app = inject(ApplicationRef);
     protected readonly open = signal(false);
     protected readonly value = signal("");
     protected readonly error = signal<string | undefined>(undefined);
@@ -93,7 +82,6 @@ export class ChangeEmailDialog {
         const next = this.value().trim();
         const found = validateEmail(next);
         this.error.set(found);
-        this.app.tick();
         if (found) {
             (event.currentTarget as HTMLFormElement)
                 .querySelector("input")
