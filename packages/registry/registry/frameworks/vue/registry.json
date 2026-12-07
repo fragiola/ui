@@ -7332,6 +7332,55 @@
             ]
         },
         {
+            "name": "builder-01",
+            "type": "registry:block",
+            "title": "Builder 01",
+            "description": "A dashboard builder: a catalog of widgets to drag onto a Grid Layout canvas (or bring in from the keyboard), cards to move, resize and remove, an edit mode that shows the handles and a view mode that hides them, and a reset. One column on a phone. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/badge",
+                "@fragiola/checkbox",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/grid-layout",
+                "@fragiola/kbd",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-surface",
+                "@fragiola/text",
+                "@fragiola/toggle",
+                "@fragiola/tooltip"
+            ],
+            "dependencies": ["@fragiola/grid-layout-vue@^0.1.0", "@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/blocks/builder-01/builder-01.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-01/builder-01.vue"
+                },
+                {
+                    "path": "registry/blocks/builder-01/components/announcer.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-01/components/announcer.vue"
+                },
+                {
+                    "path": "registry/blocks/builder-01/components/widget-body.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-01/components/widget-body.vue"
+                },
+                {
+                    "path": "registry/blocks/builder-01/components/widget-catalog.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/builder-01/components/widget-catalog.vue"
+                },
+                {
+                    "path": "registry/blocks/builder-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/builder-01/data.ts"
+                }
+            ]
+        },
+        {
             "name": "communication-02",
             "type": "registry:block",
             "title": "Communication 02",
