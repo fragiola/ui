@@ -50,11 +50,12 @@ export function mergeTheme(
     const seriesList = (
         Array.isArray(rawSeries) ? rawSeries : rawSeries ? [rawSeries] : []
     ) as Loose[];
-    const series = seriesList.map((s, i) =>
-        s["color"] || s["type"] === "pie" || s["colorBy"] === "data"
+    const series = seriesList.map((s, i) => {
+        const { color, type, colorBy } = s;
+        return color || type === "pie" || colorBy === "data"
             ? s
-            : { ...s, color: categorical[i % categorical.length] },
-    );
+            : { ...s, color: categorical[i % categorical.length] };
+    });
 
     const axisStyle = {
         axisLine: { lineStyle: { color: palette.line } },
@@ -84,14 +85,17 @@ export function mergeTheme(
         : option.yAxis;
 
     // A title and a legend may be several too.
-    const title = each(option.title, (entry) => ({
-        ...entry,
-        textStyle: {
-            color: palette.accent,
-            fontWeight: 600,
-            ...asObject(entry["textStyle"]),
-        },
-    }));
+    const title = each(option.title, (entry) => {
+        const { textStyle } = entry;
+        return {
+            ...entry,
+            textStyle: {
+                color: palette.accent,
+                fontWeight: 600,
+                ...asObject(textStyle),
+            },
+        };
+    });
     const legend = each(option.legend, (entry) => ({
         textStyle: { color: palette.accent },
         ...entry,

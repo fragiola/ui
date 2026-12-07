@@ -106,12 +106,13 @@ export class DataGridHeaderFilter<TRow = unknown> {
         const model = this.#grid.model;
         const column = this.cell().column;
         if (!installed(model, "filtering") || !column) return null;
-        if (column.meta?.["filterable"] === false) return null;
+        const { filterable, filterOptions } = column.meta ?? {};
+        if (filterable === false) return null;
         const columnKey = column.key;
         const value = model.get("column-filter-by", { columnKey });
         const choices = (
             this.options() ??
-            (column.meta?.["filterOptions"] as readonly FilterOption[] | undefined)
+            (filterOptions as readonly FilterOption[] | undefined)
         )?.map(optionOf);
         const index = Array.isArray(value)
             ? (choices ?? []).findIndex((choice) =>

@@ -118,11 +118,8 @@ export function timeIn(slot: Slot, zone: string, date: PlainDate) {
             .formatToParts(slot.start)
             .map((part) => [part.type, Number(part.value)]),
     );
-    const there = Date.UTC(
-        parts["year"] ?? 0,
-        (parts["month"] ?? 1) - 1,
-        parts["day"] ?? 1,
-    );
+    const { year, month, day } = parts;
+    const there = Date.UTC(year ?? 0, (month ?? 1) - 1, day ?? 1);
     const picked = Date.UTC(date.year, date.month - 1, date.day);
     const shift =
         there > picked ? " (next day)" : there < picked ? " (day before)" : "";
