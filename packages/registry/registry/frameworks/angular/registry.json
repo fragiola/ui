@@ -632,6 +632,24 @@
             ]
         },
         {
+            "name": "scroll-area",
+            "type": "registry:ui",
+            "title": "Scroll Area",
+            "description": "A box that scrolls natively (keyboard, wheel, touch, find in page) with thin scrollbars of its own: a transparent track shown while hovered or scrolling, a pill thumb in the foundation's rail; the viewport's ring is focusInset when it is a tab stop. ScrollArea.Template.Simple is the viewport, its content and both scrollbars.",
+            "registryDependencies": [
+                "@fragiola/foundation",
+                "@fragiola/cn",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/scroll-area.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/scroll-area.ts"
+                }
+            ]
+        },
+        {
             "name": "badge",
             "type": "registry:ui",
             "title": "Badge",

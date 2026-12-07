@@ -284,7 +284,7 @@ export class ToastClose extends ToastButtonPart {
         ToastAction,
         ToastClose,
     ],
-    host: { class: "contents" },
+    host: { class: "contents", "[attr.aria-label]": "null" },
     template: `
         <ng-template fuiToastViewport [aria-label]="label()" [class]="userClass()">
             @for (toast of manager.toasts(); track toast.id) {
