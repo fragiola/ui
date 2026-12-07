@@ -66,7 +66,6 @@ export const PENDING: Record<string, readonly string[]> = {
         "listbox-virtual",
         "cascade-select",
         "chart",
-        "toast",
         "scroll-area",
         "disclosure",
         "accordion",

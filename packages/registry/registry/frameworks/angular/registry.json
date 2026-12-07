@@ -606,6 +606,32 @@
             ]
         },
         {
+            "name": "toast",
+            "type": "registry:ui",
+            "title": "Toast",
+            "description": "Brief notifications in a stack at the page's corner: announced in live regions, closed by their timer, a swipe, Escape or Close, reached with F6; the queue lives outside React (createToastManager) or in the Provider (useToastManager). Ships the toast family: a neutral overlay card, collapsed into a pile and spread while hovered or focused, its status the palette class on its Icon, Title in the label type, Description secondary, Actions and a Close. Toast.Template.Simple renders the whole stack from the queue. No variants.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/angular", "tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/toast.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/toast.ts"
+                },
+                {
+                    "path": "registry/ui/toast.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/toast.ts"
+                }
+            ]
+        },
+        {
             "name": "badge",
             "type": "registry:ui",
             "title": "Badge",
