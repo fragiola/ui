@@ -7851,6 +7851,152 @@
             ]
         },
         {
+            "name": "data-03",
+            "type": "registry:block",
+            "title": "Data 03",
+            "description": "An audience segment builder on the Query Builder: the segment's name and its conditions over a customers schema (text, number, date, enum and boolean fields, nested groups, NOT, drag and drop to reorder), the live count and the matching customers in a table with pages, the query as SQL and MongoDB with a copy button each, a save that checks every rule (a rule without a value is shown invalid) and ends in a toast, and the saved segments, which load back into the builder. Narrower than 72rem the results go under the builder. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/clickable",
+                "@fragiola/clipboard",
+                "@fragiola/cn",
+                "@fragiola/empty",
+                "@fragiola/field",
+                "@fragiola/foundation",
+                "@fragiola/input",
+                "@fragiola/pagination",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-orange",
+                "@fragiola/palette-purple",
+                "@fragiola/palette-surface",
+                "@fragiola/query-builder",
+                "@fragiola/select",
+                "@fragiola/table",
+                "@fragiola/tabs",
+                "@fragiola/text",
+                "@fragiola/toast"
+            ],
+            "dependencies": [
+                "@fragiola/query-builder-vue@^0.1.1",
+                "@lucide/vue"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/data-03/data-03.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-03/data-03.vue"
+                },
+                {
+                    "path": "registry/blocks/data-03/components/query-panel.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-03/components/query-panel.vue"
+                },
+                {
+                    "path": "registry/blocks/data-03/components/saved-segments.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-03/components/saved-segments.vue"
+                },
+                {
+                    "path": "registry/blocks/data-03/components/segment-editor.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-03/components/segment-editor.vue"
+                },
+                {
+                    "path": "registry/blocks/data-03/components/segment-results.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-03/components/segment-results.vue"
+                },
+                {
+                    "path": "registry/blocks/data-03/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/data-03/data.ts"
+                }
+            ]
+        },
+        {
+            "name": "data-04",
+            "type": "registry:block",
+            "title": "Data 04",
+            "description": "A sales report on the Pivot Table: a year of orders by region, product, channel and quarter, the field list beside it (drag a field between the rows, the columns and the values, an aggregator per value, a filter per field), preset views, the report as the table or as a chart of its totals, a drill-down that lists a cell's orders in a drawer, and a CSV export through the package's export, ready to copy, that ends in a toast. Narrower than 56rem the field list folds behind a button. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/badge",
+                "@fragiola/card",
+                "@fragiola/chart",
+                "@fragiola/clickable",
+                "@fragiola/clipboard",
+                "@fragiola/cn",
+                "@fragiola/drawer",
+                "@fragiola/empty",
+                "@fragiola/foundation",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-surface",
+                "@fragiola/pivot-table",
+                "@fragiola/select",
+                "@fragiola/table",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toggle",
+                "@fragiola/toggle-group"
+            ],
+            "dependencies": [
+                "@fragiola/pivot-table-vue@^0.1.1",
+                "echarts",
+                "@lucide/vue"
+            ],
+            "files": [
+                {
+                    "path": "registry/blocks/data-04/data-04.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-04/data-04.vue"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/csv-export.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-04/components/csv-export.vue"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/drill-drawer.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-04/components/drill-drawer.vue"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/field-list.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-04/components/field-list.vue"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/field-preview.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/data-04/components/field-preview.ts"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/report-chart.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-04/components/report-chart.vue"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/report-table.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-04/components/report-table.vue"
+                },
+                {
+                    "path": "registry/blocks/data-04/components/use-narrow.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/data-04/components/use-narrow.ts"
+                },
+                {
+                    "path": "registry/blocks/data-04/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/data-04/data.ts"
+                }
+            ]
+        },
+        {
             "name": "communication-01",
             "type": "registry:block",
             "title": "Communication 01",
