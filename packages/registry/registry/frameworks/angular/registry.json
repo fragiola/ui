@@ -553,6 +553,88 @@
             ]
         },
         {
+            "name": "number-field",
+            "type": "registry:ui",
+            "title": "Number Field",
+            "description": "A number typed, stepped or scrubbed: the arrows (Shift and Alt for the large and small steps), Page Up/Down, Home/End, the Increment and Decrement buttons (held to repeat), the wheel with allowWheelScrub, a ScrubArea's drag, and the locale's format. The control is only its middle: the Group is the field's box (field.row), the Input a bare field control, the steppers field addons on the inline start and end. No style of its own.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/foundation",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/number-field.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/number-field.ts"
+                }
+            ]
+        },
+        {
+            "name": "otp-field",
+            "type": "registry:ui",
+            "title": "OTP Field",
+            "description": "A one-time code, one character per slot: typing moves to the next slot, Backspace back, a pasted code fills them all, validationType refuses other characters, onValueComplete fires on a whole code. Each slot is the field's box around one centred character; Separator a short line dash between groups.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/otp-field.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/otp-field.ts"
+                }
+            ]
+        },
+        {
+            "name": "password-input",
+            "type": "registry:ui",
+            "title": "Password Input",
+            "description": "A password with a button that shows and hides it (a toggle button the app names), hidden again on submit and reset. Primitives-backed: Base UI has no password input, so one shared file wraps Fragiola Primitives' on every base. The control is only its middle: Root is field.body, Input a bare field control, the trigger a small ghost Clickable with the eye icons; it goes in a Field.Row.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/clickable",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/password-input.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/password-input.ts"
+                }
+            ]
+        },
+        {
+            "name": "search-field",
+            "type": "registry:ui",
+            "title": "Search Field",
+            "description": "A search box: Escape clears it, Enter submits the query, the clear button empties it and returns the focus. Primitives-backed: Base UI has no search field, so one shared file wraps Fragiola Primitives' on every base. The control is only its middle: Root is field.body, Icon a field inset with the glass, Input a bare field control, ClearButton a small ghost Clickable hidden while empty; it goes in a Field.Row.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/clickable",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/search-field.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/search-field.ts"
+                }
+            ]
+        },
+        {
             "name": "button-group",
             "type": "registry:ui",
             "title": "Button Group",
