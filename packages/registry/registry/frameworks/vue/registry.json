@@ -4991,6 +4991,257 @@
                     "target": "components/ui/dnd/index.ts"
                 }
             ]
+        },
+        {
+            "name": "query-builder",
+            "type": "registry:ui",
+            "title": "Query Builder",
+            "description": "A headless, accessible query builder — nested groups of rules joined by AND/OR with NOT, one tab stop and the arrows between the nodes, drag and drop, validation as data, SQL, MongoDB, JsonLogic and CEL exports — from @fragiola/query-builder-vue, styled by the query family. A special component: the package's parts under the same names (Root, Group, Rules, Rule, Combinator, Not, Handle, Empty) and its drag and drop entry's DropIndicator, each wearing its query member, plus a group's Header and the Actions; then the controls the package leaves to the app, composed from the registry and wired by its composables: FieldSelect, OperatorSelect and ValueSourceSelect (Select), CombinatorControl (SegmentedControl), Value (Input, Tags Input, Select, Combobox or Switch, by the editor the rule calls for) and AddRule, AddGroup, Clone and Remove (Clickable). It reads as a form: a group is a bordered block whose children step in one tree level, a rule a row of controls, an invalid rule red strokes and red text by palette inheritance, the handle a grip button, a drop the ring line or outline. No tokens of its own. QueryBuilder.Template.Simple renders a whole builder from its fields. The model API is imported from the package.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/field",
+                "@fragiola/input",
+                "@fragiola/select",
+                "@fragiola/segmented-control",
+                "@fragiola/tags-input",
+                "@fragiola/combobox",
+                "@fragiola/switch"
+            ],
+            "dependencies": [
+                "@fragiola/query-builder-vue@^0.1.1",
+                "@lucide/vue",
+                "tailwind-variants"
+            ],
+            "files": [
+                {
+                    "path": "registry/families/query.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/query.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/parts.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/parts.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/query-builder-actions.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/query-builder-actions.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/query-builder-combinator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/query-builder-combinator.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/query-builder-drop-indicator.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/query-builder-drop-indicator.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/query-builder-empty.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/query-builder-empty.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/query-builder-group.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/query-builder-group.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/query-builder-handle.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/query-builder-handle.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/query-builder-header.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/query-builder-header.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/query-builder-not.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/query-builder-not.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/query-builder-root.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/query-builder-root.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/query-builder-rule.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/query-builder-rule.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/query-builder-rules.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/query-builder-rules.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/labels.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/labels.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/controls/actions.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/controls/actions.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/controls/combinator-control.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/controls/combinator-control.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/controls/selects.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/controls/selects.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/controls/query-builder-add-group.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/controls/query-builder-add-group.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/controls/query-builder-add-rule.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/controls/query-builder-add-rule.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/controls/query-builder-clone.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/controls/query-builder-clone.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/controls/query-builder-combinator-control.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/controls/query-builder-combinator-control.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/controls/query-builder-field-select.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/controls/query-builder-field-select.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/controls/query-builder-name-select.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/controls/query-builder-name-select.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/controls/query-builder-operator-select.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/controls/query-builder-operator-select.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/controls/query-builder-remove.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/controls/query-builder-remove.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/controls/query-builder-value-source-select.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/controls/query-builder-value-source-select.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/boolean-value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/boolean-value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/list-value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/list-value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/multiselect-value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/multiselect-value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/select-value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/select-value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/text-value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/text-value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/value.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/value.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/query-builder-boolean-value.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/query-builder-boolean-value.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/query-builder-list-value.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/query-builder-list-value.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/query-builder-multiselect-value.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/query-builder-multiselect-value.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/query-builder-select-value.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/query-builder-select-value.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/query-builder-text-value.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/query-builder-text-value.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/query-builder-value-bound.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/query-builder-value-bound.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/values/query-builder-value.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/values/query-builder-value.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/templates/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/templates/index.ts"
+                },
+                {
+                    "path": "registry/ui/query-builder/templates/query-builder-group-block.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/templates/query-builder-group-block.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/templates/query-builder-rule-handle.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/templates/query-builder-rule-handle.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/templates/query-builder-rule-row.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/templates/query-builder-rule-row.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/templates/query-builder-template-simple.vue",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/templates/query-builder-template-simple.vue"
+                },
+                {
+                    "path": "registry/ui/query-builder/index.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/query-builder/index.ts"
+                }
+            ]
         }
     ]
 }
