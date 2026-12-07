@@ -95,7 +95,8 @@ function unmarkedRow(name: string, text: string): string[] {
     for (const match of text.matchAll(
         /["']data-slot["']\s*:\s*["']([\w-]*(?:trigger|otp-field-input))["']/g,
     )) {
-        const start = starts.findLast((index) => index < match.index) ?? 0;
+        const start =
+            [...starts].reverse().find((index) => index < match.index) ?? 0;
         const end = starts.find((index) => index > match.index) ?? text.length;
         const part = text.slice(start, end);
         if (/field\.row\(/.test(part) && !/field-control/.test(part)) {

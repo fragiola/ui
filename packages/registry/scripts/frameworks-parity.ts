@@ -205,9 +205,9 @@ export function factoriesOf(source: string, file = "file.tsx"): Factories {
         const fn = name(declaration.id);
         if (!fn || !/^create\w+Parts$/.test(fn)) continue;
         const body = (declaration.body as Node).body as Node[];
-        const returned = body.findLast(
-            (node) => node.type === "ReturnStatement",
-        );
+        const returned = [...body]
+            .reverse()
+            .find((node) => node.type === "ReturnStatement");
         const value = unwrap(returned?.argument);
         if (!isNode(value) || value.type !== "ObjectExpression") continue;
         found.set(
