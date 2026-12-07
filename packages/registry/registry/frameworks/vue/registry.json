@@ -7270,6 +7270,46 @@
             ]
         },
         {
+            "name": "application-shell-04",
+            "type": "registry:block",
+            "title": "Application Shell 04",
+            "description": "An explorer: the project's files in a Tree, in a resizable Splitter pane beside the open files in tabs. Choosing a file opens it in a tab; the separator resizes by pointer and keyboard; under 40rem the panes stack. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/empty",
+                "@fragiola/palette-surface",
+                "@fragiola/splitter",
+                "@fragiola/tabs",
+                "@fragiola/text",
+                "@fragiola/tooltip",
+                "@fragiola/tree"
+            ],
+            "dependencies": ["@fragiola/tree-vue@^0.1.2", "@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/blocks/application-shell-04/application-shell-04.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-04/application-shell-04.vue"
+                },
+                {
+                    "path": "registry/blocks/application-shell-04/components/editor-tabs.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-04/components/editor-tabs.vue"
+                },
+                {
+                    "path": "registry/blocks/application-shell-04/components/file-tree.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/application-shell-04/components/file-tree.vue"
+                },
+                {
+                    "path": "registry/blocks/application-shell-04/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/application-shell-04/data.ts"
+                }
+            ]
+        },
+        {
             "name": "dashboard-02",
             "type": "registry:block",
             "title": "Dashboard 02",
