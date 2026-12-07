@@ -1,4 +1,13 @@
 import {
+    Directive,
+    Injector,
+    inject,
+    type OnInit,
+    TemplateRef,
+    type Type,
+    ViewContainerRef,
+} from "@angular/core";
+import {
     CollapsiblePanel,
     CollapsibleRoot,
     CollapsibleTrigger,
@@ -18,6 +27,9 @@ import {
 // - CollapsiblePrimitive: the unstyled Collapsible's directives, for a
 //   component's `imports`.
 // - POSITIONER_DEFAULTS, ControlValue and controlText: as in React.
+//
+// - TemplatePart: a part on the consumer's `<ng-template>` (a Content, a
+//   Portal), whose markup a frame component renders around it.
 //
 // React's useRender has no Angular counterpart: a part is a directive on the
 // consumer's own element, which is Angular's `render` (frameworks.ts, IDIOMS).
@@ -54,3 +66,26 @@ export function controlText(
 export const POSITIONER_DEFAULTS: { collisionPadding?: number } = {
     collisionPadding: 5,
 };
+
+/**
+ * A part on the consumer's `<ng-template>`: the portal, positioner and
+ * popup of a Content, the wrapper of a Portal. Its children are created
+ * when the primitive renders them (when it opens), as React mounts them,
+ * never while it is closed. The part names the component that renders its
+ * markup (`frame`), created in the template's place with the part's
+ * injector, so the frame injects the part (provided under the family's
+ * abstract part) and stamps `template` where the children go.
+ */
+@Directive()
+export abstract class TemplatePart implements OnInit {
+    readonly template = inject<TemplateRef<unknown>>(TemplateRef);
+    protected abstract readonly frame: Type<unknown>;
+    readonly #container = inject(ViewContainerRef);
+    readonly #injector = inject(Injector);
+
+    ngOnInit(): void {
+        this.#container.createComponent(this.frame, {
+            injector: this.#injector,
+        });
+    }
+}

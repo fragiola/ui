@@ -17,6 +17,8 @@ import {
     angularSelectorProblems,
     code,
     coverageProblems,
+    type Factories,
+    factoriesOf,
     frameworkImportProblems,
     type ItemFile,
     itemParityProblems,
@@ -210,6 +212,19 @@ describe("frameworks", () => {
 
     it("keeps every ported item in parity with React: names, data-slot names, family members", async () => {
         const families = await familyNames();
+        // React's parts factories (`createMenuParts`): a namespace that
+        // spreads one (`{ ...parts, Root }`) has its members too.
+        const factories: Factories = new Map();
+        for (const item of items) {
+            for (const file of item.files ?? []) {
+                if (!/\/parts\.tsx$/.test(file.path)) continue;
+                const source = await read(
+                    resolveBaseFile(ROOT, DEFAULT_BASE, file.path),
+                );
+                for (const [fn, members] of factoriesOf(source, file.path))
+                    factories.set(fn, members);
+            }
+        }
         const problems: string[] = [];
         for (const framework of OTHER_FRAMEWORKS) {
             for (const item of ported.get(framework.name) ?? []) {
@@ -269,6 +284,7 @@ describe("frameworks", () => {
                         families,
                         omits: idiom.flatMap((entry) => entry.omits ?? []),
                         adds: idiom.flatMap((entry) => entry.adds ?? []),
+                        factories,
                     }),
                 );
                 if (framework.name === "angular") {
@@ -407,6 +423,62 @@ export function injectCard() {}`,
             'angular/card: export "CARD[CardTitle]" is missing (React has it)',
         ]);
         expect(check("angular", missing, ["CARD[CardTitle]"])).toEqual([]);
+    });
+
+    it("reads a namespace built from a parts factory, spread or by member", () => {
+        const factories = factoriesOf(
+            `export function createMenuParts(P) {
+                function Item() {}
+                function Content() {}
+                return { Item, Content, Sub: P.SubmenuRoot };
+            }`,
+        );
+        expect([...factories]).toEqual([
+            ["createMenuParts", ["Item", "Content", "Sub"]],
+        ]);
+        const react: ItemFile[] = [
+            {
+                path: "registry/ui/dropdown-menu.tsx",
+                source: `
+                    const parts = createMenuParts(Menu);
+                    function DropdownMenuRoot() {}
+                    export const DropdownMenu = { ...parts, Root: DropdownMenuRoot, Label: parts.Item };
+                `,
+            },
+        ];
+        const angular: ItemFile[] = [
+            {
+                path: "registry/ui/dropdown-menu.ts",
+                source: `export class DropdownMenuItem {}
+export class DropdownMenuContent {}
+export class DropdownMenuSub {}
+export class DropdownMenuRoot {}
+export class DropdownMenuLabel {}
+export const DROPDOWN_MENU = [DropdownMenuItem, DropdownMenuContent, DropdownMenuSub, DropdownMenuRoot, DropdownMenuLabel] as const;`,
+            },
+        ];
+        expect(
+            itemParityProblems({
+                framework: "angular",
+                item: "dropdown-menu",
+                react,
+                other: angular,
+                families,
+                factories,
+            }),
+        ).toEqual([]);
+    });
+
+    it("checks an exported part's selector only, not a component it renders", () => {
+        expect(
+            angularSelectorProblems({
+                path: "registry/ui/menu.ts",
+                source: `@Component({ selector: "fui-menu-frame", template: "" })
+class MenuFrame {}
+@Directive({ selector: "[fuiMenuItem]" })
+export class MenuItem {}`,
+            }),
+        ).toEqual([]);
     });
 
     it("fails on an Angular selector that is not the class's", () => {

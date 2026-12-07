@@ -60,7 +60,17 @@ type Namespace = {
     members: Map<string, string | undefined>;
 };
 
-function namespaceOf(init: unknown): Namespace | undefined {
+/**
+ * What a parts factory returns, by the local name its result is held in
+ * (`const parts = createMenuParts(Menu)` → `parts` → Item, Content, …), so
+ * a namespace that spreads it (`{ ...parts, Root }`) has its members.
+ */
+type Spreads = Map<string, string[]>;
+
+function namespaceOf(
+    init: unknown,
+    spreads: Spreads = new Map(),
+): Namespace | undefined {
     const node = unwrap(init);
     if (!isNode(node)) return undefined;
     const collect = (
@@ -70,6 +80,13 @@ function namespaceOf(init: unknown): Namespace | undefined {
         const value = unwrap(object);
         if (!isNode(value) || value.type !== "ObjectExpression") return;
         for (const property of value.properties as Node[]) {
+            if (property.type === "SpreadElement") {
+                for (const member of spreads.get(
+                    name(property.argument) ?? "",
+                ) ?? [])
+                    if (!into.has(member)) into.set(member, undefined);
+                continue;
+            }
             if (property.type !== "Property") continue;
             const key = name(property.key);
             if (key) into.set(key, name(property.value));
@@ -78,14 +95,22 @@ function namespaceOf(init: unknown): Namespace | undefined {
     if (node.type === "ObjectExpression") {
         const members = new Map<string, string | undefined>();
         collect(node, members);
-        // An object of parts holds identifiers (`{ Root: CardRoot }`); one of
-        // literals (`{ collisionPadding: 5 }`, a map of class strings) is a
-        // plain value, exported as it is in every framework.
-        const parts = (node.properties as Node[]).every(
-            (property) =>
-                property.type === "Property" &&
-                isNode(property.value) &&
-                property.value.type === "Identifier",
+        // An object of parts holds identifiers (`{ Root: CardRoot }`), or a
+        // factory's parts (`{ ...parts, Root }`, `{ Header: parts.Header }`);
+        // one of literals
+        // (`{ collisionPadding: 5 }`, a map of class strings) is a plain
+        // value, exported as it is in every framework.
+        const fromFactory = (value: unknown) =>
+            isNode(value) &&
+            value.type === "MemberExpression" &&
+            spreads.has(name(value.object) ?? "");
+        const parts = (node.properties as Node[]).every((property) =>
+            property.type === "SpreadElement"
+                ? spreads.has(name(property.argument) ?? "")
+                : property.type === "Property" &&
+                  isNode(property.value) &&
+                  (property.value.type === "Identifier" ||
+                      fromFactory(property.value)),
         );
         return parts ? { kind: "object", members } : undefined;
     }
@@ -113,8 +138,13 @@ function parse(source: string, file: string): Node {
 }
 
 /** The namespaces a file declares (exported or not), by local name. */
-function namespaces(source: string, file: string): Map<string, Namespace> {
+function namespaces(
+    source: string,
+    file: string,
+    factories: Factories = new Map(),
+): Map<string, Namespace> {
     const found = new Map<string, Namespace>();
+    const spreads: Spreads = new Map();
     for (const statement of parse(source, file).body as Node[]) {
         const declaration =
             statement.type === "ExportNamedDeclaration"
@@ -123,9 +153,56 @@ function namespaces(source: string, file: string): Map<string, Namespace> {
         if (declaration?.type !== "VariableDeclaration") continue;
         for (const declarator of declaration.declarations as Node[]) {
             const local = name(declarator.id);
-            const namespace = namespaceOf(declarator.init);
+            const init = unwrap(declarator.init);
+            if (
+                local &&
+                isNode(init) &&
+                init.type === "CallExpression" &&
+                factories.has(name(init.callee) ?? "")
+            ) {
+                spreads.set(
+                    local,
+                    factories.get(name(init.callee) ?? "") ?? [],
+                );
+                continue;
+            }
+            const namespace = namespaceOf(declarator.init, spreads);
             if (local && namespace) found.set(local, namespace);
         }
+    }
+    return found;
+}
+
+/** A parts factory's members, by the factory's name (`createMenuParts` → Item, Content, …). */
+export type Factories = Map<string, string[]>;
+
+/**
+ * The parts factories a file exports (`export function createMenuParts(P)
+ * { …; return { Item, Content, … }; }`), with the members of the object
+ * each returns.
+ */
+export function factoriesOf(source: string, file = "file.tsx"): Factories {
+    const found: Factories = new Map();
+    for (const statement of parse(source, file).body as Node[]) {
+        if (statement.type !== "ExportNamedDeclaration") continue;
+        const declaration = statement.declaration as Node | null;
+        if (declaration?.type !== "FunctionDeclaration") continue;
+        const fn = name(declaration.id);
+        if (!fn || !/^create\w+Parts$/.test(fn)) continue;
+        const body = (declaration.body as Node).body as Node[];
+        const returned = body.findLast(
+            (node) => node.type === "ReturnStatement",
+        );
+        const value = unwrap(returned?.argument);
+        if (!isNode(value) || value.type !== "ObjectExpression") continue;
+        found.set(
+            fn,
+            (value.properties as Node[]).flatMap((property) => {
+                const key =
+                    property.type === "Property" ? name(property.key) : "";
+                return key ? [key] : [];
+            }),
+        );
     }
     return found;
 }
@@ -191,19 +268,30 @@ function angularName(value: string): string {
  * array, and each member as a class. Each entry is `Name`, or
  * `ARRAY[Member]` for a class the array must hold.
  */
-export function angularShape(reactFiles: ItemFile[]): string[] {
+export function angularShape(
+    reactFiles: ItemFile[],
+    factories: Factories = new Map(),
+): string[] {
     const exported = new Set(
         valueShape(reactFiles).filter((entry) => !entry.includes(".")),
     );
     const declared = new Map<string, Namespace>();
     for (const { path, source } of reactFiles) {
         if (!SCRIPT.test(path)) continue;
-        for (const [local, namespace] of namespaces(source, path)) {
+        for (const [local, namespace] of namespaces(source, path, factories)) {
             declared.set(local, namespace);
         }
     }
+    // A namespace that spreads a factory's parts has members its exports
+    // do not name (valueShape sees `DropdownMenu`, not `DropdownMenu.Item`).
+    const entries = new Set(valueShape(reactFiles));
+    for (const [local, namespace] of declared) {
+        if (!entries.has(local)) continue;
+        for (const member of namespace.members.keys())
+            entries.add(`${local}.${member}`);
+    }
     const shape = new Set<string>();
-    for (const entry of valueShape(reactFiles)) {
+    for (const entry of [...entries].sort()) {
         const [owner = "", member] = entry.split(".");
         const namespace = declared.get(owner);
         if (member === undefined) {
@@ -417,6 +505,8 @@ export function itemParityProblems(input: {
     families: ReadonlySet<string>;
     omits?: string[];
     adds?: string[];
+    /** The parts factories of the default framework, for a namespace that spreads one. */
+    factories?: Factories;
 }): string[] {
     const problems: string[] = [];
     const where = `${input.framework}/${input.item}`;
@@ -431,7 +521,7 @@ export function itemParityProblems(input: {
     const omits = new Set(input.omits ?? []);
     const expected = (
         input.framework === "angular"
-            ? angularShape(input.react)
+            ? angularShape(input.react, input.factories)
             : valueShape(input.react)
     ).filter((entry) => !omits.has(entry));
     const actual = (
@@ -466,10 +556,15 @@ export function itemParityProblems(input: {
  */
 export function angularSelectorProblems(file: ItemFile): string[] {
     const problems: string[] = [];
-    for (const match of file.source.matchAll(
-        /@(Directive|Component)\(\{[\s\S]*?selector:\s*["'`]([^"'`]+)["'`][\s\S]*?\}\)\s*export\s+(?:default\s+)?class\s+(\w+)/g,
+    // Each decorator up to the class it decorates; a class that is not
+    // exported (a component an item renders inside a part) is not a part.
+    for (const match of code(file.source).matchAll(
+        /@(?:Directive|Component)\(\{([\s\S]*?)\}\)\s*(export\s+(?:default\s+)?)?(?:abstract\s+)?class\s+(\w+)/g,
     )) {
-        const [, , selector, className] = match;
+        const [, body = "", exported, className] = match;
+        if (!exported) continue;
+        const selector = /selector:\s*["'`]([^"'`]+)["'`]/.exec(body)?.[1];
+        if (selector === undefined) continue;
         if (selector !== `[fui${className}]`) {
             problems.push(
                 `${file.path}: ${className}'s selector is "${selector}", not "[fui${className}]"`,
