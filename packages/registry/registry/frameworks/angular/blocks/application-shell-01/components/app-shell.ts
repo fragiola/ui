@@ -118,10 +118,17 @@ export class AppShell {
         let shown: PageId | undefined;
         afterRenderEffect(() => {
             const current = this.current();
-            if (shown !== undefined && shown !== current)
-                this.content()
-                    .nativeElement.querySelector<HTMLElement>("h1")
-                    ?.focus();
+            if (shown !== undefined && shown !== current) {
+                const title =
+                    this.content().nativeElement.querySelector<HTMLElement>(
+                        "h1",
+                    );
+                // Once the whole update is done: an overlay the same choice
+                // closed (a menu, the drawer, the command search) keeps the
+                // page inert until it has, then gives the focus back to its
+                // trigger unless it went elsewhere.
+                setTimeout(() => title?.focus());
+            }
             shown = current;
         });
     }
