@@ -258,6 +258,39 @@
             ]
         },
         {
+            "name": "get-token",
+            "type": "registry:lib",
+            "title": "getToken helper",
+            "description": "Reads a CSS custom property from the document, with px/rem formatting and a fallback.",
+            "registryDependencies": [],
+            "files": [
+                {
+                    "path": "registry/lib/get-token/index.ts",
+                    "type": "registry:lib",
+                    "target": "lib/get-token/index.ts"
+                }
+            ]
+        },
+        {
+            "name": "colour",
+            "type": "registry:lib",
+            "title": "colour helpers",
+            "description": "generatePalette: a complete Fragiola palette pair (palette-<name> and palette-surface-<name>, both themes, six roles) from one hue, contrast-checked with the registry guard's own OKLCH → WCAG maths; serializePalette writes it in the palette files' shape. No colour library.",
+            "registryDependencies": [],
+            "files": [
+                {
+                    "path": "registry/lib/colour/contrast.ts",
+                    "type": "registry:lib",
+                    "target": "lib/colour/contrast.ts"
+                },
+                {
+                    "path": "registry/lib/colour/palette.ts",
+                    "type": "registry:lib",
+                    "target": "lib/colour/palette.ts"
+                }
+            ]
+        },
+        {
             "name": "text",
             "type": "registry:ui",
             "title": "Text atom",
@@ -318,6 +351,147 @@
                     "path": "registry/families/foundation.ts",
                     "type": "registry:lib",
                     "target": "components/families/foundation.ts"
+                }
+            ]
+        },
+        {
+            "name": "handle",
+            "type": "registry:lib",
+            "title": "handle family",
+            "description": "The resize handle Splitter, Dockable and Grid Layout share: the target a pointer grabs (cursors, stacking, a ring rule on hover, drag and focus) and its mark, drawn by the data-handle axis (line, grip, dots, ide: a 1px seam with no gap and no mark, brightening on hover, a 3px ring bar while dragged). Zero variants.",
+            "registryDependencies": ["@fragiola/theme"],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/handle.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/handle.ts"
+                }
+            ]
+        },
+        {
+            "name": "popup",
+            "type": "registry:lib",
+            "title": "popup family",
+            "description": "The floating box family — one member, content. Zero variants. Carries the box (raised palette, border, radius, shadow), sizing from Base UI's positioner, open/close animations and per-side slide-in including logical inline-start/inline-end with rtl counterparts. Shared by dropdown-menu, context-menu, select and combobox.",
+            "registryDependencies": ["@fragiola/theme", "@fragiola/foundation"],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/popup.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/popup.ts"
+                }
+            ]
+        },
+        {
+            "name": "menu",
+            "type": "registry:lib",
+            "title": "menu family + parts factory",
+            "description": "The option list family — item, selectableItem, label, separator, shortcut, subTrigger, itemIndicator, a menubar's barItem, a standing list's list and option, and the navigation members navItem and navSubItem (lit by hover, data-active and a focus-visible ring instead of focus). Zero variants. Plus createMenuParts(P): a factory that takes a Base UI menu namespace and returns the styled wrappers (Item, SelectableItem, Label, Separator, Group, Shortcut, CheckboxItem, RadioGroup, RadioItem, SubTrigger, SubContent, Content, Sub). Shared by dropdown-menu, context-menu, menubar, select, combobox and sidebar.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/popup",
+                "@fragiola/foundation",
+                "@fragiola/base"
+            ],
+            "dependencies": ["tailwind-variants", "@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/families/menu.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/menu.ts"
+                },
+                {
+                    "path": "registry/families/menu/parts.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/menu/parts.ts"
+                }
+            ]
+        },
+        {
+            "name": "dropdown-menu",
+            "type": "registry:ui",
+            "title": "Dropdown Menu",
+            "description": "A menu of actions triggered by a button. Declares only Root, Trigger, Content and SubContent with its own positioning defaults — everything else comes from the menu parts factory. No tone/variant/destructive prop; tone arrives as a palette class.",
+            "registryDependencies": ["@fragiola/menu", "@fragiola/base"],
+            "files": [
+                {
+                    "path": "registry/ui/dropdown-menu.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dropdown-menu.ts"
+                }
+            ]
+        },
+        {
+            "name": "context-menu",
+            "type": "registry:ui",
+            "title": "Context Menu",
+            "description": "A menu of actions triggered by right-click. Declares only Root, Trigger (with select-none — behavioural, not visual), Content and SubContent. Installing after dropdown-menu writes exactly one file — the shared families are already on disk.",
+            "registryDependencies": ["@fragiola/menu", "@fragiola/base"],
+            "files": [
+                {
+                    "path": "registry/ui/context-menu.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/context-menu.ts"
+                }
+            ]
+        },
+        {
+            "name": "menubar",
+            "type": "registry:ui",
+            "title": "Menubar",
+            "description": "An application's bar of menus (File, Edit, View), the APG menubar: one tab stop, the arrows move along the bar and from one open menu to the next, hovering switches the open menu. Its menus come from the menu parts factory injected with the Menu namespace, as Dropdown Menu's; Root is a foundation panel, Trigger the menu family's barItem (lit by hover and its open menu). Installing after dropdown-menu writes one file.",
+            "registryDependencies": [
+                "@fragiola/foundation",
+                "@fragiola/menu",
+                "@fragiola/cn",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/menubar.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/menubar.ts"
+                }
+            ]
+        },
+        {
+            "name": "command",
+            "type": "registry:ui",
+            "title": "Command",
+            "description": "A command palette: a text field filtering a list of actions, always shown; the arrows move the highlight, typing highlights the best match, Enter runs it, Backspace goes back a page. Primitives-backed: Base UI has no command palette, so one shared file wraps Fragiola Primitives' on every base. Root a foundation panel, Item menu.item, Shortcut menu.shortcut, GroupLabel menu.label; in a Dialog it is a composition. Command.Template.Simple is the palette from groups of actions.",
+            "registryDependencies": [
+                "@fragiola/foundation",
+                "@fragiola/menu",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/command.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/command.ts"
+                }
+            ]
+        },
+        {
+            "name": "command-virtual",
+            "type": "registry:ui",
+            "title": "Command Virtual",
+            "description": "A Command palette over thousands of actions that renders only the matches in view; the highlighted one, its neighbours, the best match and the ends stay rendered. Primitives-backed, Command's twin: every part is Command's but the List, which filters items and calls a function for each match in view.",
+            "registryDependencies": [
+                "@fragiola/command",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/command-virtual.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/command-virtual.ts"
                 }
             ]
         },
@@ -387,6 +561,435 @@
             ]
         },
         {
+            "name": "choice",
+            "type": "registry:lib",
+            "title": "choice family",
+            "description": "The checkable controls family. Zero variants. Shared by Checkbox, Radio and Switch: mark (box or circle), indicator, track and thumb (the switch), label, description. Composes the foundation: a control box unchecked, filled with ring when checked.",
+            "registryDependencies": ["@fragiola/theme", "@fragiola/foundation"],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/choice.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/choice.ts"
+                }
+            ]
+        },
+        {
+            "name": "checkbox",
+            "type": "registry:ui",
+            "title": "Checkbox",
+            "description": "A checkable box. Uses the choice family's root (the box) and indicator (the check icon). Base UI's Checkbox provides checked/unchecked/indeterminate states, keyboard and aria.",
+            "registryDependencies": [
+                "@fragiola/choice",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/checkbox.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/checkbox.ts"
+                }
+            ]
+        },
+        {
+            "name": "radio",
+            "type": "registry:ui",
+            "title": "Radio + RadioGroup",
+            "description": "A checkable circle. Uses the choice family's root (the circle, rounded-full) and indicator (a filled dot). RadioGroup provides the group behaviour and keyboard navigation.",
+            "registryDependencies": [
+                "@fragiola/choice",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/radio.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/radio.ts"
+                }
+            ]
+        },
+        {
+            "name": "switch",
+            "type": "registry:ui",
+            "title": "Switch",
+            "description": "A toggle. Uses the choice family's root (the track, w-9 h-5 rounded-full) and control (the thumb that slides). data-checked fills the track with palette-base.",
+            "registryDependencies": [
+                "@fragiola/choice",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/switch.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/switch.ts"
+                }
+            ]
+        },
+        {
+            "name": "select",
+            "type": "registry:ui",
+            "title": "Select",
+            "description": "The recombination test: field + popup + menu, declaring no new style. Trigger uses field.row + field.control; Content uses popup.content; Item uses menu.selectableItem; Indicator uses menu.itemIndicator. Installing after dropdown-menu and field writes exactly one file.",
+            "registryDependencies": [
+                "@fragiola/field",
+                "@fragiola/popup",
+                "@fragiola/menu",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/select.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/select.ts"
+                }
+            ]
+        },
+        {
+            "name": "select-virtual",
+            "type": "registry:ui",
+            "title": "Select Virtual",
+            "description": "A Select over thousands of items that renders only the options in view; the keys and typeahead reach every item and the highlighted option scrolls into view. Primitives-backed: Fragiola Primitives' Select on every base, beside the base's own, and its twin: field.row trigger, popup.content, menu.selectableItem options.",
+            "registryDependencies": [
+                "@fragiola/field",
+                "@fragiola/popup",
+                "@fragiola/menu",
+                "@fragiola/cn",
+                "@fragiola/base",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/select-virtual.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/select-virtual.ts"
+                }
+            ]
+        },
+        {
+            "name": "listbox",
+            "type": "registry:ui",
+            "title": "Listbox",
+            "description": "A list of options that stays on the page, for one value or several (the APG listbox): roving focus, typeahead, Shift ranges and Ctrl+A with multiple; it submits in a form. Primitives-backed: Base UI has no listbox. Root menu.list (the control box), Item menu.option (selected soft with a check, half-soft hover, the ring inside), GroupLabel menu.label.",
+            "registryDependencies": [
+                "@fragiola/menu",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/listbox.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/listbox.ts"
+                }
+            ]
+        },
+        {
+            "name": "listbox-virtual",
+            "type": "registry:ui",
+            "title": "Listbox Virtual",
+            "description": "A Listbox of thousands of options that renders only the ones in view: the keys, typeahead, ranges and form value reach every option, each with its place in the set. Primitives-backed, Listbox's twin: the same menu.list Root and Listbox.Item rows.",
+            "registryDependencies": [
+                "@fragiola/listbox",
+                "@fragiola/menu",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/listbox-virtual.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/listbox-virtual.ts"
+                }
+            ]
+        },
+        {
+            "name": "cascade-select",
+            "type": "registry:ui",
+            "title": "Cascade Select",
+            "description": "One path through a tree of options from a button whose popup shows a list per level, side by side (the APG select-only combobox): Right opens a parent's level, Left goes back, mirrored in RTL; it submits the path. Primitives-backed: Base UI has no cascader. Select's recombination: field.row trigger, popup.content, menu.selectableItem items with a chevron on parents. CascadeSelect.Template.Simple renders every level.",
+            "registryDependencies": [
+                "@fragiola/field",
+                "@fragiola/popup",
+                "@fragiola/menu",
+                "@fragiola/cn",
+                "@fragiola/base",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/cascade-select.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/cascade-select.ts"
+                }
+            ]
+        },
+        {
+            "name": "layer",
+            "type": "registry:lib",
+            "title": "layer family + parts factory",
+            "description": "The backdrop + panel family — backdrop, panel, header, body, footer, title, description. Zero variants. The backdrop uses bg-scrim (outside the palette contract — a scrim is not a role). title/description carry no typography (Text through render). Plus createLayerParts(P): a factory that takes a Base UI overlay namespace (Dialog or AlertDialog) and returns the styled wrappers. Shared by dialog, alert-dialog and drawer.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/text",
+                "@fragiola/clickable",
+                "@fragiola/foundation",
+                "@fragiola/base"
+            ],
+            "dependencies": ["tailwind-variants", "@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/families/layer.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/layer.ts"
+                },
+                {
+                    "path": "registry/families/layer/parts.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/layer/parts.ts"
+                }
+            ]
+        },
+        {
+            "name": "dialog",
+            "type": "registry:ui",
+            "title": "Dialog",
+            "description": "A modal layer — a centred panel over a scrim. Consumes the layer family through createLayerParts; declares only Root, Trigger, Portal and the centring transform. Title renders Text.Heading as=\"h2\" through render; Description renders Text.Paragraph. The close affordance is Clickable.Button variant=\"icon\" shape=\"square\" size=\"sm\" with an sr-only label, positioned with logical properties.",
+            "registryDependencies": ["@fragiola/layer", "@fragiola/base"],
+            "files": [
+                {
+                    "path": "registry/ui/dialog.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/dialog.ts"
+                }
+            ]
+        },
+        {
+            "name": "alert-dialog",
+            "type": "registry:ui",
+            "title": "Alert Dialog",
+            "description": "A modal layer that requires an explicit action to dismiss — no backdrop click, no close button. This file is the proof that layer is a family: it declares only what genuinely differs from dialog (the namespace, showClose={false}, the action/cancel pair). Installing after dialog writes exactly one file. A destructive confirmation is className=\"palette-danger\" on the action button.",
+            "registryDependencies": ["@fragiola/layer", "@fragiola/base"],
+            "files": [
+                {
+                    "path": "registry/ui/alert-dialog.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/alert-dialog.ts"
+                }
+            ]
+        },
+        {
+            "name": "drawer",
+            "type": "registry:ui",
+            "title": "Drawer",
+            "description": "An edge-anchored layer with real swipe and snap-point support, built on Base UI's Drawer primitive. Consumes the layer family directly (panel, header, body, footer, title, description) but is not built from createLayerParts — it has its own Viewport, Handle and a transform-based positioning model. The inline edges invert under RTL. This is why sheet does not exist: an edge-anchored dialog and a drawer are the same component.",
+            "registryDependencies": [
+                "@fragiola/layer",
+                "@fragiola/text",
+                "@fragiola/clickable",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/drawer.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/drawer.ts"
+                }
+            ]
+        },
+        {
+            "name": "chart",
+            "type": "registry:ui",
+            "title": "Chart",
+            "description": "An ECharts wrapper that resolves the active theme's tokens and applies them to axes, series and tooltip. The chart tokens are a separate axis from the palette contract — no role describes 'the third series'. Includes useThemeTokens hook (MutationObserver on data-theme). Thin wrapper: consumer passes a full EChartsOption, wrapper only injects colours.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/get-token"
+            ],
+            "dependencies": ["echarts", "ngx-echarts"],
+            "files": [
+                {
+                    "path": "registry/hooks/use-theme-tokens.ts",
+                    "type": "registry:hook",
+                    "target": "hooks/use-theme-tokens.ts"
+                },
+                {
+                    "path": "registry/ui/chart.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/chart.ts"
+                },
+                {
+                    "path": "registry/ui/chart-merge-theme.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/chart-merge-theme.ts"
+                }
+            ]
+        },
+        {
+            "name": "tooltip",
+            "type": "registry:ui",
+            "title": "Tooltip",
+            "description": "A transient text label that appears on hover or focus. Composes popup.tooltip — a new member of the popup family, not a variant of popup.content. Inverted palette (accent as background, base as text), no border, no shadow, compact padding, fade-only animation. Provider coordinates delay between siblings.",
+            "registryDependencies": [
+                "@fragiola/popup",
+                "@fragiola/cn",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/tooltip.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/tooltip.ts"
+                }
+            ]
+        },
+        {
+            "name": "popover",
+            "type": "registry:ui",
+            "title": "Popover",
+            "description": "A floating surface positioned against a trigger. Composes popup.content (the same floating box dropdown-menu uses) and adds Title, Description and Close through render. Title renders Text.Heading as=\"h2\"; Description renders Text.Paragraph. The close affordance is Clickable.Button variant=\"icon\" positioned with logical properties.",
+            "registryDependencies": [
+                "@fragiola/popup",
+                "@fragiola/text",
+                "@fragiola/clickable",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/popover.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/popover.ts"
+                }
+            ]
+        },
+        {
+            "name": "hover-card",
+            "type": "registry:ui",
+            "title": "Hover Card",
+            "description": "A preview of what is behind a link, shown while the link is hovered or keyboard-focused (Base UI's Preview Card): not modal, never takes the focus, stays open while hovered. Composes popup.content with a card's width and padding; delay and closeDelay are the Root's on every base.",
+            "registryDependencies": [
+                "@fragiola/popup",
+                "@fragiola/cn",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/hover-card.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/hover-card.ts"
+                }
+            ]
+        },
+        {
+            "name": "toast",
+            "type": "registry:ui",
+            "title": "Toast",
+            "description": "Brief notifications in a stack at the page's corner: announced in live regions, closed by their timer, a swipe, Escape or Close, reached with F6; the queue lives outside React (createToastManager) or in the Provider (useToastManager). Ships the toast family: a neutral overlay card, collapsed into a pile and spread while hovered or focused, its status the palette class on its Icon, Title in the label type, Description secondary, Actions and a Close. Toast.Template.Simple renders the whole stack from the queue. No variants.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/angular", "tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/toast.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/toast.ts"
+                },
+                {
+                    "path": "registry/ui/toast.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/toast.ts"
+                }
+            ]
+        },
+        {
+            "name": "scroll-area",
+            "type": "registry:ui",
+            "title": "Scroll Area",
+            "description": "A box that scrolls natively (keyboard, wheel, touch, find in page) with thin scrollbars of its own: a transparent track shown while hovered or scrolling, a pill thumb in the foundation's rail; the viewport's ring is focusInset when it is a tab stop. ScrollArea.Template.Simple is the viewport, its content and both scrollbars.",
+            "registryDependencies": [
+                "@fragiola/foundation",
+                "@fragiola/cn",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/scroll-area.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/scroll-area.ts"
+                }
+            ]
+        },
+        {
+            "name": "disclosure",
+            "type": "registry:lib",
+            "title": "disclosure family",
+            "description": "The expand/collapse family — trigger, panel, content. Zero variants. trigger is the toggle button (group for chevron rotation, w-full, justify-between, logical padding, hover on soft, focus ring). panel is the animated container (overflow-hidden, data-starting-style/data-ending-style fade). content is the inner padded content (p-4 pt-0). Shared by accordion and collapsible.",
+            "registryDependencies": ["@fragiola/theme", "@fragiola/foundation"],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/disclosure.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/disclosure.ts"
+                }
+            ]
+        },
+        {
+            "name": "accordion",
+            "type": "registry:ui",
+            "title": "Accordion",
+            "description": "A group of expand/collapse items with coordination. Composes the disclosure family (trigger, panel, content). Declares only Root, Item and Header — the coordination points. openMultiple controls whether one or many items can be open. The trigger is a group; put a chevron inside with group-data-[panel-open]:rotate-180.",
+            "registryDependencies": [
+                "@fragiola/disclosure",
+                "@fragiola/foundation",
+                "@fragiola/cn",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/accordion.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/accordion.ts"
+                }
+            ]
+        },
+        {
+            "name": "collapsible",
+            "type": "registry:ui",
+            "title": "Collapsible",
+            "description": "A single expand/collapse section. Composes the disclosure family (trigger, panel, content). An accordion is a group of collapsibles with coordination; a collapsible is one section on its own. Both share the same trigger, panel and content — the zero-variant rule is preserved.",
+            "registryDependencies": [
+                "@fragiola/disclosure",
+                "@fragiola/foundation",
+                "@fragiola/cn",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/collapsible.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/collapsible.ts"
+                }
+            ]
+        },
+        {
             "name": "badge",
             "type": "registry:ui",
             "title": "Badge",
@@ -398,6 +1001,25 @@
                     "path": "registry/atoms/badge/index.ts",
                     "type": "registry:ui",
                     "target": "components/atoms/badge/index.ts"
+                }
+            ]
+        },
+        {
+            "name": "breadcrumb",
+            "type": "registry:ui",
+            "title": "Breadcrumb",
+            "description": "A navigation trail. Uses a semantic nav with an ordered list. The last item is the current page (aria-current), not a link. Separators are chevrons on the inline axis, RTL-aware. No variants — visual differences (separator type, truncation) are composition. Breadcrumb.Ellipsis for collapsed items.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/breadcrumb.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/breadcrumb.ts"
                 }
             ]
         },
@@ -457,6 +1079,450 @@
             ]
         },
         {
+            "name": "meter",
+            "type": "registry:ui",
+            "title": "Meter",
+            "description": "A value within a known range — a quota, a storage, a score — with the meter role, its bounds and its text formatted for the locale. The track family like Progress: the rail is line, the fill ring, from the inline start (inverted under RTL). A field label and a secondary value. Tone is a palette class, not a prop.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/track",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/meter.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/meter.ts"
+                }
+            ]
+        },
+        {
+            "name": "slider",
+            "type": "registry:ui",
+            "title": "Slider",
+            "description": "A field control — the thesis test of the control/body rule for a non-text control. Carries no border, background, height, focus ring or invalid state of its own; all of that arrives from field.row. The Control carries the field-control marker so the row's outline fires on focus. The thumb's own focus ring uses palette-ring. Range sliders work with the same component. Uses the track family (rail + fill). Installing after progress writes exactly one file.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/track",
+                "@fragiola/text",
+                "@fragiola/field",
+                "@fragiola/foundation",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/slider.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/slider.ts"
+                }
+            ]
+        },
+        {
+            "name": "tabs",
+            "type": "registry:ui",
+            "title": "Tabs",
+            "description": "A strip of triggers where one is current, with an animated indicator. The indicator uses the primitive's CSS variables (--active-tab-*), not React measurement — it tracks on resize and under RTL automatically. Orientation is behaviour from the primitive. Focus ring is palette-ring; the active state is a role (bg-palette-soft), not a colour. No navigation family — tabs and navigation-menu share state normalisation (highlighted) but not enough structural style. The negative result is in the port report.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/tabs.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/tabs.ts"
+                }
+            ]
+        },
+        {
+            "name": "segmented-control",
+            "type": "registry:ui",
+            "title": "Segmented Control",
+            "description": "One value of a few, side by side, with a mark that slides to the checked segment: a radio group (APG) whose arrows move and check, RTL included. Primitives-backed: Base UI has no segmented control, so one shared file wraps Fragiola Primitives' on every base. The root is the foundation's control box, the checked segment is current (soft, contrast, font-medium) and the sliding fill is the same current fill. No variants; colour is the palette in scope.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/segmented-control.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/segmented-control.ts"
+                }
+            ]
+        },
+        {
+            "name": "toggle",
+            "type": "registry:ui",
+            "title": "Toggle",
+            "description": "A two-state button (aria-pressed). A Clickable (ghost by default, outline or icon; size and shape) whose pressed state is the foundation's current mark — soft, contrast text, font-medium — read from aria-pressed by the current variant. No colour variant: colour is the palette class. Inside a ToggleGroup it joins the group's value.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/base"
+            ],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/ui/toggle.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/toggle.ts"
+                }
+            ]
+        },
+        {
+            "name": "toggle-group",
+            "type": "registry:ui",
+            "title": "Toggle Group",
+            "description": "Toggles sharing one value — one pressed at most, or several with multiple — with one tab stop and the arrows between them (roving focus, RTL included). The group draws nothing: its items are Toggle, a gap apart.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/toggle",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/toggle-group.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/toggle-group.ts"
+                }
+            ]
+        },
+        {
+            "name": "toolbar",
+            "type": "registry:ui",
+            "title": "Toolbar",
+            "description": "A row or column of controls with one tab stop: buttons, toggles, links, inputs, groups and separators, the arrows moving between them (the APG toolbar, RTL included). The root is the foundation's panel; buttons and links are small ghost Clickables; Toolbar.Toggle is a small Toggle that is one of the toolbar's items on both bases (alone or in a ToggleGroup); the input is a bare field control; the separator a line rule. No family of its own.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/toggle",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/toolbar.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/toolbar.ts"
+                }
+            ]
+        },
+        {
+            "name": "checkbox-group",
+            "type": "registry:ui",
+            "title": "Checkbox Group",
+            "description": "Checkboxes sharing one value, the list of the checked ones. With allValues, a parent Checkbox checks or clears them all and shows the mixed mark while some are checked. The group draws nothing: a column of Checkboxes in Field.ChoiceRoot.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/checkbox",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/checkbox-group.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/checkbox-group.ts"
+                }
+            ]
+        },
+        {
+            "name": "fieldset",
+            "type": "registry:ui",
+            "title": "Fieldset",
+            "description": "A group of fields under one name: a native fieldset named by its Legend, disabling every field inside when disabled. The legend is a label (field.label); the root draws no box, only a column of fields.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/fieldset.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/fieldset.ts"
+                }
+            ]
+        },
+        {
+            "name": "form",
+            "type": "registry:ui",
+            "title": "Form",
+            "description": "A native form its Fields validate together: validationMode for every Field, and errors (a server's answer, by Field name) shown on those Fields until their value changes. The Fields show them — data-invalid applies palette-danger by inheritance and Field.Error the message — the form only lays them out.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/form.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/form.ts"
+                }
+            ]
+        },
+        {
+            "name": "number-field",
+            "type": "registry:ui",
+            "title": "Number Field",
+            "description": "A number typed, stepped or scrubbed: the arrows (Shift and Alt for the large and small steps), Page Up/Down, Home/End, the Increment and Decrement buttons (held to repeat), the wheel with allowWheelScrub, a ScrubArea's drag, and the locale's format. The control is only its middle: the Group is the field's box (field.row), the Input a bare field control, the steppers field addons on the inline start and end. No style of its own.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/foundation",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/number-field.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/number-field.ts"
+                }
+            ]
+        },
+        {
+            "name": "otp-field",
+            "type": "registry:ui",
+            "title": "OTP Field",
+            "description": "A one-time code, one character per slot: typing moves to the next slot, Backspace back, a pasted code fills them all, validationType refuses other characters, onValueComplete fires on a whole code. Each slot is the field's box around one centred character; Separator a short line dash between groups.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/otp-field.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/otp-field.ts"
+                }
+            ]
+        },
+        {
+            "name": "password-input",
+            "type": "registry:ui",
+            "title": "Password Input",
+            "description": "A password with a button that shows and hides it (a toggle button the app names), hidden again on submit and reset. Primitives-backed: Base UI has no password input, so one shared file wraps Fragiola Primitives' on every base. The control is only its middle: Root is field.body, Input a bare field control, the trigger a small ghost Clickable with the eye icons; it goes in a Field.Row.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/clickable",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/password-input.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/password-input.ts"
+                }
+            ]
+        },
+        {
+            "name": "search-field",
+            "type": "registry:ui",
+            "title": "Search Field",
+            "description": "A search box: Escape clears it, Enter submits the query, the clear button empties it and returns the focus. Primitives-backed: Base UI has no search field, so one shared file wraps Fragiola Primitives' on every base. The control is only its middle: Root is field.body, Icon a field inset with the glass, Input a bare field control, ClearButton a small ghost Clickable hidden while empty; it goes in a Field.Row.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/clickable",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/search-field.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/search-field.ts"
+                }
+            ]
+        },
+        {
+            "name": "tags-input",
+            "type": "registry:ui",
+            "title": "Tags Input",
+            "description": "A text input that turns what is typed into tags: Enter, the delimiter or a paste adds them, Backspace at the start and the arrows move the focus onto the tags, Backspace or Delete removes one, and with editable Enter or a double press edits a tag in place; max, duplicates, validate and blurBehavior decide what is kept, and one hidden input per tag submits them. Primitives-backed: Base UI has no tags input, so one shared file wraps Fragiola Primitives' on every base. Root is the field's box (field.row), Control its wrapping area of chips and the bare Input; a tag is the chip family's item, the same chip as a Combobox's. TagsInput.Template.Simple is every tag with its remove button, the Input and a clear button.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/chip",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/tags-input.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/tags-input.ts"
+                }
+            ]
+        },
+        {
+            "name": "tag-group",
+            "type": "registry:ui",
+            "title": "Tag Group",
+            "description": "A focusable group of tags that stays on the page (labels, categories, filters): one tab stop, the arrows, Home and End move through them, Space, Enter or a press selects one or several, and Delete, Backspace or a tag's remove button asks the app to remove it. Primitives-backed: Base UI has no tag group, so one shared file wraps Fragiola Primitives' on every base. A tag is the chip family's tag: the soft chip, checked (ring) when chosen. TagGroup.Template.Simple is a label and a tag per entry, removable with onRemove.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/chip",
+                "@fragiola/clickable",
+                "@fragiola/foundation",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/tag-group.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/tag-group.ts"
+                }
+            ]
+        },
+        {
+            "name": "editable",
+            "type": "registry:ui",
+            "title": "Editable",
+            "description": "A text edited in place: a focus, a press or a double press on the preview (activationMode), or the edit button, shows the field with the text selected; Enter, leaving it or the save button commits (submitMode), Escape or the cancel button reverts, and the focus returns where the edit started. The Input is the form control. Primitives-backed: Base UI has no editable, so one shared file wraps Fragiola Primitives' on every base. The Area is the field's box (field.row), stroked only while editing, so the text does not move; the Preview takes the hover fill, the Input is the bare field control, the triggers are ghost square Clickables. Editable.Template.Simple is the area and its three buttons.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/clickable",
+                "@fragiola/foundation",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/editable.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/editable.ts"
+                }
+            ]
+        },
+        {
+            "name": "rating",
+            "type": "registry:ui",
+            "title": "Rating",
+            "description": "A score chosen among stars, the APG's rating radio group: one tab stop, the arrows (swapped in RTL), Home and End move the value; a mouse previews the value under it, a press chooses it; allowHalf steps by halves, allowClear clears on a second press, readOnly shows a score that stays focusable; the hidden input submits it. Primitives-backed: Base UI has no rating, so one shared file wraps Fragiola Primitives' on every base. A filled star is ring (on), an empty one line, a half star both; the colour is the palette in scope. Rating.Template.Simple names each star by its score.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/rating.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/rating.ts"
+                }
+            ]
+        },
+        {
+            "name": "file",
+            "type": "registry:lib",
+            "title": "file family",
+            "description": "Dropping and listing files, after Untitled UI's file upload: the drop target (a dashed line box, the hover fill and focus ring; while files are dragged over it the libraries' drop outline, a dashed ring stroke over a ring/15 fill), its featured icon, the list, a file's row (a control box, so a rejected file under palette-danger is a red stroke with red text), the rejected member the wrapper adds from state, the preview square and image, and the name, size and error text. Zero variants.",
+            "registryDependencies": ["@fragiola/theme", "@fragiola/foundation"],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/file.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/file.ts"
+                }
+            ]
+        },
+        {
+            "name": "drop-zone",
+            "type": "registry:ui",
+            "title": "Drop Zone",
+            "description": "A target files are dropped on, pasted on (Ctrl or Cmd+V) or picked for in the browser's dialog, which a press opens: an APG button that reports the accepted (accept) and rejected files and writes the app's announcement into a polite live region; it keeps no files. Primitives-backed: Base UI has no drop zone, so one shared file wraps Fragiola Primitives' on every base. The target is the file family's dropZone: a dashed line box, and the dashed ring drop outline while files are dragged over it. DropZone.Template.Simple is the icon, a line of copy and a hint.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/file",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/drop-zone.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/drop-zone.ts"
+                }
+            ]
+        },
+        {
+            "name": "file-upload",
+            "type": "registry:ui",
+            "title": "File Upload",
+            "description": "A form control holding a list of files: picked in the dialog (the Trigger, the Label, the Dropzone), dropped or pasted; each file checked by accept, maxFiles, minFileSize, maxFileSize and validate into the value or the rejected list with its reasons; the hidden file input submits them. It does not upload: the app sends the files and shows their progress. Primitives-backed: Base UI has no file upload, so one shared file wraps Fragiola Primitives' on every base. The file family dresses it after Untitled UI's: the Dropzone with the dashed ring drop outline, each file a row with its preview, name, size or error (palette-danger) and delete button. FileUpload.Template.Simple is the label, the dropzone with a hint and every file.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/file",
+                "@fragiola/clickable",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/file-upload.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/file-upload.ts"
+                }
+            ]
+        },
+        {
+            "name": "clipboard",
+            "type": "registry:ui",
+            "title": "Clipboard",
+            "description": "A button that copies a text and shows for a while that it did: every part carries data-copied, the Indicator turns its copy icon into a check, the trigger turns ring, and the app's announcement is written into a polite live region; a failed copy focuses the read-only Input with its text selected. Primitives-backed: Base UI has no clipboard, so one shared file wraps Fragiola Primitives' on every base. Control is the field's box around the Input and the Trigger, a ghost square Clickable. Clipboard.Template.Simple is the value with its copy button, announcing Copied to clipboard.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/clickable",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/clipboard.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/clipboard.ts"
+                }
+            ]
+        },
+        {
             "name": "button-group",
             "type": "registry:ui",
             "title": "Button Group",
@@ -467,6 +1533,634 @@
                     "path": "registry/ui/button-group.ts",
                     "type": "registry:ui",
                     "target": "components/ui/button-group.ts"
+                }
+            ]
+        },
+        {
+            "name": "calendar",
+            "type": "registry:ui",
+            "title": "Calendar",
+            "description": "A month grid for choosing one date (the APG date grid): arrows by a day, Up and Down by a week, Page Up and Down by a month (Shift: a year), RTL swapping Left and Right; visibleMonths shows months side by side. Primitives-backed: Base UI has no calendar, so one shared file wraps Fragiola Primitives' on every base. Ships the calendar family: every cell state is a foundation member (the chosen date checked, today current, unavailable disabled, a range's middle one soft band joined to its ends, logical in RTL). Calendar.Template.Simple is the whole calendar. No variants.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular", "tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/calendar.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/calendar.ts"
+                },
+                {
+                    "path": "registry/ui/calendar.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/calendar.ts"
+                }
+            ]
+        },
+        {
+            "name": "range-calendar",
+            "type": "registry:ui",
+            "title": "Range Calendar",
+            "description": "A range of dates: the first choice starts it, the second ends it (swapped when it comes first), the dates between preview it; Escape cancels a started range. Primitives-backed: one shared file on every base, with the Calendar's parts. The ends are checked, the middle one soft band joined to them, rounded at a week's ends, logical in RTL.",
+            "registryDependencies": [
+                "@fragiola/calendar",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/range-calendar.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/range-calendar.ts"
+                }
+            ]
+        },
+        {
+            "name": "multiple-calendar",
+            "type": "registry:ui",
+            "title": "Multiple Calendar",
+            "description": "Several dates: a press, Enter or Space toggles one; maxSelected caps them and name submits one hidden input per date. Primitives-backed: one shared file on every base, with the Calendar's parts; each chosen date is checked on its own.",
+            "registryDependencies": [
+                "@fragiola/calendar",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/multiple-calendar.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/multiple-calendar.ts"
+                }
+            ]
+        },
+        {
+            "name": "month-calendar",
+            "type": "registry:ui",
+            "title": "Month Calendar",
+            "description": "One month in a page of the 12 months of a year: arrows by a month, Up and Down by a row (columns), Page Up and Down by a year. Primitives-backed: one shared file on every base. Its cells are the Calendar's (the same box, states and range band), wider.",
+            "registryDependencies": [
+                "@fragiola/calendar",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/month-calendar.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/month-calendar.ts"
+                }
+            ]
+        },
+        {
+            "name": "year-calendar",
+            "type": "registry:ui",
+            "title": "Year Calendar",
+            "description": "One year in a page of 12, a page starting at a multiple of 12. Primitives-backed: one shared file on every base, with the Month Calendar's parts.",
+            "registryDependencies": [
+                "@fragiola/calendar",
+                "@fragiola/month-calendar",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/year-calendar.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/year-calendar.ts"
+                }
+            ]
+        },
+        {
+            "name": "month-range-calendar",
+            "type": "registry:ui",
+            "title": "Month Range Calendar",
+            "description": "A range of months: two choices, the months between previewed. Primitives-backed: one shared file on every base, with the Month Calendar's parts; the ends checked, the months between the Calendar's band.",
+            "registryDependencies": [
+                "@fragiola/calendar",
+                "@fragiola/month-calendar",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/month-range-calendar.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/month-range-calendar.ts"
+                }
+            ]
+        },
+        {
+            "name": "year-range-calendar",
+            "type": "registry:ui",
+            "title": "Year Range Calendar",
+            "description": "A range of years: two choices, the years between previewed. Primitives-backed: one shared file on every base, with the Month Calendar's parts; the ends checked, the years between the Calendar's band.",
+            "registryDependencies": [
+                "@fragiola/calendar",
+                "@fragiola/month-calendar",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/year-range-calendar.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/year-range-calendar.ts"
+                }
+            ]
+        },
+        {
+            "name": "calendar-preset",
+            "type": "registry:ui",
+            "title": "Calendar Preset",
+            "description": "A button that sets a calendar's value to a known date or range (Today, Last 7 days), inline or in a picker's popup, where a press is a choice. Primitives-backed: one shared file on every base. List is a column beside the calendar; Item a ghost row, selected while its value is the calendar's.",
+            "registryDependencies": [
+                "@fragiola/calendar",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/calendar-preset.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/calendar-preset.ts"
+                }
+            ]
+        },
+        {
+            "name": "calendar-view",
+            "type": "registry:ui",
+            "title": "Calendar View",
+            "description": "A day calendar switched between days, months and years: the Trigger (the heading as a button) goes one view up, a choice goes back down, and the new view's focused cell takes the focus. Primitives-backed: one shared file on every base. CalendarView.Template.Simple is the three views.",
+            "registryDependencies": [
+                "@fragiola/calendar",
+                "@fragiola/month-calendar",
+                "@fragiola/year-calendar",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/calendar-view.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/calendar-view.ts"
+                }
+            ]
+        },
+        {
+            "name": "date-field",
+            "type": "registry:ui",
+            "title": "Date Field",
+            "description": "A date typed in segments: digits fill a segment and move on, the arrows step, Backspace erases; granularity adds the time's segments, min, max and isDateUnavailable make a value invalid, name submits it. Primitives-backed: Base UI has no date field, so one shared file wraps Fragiola Primitives' on every base. The control is only its middle: Root is field.body, Input field.segments (laid out inline, the locale's order in RTL), Segment field.segment (the focused one highlighted, placeholders secondary); it goes in a Field.Row. Invalid is palette-danger by inheritance.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/foundation",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/date-field.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/date-field.ts"
+                }
+            ]
+        },
+        {
+            "name": "time-field",
+            "type": "registry:ui",
+            "title": "Time Field",
+            "description": "A time typed in segments (hours, minutes, seconds, the day period on a 12-hour clock). Primitives-backed: one shared file on every base, with the Date Field's parts; it goes in a Field.Row.",
+            "registryDependencies": [
+                "@fragiola/date-field",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/time-field.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/time-field.ts"
+                }
+            ]
+        },
+        {
+            "name": "date-range-field",
+            "type": "registry:ui",
+            "title": "Date Range Field",
+            "description": "A start and an end date typed in segments, one sequence across both ends; an end before the start is invalid (palette-danger by inheritance). Primitives-backed: one shared file on every base, with the Date Field's parts and a Separator; one Field.Row holds both ends.",
+            "registryDependencies": [
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/date-field",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/date-range-field.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/date-range-field.ts"
+                }
+            ]
+        },
+        {
+            "name": "time-range-field",
+            "type": "registry:ui",
+            "title": "Time Range Field",
+            "description": "A start and an end time typed in segments, as the Date Range Field. Primitives-backed: one shared file on every base, with the Date Range Field's parts.",
+            "registryDependencies": [
+                "@fragiola/date-field",
+                "@fragiola/date-range-field",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/time-range-field.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/time-range-field.ts"
+                }
+            ]
+        },
+        {
+            "name": "color",
+            "type": "registry:lib",
+            "title": "color family",
+            "description": "The colour controls: the 2D area and its thumb, the hue wheel's ring, a channel slider's gradient track and thumb, a swatch over its transparency checkerboard and a swatch picker's option. The grounds are the colour being picked, read from the CSS variables each Fragiola Primitives part sets, never a palette role. Thumbs are the foundation's knob with the colour inside and a contrast hairline, readable over white, black and saturated colours; the area's thumb takes focusNested, the slider's and the wheel's focus. Zero variants.",
+            "registryDependencies": ["@fragiola/theme", "@fragiola/foundation"],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/color.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/color.ts"
+                }
+            ]
+        },
+        {
+            "name": "color-area",
+            "type": "registry:ui",
+            "title": "Color Area",
+            "description": "Two channels of a colour at once (saturation and brightness by default) on a 2D area: two APG sliders, one hidden range input per axis inside the thumb; a press moves and drags the thumb, the arrows move both axes and the focus follows the axis moved, RTL runs x from the right. Primitives-backed: Base UI has no colour area, so one shared file wraps Fragiola Primitives' on every base. The color family's area (the primitive's background layers) and areaThumb (knob, focusNested). ColorArea.Template.Simple is the area with both inputs named. Binds to a ColorPicker.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/color",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/color-area.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-area.ts"
+                }
+            ]
+        },
+        {
+            "name": "color-wheel",
+            "type": "registry:ui",
+            "title": "Color Wheel",
+            "description": "A colour's hue on a ring: the thumb is an APG slider over 0–360°, a press on the ring moves and drags it, the arrows step and wrap. Primitives-backed: Base UI has no colour wheel, so one shared file wraps Fragiola Primitives' on every base. The color family's wheelTrack (the primitive's conic gradient masked into a ring) and wheelThumb (knob, focus). ColorWheel.Template.Simple is the ring and its thumb. Binds to a ColorPicker.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/color",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/color-wheel.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-wheel.ts"
+                }
+            ]
+        },
+        {
+            "name": "color-slider",
+            "type": "registry:ui",
+            "title": "Color Slider",
+            "description": "One channel of a colour (hue, alpha, red, lightness, ...) on a track drawn in that channel's gradient: the thumb is an APG slider over the channel's range, RTL runs it from the right, vertical too. Primitives-backed: Base UI has no colour slider, so one shared file wraps Fragiola Primitives' on every base. The color family's sliderTrack (the primitive's gradient over a checkerboard for alpha) and sliderThumb (knob, focus); Label is the field's label, Output the channel's text, secondary. ColorSlider.Template.Simple is the whole slider. Binds to a ColorPicker.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/text",
+                "@fragiola/field",
+                "@fragiola/foundation",
+                "@fragiola/color",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/color-slider.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-slider.ts"
+                }
+            ]
+        },
+        {
+            "name": "color-field",
+            "type": "registry:ui",
+            "title": "Color Field",
+            "description": "A colour typed as text: hex (rgb() and hsl() read too) committed on Enter or blur, the arrows stepping it; with channel, one channel as a spinbutton. A text that is no colour goes back to the value. Primitives-backed: Base UI has no colour field, so one shared file wraps Fragiola Primitives' on every base. The control is only its middle: Root is field.body, Input a bare field control; it goes in a Field.Row. Binds to a ColorPicker.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/field",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/color-field.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-field.ts"
+                }
+            ]
+        },
+        {
+            "name": "color-swatch",
+            "type": "registry:ui",
+            "title": "Color Swatch",
+            "description": "A colour shown as a tile, its transparency over a checkerboard: an img named by the app, else by the colour's CSS text. Primitives-backed: Base UI has no colour swatch, so one shared file wraps Fragiola Primitives' on every base. The color family's swatch: the primitive's colour variable over the checkerboard, with a hairline edge. Shows a ColorPicker's colour when it has none.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/color",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/color-swatch.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-swatch.ts"
+                }
+            ]
+        },
+        {
+            "name": "color-swatch-picker",
+            "type": "registry:ui",
+            "title": "Color Swatch Picker",
+            "description": "One colour of a palette of swatches: a listbox whose options take the focus, the arrows moving along a row and between the rows the layout wraps into, Space or Enter choosing, RTL swapping Left and Right; name submits the hex. Primitives-backed: Base UI has no swatch picker, so one shared file wraps Fragiola Primitives' on every base. The color family's swatchItem: the chosen option is checked (the ring frame), the others take the hover fill, focus is the standalone ring. ColorSwatchPicker.Template.Simple renders one option per colour. Binds to a ColorPicker.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/color",
+                "@fragiola/color-swatch",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/color-swatch-picker.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-swatch-picker.ts"
+                }
+            ]
+        },
+        {
+            "name": "color-picker",
+            "type": "registry:ui",
+            "title": "Color Picker",
+            "description": "One colour edited by several controls at once: a Root that shares its colour with the Color Area, Wheel, Slider, Field, Swatch and Swatch Picker inside it (a control without a value of its own binds to it, so the parts stay in sync by pointer and keyboard), a format for the channel fields, an eyedropper where the browser has one, and its hex form value. Primitives-backed: Base UI has no colour picker, so one shared file wraps Fragiola Primitives' on every base. FormatSelect is a control box, EyeDropperTrigger an outline square Clickable. ColorPicker.Template.Simple is an area, a hue and an alpha slider, a swatch and hex field, and swatches.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/clickable",
+                "@fragiola/field",
+                "@fragiola/foundation",
+                "@fragiola/color-area",
+                "@fragiola/color-field",
+                "@fragiola/color-slider",
+                "@fragiola/color-swatch",
+                "@fragiola/color-swatch-picker",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/color-picker.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/color-picker.ts"
+                }
+            ]
+        },
+        {
+            "name": "autocomplete",
+            "type": "registry:ui",
+            "title": "Autocomplete",
+            "description": "A text input that suggests completions: the value is the text, and picking an item fills it (unlike a Combobox, nothing is selected). Filtering, limit, mode (list, inline or both), the arrows and Enter. Combobox's recombination — field + popup + menu — with no style of its own: the input group is field.row, the content popup.content, items menu.item.",
+            "registryDependencies": [
+                "@fragiola/field",
+                "@fragiola/popup",
+                "@fragiola/menu",
+                "@fragiola/clickable",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/autocomplete.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete.ts"
+                }
+            ]
+        },
+        {
+            "name": "autocomplete-virtual",
+            "type": "registry:ui",
+            "title": "Autocomplete Virtual",
+            "description": "An Autocomplete over thousands of suggestions that renders only the matches in view, the ends and the highlighted one pinned. Primitives-backed: Fragiola Primitives' Autocomplete on every base, beside the base's own, and its twin part for part (field + popup + menu).",
+            "registryDependencies": [
+                "@fragiola/field",
+                "@fragiola/popup",
+                "@fragiola/menu",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/base",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/autocomplete-virtual.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/autocomplete-virtual.ts"
+                }
+            ]
+        },
+        {
+            "name": "navigation-menu",
+            "type": "registry:ui",
+            "title": "Navigation Menu",
+            "description": "A strip of triggers where each opens a morphing popup with a viewport that resizes between items. The popup is popup.content (the second consumer outside menus). The viewport morphs via the primitive's --popup-width/--popup-height CSS variables — no new popup member, no !important. Link renders Text.Link through render. The trigger's chevron rotates on open and sits on the inline end (ms-auto).",
+            "registryDependencies": [
+                "@fragiola/popup",
+                "@fragiola/text",
+                "@fragiola/foundation",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/navigation-menu.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/navigation-menu.ts"
+                }
+            ]
+        },
+        {
+            "name": "pagination",
+            "type": "registry:ui",
+            "title": "Pagination",
+            "description": "A strip of links where one is the current page. Every clickable part is Clickable — Link for pages, Previous/Next as Clickable.Link with an icon. No button style in this file. Every page is a ghost link; the current one carries aria-current=page and takes the foundation's current member through it, never a colour of its own. Previous/next chevrons invert under RTL via rtl:rotate-180. Ships no page-computation logic.",
+            "registryDependencies": [
+                "@fragiola/clickable",
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/pagination.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/pagination.ts"
+                }
+            ]
+        },
+        {
+            "name": "steps",
+            "type": "registry:ui",
+            "title": "Steps",
+            "description": "A process in a fixed number of steps: an ordered list whose current step is aria-current=step, the current step's content, Back and Next, and the completed content; linear makes a step reachable only once the ones before are valid. Primitives-backed: Base UI has no steps. A completed step's indicator is checked (the ring disc with a check), the current one current, one to come the control box; horizontal or vertical by orientation. Steps.Template.Simple is the whole process.",
+            "registryDependencies": [
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/steps.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/steps.ts"
+                }
+            ]
+        },
+        {
+            "name": "carousel",
+            "type": "registry:ui",
+            "title": "Carousel",
+            "description": "Slides shown a page at a time (the APG carousel): Previous and Next, the slide picker's dots, an optional rotation that stops on focus; native scrolling with snapping, swipe and mouse drag, RTL. Primitives-backed: Base UI has no carousel. The arrows are outline icon buttons on the raised surface, a dot is the rail and checked (ring) on the current page.",
+            "registryDependencies": [
+                "@fragiola/foundation",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/carousel.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/carousel.ts"
+                }
+            ]
+        },
+        {
+            "name": "chip",
+            "type": "registry:lib",
+            "title": "chip family",
+            "description": "A value shown as a small tag: a Combobox's chosen items, a Tags Input's tags, a Tag Group's tags. Five members, zero variants: group (the wrapping row), item (a soft badge with the badge's type, the standalone focus ring, and the nested ring while a Tags Input edits it in place), tag (an item a Tag Group selects: checked when chosen, disabled), remove (what a chip's remove button adds to the ghost square Clickable: the inline end, the chip's text colour) and input (the in-place edit).",
+            "registryDependencies": ["@fragiola/theme", "@fragiola/foundation"],
+            "dependencies": ["tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/families/chip.ts",
+                    "type": "registry:lib",
+                    "target": "components/families/chip.ts"
+                }
+            ]
+        },
+        {
+            "name": "combobox",
+            "type": "registry:ui",
+            "title": "Combobox",
+            "description": "The second recombination test. This component is field + popup + menu, and it declares no new style. The input is a field control (field.row + field-control marker); the trigger and clear buttons are Clickable.Button; the content is popup.content; items are menu.selectableItem; the item indicator is menu.itemIndicator; group labels are menu.label; separators are menu.separator. If this file contains a class that does not come from a family, the recombination claim is wrong. It does not. Supports single and multiple selection (with chips: the chip family's group, item and remove, the same chip as a Tags Input's tag).",
+            "registryDependencies": [
+                "@fragiola/field",
+                "@fragiola/chip",
+                "@fragiola/popup",
+                "@fragiola/menu",
+                "@fragiola/clickable",
+                "@fragiola/text",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/combobox.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox.ts"
+                }
+            ]
+        },
+        {
+            "name": "combobox-virtual",
+            "type": "registry:ui",
+            "title": "Combobox Virtual",
+            "description": "A Combobox over thousands of items that renders only the matching options in view, the ends, the highlighted and the selected one pinned. Primitives-backed: Fragiola Primitives' Combobox on every base, beside the base's own, and its twin part for part (field + popup + menu).",
+            "registryDependencies": [
+                "@fragiola/chip",
+                "@fragiola/field",
+                "@fragiola/popup",
+                "@fragiola/menu",
+                "@fragiola/clickable",
+                "@fragiola/text",
+                "@fragiola/cn",
+                "@fragiola/base",
+                "@fragiola/primitives-backed"
+            ],
+            "dependencies": ["@lucide/angular"],
+            "files": [
+                {
+                    "path": "registry/ui/combobox-virtual.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/combobox-virtual.ts"
+                }
+            ]
+        },
+        {
+            "name": "table",
+            "type": "registry:ui",
+            "title": "Table",
+            "description": "Semantic HTML with palette roles. No primitive, no family. border-palette-line for the grid, bg-palette-soft for the header and hover, text-palette-contrast for header text, text-palette-accent/85 for body text. The wrapper handles horizontal scroll on small screens.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/table.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/table.ts"
+                }
+            ]
+        },
+        {
+            "name": "avatar",
+            "type": "registry:ui",
+            "title": "Avatar",
+            "description": "A profile picture with a fallback. Uses Base UI primitive for the loading-status state machine. No family — just palette roles and layout. Size is controlled by the consumer via className (default size-10).",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/base"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/avatar.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/avatar.ts"
                 }
             ]
         },
@@ -505,6 +2199,38 @@
             ]
         },
         {
+            "name": "alert",
+            "type": "registry:ui",
+            "title": "Alert",
+            "description": "A message that stays in the page: Root (no live role by default; role alert for one inserted after an action), Icon, Title, Description, Actions. No primitive, no family of its own: the box is the control box (foundation.box: a line stroke, transparent, its text in accent), so its colour is only the palette class it carries: palette-danger makes it a red stroke with red text, never a red block; a palette class on the Icon alone colours the mark, the toast's look. No colour variant. Markup only, the same file on every base.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/alert.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/alert.ts"
+                }
+            ]
+        },
+        {
+            "name": "featured-icon",
+            "type": "registry:ui",
+            "title": "Featured Icon",
+            "description": "An icon in a tinted shape: a circle in the palette's soft tint with the icon in its accent, the soft badge's roles. Its colour is only the palette class it carries or inherits; its size is a class. Decorative unless labelled (then role img). No primitive, no family, no variants. Markup only, the same file on every base.",
+            "registryDependencies": ["@fragiola/theme", "@fragiola/cn"],
+            "files": [
+                {
+                    "path": "registry/ui/featured-icon.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/featured-icon.ts"
+                }
+            ]
+        },
+        {
             "name": "spinner",
             "type": "registry:ui",
             "title": "Spinner",
@@ -534,6 +2260,44 @@
             ]
         },
         {
+            "name": "aspect-ratio",
+            "type": "registry:ui",
+            "title": "Aspect Ratio",
+            "description": "Keeps its content at a width-to-height ratio (ratio, 1 by default): an image, a video, a map. It clips its content, so a radius on it rounds the image inside. Primitives-backed: Base UI has no aspect ratio, so one shared file wraps Fragiola Primitives' on every base. No family.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/primitives-backed"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/aspect-ratio.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/aspect-ratio.ts"
+                }
+            ]
+        },
+        {
+            "name": "empty",
+            "type": "registry:ui",
+            "title": "Empty",
+            "description": "What a list, a table or a search shows when it has nothing to show: Root (a centred column, no box of its own), Header, Icon (a Featured Icon), Title (Text.Heading), Description (secondary text) and Actions. No primitive, no family of its own. Markup only, the same file on every base.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/foundation",
+                "@fragiola/text",
+                "@fragiola/featured-icon"
+            ],
+            "files": [
+                {
+                    "path": "registry/ui/empty.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/empty.ts"
+                }
+            ]
+        },
+        {
             "name": "separator",
             "type": "registry:ui",
             "title": "Separator",
@@ -548,6 +2312,37 @@
                     "path": "registry/ui/separator.ts",
                     "type": "registry:ui",
                     "target": "components/ui/separator.ts"
+                }
+            ]
+        },
+        {
+            "name": "sidebar",
+            "type": "registry:ui",
+            "title": "Sidebar",
+            "description": "The app shell's navigation column, recombined rather than rebuilt: menu items and labels from the menu family's navigation members, Clickable for the trigger and actions, Badge, Skeleton, Separator, a Field + Input for search, Tooltips in icon mode and a Drawer on mobile. Layout is relative to the Provider's wrapper (a size container), not the viewport — sticky, with a 42rem mobile threshold — so it behaves the same full-page, in an iframe or in a stage. palette-raised by default; any surface-tier palette class swaps it. No built-in persistence: defaultOpen + controlled open/onOpenChange.",
+            "registryDependencies": [
+                "@fragiola/theme",
+                "@fragiola/cn",
+                "@fragiola/palette-raised",
+                "@fragiola/palette-surface",
+                "@fragiola/clickable",
+                "@fragiola/drawer",
+                "@fragiola/tooltip",
+                "@fragiola/menu",
+                "@fragiola/badge",
+                "@fragiola/field",
+                "@fragiola/input",
+                "@fragiola/separator",
+                "@fragiola/skeleton",
+                "@fragiola/foundation",
+                "@fragiola/base"
+            ],
+            "dependencies": ["@lucide/angular", "tailwind-variants"],
+            "files": [
+                {
+                    "path": "registry/ui/sidebar.ts",
+                    "type": "registry:ui",
+                    "target": "components/ui/sidebar.ts"
                 }
             ]
         }

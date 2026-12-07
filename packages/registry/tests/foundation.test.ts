@@ -88,11 +88,18 @@ function unmarkedRow(name: string, text: string): string[] {
             offenders.push(`${name}: ${match[0].split('"')[1]}`);
         }
     }
-    // Angular: the slot is a host attribute, the classes a host binding of the same directive.
+    // Angular: the slot is a host attribute, the classes a host binding of
+    // the same directive: read the directive, from its decorator to the next.
+    const decorator = /@(?:Component|Directive)\(/g;
+    const starts = [...text.matchAll(decorator)].map((found) => found.index);
     for (const match of text.matchAll(
         /["']data-slot["']\s*:\s*["']([\w-]*(?:trigger|otp-field-input))["']/g,
     )) {
-        if (/field\.row\(/.test(text) && !/field-control/.test(text)) {
+        const start =
+            [...starts].reverse().find((index) => index < match.index) ?? 0;
+        const end = starts.find((index) => index > match.index) ?? text.length;
+        const part = text.slice(start, end);
+        if (/field\.row\(/.test(part) && !/field-control/.test(part)) {
             offenders.push(`${name}: ${match[1]}`);
         }
     }

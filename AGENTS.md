@@ -123,7 +123,27 @@ only (architecture §5, "Frameworks"). Do not "fix" these:
   `[fui<ClassName>]` selectors, a SCREAMING_SNAKE array per namespace,
   `input(…, { alias: "class" })` merged with `cn()` on the host, primitives composed
   through `hostDirectives`. Classes, families and `data-slot` names are React's; a
-  public name that differs on purpose is an `IDIOMS` entry with its reason.
+  public name that differs on purpose is an `IDIOMS` entry with its reason. Angular
+  compiles ahead of time, so:
+  - A React `createXParts(P)` factory is abstract part classes
+    (`families/menu/parts.ts`) that each item's directives extend, and a template that
+    depends on the namespace comes from a plain `function xTemplates(prefix)` (no
+    arrow function, no call inside: ngc evaluates it statically).
+  - An overlay's Content (Portal → Positioner → Popup in React) and a `X.Portal` part
+    are directives on the consumer's `<ng-template>` extending `TemplatePart`
+    (`lib/base.ts`); a non-exported frame component renders the primitive's markup
+    around it, so the children exist only while it is open. An `<ng-template>` takes
+    no static attribute: its class is bound (`[class]="'w-56'"`).
+  - A part whose primitive is structural (`*checkboxIndicator`) and that renders its
+    own markup is a component with `host: { class: "contents" }`. A class string in
+    a component's template is a bound field (`[class]="glass"`), so the class guards
+    read the source's literal classes only.
+  - Two-way values are the primitive's input/output pair forwarded through
+    `hostDirectives` (`[(value)]`), or `model()` on a component that holds the value.
+    Fragiola Primitives (Angular) has no `ControlValueAccessor`, so there is no
+    `ngModel`/forms integration.
+  - A behaviour that differs because Fragiola Primitives is wrong is fixed there; the
+    item stays pending until the fixed release is pinned here.
 - Each framework's examples are `examples/<framework>/src/examples/<id>.<ext>`, at
   React's ids; they render pixel-identical to React's (light, dark, RTL, every
   design axis level). `examples/shared` holds the gallery metadata, the host

@@ -90,4 +90,24 @@ describe("calendar family", () => {
         expect(source).toContain("foundation.hover()");
         expect(source).not.toMatch(/hover:bg-palette-soft/);
     });
+
+    it("gives the cell's box the same attributes in Angular", async () => {
+        // Angular's cell is a component whose template binds the attributes
+        // from calendarCellMarks (frameworks/angular/ui/calendar.ts), the
+        // month and year grids' cell too.
+        const source = await readFile(
+            path.join(REGISTRY, "frameworks/angular/ui/calendar.ts"),
+            "utf-8",
+        );
+        for (const attribute of [
+            "[attr.data-checked]=",
+            "[attr.data-active]=",
+            "[attr.data-disabled]=",
+            "[attr.data-edge]=",
+        ]) {
+            expect(source, attribute).toContain(attribute);
+        }
+        expect(source).toContain("foundation.hover()");
+        expect(source).not.toMatch(/hover:bg-palette-soft/);
+    });
 });

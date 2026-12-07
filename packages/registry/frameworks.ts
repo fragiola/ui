@@ -155,6 +155,100 @@ export type FrameworkIdiom = {
     reason: string;
 };
 
+/**
+ * An Angular namespace array and its classes, in the guard's terms
+ * (`CALENDAR`, `CalendarRoot`, `CALENDAR[CalendarRoot]`, …): what Angular
+ * exports for a React namespace the guard reads as a plain value.
+ */
+function angularNamespace(array: string, classes: string[]): string[] {
+    return [array, ...classes, ...classes.map((name) => `${array}[${name}]`)];
+}
+
+/**
+ * The names the guard expects from a React object of helpers it reads as a
+ * namespace of parts (`calendarParts = { create, rootClass }` →
+ * `CALENDAR_PARTS`, `CALENDAR_PARTS[calendarPartscreate]`,
+ * `calendarPartscreate`, …).
+ */
+function reactHelpers(object: string, members: string[]): string[] {
+    const array = object
+        .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
+        .replace(/([A-Z])([A-Z][a-z])/g, "$1_$2")
+        .toUpperCase();
+    return [
+        array,
+        ...members.map((member) => `${object}${member}`),
+        ...members.map((member) => `${array}[${object}${member}]`),
+    ];
+}
+
+/** A React namespace the guard reads as a plain value: its parts come from a factory local to the file. */
+const SPREAD_NAMESPACE =
+    "React's namespace spreads or picks the parts of a factory its own file calls (`const parts = calendarParts.create(…)`, then `{ Root, ...parts }` or `{ Input: parts.Input }`), so the guard reads it as a plain value; Angular's is the namespace's array of directives and components, each named after its member (`Calendar.Root` → `CalendarRoot`, `Calendar.Template.Simple` → `CalendarTemplateSimple`).";
+
+/** React's parts factory as an exported object of helpers, which Angular's ahead-of-time compilation cannot return directives from. */
+const PARTS_FACTORY =
+    "No function can return Angular directives (ahead-of-time compilation, a decorated class at a module's top level), so React's object of helpers around its parts factory becomes abstract part classes (each part's look and its `data-slot` from the namespace's `slot`) that each namespace's directives extend over their primitive, the templates of the parts that render markup (from the namespace's selector prefix), the primitives and inputs each part forwards, and the helpers as plain functions.";
+
+/** The members of a day calendar's namespace (Calendar, RangeCalendar, MultipleCalendar). */
+const DAY_CALENDAR_MEMBERS = [
+    "Root",
+    "Months",
+    "Month",
+    "Header",
+    "Heading",
+    "PrevButton",
+    "NextButton",
+    "Grid",
+    "GridHeader",
+    "HeaderCell",
+    "GridBody",
+    "Row",
+    "Cell",
+    "TemplateSimple",
+];
+
+/** The members of a month or year calendar's namespace (MonthCalendar, YearCalendar and their ranges). */
+const MONTH_CALENDAR_MEMBERS = [
+    "Root",
+    "Header",
+    "Heading",
+    "PrevButton",
+    "NextButton",
+    "Grid",
+    "GridBody",
+    "Row",
+    "Cell",
+    "TemplateSimple",
+];
+
+/**
+ * An Angular item whose one React export is a namespace the guard reads as
+ * a plain value (SPREAD_NAMESPACE): React's name left out, the array and
+ * its classes (`Namespace` + member) added.
+ */
+function spreadNamespace(
+    item: string,
+    namespace: string,
+    members: string[],
+    reason = SPREAD_NAMESPACE,
+): FrameworkIdiom {
+    const array = namespace
+        .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
+        .replace(/([A-Z])([A-Z][a-z])/g, "$1_$2")
+        .toUpperCase();
+    return {
+        framework: "angular",
+        item,
+        omits: [namespace],
+        adds: angularNamespace(
+            array,
+            members.map((member) => `${namespace}${member}`),
+        ),
+        reason,
+    };
+}
+
 export const IDIOMS: FrameworkIdiom[] = [
     {
         framework: "vue",
@@ -186,5 +280,298 @@ export const IDIOMS: FrameworkIdiom[] = [
         item: "input",
         omits: ["Template"],
         reason: "React hangs the templates on its Input function (`Input.Template.Simple`, `Object.assign`). Angular's Input is a directive class, and a template reaches a component only through `imports`, never through a property of a class: the templates are the TEMPLATE array (TemplateSimple, `[fuiTemplateSimple]`), React's Template namespace in Angular's idiom, with nothing left for `Input.Template` to name.",
+    },
+    {
+        framework: "angular",
+        item: "menu",
+        omits: ["createMenuParts", "createMenuParts()"],
+        adds: [
+            "MENU_INPUTS",
+            "MenuStyledPart",
+            "MenuInsetPart",
+            "MenuItemPart",
+            "MenuSelectableItemPart",
+            "MenuCheckableItemPart",
+            "MenuLabelPart",
+            "MenuSeparatorPart",
+            "MenuGroupPart",
+            "MenuRadioGroupPart",
+            "MenuShortcutPart",
+            "MenuSubTriggerPart",
+            "MenuContentPart",
+            "MenuSubContentPart",
+            "menuTemplates",
+        ],
+        reason: "Angular compiles directives ahead of time and a decorated class must sit at a module's top level, so no function can return parts: React's createMenuParts(P) is a set of abstract part classes (each part's data-slot, family member, inset and class) that dropdown-menu, context-menu and menubar extend with their own namespace's primitive in hostDirectives, the templates of the parts that render markup (menuTemplates, from the namespace's selector prefix) and the inputs each primitive forwards (MENU_INPUTS).",
+    },
+    {
+        framework: "angular",
+        item: "layer",
+        omits: ["createLayerParts", "createLayerParts()"],
+        adds: [
+            "LayerStyledPart",
+            "LayerBackdropPart",
+            "LayerHeaderPart",
+            "LayerBodyPart",
+            "LayerFooterPart",
+            "LayerTitlePart",
+            "LayerDescriptionPart",
+            "LayerClosePart",
+            "LayerContentPart",
+            "LayerPortalPart",
+            "layerTemplates",
+        ],
+        reason: "As the menu family's: no function can return Angular directives (ahead-of-time compilation), so React's createLayerParts(P) is a set of abstract part classes that dialog and alert-dialog extend with their own namespace's primitive in hostDirectives, plus the templates of the parts that render markup (layerTemplates: the Content's popup and close affordance, the Portal's wrapper), from the namespace's selector prefix.",
+    },
+    {
+        framework: "angular",
+        item: "base",
+        adds: ["TemplatePart"],
+        reason: "A Content or a Portal is a directive on the consumer's <ng-template>, so its children are created when the primitive opens, as React mounts them: TemplatePart is that part's base, which creates the component rendering its markup (portal, positioner, popup) in the template's place, with the part's injector.",
+    },
+    {
+        framework: "angular",
+        item: "listbox-virtual",
+        omits: ["ListboxVirtual"],
+        adds: [
+            "LISTBOX_VIRTUAL",
+            "LISTBOX_VIRTUAL[ListboxVirtualRoot]",
+            "LISTBOX_VIRTUAL[ListboxItem]",
+            "LISTBOX_VIRTUAL[ListboxVirtualRow]",
+            "ListboxVirtualRoot",
+            "ListboxVirtualRow",
+        ],
+        reason: "React's ListboxVirtual namespace holds Listbox's own Item (`Item: Listbox.Item`), which the guard reads as a plain object; Angular's is the LISTBOX_VIRTUAL array of its Root, Listbox's ListboxItem, and ListboxVirtualRow: React's List function returns the item and the primitive marks it, while an Angular item is the consumer's element in an @for over the Root's rows(), bound to its row by the primitive's row directive (`[fuiListboxVirtualRow]=\"row\"`), so the Item stays Listbox's.",
+    },
+    {
+        framework: "angular",
+        item: "command-virtual",
+        omits: ["CommandVirtual"],
+        adds: [
+            "COMMAND_VIRTUAL",
+            "COMMAND_VIRTUAL[CommandRoot]",
+            "COMMAND_VIRTUAL[CommandInput]",
+            "COMMAND_VIRTUAL[CommandGroup]",
+            "COMMAND_VIRTUAL[CommandGroupLabel]",
+            "COMMAND_VIRTUAL[CommandSeparator]",
+            "COMMAND_VIRTUAL[CommandItem]",
+            "COMMAND_VIRTUAL[CommandShortcut]",
+            "COMMAND_VIRTUAL[CommandEmpty]",
+            "COMMAND_VIRTUAL[CommandLoading]",
+            "COMMAND_VIRTUAL[CommandVirtualList]",
+            "COMMAND_VIRTUAL[CommandVirtualRow]",
+            "CommandVirtualList",
+            "CommandVirtualRow",
+        ],
+        reason: "React's CommandVirtual spreads Command's parts (`{ ...parts, List: CommandVirtualList }`), which the guard reads as a plain object; Angular's is the COMMAND_VIRTUAL array of Command's parts but its List and template, its own CommandVirtualList, and CommandVirtualRow: React's List function returns a Command.Item and the primitive marks it, while an Angular item is the consumer's element in an @for over the List's rows(), bound to its row by the primitive's row directive (`[fuiCommandVirtualRow]=\"row\"`), so the Item stays Command's.",
+    },
+    {
+        framework: "angular",
+        item: "toast",
+        omits: ["Toast"],
+        adds: [
+            "TOAST",
+            "TOAST[ToastProvider]",
+            "TOAST[ToastViewport]",
+            "TOAST[ToastRoot]",
+            "TOAST[ToastContent]",
+            "TOAST[ToastIcon]",
+            "TOAST[ToastBody]",
+            "TOAST[ToastTitle]",
+            "TOAST[ToastDescription]",
+            "TOAST[ToastActions]",
+            "TOAST[ToastAction]",
+            "TOAST[ToastClose]",
+            "TOAST[ToastTemplateSimple]",
+            "ToastProvider",
+            "ToastViewport",
+            "ToastRoot",
+            "ToastContent",
+            "ToastIcon",
+            "ToastBody",
+            "ToastTitle",
+            "ToastDescription",
+            "ToastActions",
+            "ToastAction",
+            "ToastClose",
+            "ToastTemplateSimple",
+            "injectToastManager",
+            "createToastManager",
+        ],
+        reason: "React's Toast object holds its parts beside two functions and a nested Template object (`useToastManager: ToastPrimitive.useToastManager`, `Template: { Simple }`), so the guard reads it as one plain value. Angular has no namespace object a template can use: the parts are directives and components in the TOAST array, Template.Simple is TemplateSimple among them (`[fuiToastTemplateSimple]`, as Input's templates are), and the manager functions are Fragiola Primitives' injectToastManager (React's useToastManager, an injection function) and createToastManager, exported beside them.",
+    },
+    {
+        framework: "angular",
+        item: "chart",
+        omits: ["mergeTheme()"],
+        reason: "React's mergeTheme returns an object literal, which the parity reads as a function returning parts (`mergeTheme().color`, …) and Angular's shape as a `mergeTheme()` namespace no export can spell. Angular exports the same function, mergeTheme (ui/chart-merge-theme.ts, re-exported by ui/chart.ts), and tests/chart.test.ts holds it to React's output.",
+    },
+    {
+        framework: "angular",
+        item: "calendar",
+        omits: [
+            "Calendar",
+            ...reactHelpers("calendarParts", [
+                "create",
+                "renderCell",
+                "rootClass",
+                "pageButtonClass",
+                "PageIcon",
+                "Months",
+                "Month",
+                "Header",
+            ]),
+        ],
+        adds: [
+            ...angularNamespace(
+                "CALENDAR",
+                DAY_CALENDAR_MEMBERS.map((member) => `Calendar${member}`),
+            ),
+            "CALENDAR_INPUTS",
+            "DAY_CALENDAR_PRIMITIVES",
+            "CalendarStyledPart",
+            "CalendarSlotPart",
+            "CalendarRootPart",
+            "DayCalendarTemplatePart",
+            "CalendarMonthsPart",
+            "CalendarMonthPart",
+            "CalendarHeaderPart",
+            "CalendarHeadingPart",
+            "DayCalendarHeadingPart",
+            "CalendarPageButtonPart",
+            "CalendarPrevButtonPart",
+            "CalendarNextButtonPart",
+            "DayCalendarPrevButtonPart",
+            "DayCalendarNextButtonPart",
+            "CalendarGridPart",
+            "CalendarGridHeaderPart",
+            "CalendarHeaderCellPart",
+            "CalendarGridBodyPart",
+            "CalendarRowPart",
+            "CalendarCellPart",
+            "DayCalendarCellPart",
+            "calendarTemplates",
+            "calendarCellMarks",
+            "calendarRootClass",
+            "pageButtonClass",
+            "dateKey",
+        ],
+        reason: `${SPREAD_NAMESPACE} ${PARTS_FACTORY} The cell's markup (React's renderCell) is calendarCellMarks plus the cell template; the page icons are the page buttons' default content; Months, Month and Header are the namespace's own directives.`,
+    },
+    spreadNamespace("range-calendar", "RangeCalendar", DAY_CALENDAR_MEMBERS),
+    spreadNamespace(
+        "multiple-calendar",
+        "MultipleCalendar",
+        DAY_CALENDAR_MEMBERS,
+    ),
+    {
+        framework: "angular",
+        item: "month-calendar",
+        omits: [
+            "MonthCalendar",
+            ...reactHelpers("monthCalendarParts", ["create"]),
+        ],
+        adds: [
+            ...angularNamespace(
+                "MONTH_CALENDAR",
+                MONTH_CALENDAR_MEMBERS.map(
+                    (member) => `MonthCalendar${member}`,
+                ),
+            ),
+            "MONTH_CALENDAR_INPUTS",
+            "MONTH_CALENDAR_PRIMITIVES",
+            "MonthCalendarHeadingPart",
+            "MonthCalendarPrevButtonPart",
+            "MonthCalendarNextButtonPart",
+            "MonthCalendarGridPart",
+            "MonthCalendarGridBodyPart",
+            "MonthCalendarRowPart",
+            "MonthCalendarCellPart",
+            "monthCalendarTemplates",
+        ],
+        reason: `${SPREAD_NAMESPACE} ${PARTS_FACTORY} The page buttons' names (React's \`page\`) are each namespace's \`label\`.`,
+    },
+    spreadNamespace("year-calendar", "YearCalendar", MONTH_CALENDAR_MEMBERS),
+    spreadNamespace(
+        "month-range-calendar",
+        "MonthRangeCalendar",
+        MONTH_CALENDAR_MEMBERS,
+    ),
+    spreadNamespace(
+        "year-range-calendar",
+        "YearRangeCalendar",
+        MONTH_CALENDAR_MEMBERS,
+    ),
+    spreadNamespace(
+        "calendar-view",
+        "CalendarView",
+        ["Root", "Trigger", "TemplateSimple"],
+        "React's namespace holds the primitive's Root itself (`Root: CalendarViewPrimitive.Root`, a member expression), so the guard reads it as a plain value. Angular's is the namespace's array: CalendarViewRoot (the primitive in hostDirectives, its `view()` read through `#views=\"fuiCalendarViewRoot\"`, Angular's counterpart of the children function), CalendarViewTrigger and CalendarViewTemplateSimple (Template.Simple, its element `contents`).",
+    ),
+    {
+        framework: "angular",
+        item: "date-field",
+        omits: [
+            "DateField",
+            ...reactHelpers("segmentParts", ["create", "rootClass"]),
+        ],
+        adds: [
+            ...angularNamespace("DATE_FIELD", [
+                "DateFieldRoot",
+                "DateFieldInput",
+                "DateFieldSegment",
+            ]),
+            "DATE_FIELD_INPUTS",
+            "SEGMENT_PRIMITIVES",
+            "SegmentStyledPart",
+            "SegmentRootPart",
+            "SegmentPart",
+            "SegmentInputPart",
+            "DateSegmentInputPart",
+            "segmentTemplates",
+            "segmentRootClass",
+        ],
+        reason: `${SPREAD_NAMESPACE} ${PARTS_FACTORY} React's \`input\` argument (the Input's \`data-slot\` suffix) is the part's \`segmentsSlot\`.`,
+    },
+    spreadNamespace("time-field", "TimeField", ["Root", "Input", "Segment"]),
+    {
+        framework: "angular",
+        item: "date-range-field",
+        omits: [
+            "DateRangeField",
+            ...reactHelpers("rangeFieldParts", ["Separator"]),
+        ],
+        adds: [
+            ...angularNamespace("DATE_RANGE_FIELD", [
+                "DateRangeFieldRoot",
+                "DateRangeFieldInput",
+                "DateRangeFieldSegment",
+                "DateRangeFieldSeparator",
+            ]),
+            "RANGE_FIELD_INPUTS",
+            "RANGE_SEPARATOR_TEMPLATE",
+            "RangeSegmentInputPart",
+            "RangeSeparatorPart",
+        ],
+        reason: `${SPREAD_NAMESPACE} React's rangeFieldParts hands TimeRangeField and the typed range picker its Separator component; an Angular part is declared by the namespace that uses it, so the Separator's look and \`data-slot\` are RangeSeparatorPart (with its template, RANGE_SEPARATOR_TEMPLATE), which each namespace's Separator extends, beside the range Input's part and the Root's inputs.`,
+    },
+    spreadNamespace("time-range-field", "TimeRangeField", [
+        "Root",
+        "Input",
+        "Segment",
+        "Separator",
+    ]),
+    {
+        framework: "angular",
+        item: "color-picker",
+        omits: [
+            "COLOR_PICKER_PARTS[colorPickerPartsControls]",
+            "colorPickerPartsControls",
+        ],
+        adds: [
+            "COLOR_PICKER_PARTS[ColorPickerControls]",
+            "ColorPickerControls",
+        ],
+        reason: "React's `colorPickerParts.Controls` (its local `ColorPickerControls`, the popover's building block) is the `ColorPickerControls` component (`[fuiColorPickerControls]`, its host `contents` as React's fragment) in the COLOR_PICKER_PARTS array: a class keeps React's component name, not the lower-case object's member path.",
     },
 ];
