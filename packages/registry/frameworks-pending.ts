@@ -129,7 +129,6 @@ export const PENDING: Record<string, readonly string[]> = {
         "pagination",
         "steps",
         "carousel",
-        "combobox",
         "combobox-virtual",
         "table",
         "avatar",
