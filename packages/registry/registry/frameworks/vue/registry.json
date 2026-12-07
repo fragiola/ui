@@ -7384,6 +7384,86 @@
             ]
         },
         {
+            "name": "data-01",
+            "type": "registry:block",
+            "title": "Data 01",
+            "description": "Users management on the Data Grid: a search and role and status filters above it, a check box per row with a bulk action bar while rows are selected, a row actions menu that edits a user in a drawer (validated form) or deletes them behind a confirmation, sorting and pages. A block, the same files on every base.",
+            "registryDependencies": [
+                "@fragiola/alert-dialog",
+                "@fragiola/avatar",
+                "@fragiola/badge",
+                "@fragiola/clickable",
+                "@fragiola/cn",
+                "@fragiola/data-grid",
+                "@fragiola/drawer",
+                "@fragiola/dropdown-menu",
+                "@fragiola/field",
+                "@fragiola/form",
+                "@fragiola/input",
+                "@fragiola/palette-blue",
+                "@fragiola/palette-danger",
+                "@fragiola/palette-green",
+                "@fragiola/palette-neutral",
+                "@fragiola/palette-raised",
+                "@fragiola/palette-surface",
+                "@fragiola/search-field",
+                "@fragiola/select",
+                "@fragiola/spinner",
+                "@fragiola/text",
+                "@fragiola/toast",
+                "@fragiola/toolbar",
+                "@fragiola/tooltip"
+            ],
+            "dependencies": ["@fragiola/data-grid-vue@^0.1.1", "@lucide/vue"],
+            "files": [
+                {
+                    "path": "registry/blocks/data-01/data-01.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-01/data-01.vue"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/bulk-actions.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-01/components/bulk-actions.vue"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/delete-dialog.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-01/components/delete-dialog.vue"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/filters.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/data-01/components/filters.ts"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/user-actions.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-01/components/user-actions.vue"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/user-drawer.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-01/components/user-drawer.vue"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/users-filters.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-01/components/users-filters.vue"
+                },
+                {
+                    "path": "registry/blocks/data-01/components/users-grid.vue",
+                    "type": "registry:component",
+                    "target": "components/blocks/data-01/components/users-grid.vue"
+                },
+                {
+                    "path": "registry/blocks/data-01/data.ts",
+                    "type": "registry:lib",
+                    "target": "components/blocks/data-01/data.ts"
+                }
+            ]
+        },
+        {
             "name": "communication-02",
             "type": "registry:block",
             "title": "Communication 02",
