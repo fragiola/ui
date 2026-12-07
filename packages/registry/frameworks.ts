@@ -631,4 +631,43 @@ export const IDIOMS: FrameworkIdiom[] = [
     // Epic #280 anchor: flow (its angularSpecial entry goes right below this line).
     // Epic #280 anchor: event-calendar (its angularSpecial entry goes right below this line).
     // Epic #280 anchor: gantt (its angularSpecial entry goes right below this line).
+    angularSpecial(
+        "gantt",
+        "Gantt",
+        [
+            "Bar",
+            "Baseline",
+            "Cell",
+            "DragPreview",
+            "DropIndicator",
+            "LinkHandle",
+            "LinkPreview",
+            "Link",
+            "Links",
+            "ListHeader",
+            "ListSpacer",
+            "ProgressHandle",
+            "Progress",
+            "ResizeHandle",
+            "Root",
+            "Row",
+            "Rows",
+            "ScaleCell",
+            "ScaleRow",
+            "Scale",
+            "TaskName",
+            "TimelineCell",
+            "Toggle",
+            "ZoomControl",
+        ],
+        {
+            adds: [
+                "GANTT[GanttScaleItemDirective]",
+                "GANTT[GanttScaleRowItemDirective]",
+                "GANTT[GanttRowsItemDirective]",
+                "GANTT[GanttLinksItemDirective]",
+            ],
+            reason: "React's Scale, ScaleRow, Rows and Links take a children function; Angular's are the adapter's own templates (`<ng-template ganttRowsItem let-task>`…), which GANTT carries so one import is enough.",
+        },
+    ),
 ];
